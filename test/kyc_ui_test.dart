@@ -545,6 +545,85 @@ void main() {
       expect(other.calls, 0);
     });
 
+    group('identity files do not linger on the phone', () {
+      Future<_Renter> open(WidgetTester tester, {bool replacing = false}) async {
+        final r = _Renter(
+          overview: _renter(state: 'incomplete', items: [
+            replacing ? _req('national_id', 'rejected', document: _doc('rejected', id: 41, reason: 'unreadable')) : _req('national_id', 'to_complete'),
+          ]),
+        );
+        await tester.pumpWidget(r.view());
+        if (replacing) await _tap(tester, 'kyc-action-national_id');
+        await _settle(tester);
+        return r;
+      }
+
+      Future<void> fill(WidgetTester tester) async {
+        await _tap(tester, 'kyc-pick-national_id');
+        await _settle(tester);
+        await _tap(tester, 'kyc-date-national_id');
+        await _settle(tester);
+      }
+
+      testWidgets('after a successful send: the file is removed and the chooser cache cleared', (tester) async {
+        final r = await open(tester);
+        await fill(tester);
+        await _tap(tester, 'kyc-save-national_id');
+        await _settle(tester);
+        expect(r.picker!.discarded.map((f) => f.path), ['/tmp/cni.jpg']);
+        expect(r.picker!.clears, greaterThanOrEqualTo(1));
+      });
+
+      testWidgets('after a failed send: removed too, the user chooses again', (tester) async {
+        final r = await open(tester);
+        r.files.answer = KycUploadResult.failed(kycUploadFailureFor(500), httpStatus: 500);
+        await fill(tester);
+        await _tap(tester, 'kyc-save-national_id');
+        await _settle(tester);
+        expect(r.picker!.discarded.length, 1);
+        expect(r.picker!.clears, greaterThanOrEqualTo(1));
+        expect(find.text('cni.jpg'), findsNothing);
+      });
+
+      testWidgets('a form refused before any send keeps its file', (tester) async {
+        final r = await open(tester);
+        await _tap(tester, 'kyc-pick-national_id'); // no date: nothing is sent
+        await _settle(tester);
+        await _tap(tester, 'kyc-save-national_id');
+        await _settle(tester);
+        expect(r.picker!.discarded, isEmpty);
+        expect(find.text('cni.jpg'), findsOneWidget);
+      });
+
+      testWidgets('choosing another file removes the previous one', (tester) async {
+        final r = await open(tester);
+        await _tap(tester, 'kyc-pick-national_id');
+        await _settle(tester);
+        r.picker!.file = const KycPickedFile(path: '/tmp/second.jpg', name: 'second.jpg', bytes: 10);
+        await _tap(tester, 'kyc-pick-national_id');
+        await _settle(tester);
+        expect(r.picker!.discarded.map((f) => f.path), ['/tmp/cni.jpg']);
+      });
+
+      testWidgets('cancelling a replacement removes the chosen file', (tester) async {
+        final r = await open(tester, replacing: true);
+        await _tap(tester, 'kyc-pick-national_id');
+        await _settle(tester);
+        await _tap(tester, 'kyc-cancel-national_id');
+        await _settle(tester);
+        expect(r.picker!.discarded.length, 1);
+      });
+
+      testWidgets('leaving the screen removes the chosen file and clears the cache', (tester) async {
+        final r = await open(tester);
+        await _tap(tester, 'kyc-pick-national_id');
+        await _settle(tester);
+        await tester.pumpWidget(const SizedBox());
+        expect(r.picker!.discarded.length, 1);
+        expect(r.picker!.clears, 1);
+      });
+    });
+
     testWidgets('optional date (vehicle): saved without a date; "Other" asks for its nature first', (tester) async {
       final r = _Renter(overview: const KycOverview(audience: 'vehicle'));
       final insurance = _req('vehicle_insurance', 'not_provided', requirement: 'optional', expiryMode: 'optional');

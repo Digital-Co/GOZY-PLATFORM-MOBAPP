@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:gozy/utils/kyc/kyc_api.dart';
 import 'package:gozy/utils/kyc/kyc_file_service.dart';
@@ -97,6 +98,14 @@ class FakeKycPicker implements KycFilePicker {
   KycFileException? error;
   int calls = 0;
   KycPickSource? lastSource;
+  final List<KycPickedFile> discarded = [];
+  int clears = 0;
+
+  @override
+  Future<void> discard(KycPickedFile file) async => discarded.add(file);
+
+  @override
+  Future<void> clearTemporary() async => clears++;
 
   @override
   Future<KycPickedFile?> pick({KycPickSource source = KycPickSource.files}) async {
@@ -113,3 +122,24 @@ const List<int> kycTinyPng = [
   0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4, 0x89, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x44, 0x41, 0x54, 0x78, 0xDA, 0x63, 0xFC, 0xCF,
   0xC0, 0xF0, 0x1F, 0x00, 0x05, 0x05, 0x02, 0x00, 0x5F, 0xC8, 0xF1, 0xD2, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
 ];
+
+/// Device file system of the tests: remembers what was deleted, can fail on demand.
+class FakeKycFileSystem implements KycFileSystem {
+  FakeKycFileSystem({this.roots = const ['/tmp/app'], this.failDelete = false});
+  final List<String> roots;
+  final bool failDelete;
+  final List<String> deleted = [];
+  int clears = 0;
+
+  @override
+  List<String> get temporaryRoots => roots;
+
+  @override
+  Future<void> delete(String path) async {
+    if (failDelete) throw const FileSystemException('denied');
+    deleted.add(path);
+  }
+
+  @override
+  Future<void> clearPickerCache() async => clears++;
+}

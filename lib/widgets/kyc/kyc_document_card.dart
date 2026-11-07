@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:gozy/resources/app_font.dart';
 import 'package:gozy/utils/kyc/kyc_file_service.dart';
@@ -113,8 +115,20 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
 
   @override
   void dispose() {
+    // Identity pictures must not stay on the phone: remove the chosen file and the chooser's cache.
+    final file = _file;
+    final picker = widget.picker;
+    if (file != null) unawaited(picker.discard(file));
+    unawaited(picker.clearTemporary());
     _label.dispose();
     super.dispose();
+  }
+
+  /// Forgets the chosen file and removes its temporary copies.
+  void _dropFile() {
+    final file = _file;
+    _file = null;
+    if (file != null) unawaited(widget.picker.discard(file));
   }
 
   KycRequirementInfo get item => widget.item;
@@ -123,7 +137,7 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
   bool get _locked => _busy || widget.disabled;
 
   void _reset() {
-    _file = null;
+    _dropFile();
     _expiresAt = null;
     _label.clear();
     _errors = const KycFormErrors();
@@ -139,6 +153,7 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
       final picked = await widget.picker.pick(source: source);
       if (!mounted || picked == null) return;
       setState(() {
+        _dropFile(); // the file replaced by this choice
         _file = picked;
         _errors = KycFormErrors(expiry: _errors.expiry, label: _errors.label);
         _message = null;
@@ -146,7 +161,7 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
     } on KycFileException catch (e) {
       if (!mounted) return;
       setState(() {
-        _file = null;
+        _dropFile();
         _errors = KycFormErrors(file: kycFileErrorKey(e.error), expiry: _errors.expiry, label: _errors.label);
       });
     }
@@ -180,9 +195,14 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
     } catch (_) {
       result = const KycActionResult.failed(KycFailure('kyc_error_upload'));
     }
+    // After a send (success or failure) the file has done its job: remove it and the chooser cache.
+    // A form refused before any send keeps its file.
+    final sent = result.ok || result.failure != null;
+    if (sent) unawaited(widget.picker.clearTemporary());
     if (!mounted) return;
     setState(() {
       _busy = false;
+      if (sent) _dropFile();
       if (result.ok) {
         _reset();
         _justSaved = true;

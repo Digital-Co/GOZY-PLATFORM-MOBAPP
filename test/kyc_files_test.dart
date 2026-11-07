@@ -2,7 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gozy/utils/kyc/kyc_file_service.dart';
 import 'package:gozy/utils/kyc/kyc_logic.dart';
 
+import 'support/kyc_fakes.dart';
+
 void main() {
+  cleanupTests();
   final lengths = <String, int>{};
   Future<int> lengthOf(String path) async => lengths[path] ?? 1000;
 
@@ -92,5 +95,64 @@ void main() {
     await expectLater(prepare('a.gif', 100), throwsA(isA<KycFileException>().having((e) => e.error, 'error', KycFileError.type)));
     await expectLater(prepare('a.docx', 100), throwsA(isA<KycFileException>().having((e) => e.error, 'error', KycFileError.type)));
     await expectLater(prepare('a.jpg', 0), throwsA(isA<KycFileException>().having((e) => e.error, 'error', KycFileError.empty)));
+  });
+}
+
+void cleanupTests() {
+  group('cleanup of identity files', () {
+    test('only temporary or cache files are ever deleted', () {
+      const roots = ['/var/tmp/app'];
+      expect(isKycTemporaryPath('/var/tmp/app/kyc_1.jpg', roots), isTrue);
+      expect(isKycTemporaryPath('/data/user/0/app/cache/file_picker/1/cni.jpg', roots), isTrue);
+      expect(isKycTemporaryPath('/var/mobile/Media/DCIM/IMG_1.jpg', roots), isFalse);
+      expect(isKycTemporaryPath('/var/tmp/app/../secret.jpg', roots), isFalse);
+      expect(isKycTemporaryPath('/var/tmp/application/x.jpg', roots), isFalse);
+    });
+
+    test('a file and the files it was made from are deleted, silently', () async {
+      final fs = FakeKycFileSystem();
+      await discardKycFile(
+        const KycPickedFile(path: '/tmp/app/kyc_1.jpg', name: 'a.jpg', bytes: 1, sourcePaths: ['/tmp/app/file_picker/a.heic', '/home/user/original.heic']),
+        fs,
+      );
+      expect(fs.deleted, ['/tmp/app/kyc_1.jpg', '/tmp/app/file_picker/a.heic']);
+      final failing = FakeKycFileSystem(failDelete: true);
+      await discardKycFile(const KycPickedFile(path: '/tmp/app/x.jpg', name: 'x.jpg', bytes: 1), failing); // no throw
+    });
+
+    test('the device picker discards and clears through its file system', () async {
+      final fs = FakeKycFileSystem();
+      final picker = DeviceKycFilePicker(fileSystem: fs);
+      await picker.discard(const KycPickedFile(path: '/tmp/app/x.jpg', name: 'x.jpg', bytes: 1));
+      await picker.clearTemporary();
+      expect(fs.deleted, ['/tmp/app/x.jpg']);
+      expect(fs.clears, 1);
+    });
+
+    test('a converted picture remembers the chooser copy; a refused file leaves nothing behind', () async {
+      final fs = FakeKycFileSystem();
+      Future<String?> converter(String s, String t, {required int quality, required int maxSide}) async => t;
+      final kept = await prepareKycFile(
+        path: '/tmp/app/file_picker/IMG.heic', name: 'IMG.heic', bytes: 100, outputDirectory: '/tmp/app',
+        converter: converter, lengthOf: (_) async => 50, fileSystem: fs,
+      );
+      expect(kept.sourcePaths, ['/tmp/app/file_picker/IMG.heic']);
+      expect(fs.deleted, isEmpty);
+      await expectLater(
+        prepareKycFile(
+          path: '/tmp/app/file_picker/big.png', name: 'big.png', bytes: kycMaxFileBytes + 1, outputDirectory: '/tmp/app',
+          converter: converter, lengthOf: (_) async => kycMaxFileBytes + 5, fileSystem: fs,
+        ),
+        throwsA(isA<KycFileException>()),
+      );
+      expect(fs.deleted, containsAll(['/tmp/app/file_picker/big.png']));
+      expect(fs.deleted.length, greaterThanOrEqualTo(2)); // the chooser copy and the compressed attempt
+      fs.deleted.clear();
+      await expectLater(
+        prepareKycFile(path: '/tmp/app/file_picker/a.gif', name: 'a.gif', bytes: 10, outputDirectory: '/tmp/app', fileSystem: fs),
+        throwsA(isA<KycFileException>()),
+      );
+      expect(fs.deleted, ['/tmp/app/file_picker/a.gif']);
+    });
   });
 }
