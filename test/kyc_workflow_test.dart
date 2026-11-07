@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gozy/utils/kyc/kyc_api.dart';
 import 'package:gozy/utils/kyc/kyc_file_service.dart';
 import 'package:gozy/utils/kyc/kyc_http.dart';
 import 'package:gozy/utils/kyc/kyc_logic.dart';
@@ -9,79 +8,7 @@ import 'package:gozy/utils/kyc/kyc_models.dart';
 import 'package:gozy/utils/kyc/kyc_screen_model.dart';
 import 'package:gozy/utils/kyc/kyc_workflow.dart';
 
-/// Records every call, answers what the test queued.
-class FakeKycService implements KycService {
-  final List<String> calls = [];
-  final List<Map<String, Object?>> submitted = [];
-  final List<Map<String, Object?>> replaced = [];
-  KycCall<KycDocumentInfo> documentAnswer = const KycCall(kind: KycCallKind.success, data: KycDocumentInfo(id: 99, status: 'submitted'));
-  KycCall<KycProfileInfo> profileAnswer = const KycCall(kind: KycCallKind.success, data: KycProfileInfo(accountType: 'company'));
-  KycCall<KycOverview> submitKycAnswer = const KycCall(kind: KycCallKind.success, data: KycOverview(audience: 'owner_company'));
-  Object? profileCertified;
-  String? submitKycAudience;
-  Future<KycCall<KycOverview>> Function()? myKyc;
-
-  @override
-  Future<KycCall<KycOverview>> getMyKyc(String audience) async {
-    calls.add('getMyKyc:$audience');
-    if (myKyc != null) return myKyc!();
-    return const KycCall(kind: KycCallKind.success, data: KycOverview(audience: 'renter'));
-  }
-
-  @override
-  Future<KycCall<KycOverview>> getListingDocuments(int listId) async {
-    calls.add('getListingDocuments:$listId');
-    return const KycCall(kind: KycCallKind.success, data: KycOverview(audience: 'vehicle'));
-  }
-
-  @override
-  Future<KycCall<KycDocumentInfo>> submitDocument({
-    required String typeCode,
-    required String fileName,
-    int? listId,
-    String? expiresAt,
-    String? customLabel,
-  }) async {
-    calls.add('submitDocument');
-    submitted.add({'typeCode': typeCode, 'fileName': fileName, 'listId': listId, 'expiresAt': expiresAt, 'customLabel': customLabel});
-    return documentAnswer;
-  }
-
-  @override
-  Future<KycCall<KycDocumentInfo>> replaceDocument({required int documentId, required String fileName, String? expiresAt}) async {
-    calls.add('replaceDocument');
-    replaced.add({'documentId': documentId, 'fileName': fileName, 'expiresAt': expiresAt});
-    return documentAnswer;
-  }
-
-  @override
-  Future<KycCall<KycProfileInfo>> saveProfile(KycProfileDraft draft, {bool? certified}) async {
-    calls.add('saveProfile:${draft.accountType}');
-    profileCertified = certified;
-    return profileAnswer;
-  }
-
-  @override
-  Future<KycCall<KycOverview>> submitKyc(String audience) async {
-    calls.add('submitKyc:$audience');
-    submitKycAudience = audience;
-    return submitKycAnswer;
-  }
-}
-
-class FakeFiles implements KycFileGateway {
-  final List<String> uploads = [];
-  KycUploadResult answer = const KycUploadResult.ok('9f2c0000000000000000000000000001.jpeg');
-
-  @override
-  Future<KycUploadResult> upload({required String path, required String name}) async {
-    uploads.add(name);
-    return answer;
-  }
-
-  @override
-  Future<KycPreviewResult> preview(int documentId) async => const KycPreviewResult.failed(KycFailure('kyc_error_preview'));
-}
+import 'support/kyc_fakes.dart';
 
 const _file = KycPickedFile(path: '/tmp/cni.jpg', name: 'cni.jpg', bytes: 5000);
 
@@ -90,12 +17,12 @@ KycRequirementInfo _item(String type, {String? expiryMode = 'required', KycDocum
 
 void main() {
   late FakeKycService service;
-  late FakeFiles files;
+  late FakeKycFiles files;
   late KycWorkflow workflow;
 
   setUp(() {
     service = FakeKycService();
-    files = FakeFiles();
+    files = FakeKycFiles();
     workflow = KycWorkflow(service: service, files: files, clock: () => DateTime(2026, 11, 7));
   });
 
@@ -338,7 +265,7 @@ void main() {
 
     test('a second action while one runs is ignored', () async {
       final gate = Completer<KycUploadResult>();
-      final slow = _SlowFiles(gate);
+      final slow = SlowKycFiles(gate);
       final m = KycScreenModel(fetch: () => service.getMyKyc('renter'), workflow: KycWorkflow(service: service, files: slow, clock: () => DateTime(2026, 11, 7)));
       final first = m.saveDocument(_item('national_id'), _file, '2030-01-01', null);
       final second = await m.saveDocument(_item('driving_licence'), _file, '2030-01-01', null);
@@ -372,13 +299,4 @@ void main() {
       expect(m.overview, isNull);
     });
   });
-}
-
-class _SlowFiles implements KycFileGateway {
-  _SlowFiles(this.gate);
-  final Completer<KycUploadResult> gate;
-  @override
-  Future<KycUploadResult> upload({required String path, required String name}) => gate.future;
-  @override
-  Future<KycPreviewResult> preview(int documentId) async => const KycPreviewResult.failed(KycFailure('kyc_error_preview'));
 }
