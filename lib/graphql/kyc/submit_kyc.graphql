@@ -1,0 +1,12 @@
+mutation submitKyc($audience: String!) {
+  submitKyc(audience: $audience) {
+    status
+    errorCode
+    errorMessage
+    audience
+    state {
+      state
+      missingTypeCodes
+    }
+  }
+}

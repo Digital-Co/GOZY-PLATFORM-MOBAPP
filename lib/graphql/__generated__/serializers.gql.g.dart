@@ -1052,6 +1052,20 @@ Serializers _$serializers = (new Serializers().toBuilder()
               .serializer)
       ..add(GgetListSettingsItemNameReq.serializer)
       ..add(GgetListSettingsItemNameVars.serializer)
+      ..add(GgetListingDocumentsData.serializer)
+      ..add(GgetListingDocumentsData_getListingDocuments.serializer)
+      ..add(GgetListingDocumentsData_getListingDocuments_documents.serializer)
+      ..add(GgetListingDocumentsData_getListingDocuments_profile.serializer)
+      ..add(
+          GgetListingDocumentsData_getListingDocuments_requirements.serializer)
+      ..add(GgetListingDocumentsData_getListingDocuments_requirements_document
+          .serializer)
+      ..add(
+          GgetListingDocumentsData_getListingDocuments_requirements_replacement
+              .serializer)
+      ..add(GgetListingDocumentsData_getListingDocuments_state.serializer)
+      ..add(GgetListingDocumentsReq.serializer)
+      ..add(GgetListingDocumentsVars.serializer)
       ..add(GgetListingOptionsData.serializer)
       ..add(GgetListingOptionsData_getListingOptions.serializer)
       ..add(GgetListingOptionsData_getListingOptions_results.serializer)
@@ -1152,6 +1166,16 @@ Serializers _$serializers = (new Serializers().toBuilder()
           GgetListingSpecialPriceData_getListingSpecialPrice_results.serializer)
       ..add(GgetListingSpecialPriceReq.serializer)
       ..add(GgetListingSpecialPriceVars.serializer)
+      ..add(GgetMyKycData.serializer)
+      ..add(GgetMyKycData_getMyKyc.serializer)
+      ..add(GgetMyKycData_getMyKyc_documents.serializer)
+      ..add(GgetMyKycData_getMyKyc_profile.serializer)
+      ..add(GgetMyKycData_getMyKyc_requirements.serializer)
+      ..add(GgetMyKycData_getMyKyc_requirements_document.serializer)
+      ..add(GgetMyKycData_getMyKyc_requirements_replacement.serializer)
+      ..add(GgetMyKycData_getMyKyc_state.serializer)
+      ..add(GgetMyKycReq.serializer)
+      ..add(GgetMyKycVars.serializer)
       ..add(GgetOwnerDashboardData.serializer)
       ..add(GgetOwnerDashboardData_getOwnerDashboard.serializer)
       ..add(GgetOwnerDashboardData_getOwnerDashboard_indicators.serializer)
@@ -1796,6 +1820,11 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GreadMessageData_readMessage.serializer)
       ..add(GreadMessageReq.serializer)
       ..add(GreadMessageVars.serializer)
+      ..add(GreplaceDocumentData.serializer)
+      ..add(GreplaceDocumentData_replaceDocument.serializer)
+      ..add(GreplaceDocumentData_replaceDocument_document.serializer)
+      ..add(GreplaceDocumentReq.serializer)
+      ..add(GreplaceDocumentVars.serializer)
       ..add(GreservationFragmentData.serializer)
       ..add(GreservationFragmentData_cancellation.serializer)
       ..add(GreservationFragmentData_cancellationDetails.serializer)
@@ -1939,6 +1968,11 @@ Serializers _$serializers = (new Serializers().toBuilder()
           GsaveInspectionDraftData_saveInspectionDraft_viewerReview.serializer)
       ..add(GsaveInspectionDraftReq.serializer)
       ..add(GsaveInspectionDraftVars.serializer)
+      ..add(GsaveKycProfileData.serializer)
+      ..add(GsaveKycProfileData_saveKycProfile.serializer)
+      ..add(GsaveKycProfileData_saveKycProfile_profile.serializer)
+      ..add(GsaveKycProfileReq.serializer)
+      ..add(GsaveKycProfileVars.serializer)
       ..add(GsaveListingOptionData.serializer)
       ..add(GsaveListingOptionData_saveListingOption.serializer)
       ..add(GsaveListingOptionData_saveListingOption_results.serializer)
@@ -2009,6 +2043,16 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GsubmitCheckoutData_submitCheckout_viewerReview.serializer)
       ..add(GsubmitCheckoutReq.serializer)
       ..add(GsubmitCheckoutVars.serializer)
+      ..add(GsubmitDocumentData.serializer)
+      ..add(GsubmitDocumentData_submitDocument.serializer)
+      ..add(GsubmitDocumentData_submitDocument_document.serializer)
+      ..add(GsubmitDocumentReq.serializer)
+      ..add(GsubmitDocumentVars.serializer)
+      ..add(GsubmitKycData.serializer)
+      ..add(GsubmitKycData_submitKyc.serializer)
+      ..add(GsubmitKycData_submitKyc_state.serializer)
+      ..add(GsubmitKycReq.serializer)
+      ..add(GsubmitKycVars.serializer)
       ..add(GthreadItemsFragmentData.serializer)
       ..add(GthreadItemsFragmentReq.serializer)
       ..add(GthreadItemsFragmentVars.serializer)
@@ -2909,6 +2953,20 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
+                GgetListingDocumentsData_getListingDocuments_requirements)
+          ]),
+          () => new ListBuilder<
+              GgetListingDocumentsData_getListingDocuments_requirements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetListingDocumentsData_getListingDocuments_documents)
+          ]),
+          () => new ListBuilder<
+              GgetListingDocumentsData_getListingDocuments_documents?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
                 GgetListingOptionsData_getListingOptions_results)
           ]),
           () => new ListBuilder<
@@ -3011,6 +3069,16 @@ Serializers _$serializers = (new Serializers().toBuilder()
           ]),
           () => new ListBuilder<
               GgetListingSpecialPriceData_getListingSpecialPrice_results?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(GgetMyKycData_getMyKyc_requirements)
+          ]),
+          () => new ListBuilder<GgetMyKycData_getMyKyc_requirements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(GgetMyKycData_getMyKyc_documents)
+          ]),
+          () => new ListBuilder<GgetMyKycData_getMyKyc_documents?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3707,6 +3775,15 @@ Serializers _$serializers = (new Serializers().toBuilder()
             const FullType.nullable(GviewListingShortFragmentData_listPhotos)
           ]),
           () => new ListBuilder<GviewListingShortFragmentData_listPhotos?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType.nullable(String)]),
           () => new ListBuilder<String?>())

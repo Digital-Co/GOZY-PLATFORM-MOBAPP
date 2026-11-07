@@ -1,0 +1,33 @@
+mutation submitDocument(
+  $typeCode: String!
+  $listId: Int
+  $fileName: String!
+  $expiresAt: String
+  $customLabel: String
+  $issuingCountry: String
+  $documentNumber: String
+) {
+  submitDocument(
+    typeCode: $typeCode
+    listId: $listId
+    fileName: $fileName
+    expiresAt: $expiresAt
+    customLabel: $customLabel
+    issuingCountry: $issuingCountry
+    documentNumber: $documentNumber
+  ) {
+    status
+    errorCode
+    errorMessage
+    document {
+      id
+      typeCode
+      status
+      effectiveStatus
+      expiresAt
+      daysLeft
+      createdAt
+      replacesDocumentId
+    }
+  }
+}
