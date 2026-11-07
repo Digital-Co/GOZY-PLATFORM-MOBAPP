@@ -10,7 +10,9 @@ import 'package:gozy/resources/app_font.dart';
 import 'package:gozy/resources/app_lang.dart';
 import 'package:gozy/screens/views/base_controller.dart';
 import 'package:gozy/screens/views/custom_scaffold.dart';
+import 'package:gozy/screens/views/kyc/kyc_navigation.dart';
 import 'package:gozy/screens/views/owner/owner_property_list/owner_property_list_navigator.dart';
+import 'package:gozy/widgets/kyc/vehicle_documents_body.dart';
 import 'package:gozy/widgets/common/custom_container/custom_border_container.dart';
 import 'package:gozy/widgets/common/custom_container/custom_counter_container.dart';
 import 'package:gozy/widgets/common/custom_text/custom_underline_text.dart';
@@ -391,6 +393,11 @@ class OwnerPropertyListPageState extends CustomStatefulWidgetState<OwnerProperty
               WidgetList: ListItemWidgets,
               space: 0,
             );
+            // Documents of the vehicle (one badge per document, display only).
+            if (!isshimmerloading && id != 0) {
+              ListItemWidgetsWithDivider.insert(
+                  1, VehicleDocumentBadges(key: ValueKey('kyc-badges-$id'), listId: id, onManage: () => openVehicleDocuments(id)));
+            }
             ListItemWidgetsWithDivider.insert(
                 1, _buildPropertyCreationPercentage(progress: progress, isshimmerloading: isshimmerloading));
             if (!isshimmerloading && isDashedContainer) {

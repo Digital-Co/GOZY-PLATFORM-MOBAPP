@@ -3,6 +3,7 @@ import 'package:gozy/screens/binding/auth_binding.dart';
 import 'package:gozy/screens/binding/main_binding.dart';
 import 'package:gozy/screens/binding/profile_binding.dart';
 import 'package:gozy/screens/views/home/home_page.dart';
+import 'package:gozy/screens/views/kyc/kyc_page.dart';
 import 'package:gozy/screens/views/owner/reporting/owner_dashboard_page.dart';
 import 'package:gozy/screens/views/owner/reporting/owner_earnings_page.dart';
 import 'package:gozy/screens/views/profile/about/about_your_page.dart';
@@ -49,7 +50,8 @@ enum ProfileScreen {
   servicePlanBack,
   receipt,
   ownerDashboard,
-  ownerEarnings
+  ownerEarnings,
+  kyc
 }
 
 class ProfileNavigator {
@@ -95,6 +97,8 @@ class ProfileNavigator {
         return Get.to(() => TransactionHistory(), binding: ProfileBinding());
       case ProfileScreen.ownerDashboard:
         return Get.to(() => const OwnerDashboardPage(), binding: ProfileBinding(), routeName: '/OwnerDashboard');
+      case ProfileScreen.kyc:
+        return Get.to(() => const KycPage(), binding: ProfileBinding(), routeName: '/Kyc');
       case ProfileScreen.ownerEarnings:
         return Get.to(() => const OwnerEarningsPage(), binding: ProfileBinding(), routeName: '/OwnerEarnings');
       case ProfileScreen.propertyDetail:

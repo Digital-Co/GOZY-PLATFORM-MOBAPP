@@ -11,6 +11,7 @@ import 'package:gozy/screens/views/profile/profile_navigator.dart';
 
 import '../../../constant.dart';
 import '../../../resources/app_lang.dart';
+import '../../../utils/kyc/kyc_i18n.dart';
 import '../../../utils/owner_reporting_i18n.dart';
 import '../../../utils/common_api_controller.dart';
 import '../../../widgets/common_extension_functions.dart';
@@ -54,6 +55,7 @@ class ProfileController extends BaseController {
       }
       orderedSubMenuListItems['manage_your_account'] = subMenuListItems['manage_your_account'] ?? {};
       orderedSubMenuListItems['reviews'] = subMenuListItems['reviews'] ?? {};
+      orderedSubMenuListItems['kyc'] = subMenuListItems['kyc'] ?? {};
       orderedSubMenuListItems['settings'] = subMenuListItems['settings'] ?? {};
 
       if (appPreference.isOwner!) {
@@ -81,6 +83,7 @@ class ProfileController extends BaseController {
         orderedSubMenuListItems['manage_your_account'] = subMenuListItems['manage_your_account'] ?? {};
       }
       orderedSubMenuListItems['reviews'] = subMenuListItems['reviews'] ?? {};
+      orderedSubMenuListItems['kyc'] = subMenuListItems['kyc'] ?? {};
 
       if (((isEditProfileNeeded ?? false) || (iconsData.keys.contains('edit_profile'))) && themeType != 4) {
         orderedSubMenuListItems['manage_your_account'] = subMenuListItems['manage_your_account'] ?? {};
@@ -260,6 +263,14 @@ class ProfileController extends BaseController {
       "name": reviewPlural.tr,
       "onTap": () {
         profileNavigator?.navigateScreen(ProfileScreen.reviews);
+      }
+    };
+
+    subMenuListItems['kyc'] = {
+      "icon": iconsData['kyc'] ?? '',
+      "name": kycText('kyc_title'),
+      "onTap": () {
+        profileNavigator?.navigateScreen(ProfileScreen.kyc);
       }
     };
 
