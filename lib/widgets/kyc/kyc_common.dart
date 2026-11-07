@@ -438,6 +438,27 @@ class KycErrorView extends StatelessWidget {
   }
 }
 
+/// Discreet line shown while the screen reads the server again after an action.
+class KycRefreshingLine extends StatelessWidget {
+  const KycRefreshingLine({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      key: const ValueKey('kyc-refreshing'),
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Semantics(
+        liveRegion: true,
+        child: Row(children: [
+          const SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 1.6)),
+          const SizedBox(width: 8),
+          Text(kycText('kyc_refreshing'), style: orpStyle(12, AppFont.regular, color: OrpColors.muted)),
+        ]),
+      ),
+    );
+  }
+}
+
 /// Three grey blocks while the first load runs (no full screen loader).
 class KycLoadingView extends StatelessWidget {
   const KycLoadingView({super.key});

@@ -347,6 +347,27 @@ void main() {
       expect(find.text('Remplacer ce document'), findsOneWidget);
     });
 
+    testWidgets('refreshing after an action: a discreet line, the data stays, no skeleton', (tester) async {
+      final overview = _renter(state: 'pending', items: [_req('national_id', 'submitted', document: _doc('submitted', expiresAt: '2030-06-15'))]);
+      Widget view(bool loading) => _host(KycVerificationView(
+            audience: 'renter',
+            overview: overview,
+            isLoading: loading,
+            cardBuilder: (item) => _Renter().card(item),
+            onRetry: () {},
+            onSaveProfile: (_) async => const KycActionResult.ok(),
+            onSubmitOwner: (_, __) async => const KycActionResult.ok(),
+          ));
+      await tester.pumpWidget(view(true));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('kyc-refreshing')), findsOneWidget);
+      expect(find.text('Actualisation...'), findsOneWidget);
+      expect(find.text('Soumis'), findsWidgets);
+      await tester.pumpWidget(view(false));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('kyc-refreshing')), findsNothing);
+    });
+
     testWidgets('a missing status is flagged, not guessed', (tester) async {
       final r = _Renter(overview: const KycOverview(audience: 'renter', requirements: [KycRequirementInfo(typeCode: 'national_id', requirement: 'required')]));
       await tester.pumpWidget(r.view());

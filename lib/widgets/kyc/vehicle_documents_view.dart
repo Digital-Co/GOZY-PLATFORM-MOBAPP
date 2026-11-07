@@ -46,6 +46,7 @@ class VehicleDocumentsView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (isLoading) const KycRefreshingLine(),
         if (showTitle) ...[
           Semantics(header: true, child: Text(kycText('kyc_vehicle_title'), style: orpStyle(17, AppFont.bold))),
           const SizedBox(height: 6),

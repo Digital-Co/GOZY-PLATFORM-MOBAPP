@@ -56,6 +56,7 @@ class KycVerificationView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (isLoading) const KycRefreshingLine(),
         if (loadFailure != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),

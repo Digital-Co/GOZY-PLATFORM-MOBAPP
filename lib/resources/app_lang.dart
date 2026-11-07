@@ -1455,6 +1455,7 @@ const String kyc_preview_alt = 'kyc_preview_alt'; // ignore: constant_identifier
 const String kyc_preview_unavailable = 'kyc_preview_unavailable'; // ignore: constant_identifier_names
 const String kyc_privacy = 'kyc_privacy'; // ignore: constant_identifier_names
 const String kyc_profile_saved = 'kyc_profile_saved'; // ignore: constant_identifier_names
+const String kyc_refreshing = 'kyc_refreshing'; // ignore: constant_identifier_names
 const String kyc_registration_country = 'kyc_registration_country'; // ignore: constant_identifier_names
 const String kyc_registration_number = 'kyc_registration_number'; // ignore: constant_identifier_names
 const String kyc_reject_expired = 'kyc_reject_expired'; // ignore: constant_identifier_names

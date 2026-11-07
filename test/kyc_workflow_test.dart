@@ -250,7 +250,20 @@ void main() {
       expect(result.ok, isTrue);
       expect(seenBusy.first, isTrue);
       expect(m.busy, isFalse);
+      await Future<void>.delayed(Duration.zero);
       expect(service.calls, ['submitDocument', 'getMyKyc:renter']);
+    });
+
+    test('after a successful action the screen is given back at once, even if the reload never answers', () async {
+      final never = Completer<KycCall<KycOverview>>();
+      final m = model();
+      await m.load();
+      service.myKyc = () => never.future;
+      final result = await m.saveDocument(_item('national_id'), _file, '2030-01-01', null);
+      expect(result.ok, isTrue);
+      expect(m.busy, isFalse);
+      expect(m.isFetching, isTrue); // the reload is running in the background
+      expect(m.overview, isNotNull); // the previous data stays on screen
     });
 
     test('a refused deposit does not reload and does not stay busy', () async {
@@ -285,6 +298,7 @@ void main() {
     test('after saving the owner profile the list is read again (the audience may change)', () async {
       final m = KycScreenModel(fetch: () => service.getMyKyc('owner'), workflow: workflow);
       await m.saveProfile(const KycProfileDraft(accountType: 'company', companyName: 'A', registrationCountry: 'GA', registrationNumber: '1', legalRepName: 'B'));
+      await Future<void>.delayed(Duration.zero);
       expect(service.calls, ['saveProfile:company', 'getMyKyc:owner']);
     });
 

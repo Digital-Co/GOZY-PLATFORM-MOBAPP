@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:gozy/utils/kyc/kyc_file_service.dart';
 import 'package:gozy/utils/kyc/kyc_logic.dart';
@@ -67,12 +69,13 @@ class KycScreenModel extends ChangeNotifier {
       result = const KycActionResult.failed(KycFailure('kyc_error_upload'));
     }
     if (result.failure?.sessionExpired ?? false) sessionExpired = true;
-    if (result.ok) {
-      // The server is the judge: read the new statuses instead of guessing them.
-      await load();
-    }
     busy = false;
     _notify();
+    if (result.ok) {
+      // The server is the judge: read the new statuses instead of guessing them. The screen is
+      // given back at once; the reload runs in the background (shown as "Refreshing...").
+      unawaited(load());
+    }
     return result;
   }
 
