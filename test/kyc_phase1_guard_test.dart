@@ -7,11 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 /// Phase 1 is the feature only: nothing may block, change or even touch the
 /// booking flow, the payment, the reservation detail, the "Book" button, the
 /// publication or the unpublication. The paths below are those flows; the
-/// test compares the working tree with `develop` and fails when any of them
-/// differs. Phase 2 (blocking) will delete this guard on purpose.
+/// test compares the working tree with the commit the branch started from (`git merge-base
+/// develop HEAD`) and fails when any of them differs. Phase 2 (blocking) will delete this guard on purpose.
 ///
-/// Skipped when git or the `develop` branch is not available (a source
-/// archive, a shallow clone), and trivially green once the branch is merged.
+/// Skipped on a machine without git or `develop`, but failing when `CI=true`; trivially green
+/// once the branch is merged.
 const List<String> reservationFlowPaths = [
   // booking: about the trip and the licence, payment type, confirm and pay, web payment, reservation detail
   'lib/screens/views/booking',
@@ -44,11 +44,10 @@ const List<String> publicationPaths = [
   'lib/screens/views/owner/step_final',
 ];
 
-/// Shared screens that show the publish button next to the new KYC badges: they may only
-/// GAIN lines for the badges, and the lines must say nothing about publishing.
-const List<String> sharedScreenPaths = [
-  'lib/screens/views/owner/owner_property_list/owner_property_list.dart',
-];
+/// Removed lines tolerated in an existing file (a trailing comma added to the last enum value).
+const Map<String, Set<String>> allowedRemovals = {
+  'lib/screens/views/profile/profile_navigator.dart': {'ownerEarnings'},
+};
 
 ProcessResult? _git(List<String> args) {
   try {
@@ -59,35 +58,57 @@ ProcessResult? _git(List<String> args) {
   }
 }
 
-bool _canCompare() => _git(['rev-parse', '--verify', 'develop']) != null;
+/// The commit the branch started from: the guard compares with it, not with the tip of
+/// `develop` (which may have moved on with other work).
+String? _base() {
+  final result = _git(['merge-base', 'develop', 'HEAD']);
+  final value = (result?.stdout as String?)?.trim();
+  return (value == null || value.isEmpty) ? null : value;
+}
+
+bool get _ci => Platform.environment['CI'] == 'true';
 
 void main() {
-  final skip = _canCompare() ? null : 'git or the develop branch is not available';
+  final base = _base();
+  // Without git or `develop` the guard cannot compare: it is skipped on a developer machine and
+  // it FAILS in CI (a guard that silently skips there would guard nothing).
+  final skip = (base != null || _ci) ? null : 'git or the develop branch is not available';
+
+  String need() {
+    if (base == null) fail('CI: git or the develop branch is not available, the phase 1 guard cannot compare');
+    return base;
+  }
 
   test('every path of the guard exists (the list is not stale)', () {
-    for (final path in [...reservationFlowPaths, ...publicationPaths, ...sharedScreenPaths]) {
+    for (final path in [...reservationFlowPaths, ...publicationPaths]) {
       expect(FileSystemEntity.typeSync(path), isNot(FileSystemEntityType.notFound), reason: path);
     }
   });
 
-  test('no file of the booking, payment and reservation flow differs from develop', skip: skip, () {
-    final diff = _git(['diff', '--name-only', 'develop', '--', ...reservationFlowPaths])!;
+  test('no file of the booking, payment and reservation flow differs from the start of the branch', skip: skip, () {
+    final diff = _git(['diff', '--name-only', need(), '--', ...reservationFlowPaths])!;
     expect((diff.stdout as String).trim(), isEmpty, reason: 'the booking flow must not change in phase 1');
     final untracked = _git(['ls-files', '--others', '--exclude-standard', '--', ...reservationFlowPaths])!;
     expect((untracked.stdout as String).trim(), isEmpty, reason: 'no new file in the booking flow in phase 1');
   });
 
-  test('no file of the publication and unpublication logic differs from develop', skip: skip, () {
-    final diff = _git(['diff', '--name-only', 'develop', '--', ...publicationPaths])!;
+  test('no file of the publication and unpublication logic differs from the start of the branch', skip: skip, () {
+    final diff = _git(['diff', '--name-only', need(), '--', ...publicationPaths])!;
     expect((diff.stdout as String).trim(), isEmpty, reason: 'publication must not change in phase 1');
   });
 
-  test('the shared "My vehicles" screen only gained lines about the documents, nothing about publishing', skip: skip, () {
-    for (final path in sharedScreenPaths) {
-      final diff = (_git(['diff', '--unified=0', 'develop', '--', path])!.stdout as String).split('\n');
-      final removed = diff.where((l) => l.startsWith('-') && !l.startsWith('---'));
+  test('every existing file the branch modified only gained lines, and none about publishing', skip: skip, () {
+    final names = (_git(['diff', '--name-only', '--diff-filter=M', need(), '--', 'lib'])!.stdout as String)
+        .split('\n')
+        .where((n) => n.trim().isNotEmpty)
+        .toList();
+    expect(names, isNotEmpty);
+    for (final path in names) {
+      final diff = (_git(['diff', '--unified=0', need(), '--', path])!.stdout as String).split('\n');
+      final removed = diff.where((l) => l.startsWith('-') && !l.startsWith('---')).map((l) => l.substring(1).trim()).toSet();
       final added = diff.where((l) => l.startsWith('+') && !l.startsWith('+++'));
-      expect(removed, isEmpty, reason: '$path: no line of the existing screen may be removed or edited');
+      expect(removed.difference(allowedRemovals[path] ?? const {}), isEmpty, reason: '$path: no line of an existing file may be removed or edited');
+      if (path.contains('__generated__')) continue;
       for (final line in added) {
         expect(line.toLowerCase(), isNot(contains('publish')), reason: '$path: $line');
       }
