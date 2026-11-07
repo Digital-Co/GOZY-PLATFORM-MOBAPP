@@ -293,6 +293,7 @@ void main() {
       expect(kycUploadFailureFor(400).textKey, 'kyc_error_upload_invalid');
       expect(kycUploadFailureFor(500).textKey, 'kyc_error_server');
       expect(kycUploadFailureFor(503).textKey, 'kyc_error_server');
+      expect(kycUploadFailureFor(403).textKey, 'kyc_err_account_unavailable');
       expect(kycUploadFailureFor(418).textKey, 'kyc_error_upload');
     });
   });

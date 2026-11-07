@@ -481,7 +481,7 @@ KycFailure kycUploadFailureFor(int httpStatus) {
     case 400:
       return const KycFailure('kyc_error_upload_invalid', field: 'file');
     case 403:
-      return const KycFailure('kyc_err_document_user_only');
+      return const KycFailure('kyc_err_account_unavailable');
     case 500:
     case 503:
       return const KycFailure('kyc_error_server');

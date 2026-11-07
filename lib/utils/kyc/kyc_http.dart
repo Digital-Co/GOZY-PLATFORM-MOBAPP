@@ -148,6 +148,9 @@ class HttpKycFiles implements KycFileGateway {
       if (response.statusCode == 401) {
         return const KycPreviewResult.failed(KycFailure('kyc_error_login', sessionExpired: true));
       }
+      if (response.statusCode == 403) {
+        return const KycPreviewResult.failed(KycFailure('kyc_err_account_unavailable'));
+      }
       return const KycPreviewResult.failed(KycFailure('kyc_error_preview'));
     } on SocketException {
       return const KycPreviewResult.failed(KycFailure('kyc_error_offline'));

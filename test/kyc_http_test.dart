@@ -55,7 +55,7 @@ void main() {
       expect(key(500), 'kyc_error_server');
       expect(key(503), 'kyc_error_server');
       expect(key(400), 'kyc_error_upload_invalid');
-      expect(key(403), 'kyc_err_document_user_only');
+      expect(key(403), 'kyc_err_account_unavailable');
       expect(parseKycUploadResponse(413, '').failure?.field, 'file');
     });
   });
@@ -166,14 +166,14 @@ void main() {
       expect(seen.headers['auth'], 'token-2');
     });
 
-    test('preview: 401 asks to log in again, 403 and 404 give the same neutral failure', () async {
+    test('preview: 401 asks to log in again, 403 is "account unavailable", 404 is neutral', () async {
       Future<KycPreviewResult> run(int status) => HttpKycFiles(
             accessToken: () => 't',
             baseUrl: 'http://h',
             clientFactory: () => MockClient((request) async => http.Response('', status)),
           ).preview(1);
       expect((await run(401)).failure?.sessionExpired, isTrue);
-      expect((await run(403)).failure?.textKey, 'kyc_error_preview');
+      expect((await run(403)).failure?.textKey, 'kyc_err_account_unavailable');
       expect((await run(404)).failure?.textKey, 'kyc_error_preview');
       expect((await run(500)).failure?.textKey, 'kyc_error_preview');
     });
