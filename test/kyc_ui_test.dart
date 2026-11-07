@@ -118,6 +118,7 @@ class _Renter {
         picker: picker!,
         previewLoader: _preview,
         datePicker: (context, first, last) async => DateTime(2030, 6, 15),
+        sourceChooser: (context) async => KycPickSource.files,
         disabled: model.busy,
         vehicle: vehicle,
         clock: () => DateTime(2026, 11, 7),
@@ -489,6 +490,38 @@ void main() {
       await _settle(tester);
       expect(r.service.replaced.single['documentId'], 41);
       expect(r.service.calls, ['replaceDocument', 'getMyKyc:renter']);
+    });
+
+    testWidgets('the file button asks where the document comes from: photo library or files', (tester) async {
+      final r = _Renter();
+      final picker = FakeKycPicker(file: _picked);
+      await tester.pumpWidget(_host(KycDocumentCard(
+        item: _req('national_id', 'to_complete'),
+        onSave: r.model.saveDocument,
+        picker: picker,
+        previewLoader: _preview,
+      )));
+      await _tap(tester, 'kyc-pick-national_id');
+      await _settle(tester);
+      expect(find.text('Photothèque'), findsOneWidget);
+      expect(find.text('Fichiers (PDF ou image)'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('kyc-source-photos')));
+      await _settle(tester);
+      expect(picker.lastSource, KycPickSource.photos);
+      expect(find.text('cni.jpg'), findsOneWidget);
+      // leaving the sheet without a choice picks nothing
+      final other = FakeKycPicker(file: _picked);
+      await tester.pumpWidget(_host(KycDocumentCard(
+        item: _req('driving_licence', 'to_complete'),
+        onSave: r.model.saveDocument,
+        picker: other,
+        previewLoader: _preview,
+      )));
+      await _tap(tester, 'kyc-pick-driving_licence');
+      await _settle(tester);
+      await tester.tapAt(const Offset(10, 10));
+      await _settle(tester);
+      expect(other.calls, 0);
     });
 
     testWidgets('optional date (vehicle): saved without a date; "Other" asks for its nature first', (tester) async {

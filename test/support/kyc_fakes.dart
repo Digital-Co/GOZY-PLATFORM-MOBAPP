@@ -96,10 +96,12 @@ class FakeKycPicker implements KycFilePicker {
   KycPickedFile? file;
   KycFileException? error;
   int calls = 0;
+  KycPickSource? lastSource;
 
   @override
-  Future<KycPickedFile?> pick() async {
+  Future<KycPickedFile?> pick({KycPickSource source = KycPickSource.files}) async {
     calls++;
+    lastSource = source;
     if (error != null) throw error!;
     return file;
   }

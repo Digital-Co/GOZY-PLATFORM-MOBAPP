@@ -90,21 +90,28 @@ Future<KycPickedFile> prepareKycFile({
   return KycPickedFile(path: currentPath, name: currentName, bytes: currentBytes);
 }
 
-/// Opens the system file chooser. Faked in tests.
+/// Where the document comes from: the photo library (a picture of the document) or the
+/// files of the phone (a PDF, a scan).
+enum KycPickSource { photos, files }
+
+/// Opens the system chooser. Faked in tests.
 abstract class KycFilePicker {
   /// Null when the user cancelled; throws [KycFileException] for a refused file.
-  Future<KycPickedFile?> pick();
+  Future<KycPickedFile?> pick({KycPickSource source = KycPickSource.files});
 }
 
 class DeviceKycFilePicker implements KycFilePicker {
   const DeviceKycFilePicker();
 
   @override
-  Future<KycPickedFile?> pick() async {
+  Future<KycPickedFile?> pick({KycPickSource source = KycPickSource.files}) async {
+    final photos = source == KycPickSource.photos;
     final result = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: kycPickableExtensions,
+      type: photos ? FileType.image : FileType.custom,
+      allowedExtensions: photos ? null : kycPickableExtensions,
       allowMultiple: false,
+      // The app converts and checks the picture itself (HEIC, size): no silent recompression.
+      compressionQuality: 0,
     );
     final file = result?.files.single;
     final path = file?.path;

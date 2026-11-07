@@ -19,6 +19,44 @@ typedef KycSaveDocument = Future<KycActionResult> Function(
 /// Opens a date chooser; returns the chosen calendar day. Faked in tests.
 typedef KycDatePicker = Future<DateTime?> Function(BuildContext context, DateTime first, DateTime last);
 
+/// Asks where the document comes from. Faked in tests.
+typedef KycSourceChooser = Future<KycPickSource?> Function(BuildContext context);
+
+Future<KycPickSource?> defaultKycSourceChooser(BuildContext context) {
+  Widget option(BuildContext sheet, KycPickSource source, IconData icon, String key) => InkWell(
+        key: ValueKey('kyc-source-${source.name}'),
+        onTap: () => Navigator.of(sheet).pop(source),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: kycMinTouch),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            child: Row(children: [
+              Icon(icon, color: OrpColors.accent),
+              const SizedBox(width: 14),
+              Expanded(child: Text(kycText(key), style: orpStyle(15, AppFont.semiBold))),
+            ]),
+          ),
+        ),
+      );
+  return showModalBottomSheet<KycPickSource>(
+    context: context,
+    isScrollControlled: true,
+    builder: (sheet) => SafeArea(
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(kycText('kyc_source_title'), style: orpStyle(16, AppFont.bold)),
+          ),
+        ),
+        option(sheet, KycPickSource.photos, Icons.photo_library_outlined, 'kyc_source_photos'),
+        option(sheet, KycPickSource.files, Icons.folder_open, 'kyc_source_files'),
+      ]),
+    ),
+  );
+}
+
 Future<DateTime?> defaultKycDatePicker(BuildContext context, DateTime first, DateTime last) {
   return showDatePicker(context: context, initialDate: first, firstDate: first, lastDate: last);
 }
@@ -37,6 +75,7 @@ class KycDocumentCard extends StatefulWidget {
     required this.picker,
     required this.previewLoader,
     this.datePicker = defaultKycDatePicker,
+    this.sourceChooser = defaultKycSourceChooser,
     this.disabled = false,
     this.compact = false,
     this.vehicle = false,
@@ -48,6 +87,7 @@ class KycDocumentCard extends StatefulWidget {
   final KycFilePicker picker;
   final KycPreviewLoader previewLoader;
   final KycDatePicker datePicker;
+  final KycSourceChooser sourceChooser;
 
   /// Another card (or the screen) is working: the card does not react.
   final bool disabled;
@@ -93,8 +133,10 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
 
   Future<void> _pickFile() async {
     if (_locked) return;
+    final source = await widget.sourceChooser(context);
+    if (!mounted || source == null) return;
     try {
-      final picked = await widget.picker.pick();
+      final picked = await widget.picker.pick(source: source);
       if (!mounted || picked == null) return;
       setState(() {
         _file = picked;
