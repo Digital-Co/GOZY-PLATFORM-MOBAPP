@@ -71,6 +71,8 @@ abstract class GgetOwnerEarningsData_getOwnerEarnings
   GgetOwnerEarningsData_getOwnerEarnings_summary? get summary;
   GgetOwnerEarningsData_getOwnerEarnings_revenue? get revenue;
   GgetOwnerEarningsData_getOwnerEarnings_breakdown? get breakdown;
+  BuiltList<GgetOwnerEarningsData_getOwnerEarnings_optionLines?>?
+      get optionLines;
   GgetOwnerEarningsData_getOwnerEarnings_series? get series;
   BuiltList<GgetOwnerEarningsData_getOwnerEarnings_vehicles?>? get vehicles;
   String? get tab;
@@ -415,6 +417,44 @@ abstract class GgetOwnerEarningsData_getOwnerEarnings_breakdown
           Map<String, dynamic> json) =>
       _i1.serializers.deserializeWith(
         GgetOwnerEarningsData_getOwnerEarnings_breakdown.serializer,
+        json,
+      );
+}
+
+abstract class GgetOwnerEarningsData_getOwnerEarnings_optionLines
+    implements
+        Built<GgetOwnerEarningsData_getOwnerEarnings_optionLines,
+            GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder> {
+  GgetOwnerEarningsData_getOwnerEarnings_optionLines._();
+
+  factory GgetOwnerEarningsData_getOwnerEarnings_optionLines(
+      [void Function(
+              GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder b)
+          updates]) = _$GgetOwnerEarningsData_getOwnerEarnings_optionLines;
+
+  static void _initializeBuilder(
+          GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder b) =>
+      b..G__typename = 'OwnerEarningsOptionLine';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  String? get code;
+  String? get label;
+  String? get labelKey;
+  double? get amount;
+  static Serializer<GgetOwnerEarningsData_getOwnerEarnings_optionLines>
+      get serializer =>
+          _$ggetOwnerEarningsDataGetOwnerEarningsOptionLinesSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetOwnerEarningsData_getOwnerEarnings_optionLines.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetOwnerEarningsData_getOwnerEarnings_optionLines? fromJson(
+          Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetOwnerEarningsData_getOwnerEarnings_optionLines.serializer,
         json,
       );
 }

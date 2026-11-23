@@ -21,7 +21,7 @@ type Query {
   SearchListing(personCapacity: Int, dates: String, currentPage: Int, lat: Float, lng: Float, carType: [Int], carFeatures: [Int], carRules: [Int], priceRange: [Int], bookingType: String, address: String, currency: String, make: Int, transmission: Int): SearchListing
   dateAvailability(listId: Int!, startDate: String!, endDate: String!): DateAvailabilityType
   getListingSettingsCommon(step: String, isValue: Boolean): listingSettingCommonTypes
-  getAllReservation(userType: String, currentPage: Int, dateFilter: String): AllReservation
+  getAllReservation(userType: String, currentPage: Int, dateFilter: String, tab: String, listId: Int, startDate: String, endDate: String, orderBy: String, searchKey: String, pageSize: Int): AllReservation
   getBillingCalculation(listId: Int!, startDate: String!, endDate: String!, guests: Int!, convertCurrency: String!, startTime: Float, endTime: Float, isDeliveryIncluded: Boolean, userLanguage: String, userId: String, promoCode: String, options: [ReservationOptionInput]): AllBillingType
   getCurrencies: AllCurrenciesType
   Currency: Currency
@@ -985,6 +985,9 @@ type AllReservation {
   pendingPayouts: Float
   paidOut: Float
   convertCurrency: String
+  tab: String
+  tabCounts: ReservationListCounts
+  summaryCounts: ReservationListCounts
 }
 
 type Reservation {
@@ -1248,6 +1251,16 @@ type CompletedTotal {
 type FutureTransactionTotal {
   totalAmount: Float
   currency: String
+}
+
+type ReservationListCounts {
+  all: Int
+  upcoming: Int
+  inProgress: Int
+  completed: Int
+  dispute: Int
+  cancelled: Int
+  damage: Int
 }
 
 type AllBillingType {
@@ -1976,6 +1989,7 @@ type OwnerEarnings {
   summary: OwnerEarningsSummary
   revenue: OwnerReportingRevenue
   breakdown: OwnerEarningsBreakdown
+  optionLines: [OwnerEarningsOptionLine]
   series: OwnerReportingSeries
   vehicles: [OwnerEarningsVehicle]
   tab: String
@@ -1999,6 +2013,13 @@ type OwnerEarningsBreakdown {
   options: Float
   delivery: Float
   other: Float
+}
+
+type OwnerEarningsOptionLine {
+  code: String
+  label: String
+  labelKey: String
+  amount: Float
 }
 
 type OwnerEarningsVehicle {

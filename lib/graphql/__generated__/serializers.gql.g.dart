@@ -1272,6 +1272,7 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GgetOwnerEarningsData.serializer)
       ..add(GgetOwnerEarningsData_getOwnerEarnings.serializer)
       ..add(GgetOwnerEarningsData_getOwnerEarnings_breakdown.serializer)
+      ..add(GgetOwnerEarningsData_getOwnerEarnings_optionLines.serializer)
       ..add(GgetOwnerEarningsData_getOwnerEarnings_period.serializer)
       ..add(GgetOwnerEarningsData_getOwnerEarnings_revenue.serializer)
       ..add(GgetOwnerEarningsData_getOwnerEarnings_rows.serializer)
@@ -1473,6 +1474,100 @@ Serializers _$serializers = (new Serializers().toBuilder()
           .serializer)
       ..add(GgetReservationData_getReservation_results_threadData.serializer)
       ..add(GgetReservationReq.serializer)
+      ..add(GgetReservationTabData.serializer)
+      ..add(GgetReservationTabData_getAllReservation.serializer)
+      ..add(GgetReservationTabData_getAllReservation_result.serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_cancellation
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_cancellationDetails
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_completedTotal
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_futureTransactionTotal
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_guestData.serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_guestData_userData
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_guestData_userVerification
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_hostData.serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_hostData_userData
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_hostData_userVerification
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_hostTransaction
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_inspectionSteps
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_inspectionSteps_checkin
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_inspectionSteps_checkout
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData.serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_carFeatures
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_carFeatures_dynamicItemName
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_carRules
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_carRules_dynamicItemName
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicCarType
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicListDescription
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicListTitle
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicListingDescription
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicListingTitle
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicModel
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicOdometer
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_dynamicYear
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_dynamicmake
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_listPhotos
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_listingData
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_listingData_cancellation
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_user
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_user_profile
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_user_verification
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_reservationOptions
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_threadData.serializer)
+      ..add(GgetReservationTabData_getAllReservation_summaryCounts.serializer)
+      ..add(GgetReservationTabData_getAllReservation_tabCounts.serializer)
+      ..add(GgetReservationTabReq.serializer)
+      ..add(GgetReservationTabVars.serializer)
       ..add(GgetReservationVars.serializer)
       ..add(GgetReviewsListData.serializer)
       ..add(GgetReviewsListData_getReviews.serializer)
@@ -3309,10 +3404,10 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
-                GgetOwnerEarningsData_getOwnerEarnings_series_points)
+                GgetOwnerEarningsData_getOwnerEarnings_optionLines)
           ]),
           () => new ListBuilder<
-              GgetOwnerEarningsData_getOwnerEarnings_series_points?>())
+              GgetOwnerEarningsData_getOwnerEarnings_optionLines?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3325,6 +3420,13 @@ Serializers _$serializers = (new Serializers().toBuilder()
             const FullType.nullable(GgetOwnerEarningsData_getOwnerEarnings_rows)
           ]),
           () => new ListBuilder<GgetOwnerEarningsData_getOwnerEarnings_rows?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetOwnerEarningsData_getOwnerEarnings_series_points)
+          ]),
+          () => new ListBuilder<
+              GgetOwnerEarningsData_getOwnerEarnings_series_points?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3435,6 +3537,58 @@ Serializers _$serializers = (new Serializers().toBuilder()
           ]),
           () => new ListBuilder<
               GgetReservationData_getReservation_results_reservationOptions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_listData_dynamicListingTitle)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_listData_dynamicListingTitle?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_listData_dynamicListingDescription)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_listData_dynamicListingDescription?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_listData_carRules)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_listData_carRules?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_listData_carFeatures)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_listData_carFeatures?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_listData_listPhotos)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_listData_listPhotos?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_reservationOptions)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_reservationOptions?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType.nullable(String)]),
           () => new ListBuilder<String?>())
