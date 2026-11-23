@@ -222,4 +222,43 @@ void main() {
       expect(o.data!.vehicleOptions.single.title, isNull);
     });
   });
+
+  group('options amount with delivery (lot H)', () {
+    // Validated example: rental 50 000, options 10 000 + 3 000, delivery 5 000.
+    const breakdown = OwnerComponents(rental: 50000, options: 13000, delivery: 5000, other: 0);
+
+    test('the options total includes the delivery', () {
+      final indicator = optionsIndicatorWithDelivery(
+          optionsAmount: const OwnerIndicator(value: 13000, previous: 10000, change: 30, trend: 'up'),
+          breakdown: breakdown);
+      expect(indicator!.value, 18000);
+      // The server variation does not cover the delivery: no trend shown.
+      expect(indicator.trend, isNull);
+      expect(indicator.change, isNull);
+    });
+
+    test('rental + options lines give the volume (68 000)', () {
+      final lines = breakdownLines(breakdown);
+      expect(lines.map((l) => l.$1), ['rental', 'options', 'delivery']);
+      expect(lines.fold<double>(0, (sum, l) => sum + l.$2), 68000);
+    });
+
+    test('without delivery the server indicator is kept as is', () {
+      const server = OwnerIndicator(value: 13000, previous: 10000, change: 30, trend: 'up');
+      final indicator = optionsIndicatorWithDelivery(
+          optionsAmount: server, breakdown: const OwnerComponents(rental: 50000, options: 13000, delivery: 0));
+      expect(identical(indicator, server), isTrue);
+    });
+
+    test('without breakdown the server value is shown', () {
+      const server = OwnerIndicator(value: 13000);
+      expect(optionsIndicatorWithDelivery(optionsAmount: server), server);
+    });
+
+    test('other is listed only when not 0, rental always', () {
+      expect(breakdownLines(const OwnerComponents(rental: 0, options: 0, delivery: 0, other: 0)).map((l) => l.$1), ['rental']);
+      expect(breakdownLines(const OwnerComponents(rental: 10, other: -2)).map((l) => l.$1), ['rental', 'other']);
+      expect(breakdownLines(null), isEmpty);
+    });
+  });
 }

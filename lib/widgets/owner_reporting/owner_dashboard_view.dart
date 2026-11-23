@@ -95,6 +95,8 @@ class OwnerDashboardView extends StatelessWidget {
       ],
     ];
     return ListView(
+      // Keeps the reading position when a filter reloads the data (Canva p.10).
+      key: const PageStorageKey('orp-dashboard'),
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: children,
@@ -104,18 +106,26 @@ class OwnerDashboardView extends StatelessWidget {
   List<Widget> _content(BuildContext context, OwnerDashboardData d) {
     final currency = d.currency;
     final comparison = orpText(comparisonTextKey(d.period), {'days': '${d.period?.previousDays ?? ''}'});
+    // Order and layout of the Canva p.11 mock-up: indicators in 2 columns,
+    // operational indicators, split of the reservations, then the details.
     return [
-      _IndicatorCard(label: orpText('orp_kpi_net_revenue'), value: orpMoney(d.netRevenue?.value, currency), indicator: d.netRevenue, comparison: comparison),
-      _IndicatorCard(label: orpText('orp_kpi_volume'), value: orpMoney(d.volume?.value, currency), indicator: d.volume, comparison: comparison),
-      _IndicatorCard(label: orpText('orp_odb_kpi_bookings'), value: orpCount(d.bookings?.value), indicator: d.bookings, comparison: comparison),
-      _IndicatorCard(label: orpText('orp_odb_kpi_rented_days'), value: orpDays(d.rentedDays?.value), indicator: d.rentedDays, comparison: comparison),
-      _IndicatorCard(
-        label: orpText('orp_odb_kpi_occupancy'),
-        value: d.occupancy?.value == null ? '—' : formatPercent(d.occupancy!.value!, orpLocale()),
-        indicator: d.occupancy,
-        comparison: comparison,
-      ),
-      _IndicatorCard(label: orpText('orp_odb_kpi_cancellations'), value: orpCount(d.cancellations?.value), indicator: d.cancellations, comparison: comparison),
+      const SizedBox(height: 10),
+      OrpGrid(children: [
+        OrpKpiTile(icon: Icons.account_balance_wallet_outlined, label: orpText('orp_kpi_net_revenue'), value: orpMoney(d.netRevenue?.value, currency), indicator: d.netRevenue, comparison: comparison),
+        OrpKpiTile(icon: Icons.calendar_month_outlined, label: orpText('orp_kpi_volume'), value: orpMoney(d.volume?.value, currency), indicator: d.volume, comparison: comparison),
+        OrpKpiTile(icon: Icons.event_available_outlined, label: orpText('orp_odb_kpi_bookings'), value: orpCount(d.bookings?.value), indicator: d.bookings, comparison: comparison),
+        OrpKpiTile(icon: Icons.layers_outlined, label: orpText('orp_odb_kpi_rented_days'), value: orpDays(d.rentedDays?.value), indicator: d.rentedDays, comparison: comparison),
+        OrpKpiTile(
+          icon: Icons.pie_chart_outline,
+          label: orpText('orp_odb_kpi_occupancy'),
+          value: d.occupancy?.value == null ? '—' : formatPercent(d.occupancy!.value!, orpLocale()),
+          indicator: d.occupancy,
+          comparison: comparison,
+        ),
+        OrpKpiTile(icon: Icons.highlight_off, label: orpText('orp_odb_kpi_cancellations'), value: orpCount(d.cancellations?.value), indicator: d.cancellations, comparison: comparison),
+      ]),
+      if (d.operational != null) _OperationalSection(data: d),
+      if (d.split != null) _SplitSection(split: d.split!),
       _RevenueSection(data: d, onSeeEarnings: onSeeEarnings),
       OrpSectionTitle(orpText('orp_evolution_title')),
       _GranularityBar(
@@ -129,9 +139,7 @@ class OwnerDashboardView extends StatelessWidget {
             : OrpLineChart(series: d.series!, currency: currency),
       ),
       _VehiclesSection(data: d),
-      if (d.split != null) _SplitSection(split: d.split!),
       _ActivitySection(data: d),
-      if (d.operational != null) _OperationalSection(data: d),
     ];
   }
 }
@@ -221,52 +229,6 @@ class _DashboardSkeleton extends StatelessWidget {
               ),
             const OrpSkeleton(height: 160, radius: 14),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _IndicatorCard extends StatelessWidget {
-  const _IndicatorCard({required this.label, required this.value, required this.indicator, required this.comparison});
-
-  final String label;
-  final String value;
-  final OwnerIndicator? indicator;
-  final String comparison;
-
-  String get _trendWords {
-    final view = trendView(indicator);
-    switch (view.label) {
-      case OwnerTrendLabel.percent:
-        return '${formatChangePercent(indicator?.change ?? 0, orpLocale())} $comparison';
-      case OwnerTrendLabel.newItem:
-        return orpText('orp_new');
-      case OwnerTrendLabel.dash:
-        return '';
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 10),
-      child: Semantics(
-        container: true,
-        label: '$label : $value. $_trendWords',
-        child: ExcludeSemantics(
-          child: OrpCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, style: orpStyle(13, AppFont.medium, color: OrpColors.muted)),
-                const SizedBox(height: 4),
-                OrpMoneyText(value, style: orpStyle(24, AppFont.bold)),
-                const SizedBox(height: 6),
-                OrpTrend(indicator: indicator, comparison: comparison),
-              ],
-            ),
-          ),
         ),
       ),
     );
@@ -571,40 +533,41 @@ class _OperationalSection extends StatelessWidget {
     final average = op.averageDuration == null
         ? '—'
         : orpText('orp_days_other', {'count': NumberFormat('0.0', orpSafeNumberLocale()).format(op.averageDuration)});
-    final rows = <(String, String)>[
-      (orpText('orp_odb_op_online'), orpCount(op.onlineVehicles)),
-      (orpText('orp_odb_op_paused'), orpCount(op.pausedVehicles)),
-      (orpText('orp_odb_op_bookings'), orpCount(data.bookings?.value)),
-      (orpText('orp_odb_op_total_duration'), orpDays(op.totalDuration)),
-      (orpText('orp_odb_op_average_duration'), average),
-    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         OrpSectionTitle(orpText('orp_odb_operational_title')),
         OrpCard(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (var i = 0; i < rows.length; i++) ...[
-                if (i > 0) Divider(height: 1, color: OrpColors.border),
-                Semantics(
-                  container: true,
-                  label: '${rows[i].$1} : ${rows[i].$2}',
-                  child: ExcludeSemantics(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(flex: 3, child: Text(rows[i].$1, style: orpStyle(13.5, AppFont.regular, color: OrpColors.muted))),
-                          const SizedBox(width: 10),
-                          Expanded(flex: 2, child: Align(alignment: AlignmentDirectional.centerEnd, child: Text(rows[i].$2, textAlign: TextAlign.end, style: orpStyle(14, AppFont.bold)))),
-                        ],
-                      ),
-                    ),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: OrpStatColumn(icon: Icons.directions_car_outlined, value: orpCount(op.onlineVehicles), label: orpText('orp_odb_op_online'), dot: OrpColors.good)),
+                    VerticalDivider(width: 16, color: OrpColors.border),
+                    Expanded(child: OrpStatColumn(icon: Icons.pause_circle_outline, value: orpCount(op.pausedVehicles), label: orpText('orp_odb_op_paused'), dot: OrpColors.pending)),
+                    VerticalDivider(width: 16, color: OrpColors.border),
+                    Expanded(child: OrpStatColumn(icon: Icons.schedule, value: average, label: orpText('orp_odb_op_average_duration'))),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              Divider(height: 1, color: OrpColors.border),
+              const SizedBox(height: 8),
+              Semantics(
+                container: true,
+                label: '${orpText('orp_odb_op_total_duration')} : ${orpDays(op.totalDuration)}',
+                child: ExcludeSemantics(
+                  child: Row(
+                    children: [
+                      Expanded(child: Text(orpText('orp_odb_op_total_duration'), style: orpStyle(12.5, AppFont.regular, color: OrpColors.muted))),
+                      Text(orpDays(op.totalDuration), style: orpStyle(13, AppFont.bold)),
+                    ],
                   ),
                 ),
-              ],
+              ),
             ],
           ),
         ),

@@ -36,7 +36,7 @@ void main() {
         .allMatches(File('lib/resources/app_lang.dart').readAsStringSync())
         .map((m) => m.group(1)!)
         .toSet();
-    expect(constants, ownerReportingTextEn.keys.toSet());
+    expect(constants, ownerReportingTextEn.keys.toSet().difference(ownerReportingLotHKeys));
     expect(lang.orp_retry, 'orp_retry');
   });
 
@@ -44,8 +44,10 @@ void main() {
     final file = File('../Docs/flutter-i18n-owner-reporting.json');
     if (!file.existsSync()) return; // Docs lives outside the repository
     final json = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
-    expect(Map<String, String>.from(json['en'] as Map), ownerReportingTextEn);
-    expect(Map<String, String>.from(json['fr'] as Map), ownerReportingTextFr);
+    Map<String, String> withoutLotH(Map<String, String> texts) =>
+        Map.fromEntries(texts.entries.where((e) => !ownerReportingLotHKeys.contains(e.key)));
+    expect(Map<String, String>.from(json['en'] as Map), withoutLotH(ownerReportingTextEn));
+    expect(Map<String, String>.from(json['fr'] as Map), withoutLotH(ownerReportingTextFr));
   });
 
   test('fallback: French for fr, English otherwise, parameters replaced, never the raw key', () {

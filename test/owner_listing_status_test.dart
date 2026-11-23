@@ -1,8 +1,12 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:gozy/screens/views/owner/owner_property_list/owner_listing_status.dart';
 import 'package:gozy/screens/views/owner/owner_texts.dart';
+import 'package:gozy/utils/owner_reporting_texts.dart';
 
 void main() {
   group('ownerListingStatus (same rule as the Web list)', () {
@@ -52,5 +56,15 @@ void main() {
     await tester.pumpWidget(const MaterialApp(
         home: Scaffold(body: OwnerListingStatusChip(status: OwnerListingStatus.unpublished))));
     expect(find.text('Non publié'), findsOneWidget);
+  });
+
+  test('the Docs i18n file of lot H7 lists every new key with the fallback texts', () {
+    final file = File('../Docs/flutter-i18n-h7.json');
+    if (!file.existsSync()) return; // Docs lives outside the repository
+    final json = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+    final en = {...ownerTextEn, for (final k in ownerReportingLotHKeys) k: ownerReportingTextEn[k]!};
+    final fr = {...ownerTextFr, for (final k in ownerReportingLotHKeys) k: ownerReportingTextFr[k]!};
+    expect(Map<String, String>.from(json['en'] as Map), en);
+    expect(Map<String, String>.from(json['fr'] as Map), fr);
   });
 }

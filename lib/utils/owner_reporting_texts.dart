@@ -80,6 +80,7 @@ const Map<String, String> ownerReportingTextEn = {
   'orp_help_volume': 'Total amount of your reservations before GOZY\'s commission (rental, options and delivery included), cancelled reservations excluded.',
   'orp_kpi_net_revenue': 'Net revenue',
   'orp_kpi_options': 'Total amount of options',
+  'orp_kpi_options_hint': 'Delivery included.',
   'orp_kpi_volume': 'Booking volume',
   'orp_loading': 'Loading your revenue',
   'orp_menu_dashboard': 'Dashboard',
@@ -276,6 +277,7 @@ const Map<String, String> ownerReportingTextFr = {
   'orp_help_volume': 'Montant total de vos réservations avant la commission de GOZY (location, options et livraison comprises), hors réservations annulées.',
   'orp_kpi_net_revenue': 'Revenus nets',
   'orp_kpi_options': 'Montant total des options',
+  'orp_kpi_options_hint': 'Livraison incluse.',
   'orp_kpi_volume': 'Volume de réservations',
   'orp_loading': 'Chargement de vos revenus',
   'orp_menu_dashboard': 'Tableau de bord',
@@ -393,3 +395,7 @@ const Map<String, String> ownerReportingTextFr = {
   'orp_vs_previous': 'vs la période précédente',
   'orp_vs_yesterday': 'vs hier',
 };
+
+/// Keys added by lot H (Docs/flutter-i18n-h7.json). They have no constant in
+/// app_lang.dart yet: the screens use the key string with the fallback above.
+const Set<String> ownerReportingLotHKeys = {'orp_kpi_options_hint'};

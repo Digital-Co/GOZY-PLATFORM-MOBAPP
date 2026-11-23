@@ -383,3 +383,242 @@ class OrpVehiclePhoto extends StatelessWidget {
     );
   }
 }
+
+/// One indicator of the 2-column grid (Canva p.11): icon, label, value and
+/// trend. The comparison text is kept for screen readers only, so the tile
+/// stays compact.
+class OrpKpiTile extends StatelessWidget {
+  const OrpKpiTile({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.indicator,
+    required this.comparison,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final OwnerIndicator? indicator;
+  final String comparison;
+
+  @override
+  Widget build(BuildContext context) {
+    final view = trendView(indicator);
+    final trendWords = switch (view.label) {
+      OwnerTrendLabel.percent => '${formatChangePercent(indicator?.change ?? 0, orpLocale())} $comparison',
+      OwnerTrendLabel.newItem => orpText('orp_new'),
+      OwnerTrendLabel.dash => '',
+    };
+    return Semantics(
+      container: true,
+      label: '$label : $value. $trendWords',
+      child: ExcludeSemantics(
+        child: OrpCard(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, size: 22, color: OrpColors.accent),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(label, style: orpStyle(12, AppFont.medium, color: OrpColors.muted), maxLines: 2),
+                    const SizedBox(height: 4),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: OrpMoneyText(value, style: orpStyle(17, AppFont.bold)),
+                    ),
+                    const SizedBox(height: 4),
+                    OrpTrend(indicator: indicator, comparison: comparison, showComparison: false),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Lays [children] out in rows of [columns] tiles of equal height.
+class OrpGrid extends StatelessWidget {
+  const OrpGrid({super.key, required this.children, this.columns = 2, this.spacing = 10});
+
+  final List<Widget> children;
+  final int columns;
+  final double spacing;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <Widget>[];
+    for (var i = 0; i < children.length; i += columns) {
+      final cells = <Widget>[];
+      for (var j = 0; j < columns; j++) {
+        if (j > 0) cells.add(SizedBox(width: spacing));
+        final index = i + j;
+        cells.add(Expanded(child: index < children.length ? children[index] : const SizedBox.shrink()));
+      }
+      if (rows.isNotEmpty) rows.add(SizedBox(height: spacing));
+      rows.add(IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: cells)));
+    }
+    return Column(children: rows);
+  }
+}
+
+/// Highlighted main amount (net revenue of Revenues & payouts, Canva p.11).
+class OrpHeroCard extends StatelessWidget {
+  const OrpHeroCard({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.indicator,
+    required this.comparison,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final OwnerIndicator? indicator;
+  final String comparison;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = OrpColors.accent;
+    return Semantics(
+      container: true,
+      label: '$label : $value',
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: accent.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: accent.withValues(alpha: 0.30)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ExcludeSemantics(child: Icon(icon, size: 32, color: accent)),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ExcludeSemantics(child: Text(label, style: orpStyle(13, AppFont.medium, color: OrpColors.muted))),
+                  const SizedBox(height: 4),
+                  ExcludeSemantics(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: OrpMoneyText(value, style: orpStyle(26, AppFont.bold)),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  OrpTrend(indicator: indicator, comparison: comparison),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Amount tile with a status icon (pending payout / already paid, Canva p.11).
+class OrpAmountTile extends StatelessWidget {
+  const OrpAmountTile({super.key, required this.status, required this.label, required this.amount, this.hint});
+
+  /// upcoming | pendingPayout | paid
+  final String status;
+  final String label;
+  final String amount;
+  final String? hint;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = OrpColors.revenueStatus(status);
+    final icon = switch (status) {
+      'paid' => Icons.check_circle,
+      'pendingPayout' => Icons.schedule,
+      _ => Icons.event,
+    };
+    return Semantics(
+      container: true,
+      label: '$label : $amount${hint == null ? '' : '. $hint'}',
+      child: ExcludeSemantics(
+        child: OrpCard(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, size: 22, color: color),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(label, style: orpStyle(12, AppFont.medium, color: OrpColors.muted), maxLines: 2),
+                    const SizedBox(height: 4),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: OrpMoneyText(amount, style: orpStyle(16, AppFont.bold)),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Column of the "Operational indicators" card: icon, value, label.
+class OrpStatColumn extends StatelessWidget {
+  const OrpStatColumn({super.key, required this.icon, required this.value, required this.label, this.dot});
+
+  final IconData icon;
+  final String value;
+  final String label;
+  final Color? dot;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      container: true,
+      label: '$label : $value',
+      child: ExcludeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 22, color: OrpColors.accent),
+            const SizedBox(height: 6),
+            Text(value, style: orpStyle(16, AppFont.bold)),
+            const SizedBox(height: 2),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (dot != null)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(top: 4, end: 4),
+                    child: Container(width: 7, height: 7, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
+                  ),
+                Expanded(child: Text(label, style: orpStyle(11.5, AppFont.regular, color: OrpColors.muted))),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
