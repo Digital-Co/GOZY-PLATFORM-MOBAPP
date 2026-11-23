@@ -1,3 +1,4 @@
+import 'package:gozy/screens/views/profile/edit_profile/birth_date_picker.dart';
 import 'dart:async';
 import 'dart:io';
 import 'package:camera/camera.dart';
@@ -155,22 +156,20 @@ class EditProfileController extends BaseController {
             : _localizedBirthDate(dob.$2),
         "onTap": () async {
           DateTime firstDate = DateTime(1920, 01, 01);
-          showAppDatePicker(
-              context: Get.context!,
-              controller: this,
-              appLayout: AppLayout.profile,
-              initialDate: dob.$2,
-              firstDate: firstDate,
-              locale: Get.locale,
-              okButtonContent: label_confirm.tr,
-              lastDate: lastDate,
-              dateFormat: dobDialogFormat,
-              onConfirm: ((String, DateTime)? selectedDate) {
-                if (selectedDate != null) {
-                  dob = (selectedDate.$1, selectedDate.$2);
-                  updateUserProfile(EditProfileField.dateOfBirth);
-                }
-              });
+          // Day / month in letters / year in French, month / day / year in English (lot H, H4).
+          final picked = await showProfileBirthDatePicker(
+            context: Get.context!,
+            initial: dob.$2,
+            first: firstDate,
+            last: lastDate,
+            title: label_birth_date.tr,
+            confirmLabel: label_confirm.tr,
+            cancelLabel: label_cancel.tr,
+          );
+          if (picked != null) {
+            dob = (_localizedBirthDate(picked), picked);
+            updateUserProfile(EditProfileField.dateOfBirth);
+          }
         }
       },
       {"name": label_login_email.tr, "link": email, "onTap": () {}},
