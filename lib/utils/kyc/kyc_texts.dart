@@ -341,3 +341,105 @@ const Map<String, String> kycTextFr = {
   'kyc_err_invalid_account_type': 'Type de compte inconnu.',
   'kyc_err_kyc_incomplete': 'Il manque encore des documents obligatoires.',
 };
+
+// Lot H, block H4 (licence number, date of birth, steps, help, expired state, booking return, KYC blocks).
+// Fallback texts while the downloaded language files do not contain them; source of
+// Docs/flutter-i18n-h4.json (keep both in sync). Taken from the validated Web texts (boKycUser*, bkKyc*)
+// and the API messages (kycRequired*, kycExpired*, renterUnderage...). No constant in app_lang.dart yet.
+const Map<String, String> kycTextEnH4 = {
+  'kyc_state_expired_text': 'A required document has expired (licence or identity document). Send a new document to book or publish.',
+  'kyc_steps_label': 'Verification progress',
+  'kyc_step_info': 'Information',
+  'kyc_step_documents': 'Documents',
+  'kyc_step_review': 'Under review',
+  'kyc_step_validated': 'Validation',
+  'kyc_owner_choose_type':
+      'Choose your account type (independent owner or company / agency) to start the owner verification. Your identity already validated as a renter will be reused.',
+  'kyc_owner_submit_first': 'Submit your owner procedure (including the certification) to get the owner validation.',
+  'kyc_why_title': 'Why this verification?',
+  'kyc_why_one': 'Keep every user safe',
+  'kyc_why_two': 'Fight fraud',
+  'kyc_why_three': 'Protect vehicle owners',
+  'kyc_why_four': 'Build a reliable rental experience',
+  'kyc_blocked_title': 'Booking not available yet',
+  'kyc_blocked_text': 'You will be able to book a vehicle as soon as GOZY has validated your identity verification.',
+  'kyc_faq_title': 'Frequently asked questions',
+  'kyc_faq_docs_q': 'Which documents are accepted?',
+  'kyc_faq_docs_a': 'An identity document (national ID card, passport or receipt) and your driving licence, as JPG, PNG or PDF.',
+  'kyc_faq_delay_q': 'How long does the verification take?',
+  'kyc_faq_delay_a': 'Usually 24 to 48 hours. You are notified by e-mail and on the platform.',
+  'kyc_faq_refused_q': 'What if my document is refused?',
+  'kyc_faq_refused_a': 'The reason for the refusal is shown on the document. Send a new document: the others are kept.',
+  'kyc_licence_number': 'Driving licence number',
+  'kyc_licence_number_missing': 'Add your driving licence number to be able to book. Your document stays valid.',
+  'kyc_error_licence_number': 'The licence number is not valid (4 to 30 letters, digits, spaces, dots, slashes or dashes).',
+  'kyc_birth_date': 'Date of birth',
+  'kyc_birth_date_placeholder': 'Choose your date of birth',
+  'kyc_birth_date_missing': 'Add your date of birth (as shown on your identity document) to be able to book. Your document stays valid.',
+  'kyc_error_birth_date': 'The date of birth is not valid. Use a real date (day, month, year).',
+  'kyc_error_birth_date_future': 'The date of birth cannot be in the future.',
+  'kyc_field_saved': 'Your information has been saved.',
+  'kyc_return_banner': 'Once your documents are sent, go back to your booking in progress.',
+  'kyc_return_link': 'Back to my booking',
+  'kyc_block_required_renter': 'Your identity verification must be validated before you can book. Complete it in the Identity verification section.',
+  'kyc_block_expired_renter':
+      'A required document (driving licence or identity document) has expired. Send a new document in the Identity verification section to book.',
+  'kyc_block_required_owner': 'Your verification must be validated before you can publish a vehicle. You can still prepare your listing as a draft.',
+  'kyc_block_expired_owner':
+      'A required document (driving licence or identity document) has expired. Send a new document in the Identity verification section to publish a vehicle.',
+  'kyc_block_licence_number': 'Enter your driving licence number in your identity verification before you can book.',
+  'kyc_block_birth_date': 'Enter your date of birth in your identity verification before you can book.',
+  'kyc_block_underage': 'You must be at least 18 years old to book a vehicle.',
+};
+
+const Map<String, String> kycTextFrH4 = {
+  'kyc_state_expired_text':
+      "Un document obligatoire a expiré (permis ou pièce d'identité). Renvoyez un nouveau document pour pouvoir réserver ou publier.",
+  'kyc_steps_label': 'Progression de la vérification',
+  'kyc_step_info': 'Informations',
+  'kyc_step_documents': 'Documents',
+  'kyc_step_review': 'En vérification',
+  'kyc_step_validated': 'Validation',
+  'kyc_owner_choose_type':
+      'Choisissez votre type de compte (propriétaire indépendant ou entreprise / agence) pour commencer la vérification propriétaire. Votre identité déjà validée comme locataire sera réutilisée.',
+  'kyc_owner_submit_first': 'Envoyez votre démarche propriétaire (certification comprise) pour obtenir la validation propriétaire.',
+  'kyc_why_title': 'Pourquoi cette vérification ?',
+  'kyc_why_one': 'Garantir la sécurité de tous les utilisateurs',
+  'kyc_why_two': 'Lutter contre la fraude',
+  'kyc_why_three': 'Protéger les propriétaires de véhicules',
+  'kyc_why_four': 'Créer une expérience de location fiable',
+  'kyc_blocked_title': 'Réservation non disponible pour le moment',
+  'kyc_blocked_text': "Vous pourrez réserver un véhicule dès que votre vérification d'identité sera validée par GOZY.",
+  'kyc_faq_title': 'Questions fréquentes',
+  'kyc_faq_docs_q': 'Quels documents sont acceptés ?',
+  'kyc_faq_docs_a':
+      "Une pièce d'identité (carte nationale d'identité, passeport ou récépissé) et votre permis de conduire, en JPG, PNG ou PDF.",
+  'kyc_faq_delay_q': 'Combien de temps prend la vérification ?',
+  'kyc_faq_delay_a': 'Généralement 24 à 48 h. Vous êtes prévenu par e-mail et sur la plateforme.',
+  'kyc_faq_refused_q': 'Que faire si mon document est refusé ?',
+  'kyc_faq_refused_a': "Le motif du refus s'affiche sur le document. Envoyez un nouveau document : les autres sont conservés.",
+  'kyc_licence_number': 'Numéro de permis de conduire',
+  'kyc_licence_number_missing': 'Ajoutez le numéro de votre permis de conduire pour pouvoir réserver. Votre document reste valide.',
+  'kyc_error_licence_number':
+      "Le numéro de permis n'est pas valide (4 à 30 lettres, chiffres, espaces, points, barres obliques ou tirets).",
+  'kyc_birth_date': 'Date de naissance',
+  'kyc_birth_date_placeholder': 'Choisir votre date de naissance',
+  'kyc_birth_date_missing':
+      "Ajoutez votre date de naissance (celle de votre pièce d'identité) pour pouvoir réserver. Votre document reste valide.",
+  'kyc_error_birth_date': "La date de naissance n'est pas valide. Indiquez une date réelle (jour, mois, année).",
+  'kyc_error_birth_date_future': 'La date de naissance ne peut pas être dans le futur.',
+  'kyc_field_saved': 'Votre information a été enregistrée.',
+  'kyc_return_banner': 'Une fois vos documents envoyés, retournez à votre réservation en cours.',
+  'kyc_return_link': 'Retour à ma réservation',
+  'kyc_block_required_renter':
+      "Votre vérification d'identité doit être validée avant de réserver. Complétez-la dans la section « Vérification d'identité ».",
+  'kyc_block_expired_renter':
+      "Votre permis ou votre pièce d'identité a expiré. Renvoyez un nouveau document dans la section « Vérification d'identité » pour pouvoir réserver.",
+  'kyc_block_required_owner':
+      'Votre vérification doit être validée avant de publier un véhicule. Vous pouvez continuer à préparer votre annonce en brouillon.',
+  'kyc_block_expired_owner':
+      "Votre permis ou votre pièce d'identité a expiré. Renvoyez un nouveau document dans la section « Vérification d'identité » pour pouvoir publier un véhicule.",
+  'kyc_block_licence_number': "Renseignez le numéro de votre permis de conduire dans votre vérification d'identité avant de réserver.",
+  'kyc_block_birth_date': "Renseignez votre date de naissance dans votre vérification d'identité avant de réserver.",
+  'kyc_block_underage': 'Vous devez avoir au moins 18 ans pour réserver un véhicule.',
+};

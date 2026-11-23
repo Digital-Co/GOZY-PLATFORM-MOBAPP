@@ -83,9 +83,22 @@ class KycScreenModel extends ChangeNotifier {
     KycRequirementInfo item,
     KycPickedFile? file,
     String? expiresAt,
-    String? customLabel,
-  ) =>
-      _run(() => workflow.saveDocument(item: item, file: file, expiresAt: expiresAt, customLabel: customLabel));
+    String? customLabel, {
+    String? documentNumber,
+    String? birthDate,
+  }) =>
+      _run(() => workflow.saveDocument(
+            item: item,
+            file: file,
+            expiresAt: expiresAt,
+            customLabel: customLabel,
+            documentNumber: documentNumber,
+            birthDate: birthDate,
+          ));
+
+  Future<KycActionResult> saveBirthDate(String? birthDate) => _run(() => workflow.saveBirthDate(birthDate));
+
+  Future<KycActionResult> saveLicenseNumber(String? documentNumber) => _run(() => workflow.saveLicenseNumber(documentNumber));
 
   Future<KycActionResult> saveProfile(KycProfileDraft draft) => _run(() => workflow.saveProfile(draft));
 

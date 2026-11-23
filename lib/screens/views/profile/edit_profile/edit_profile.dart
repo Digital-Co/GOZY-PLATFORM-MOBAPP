@@ -1,3 +1,5 @@
+import 'package:gozy/screens/views/kyc/kyc_navigation.dart';
+import 'package:gozy/screens/views/profile/profile_h4_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gozy/constant.dart' as Constants;
@@ -32,7 +34,6 @@ import '../../../../widgets/custom_stateful_widget.dart';
 import '../../../../widgets/rect_getter.dart';
 import '../../../../widgets/upload_profile/upload_profile.dart';
 import '../../base_controller.dart';
-import '../document_verification/document_verification.dart';
 
 class EditProfilePage extends CustomStatefulWidget {
   const EditProfilePage({super.key});
@@ -471,14 +472,17 @@ class EditProfilePageState extends CustomStatefulWidgetState<EditProfilePage> {
       () => [
         18.toHeight(),
         _getTitleTextView(
-            title: '${label_verified.tr} ${label_info.tr.toLowerCase()}', fontSize: AppDimen.textSize_18),
+            title: profileH4Text('profile_verified_info'), fontSize: AppDimen.textSize_18),
         12.toHeight(),
         UserVerifiedInfo(
             headingFontWeight: AppFont.regular,
             isVerified: EditProfileController.isEmailVerified.value == VerifyStatusForEmail.Verified,
             communicationIcon: Assets.drawableProfileEmailVerified,
             borderRadius: _profileBorderradius,
-            communicationType: label_login_email.tr,
+            communicationType: profileVerifiedLabel(
+                verified: EditProfileController.isEmailVerified.value == VerifyStatusForEmail.Verified,
+                confirmedKey: 'profile_email_confirmed',
+                plainLabel: label_login_email.tr),
             tooltipWidget: _getToolTipWidget(
                 EditProfileController.isEmailVerified.value == VerifyStatusForEmail.Verified
                     ? label_your_email_verified.tr
@@ -521,7 +525,10 @@ class EditProfilePageState extends CustomStatefulWidgetState<EditProfilePage> {
             headingFontWeight: AppFont.regular,
             isVerified: controller.isPhoneNumberVerified.value == VerifyStatusForEmail.Verified,
             communicationIcon: Assets.drawableProfilePhoneVerified,
-            communicationType: label_phone_number.tr,
+            communicationType: profileVerifiedLabel(
+                verified: controller.isPhoneNumberVerified.value == VerifyStatusForEmail.Verified,
+                confirmedKey: 'profile_phone_confirmed',
+                plainLabel: label_phone_number.tr),
             borderRadius: _profileBorderradius,
             suffixIcon: _profileBackIcon,
             verificationText: VerifyStatusForEmail.getMultiString(controller.isPhoneNumberVerified.value),
@@ -537,7 +544,10 @@ class EditProfilePageState extends CustomStatefulWidgetState<EditProfilePage> {
             headingFontWeight: AppFont.regular,
             isVerified: controller.isDocumentVerified.value == VerifyStatusForEmail.Verified,
             communicationIcon: Assets.drawableDocumentVerify,
-            communicationType: label_document_verification.tr,
+            communicationType: profileVerifiedLabel(
+                verified: controller.isDocumentVerified.value == VerifyStatusForEmail.Verified,
+                confirmedKey: 'profile_documents_confirmed',
+                plainLabel: label_document_verification.tr),
             borderRadius: _profileBorderradius,
             verificationText: VerifyStatusForEmail.getMultiString(controller.isDocumentVerified.value),
             tooltipWidget: _getToolTipWidget(document_verify_info_content.tr, RectGetter.createGlobalKey()),
@@ -545,9 +555,8 @@ class EditProfilePageState extends CustomStatefulWidgetState<EditProfilePage> {
             isDashDivider: isDashDivider,
             suffixIcon: _profileBackIcon,
             verifyCallback: () {
-              if (controller.isDocumentVerified.value == VerifyStatusForEmail.Verify) {
-                UploadDocumentsBottomSheet();
-              }
+              // The identity documents are handled by the KYC screen (the old upload sheet is retired).
+              openKycPage(audience: 'renter');
             }).toPad(top: 15, end: 1),
       ].toColumn(),
     );

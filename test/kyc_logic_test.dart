@@ -219,7 +219,7 @@ void main() {
 
     test('whole form: file, date and nature of an "other" document', () {
       final ok = validateKycDocumentForm(
-          typeCode: 'national_id', expiryMode: 'required', fileName: 'a.jpg', fileBytes: 10, expiresAt: '2028-01-01', today: today);
+          typeCode: 'national_id', expiryMode: 'required', fileName: 'a.jpg', fileBytes: 10, expiresAt: '2028-01-01', birthDate: '1990-05-01', today: today);
       expect(ok.isValid, isTrue);
       final bad = validateKycDocumentForm(typeCode: 'national_id', expiryMode: 'required', today: today);
       expect(bad.file, 'kyc_error_file_required');

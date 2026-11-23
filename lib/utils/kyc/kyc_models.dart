@@ -85,6 +85,10 @@ class KycDocumentInfo {
     this.reviewedAt,
     this.createdAt,
     this.replacesDocumentId,
+    this.documentNumber,
+    this.birthDate,
+    this.needsNumber = false,
+    this.needsBirthDate = false,
   });
 
   final int? id;
@@ -109,6 +113,18 @@ class KycDocumentInfo {
   final String? createdAt;
   final int? replacesDocumentId;
 
+  /// Driving licence number (lot L), as stored.
+  final String? documentNumber;
+
+  /// Date of birth of an identity document (lot L2), `YYYY-MM-DD`.
+  final String? birthDate;
+
+  /// A licence uploaded before the number existed: only the number is asked (`saveLicenseNumber`).
+  final bool needsNumber;
+
+  /// An identity document uploaded without a date of birth: only the date is asked (`saveBirthDate`).
+  final bool needsBirthDate;
+
   bool get isRejected => status == 'rejected';
   bool get isApproved => status == 'approved';
   bool get isSubmitted => status == 'submitted';
@@ -131,6 +147,10 @@ class KycDocumentInfo {
       reviewedAt: _string(raw['reviewedAt']),
       createdAt: _string(raw['createdAt']),
       replacesDocumentId: _int(raw['replacesDocumentId']),
+      documentNumber: _string(raw['documentNumber']),
+      birthDate: _string(raw['birthDate']),
+      needsNumber: raw['needsNumber'] == true,
+      needsBirthDate: raw['needsBirthDate'] == true,
     );
   }
 }
@@ -188,7 +208,7 @@ class KycRequirementInfo {
 class KycStateInfo {
   const KycStateInfo({this.state, this.missingTypeCodes = const []});
 
-  /// validated | pending | rejected | incomplete (server value, read only).
+  /// validated | pending | rejected | incomplete | expired (server value, read only).
   final String? state;
   final List<String> missingTypeCodes;
 
