@@ -110,6 +110,10 @@ class ProfileController extends BaseController {
       }
     }
 
+    if (appPreference.isOwner == true) {
+      orderedSubMenuListItems = ownerAccountMenuOrder(orderedSubMenuListItems);
+    }
+
     for (var element in orderedSubMenuListItems.values) {
       debugPrint("elementname: ${element['name']} --- ${element['icon']}");
       _addSubItemToList(itemList, icon: element['icon'], name: element['name'], onTap: element['onTap']);
@@ -339,4 +343,35 @@ class ProfileController extends BaseController {
       }
     };
   }
+}
+/// Owner "Compte" menu order of the client mock-up (Canva "autres modifications", p.12):
+/// Tableau de bord, Revenus & versements, Historique des transactions, Préférence de paiement,
+/// Commentaires, Paramètres, Gérer votre compte, Politique de confidentialité.
+/// Entries absent from the mock-up keep a stable place: profile edit and service plans first,
+/// KYC right after Commentaires, "À propos" after the privacy policy.
+const List<String> ownerAccountMenuKeys = [
+  'edit_profile',
+  'service_plan',
+  'service_plan_history',
+  'owner_dashboard',
+  'owner_earnings',
+  'transaction_history',
+  'payout',
+  'reviews',
+  'kyc',
+  'settings',
+  'manage_your_account',
+  'privacy',
+  'about',
+];
+
+Map<String, T> ownerAccountMenuOrder<T>(Map<String, T> items) {
+  final ordered = <String, T>{};
+  for (final key in ownerAccountMenuKeys) {
+    if (items.containsKey(key)) ordered[key] = items[key] as T;
+  }
+  for (final entry in items.entries) {
+    ordered.putIfAbsent(entry.key, () => entry.value);
+  }
+  return ordered;
 }

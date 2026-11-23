@@ -165,22 +165,7 @@ class DurationDiscountOffersPanel extends StatelessWidget {
               ),
             );
           }),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: Tooltip(
-              message: duration_discount_not_cumulative.tr,
-              triggerMode: TooltipTriggerMode.tap,
-              showDuration: const Duration(seconds: 4),
-              child: const SizedBox(
-                width: 40,
-                height: 32,
-                child: Center(
-                  child: Icon(Icons.info_outline,
-                      size: 18, color: Color(0xff365b48)),
-                ),
-              ),
-            ),
-          ),
+          // « Offre non cumulable » tooltip removed on mobile only (Canva « autres modifications », p.9-10).
         ],
       ),
     );
