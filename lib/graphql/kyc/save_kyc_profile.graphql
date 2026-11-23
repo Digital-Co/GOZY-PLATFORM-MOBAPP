@@ -1,0 +1,44 @@
+mutation saveKycProfile(
+  $accountType: String!
+  $operatingCountry: String
+  $companyName: String
+  $registrationCountry: String
+  $registrationNumber: String
+  $legalRepName: String
+  $legalRepRole: String
+  $legalRepPhone: String
+  $legalRepEmail: String
+  $headquartersAddress: String
+  $certified: Boolean
+) {
+  saveKycProfile(
+    accountType: $accountType
+    operatingCountry: $operatingCountry
+    companyName: $companyName
+    registrationCountry: $registrationCountry
+    registrationNumber: $registrationNumber
+    legalRepName: $legalRepName
+    legalRepRole: $legalRepRole
+    legalRepPhone: $legalRepPhone
+    legalRepEmail: $legalRepEmail
+    headquartersAddress: $headquartersAddress
+    certified: $certified
+  ) {
+    status
+    errorCode
+    errorMessage
+    profile {
+      accountType
+      operatingCountry
+      companyName
+      registrationCountry
+      registrationNumber
+      legalRepName
+      legalRepRole
+      legalRepPhone
+      legalRepEmail
+      headquartersAddress
+      certifiedAt
+    }
+  }
+}

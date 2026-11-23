@@ -868,6 +868,70 @@ import 'package:gozy/graphql/inspection/__generated__/validate_inspection.req.gq
     show GvalidateInspectionReq;
 import 'package:gozy/graphql/inspection/__generated__/validate_inspection.var.gql.dart'
     show GvalidateInspectionVars;
+import 'package:gozy/graphql/kyc/__generated__/get_listing_documents.data.gql.dart'
+    show
+        GgetListingDocumentsData,
+        GgetListingDocumentsData_getListingDocuments,
+        GgetListingDocumentsData_getListingDocuments_documents,
+        GgetListingDocumentsData_getListingDocuments_profile,
+        GgetListingDocumentsData_getListingDocuments_requirements,
+        GgetListingDocumentsData_getListingDocuments_requirements_document,
+        GgetListingDocumentsData_getListingDocuments_requirements_replacement,
+        GgetListingDocumentsData_getListingDocuments_state;
+import 'package:gozy/graphql/kyc/__generated__/get_listing_documents.req.gql.dart'
+    show GgetListingDocumentsReq;
+import 'package:gozy/graphql/kyc/__generated__/get_listing_documents.var.gql.dart'
+    show GgetListingDocumentsVars;
+import 'package:gozy/graphql/kyc/__generated__/get_my_kyc.data.gql.dart'
+    show
+        GgetMyKycData,
+        GgetMyKycData_getMyKyc,
+        GgetMyKycData_getMyKyc_documents,
+        GgetMyKycData_getMyKyc_profile,
+        GgetMyKycData_getMyKyc_requirements,
+        GgetMyKycData_getMyKyc_requirements_document,
+        GgetMyKycData_getMyKyc_requirements_replacement,
+        GgetMyKycData_getMyKyc_state;
+import 'package:gozy/graphql/kyc/__generated__/get_my_kyc.req.gql.dart'
+    show GgetMyKycReq;
+import 'package:gozy/graphql/kyc/__generated__/get_my_kyc.var.gql.dart'
+    show GgetMyKycVars;
+import 'package:gozy/graphql/kyc/__generated__/replace_document.data.gql.dart'
+    show
+        GreplaceDocumentData,
+        GreplaceDocumentData_replaceDocument,
+        GreplaceDocumentData_replaceDocument_document;
+import 'package:gozy/graphql/kyc/__generated__/replace_document.req.gql.dart'
+    show GreplaceDocumentReq;
+import 'package:gozy/graphql/kyc/__generated__/replace_document.var.gql.dart'
+    show GreplaceDocumentVars;
+import 'package:gozy/graphql/kyc/__generated__/save_kyc_profile.data.gql.dart'
+    show
+        GsaveKycProfileData,
+        GsaveKycProfileData_saveKycProfile,
+        GsaveKycProfileData_saveKycProfile_profile;
+import 'package:gozy/graphql/kyc/__generated__/save_kyc_profile.req.gql.dart'
+    show GsaveKycProfileReq;
+import 'package:gozy/graphql/kyc/__generated__/save_kyc_profile.var.gql.dart'
+    show GsaveKycProfileVars;
+import 'package:gozy/graphql/kyc/__generated__/submit_document.data.gql.dart'
+    show
+        GsubmitDocumentData,
+        GsubmitDocumentData_submitDocument,
+        GsubmitDocumentData_submitDocument_document;
+import 'package:gozy/graphql/kyc/__generated__/submit_document.req.gql.dart'
+    show GsubmitDocumentReq;
+import 'package:gozy/graphql/kyc/__generated__/submit_document.var.gql.dart'
+    show GsubmitDocumentVars;
+import 'package:gozy/graphql/kyc/__generated__/submit_kyc.data.gql.dart'
+    show
+        GsubmitKycData,
+        GsubmitKycData_submitKyc,
+        GsubmitKycData_submitKyc_state;
+import 'package:gozy/graphql/kyc/__generated__/submit_kyc.req.gql.dart'
+    show GsubmitKycReq;
+import 'package:gozy/graphql/kyc/__generated__/submit_kyc.var.gql.dart'
+    show GsubmitKycVars;
 import 'package:gozy/graphql/layoutSettings/__generated__/layout_settings.data.gql.dart'
     show
         GgetLayoutSettingsData,
@@ -2380,6 +2444,16 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GgetListSettingsItemNameData_getListSettingsItemName_results_dynamicItemName,
   GgetListSettingsItemNameReq,
   GgetListSettingsItemNameVars,
+  GgetListingDocumentsData,
+  GgetListingDocumentsData_getListingDocuments,
+  GgetListingDocumentsData_getListingDocuments_documents,
+  GgetListingDocumentsData_getListingDocuments_profile,
+  GgetListingDocumentsData_getListingDocuments_requirements,
+  GgetListingDocumentsData_getListingDocuments_requirements_document,
+  GgetListingDocumentsData_getListingDocuments_requirements_replacement,
+  GgetListingDocumentsData_getListingDocuments_state,
+  GgetListingDocumentsReq,
+  GgetListingDocumentsVars,
   GgetListingOptionsData,
   GgetListingOptionsData_getListingOptions,
   GgetListingOptionsData_getListingOptions_results,
@@ -2431,6 +2505,16 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GgetListingSpecialPriceData_getListingSpecialPrice_results,
   GgetListingSpecialPriceReq,
   GgetListingSpecialPriceVars,
+  GgetMyKycData,
+  GgetMyKycData_getMyKyc,
+  GgetMyKycData_getMyKyc_documents,
+  GgetMyKycData_getMyKyc_profile,
+  GgetMyKycData_getMyKyc_requirements,
+  GgetMyKycData_getMyKyc_requirements_document,
+  GgetMyKycData_getMyKyc_requirements_replacement,
+  GgetMyKycData_getMyKyc_state,
+  GgetMyKycReq,
+  GgetMyKycVars,
   GgetOwnerDashboardData,
   GgetOwnerDashboardData_getOwnerDashboard,
   GgetOwnerDashboardData_getOwnerDashboard_indicators,
@@ -2834,6 +2918,11 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GreadMessageData_readMessage,
   GreadMessageReq,
   GreadMessageVars,
+  GreplaceDocumentData,
+  GreplaceDocumentData_replaceDocument,
+  GreplaceDocumentData_replaceDocument_document,
+  GreplaceDocumentReq,
+  GreplaceDocumentVars,
   GreservationFragmentData,
   GreservationFragmentData_cancellation,
   GreservationFragmentData_cancellationDetails,
@@ -2937,6 +3026,11 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GsaveInspectionDraftData_saveInspectionDraft_viewerReview,
   GsaveInspectionDraftReq,
   GsaveInspectionDraftVars,
+  GsaveKycProfileData,
+  GsaveKycProfileData_saveKycProfile,
+  GsaveKycProfileData_saveKycProfile_profile,
+  GsaveKycProfileReq,
+  GsaveKycProfileVars,
   GsaveListingOptionData,
   GsaveListingOptionData_saveListingOption,
   GsaveListingOptionData_saveListingOption_results,
@@ -2987,6 +3081,16 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GsubmitCheckoutData_submitCheckout_viewerReview,
   GsubmitCheckoutReq,
   GsubmitCheckoutVars,
+  GsubmitDocumentData,
+  GsubmitDocumentData_submitDocument,
+  GsubmitDocumentData_submitDocument_document,
+  GsubmitDocumentReq,
+  GsubmitDocumentVars,
+  GsubmitKycData,
+  GsubmitKycData_submitKyc,
+  GsubmitKycData_submitKyc_state,
+  GsubmitKycReq,
+  GsubmitKycVars,
   GthreadItemsFragmentData,
   GthreadItemsFragmentReq,
   GthreadItemsFragmentVars,

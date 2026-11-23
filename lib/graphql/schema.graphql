@@ -730,6 +730,10 @@ type MobileLanguageType {
 }
 
 type Mutation {
+  submitDocument(typeCode: String!, listId: Int, fileName: String!, expiresAt: String, customLabel: String, issuingCountry: String, documentNumber: String): KycDocumentResult
+  replaceDocument(documentId: Int!, fileName: String!, expiresAt: String): KycDocumentResult
+  saveKycProfile(accountType: String!, operatingCountry: String, companyName: String, registrationCountry: String, registrationNumber: String, legalRepName: String, legalRepRole: String, legalRepPhone: String, legalRepEmail: String, headquartersAddress: String, certified: Boolean): KycProfileResult
+  submitKyc(audience: String!): KycResult
   saveInspectionDraft(reservationId: Int!, type: String!, input: InspectionInput!, expectedVersion: Int): InspectionResult
   validateInspection(reservationId: Int!, type: String!, version: Int!): InspectionResult
   contestInspection(reservationId: Int!, type: String!, comment: String!): InspectionResult
@@ -998,6 +1002,8 @@ type PurchaseSpecialFeaturesType {
 }
 
 type Query {
+  getMyKyc(audience: String!): KycResult
+  getListingDocuments(listId: Int!): KycResult
   getInspection(reservationId: Int!, type: String!): InspectionResult
   getInspectionComparison(reservationId: Int!): InspectionComparison
   getChecklist(reservationId: Int!): ChecklistResult
@@ -2383,4 +2389,82 @@ type OwnerEarnings {
   count: Int
   pageCount: Int
   rows: [OwnerEarningsRow]
+}
+
+type KycDocument {
+  id: Int
+  subjectType: String
+  listingId: Int
+  typeCode: String
+  customLabel: String
+  fileType: String
+  fileSize: Int
+  issuingCountry: String
+  documentNumber: String
+  expiresAt: String
+  status: String
+  effectiveStatus: String
+  daysLeft: Int
+  rejectionReasonCode: String
+  rejectionComment: String
+  reviewedAt: String
+  createdAt: String
+  replacesDocumentId: Int
+}
+
+type KycState {
+  state: String
+  missingTypeCodes: [String]
+}
+
+type KycRequirement {
+  documentTypeId: Int
+  typeCode: String
+  requirement: String
+  expiryMode: String
+  expiryEffect: String
+  requested: Boolean
+  displayStatus: String
+  document: KycDocument
+  replacement: KycDocument
+}
+
+type KycProfile {
+  accountType: String
+  operatingCountry: String
+  companyName: String
+  registrationCountry: String
+  registrationNumber: String
+  legalRepName: String
+  legalRepRole: String
+  legalRepPhone: String
+  legalRepEmail: String
+  headquartersAddress: String
+  certifiedAt: String
+}
+
+type KycResult {
+  status: String
+  errorCode: String
+  errorMessage: String
+  audience: String
+  countryCode: String
+  state: KycState
+  requirements: [KycRequirement]
+  documents: [KycDocument]
+  profile: KycProfile
+}
+
+type KycDocumentResult {
+  status: String
+  errorCode: String
+  errorMessage: String
+  document: KycDocument
+}
+
+type KycProfileResult {
+  status: String
+  errorCode: String
+  errorMessage: String
+  profile: KycProfile
 }

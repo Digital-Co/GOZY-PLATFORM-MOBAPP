@@ -10,6 +10,8 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:gozy/constant.dart';
 import 'package:gozy/generated/assets.dart';
 import 'package:gozy/resources/app_lang.dart';
+import 'package:gozy/utils/kyc/kyc_i18n.dart';
+import 'package:gozy/widgets/kyc/vehicle_documents_body.dart';
 import 'package:gozy/widgets/common_extension_functions.dart';
 import 'package:gozy/widgets/custom_stateful_widget.dart';
 import 'package:gozy/widgets/owner/progressive_chip_view.dart';
@@ -168,6 +170,19 @@ class _StepTwoPageState extends CustomStatefulWidgetState<StepTwoPage> with Tick
       return true;
     };
     controller.steptwo_layout_items.add(propertyPhotouploadtMap);
+
+    // "Vehicle documents (optional)": second block of the photos step (RF-VEH-01). The listing already
+    // exists here, so a document is sent straight away; nothing is required and the owner can go on
+    // without any document. A sub-page of the same step on mobile (the photo grid scrolls on its own).
+    final int? documentsListId = controller.itemInfo?.id is int ? controller.itemInfo.id as int : null;
+    if (documentsListId != null) {
+      Map<String, dynamic> propertyDocumentsMap = {};
+      propertyDocumentsMap['title'] = kycText('kyc_vehicle_title');
+      propertyDocumentsMap['widget'] = VehicleDocumentsBody(listId: documentsListId, showTitle: false);
+      propertyDocumentsMap['chipicon'] = Assets.drawableDocumentVerify;
+      propertyDocumentsMap['chiptitle'] = kycText('kyc_vehicle_title_short');
+      controller.steptwo_layout_items.add(propertyDocumentsMap);
+    }
 
     PropertyTitleDescriptionEntryView propertyTitleDescEntryView = PropertyTitleDescriptionEntryView(
       controller: controller,

@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:gozy/screens/views/kyc/kyc_controller.dart';
 import 'package:gozy/screens/views/owner/reporting/owner_dashboard_controller.dart';
 import 'package:gozy/screens/views/owner/reporting/owner_earnings_controller.dart';
 import 'package:gozy/screens/views/profile/about/profile_why_host/profile_why_host_controller.dart';
@@ -36,5 +37,6 @@ class ProfileBinding extends Bindings{
     Get.lazyPut<ServicePlanController>(() => ServicePlanController(), fenix: true);
     Get.lazyPut<OwnerDashboardController>(() => OwnerDashboardController(), fenix: true);
     Get.lazyPut<OwnerEarningsController>(() => OwnerEarningsController(), fenix: true);
+    Get.lazyPut<KycController>(() => KycController(), fenix: true);
   }
 }

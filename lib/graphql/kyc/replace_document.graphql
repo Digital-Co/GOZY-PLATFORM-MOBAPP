@@ -1,0 +1,15 @@
+mutation replaceDocument($documentId: Int!, $fileName: String!, $expiresAt: String) {
+  replaceDocument(documentId: $documentId, fileName: $fileName, expiresAt: $expiresAt) {
+    status
+    errorCode
+    errorMessage
+    document {
+      id
+      status
+      effectiveStatus
+      expiresAt
+      daysLeft
+      replacesDocumentId
+    }
+  }
+}

@@ -1,0 +1,68 @@
+# KYC and documents (contract: Docs/api-kyc-contract.md). The server computes every status; the app only displays it.
+# Fields are inlined on purpose (one fragment per file is required by the API and none is shared here).
+query getListingDocuments($listId: Int!) {
+  getListingDocuments(listId: $listId) {
+    status
+    errorCode
+    errorMessage
+    audience
+    countryCode
+    state {
+      state
+      missingTypeCodes
+    }
+    requirements {
+      documentTypeId
+      typeCode
+      requirement
+      expiryMode
+      expiryEffect
+      requested
+      displayStatus
+      document {
+        id
+        typeCode
+        customLabel
+        fileType
+        expiresAt
+        status
+        effectiveStatus
+        daysLeft
+        rejectionReasonCode
+        rejectionComment
+        reviewedAt
+        createdAt
+        replacesDocumentId
+      }
+      replacement {
+        id
+        status
+        effectiveStatus
+        rejectionReasonCode
+        rejectionComment
+        createdAt
+      }
+    }
+    documents {
+      id
+      typeCode
+      customLabel
+      status
+      effectiveStatus
+      expiresAt
+    }
+    profile {
+      accountType
+      operatingCountry
+      companyName
+      registrationCountry
+      registrationNumber
+      legalRepName
+      legalRepRole
+      legalRepPhone
+      legalRepEmail
+      headquartersAddress
+      certifiedAt
+    }
+  }
+}
