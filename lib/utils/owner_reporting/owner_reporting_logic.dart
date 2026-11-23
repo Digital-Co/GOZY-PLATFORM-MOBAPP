@@ -316,3 +316,35 @@ String? reservationStateKey(String? state) {
       return null;
   }
 }
+
+/// "Total amount of options" of Revenues & payouts, delivery INCLUDED (client
+/// rule, validated on QA: 50 000 + 10 000 + 3 000 + 5 000 = 68 000 FCFA).
+///
+/// The API (GOZY-API develop a97402f) sends `summary.optionsAmount` WITHOUT the
+/// delivery, and the delivery of the period separately in `breakdown.delivery`.
+/// The card shows `optionsAmount + breakdown.delivery`: a display addition of
+/// two server amounts, no rule of its own. The server variation of
+/// `optionsAmount` does not cover the delivery, so it is only kept when the
+/// period has no delivery; otherwise no trend is shown rather than a misleading
+/// one. Without a delivery amount, `optionsAmount` is shown as is.
+OwnerIndicator? optionsIndicatorWithDelivery({OwnerIndicator? optionsAmount, OwnerComponents? breakdown}) {
+  final delivery = breakdown?.delivery ?? 0;
+  if (delivery == 0) return optionsAmount;
+  final total = (optionsAmount?.value ?? 0) + delivery;
+  return OwnerIndicator(value: (total * 100).round() / 100);
+}
+
+/// Lines of the "Revenue breakdown" (Car rental + options + delivery [+ other]);
+/// their sum is the booking volume sent by the server. The API gives no
+/// per-option detail (no `optionLines` in GOZY-API develop): options other than
+/// delivery stay on one "Options" line. A line equal to 0 is hidden, except the
+/// rental line.
+List<(String, double)> breakdownLines(OwnerComponents? breakdown) {
+  if (breakdown == null) return const [];
+  return [
+    ('rental', breakdown.rental ?? 0),
+    if ((breakdown.options ?? 0) != 0) ('options', breakdown.options!),
+    if ((breakdown.delivery ?? 0) != 0) ('delivery', breakdown.delivery!),
+    if ((breakdown.other ?? 0) != 0) ('other', breakdown.other!),
+  ];
+}

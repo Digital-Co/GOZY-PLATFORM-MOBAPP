@@ -11,6 +11,7 @@ import 'package:gozy/resources/app_lang.dart';
 import 'package:gozy/screens/views/base_controller.dart';
 import 'package:gozy/screens/views/custom_scaffold.dart';
 import 'package:gozy/screens/views/kyc/kyc_navigation.dart';
+import 'package:gozy/screens/views/owner/owner_property_list/owner_listing_status.dart';
 import 'package:gozy/screens/views/owner/owner_property_list/owner_property_list_navigator.dart';
 import 'package:gozy/widgets/kyc/vehicle_documents_body.dart';
 import 'package:gozy/widgets/common/custom_container/custom_border_container.dart';
@@ -399,7 +400,11 @@ class OwnerPropertyListPageState extends CustomStatefulWidgetState<OwnerProperty
                   1, VehicleDocumentBadges(key: ValueKey('kyc-badges-$id'), listId: id, onManage: () => openVehicleDocuments(id)));
             }
             ListItemWidgetsWithDivider.insert(
-                1, _buildPropertyCreationPercentage(progress: progress, isshimmerloading: isshimmerloading));
+                1,
+                _buildPropertyCreationPercentage(
+                    progress: progress,
+                    isshimmerloading: isshimmerloading,
+                    status: ownerListingStatus(isReady: item?.isReady ?? false, isPublished: isPublished)));
             if (!isshimmerloading && isDashedContainer) {
               ListItemWidgetsWithDivider.insert(
                   2,
@@ -447,13 +452,25 @@ class OwnerPropertyListPageState extends CustomStatefulWidgetState<OwnerProperty
     ).toPad(bottom: _paddingSize, horizontal: _paddingSize);
   }
 
-  Widget _buildPropertyCreationPercentage({required int progress, bool isshimmerloading = false}) {
+  Widget _buildPropertyCreationPercentage(
+      {required int progress, bool isshimmerloading = false, OwnerListingStatus? status}) {
     return [
-      CustomText(
-        text: '${label_you_done_with_your_car.trParams({'field': '$progress%'})}',
-        size: AppDimen.textSize_14,
-        fontWeight: AppFont.regular,
-        isShimmerView: isshimmerloading,
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: CustomText(
+              text: '${label_you_done_with_your_car.trParams({'field': '$progress%'})}',
+              size: AppDimen.textSize_14,
+              fontWeight: AppFont.regular,
+              isShimmerView: isshimmerloading,
+            ),
+          ),
+          if (!isshimmerloading && status != null) ...[
+            const SizedBox(width: 8),
+            OwnerListingStatusChip(key: const ValueKey('owner-listing-status'), status: status),
+          ],
+        ],
       ),
       15.toHeight(),
       if (!isshimmerloading) getLinearIndicator(progress: progress.toString()),

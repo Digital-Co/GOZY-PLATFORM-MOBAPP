@@ -10,7 +10,6 @@ import 'package:gozy/utils/owner_reporting_i18n.dart';
 import 'package:gozy/widgets/owner_reporting/orp_charts.dart';
 import 'package:gozy/widgets/owner_reporting/orp_common.dart';
 import 'package:gozy/widgets/owner_reporting/orp_filters.dart';
-import 'package:gozy/widgets/owner_reporting/orp_revenue.dart';
 import 'package:gozy/widgets/owner_reporting/owner_dashboard_view.dart' show orpCount;
 
 const Map<String, String> _tabKeys = {
@@ -96,6 +95,8 @@ class OwnerEarningsView extends StatelessWidget {
       ],
     ];
     return ListView(
+      // Keeps the reading position when a filter reloads the data (Canva p.10).
+      key: const PageStorageKey('orp-earnings'),
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: children,
@@ -107,11 +108,47 @@ class OwnerEarningsView extends StatelessWidget {
     final comparison = orpText(comparisonTextKey(d.period), {'days': '${d.period?.previousDays ?? ''}'});
     final noRevenueInPeriod = (d.count ?? 0) == 0 && !_hasListFilters && (d.revenue?.netRevenue ?? 0) == 0 && (d.volume?.value ?? 0) == 0;
     return [
-      _SummaryCard(label: orpText('orp_kpi_net_revenue'), value: orpMoney(d.netRevenue?.value, currency), indicator: d.netRevenue, comparison: comparison),
-      _SummaryCard(label: orpText('orp_kpi_volume'), value: orpMoney(d.volume?.value, currency), indicator: d.volume, comparison: comparison),
-      _SummaryCard(label: orpText('orp_kpi_options'), value: orpMoney(d.optionsAmount?.value, currency), indicator: d.optionsAmount, comparison: comparison),
-      OrpSectionTitle(orpText('orp_odb_revenue_title')),
-      OrpCard(child: OrpRevenueTiles(revenue: d.revenue, currency: currency)),
+      // Layout of the Canva p.11 mock-up: net revenue first, then the payout
+      // states, then volume and options (delivery included, see
+      // optionsIndicatorWithDelivery).
+      const SizedBox(height: 10),
+      OrpHeroCard(
+        icon: Icons.account_balance_wallet_outlined,
+        label: orpText('orp_kpi_net_revenue'),
+        value: orpMoney(d.netRevenue?.value, currency),
+        indicator: d.netRevenue,
+        comparison: comparison,
+      ),
+      const SizedBox(height: 10),
+      OrpGrid(children: [
+        OrpAmountTile(status: 'pendingPayout', label: orpText('orp_card_pending'), hint: orpText('orp_card_pending_hint'), amount: orpMoney(d.revenue?.pendingPayout, currency)),
+        OrpAmountTile(status: 'paid', label: orpText('orp_card_paid'), hint: orpText('orp_card_paid_hint'), amount: orpMoney(d.revenue?.paid, currency)),
+      ]),
+      const SizedBox(height: 10),
+      OrpAmountTile(status: 'upcoming', label: orpText('orp_card_upcoming'), hint: orpText('orp_card_upcoming_hint'), amount: orpMoney(d.revenue?.upcoming, currency)),
+      Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Text(orpText('orp_revenue_invariant'), style: orpStyle(11.5, AppFont.regular, color: OrpColors.muted)),
+      ),
+      const SizedBox(height: 10),
+      OrpGrid(children: [
+        OrpKpiTile(icon: Icons.calendar_month_outlined, label: orpText('orp_kpi_volume'), value: orpMoney(d.volume?.value, currency), indicator: d.volume, comparison: comparison),
+        Builder(builder: (_) {
+          final options = optionsIndicatorWithDelivery(optionsAmount: d.optionsAmount, breakdown: d.breakdown);
+          return OrpKpiTile(
+            key: const ValueKey('orp-options-total'),
+            icon: Icons.add_circle_outline,
+            label: orpText('orp_kpi_options'),
+            value: orpMoney(options?.value, currency),
+            indicator: options,
+            comparison: comparison,
+          );
+        }),
+      ]),
+      Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Text(orpText('orp_kpi_options_hint'), style: orpStyle(11.5, AppFont.regular, color: OrpColors.muted)),
+      ),
       if (noRevenueInPeriod)
         _Message(
           title: orpText('orp_empty_title'),
@@ -255,46 +292,6 @@ class _EarningsSkeleton extends StatelessWidget {
   }
 }
 
-class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.label, required this.value, required this.indicator, required this.comparison});
-
-  final String label;
-  final String value;
-  final OwnerIndicator? indicator;
-  final String comparison;
-
-  @override
-  Widget build(BuildContext context) {
-    final view = trendView(indicator);
-    final words = switch (view.label) {
-      OwnerTrendLabel.percent => '${formatChangePercent(indicator?.change ?? 0, orpLocale())} $comparison',
-      OwnerTrendLabel.newItem => orpText('orp_new'),
-      OwnerTrendLabel.dash => '',
-    };
-    return Padding(
-      padding: const EdgeInsets.only(top: 10),
-      child: Semantics(
-        container: true,
-        label: '$label : $value. $words',
-        child: ExcludeSemantics(
-          child: OrpCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, style: orpStyle(13, AppFont.medium, color: OrpColors.muted)),
-                const SizedBox(height: 4),
-                OrpMoneyText(value, style: orpStyle(24, AppFont.bold)),
-                const SizedBox(height: 6),
-                OrpTrend(indicator: indicator, comparison: comparison),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _BreakdownSection extends StatelessWidget {
   const _BreakdownSection({required this.data});
 
@@ -305,13 +302,15 @@ class _BreakdownSection extends StatelessWidget {
     final b = data.breakdown!;
     final colors = OrpColors.donut;
     final currency = data.currency;
-    final items = <(String, double?)>[
-      (orpText('orp_breakdown_rental'), b.rental),
-      (orpText('orp_breakdown_options'), b.options),
-      (orpText('orp_breakdown_delivery'), b.delivery),
-      // "Other" only when the API sends a non-zero amount.
-      if ((b.other ?? 0) != 0) (orpText('orp_breakdown_other'), b.other),
-    ];
+    // Car rental + one line per kind of option the API details (options,
+    // delivery, other): their sum is the booking volume.
+    const labels = {
+      'rental': 'orp_breakdown_rental',
+      'options': 'orp_breakdown_options',
+      'delivery': 'orp_breakdown_delivery',
+      'other': 'orp_breakdown_other',
+    };
+    final items = [for (final line in breakdownLines(b)) (orpText(labels[line.$1]!), line.$2)];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -323,7 +322,7 @@ class _BreakdownSection extends StatelessWidget {
             centerValue: orpMoney(data.volume?.value, currency),
             slices: [
               for (var i = 0; i < items.length; i++)
-                OrpDonutSlice(label: items[i].$1, value: items[i].$2 ?? 0, valueText: orpMoney(items[i].$2, currency), color: colors[i % colors.length]),
+                OrpDonutSlice(label: items[i].$1, value: items[i].$2, valueText: orpMoney(items[i].$2, currency), color: colors[i % colors.length]),
             ],
           ),
         ),
