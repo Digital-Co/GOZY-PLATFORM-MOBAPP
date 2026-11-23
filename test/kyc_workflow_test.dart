@@ -28,7 +28,7 @@ void main() {
 
   group('first deposit', () {
     test('uploads the file, then submits the document with the name the server generated', () async {
-      final result = await workflow.saveDocument(item: _item('national_id'), file: _file, expiresAt: '2030-06-15');
+      final result = await workflow.saveDocument(item: _item('national_id'), birthDate: '1990-05-01', file: _file, expiresAt: '2030-06-15');
       expect(result.ok, isTrue);
       expect(files.uploads, ['cni.jpg']);
       expect(service.calls, ['submitDocument']);
@@ -38,6 +38,8 @@ void main() {
         'listId': null,
         'expiresAt': '2030-06-15',
         'customLabel': null,
+        'documentNumber': null,
+        'birthDate': '1990-05-01',
       });
     });
 
@@ -50,13 +52,13 @@ void main() {
     });
 
     test('a past date is refused before any upload', () async {
-      final result = await workflow.saveDocument(item: _item('national_id'), file: _file, expiresAt: '2026-11-06');
+      final result = await workflow.saveDocument(item: _item('national_id'), birthDate: '1990-05-01', file: _file, expiresAt: '2026-11-06');
       expect(result.formErrors?.expiry, 'kyc_error_expiry_past');
       expect(files.uploads, isEmpty);
     });
 
     test('no file: nothing is sent', () async {
-      final result = await workflow.saveDocument(item: _item('national_id'), file: null, expiresAt: '2030-01-01');
+      final result = await workflow.saveDocument(item: _item('national_id'), birthDate: '1990-05-01', file: null, expiresAt: '2030-01-01');
       expect(result.formErrors?.file, 'kyc_error_file_required');
       expect(service.calls, isEmpty);
     });
@@ -97,15 +99,21 @@ void main() {
 
     test('replacing an approved document is allowed and keeps the same route', () async {
       final item = _item('national_id', document: const KycDocumentInfo(id: 7, status: 'approved'));
-      await workflow.saveDocument(item: item, file: _file, expiresAt: '2031-01-01');
-      expect(service.replaced.single, {'documentId': 7, 'fileName': '9f2c0000000000000000000000000001.jpeg', 'expiresAt': '2031-01-01'});
+      await workflow.saveDocument(item: item, file: _file, expiresAt: '2031-01-01', birthDate: '1990-05-01');
+      expect(service.replaced.single, {
+        'documentId': 7,
+        'fileName': '9f2c0000000000000000000000000001.jpeg',
+        'expiresAt': '2031-01-01',
+        'documentNumber': null,
+        'birthDate': '1990-05-01',
+      });
     });
   });
 
   group('refusals', () {
     test('the server refuses the file (413): the form shows it under the file, GraphQL is not called', () async {
       files.answer = KycUploadResult.failed(kycUploadFailureFor(413), httpStatus: 413);
-      final result = await workflow.saveDocument(item: _item('national_id'), file: _file, expiresAt: '2030-01-01');
+      final result = await workflow.saveDocument(item: _item('national_id'), birthDate: '1990-05-01', file: _file, expiresAt: '2030-01-01');
       expect(result.failure?.textKey, 'kyc_error_server_too_large');
       expect(result.failure?.field, 'file');
       expect(service.calls, isEmpty);
@@ -114,7 +122,7 @@ void main() {
     test('415, 500 and a lost session are told apart', () async {
       for (final entry in {415: 'kyc_error_server_unsupported', 500: 'kyc_error_server', 401: 'kyc_error_login'}.entries) {
         files.answer = KycUploadResult.failed(kycUploadFailureFor(entry.key), httpStatus: entry.key);
-        final result = await workflow.saveDocument(item: _item('national_id'), file: _file, expiresAt: '2030-01-01');
+        final result = await workflow.saveDocument(item: _item('national_id'), birthDate: '1990-05-01', file: _file, expiresAt: '2030-01-01');
         expect(result.failure?.textKey, entry.value);
         expect(result.failure?.sessionExpired, entry.key == 401);
       }
@@ -122,14 +130,14 @@ void main() {
 
     test('a business refusal of the mutation uses its code', () async {
       service.documentAnswer = const KycCall(kind: KycCallKind.invalid, errorCode: 'invalidDocumentFile');
-      final result = await workflow.saveDocument(item: _item('national_id'), file: _file, expiresAt: '2030-01-01');
+      final result = await workflow.saveDocument(item: _item('national_id'), birthDate: '1990-05-01', file: _file, expiresAt: '2030-01-01');
       expect(result.ok, isFalse);
       expect(result.failure?.textKey, 'kyc_err_invalid_document_file');
     });
 
     test('an answer lost on the network is "offline"', () async {
       service.documentAnswer = const KycCall.network();
-      final result = await workflow.saveDocument(item: _item('national_id'), file: _file, expiresAt: '2030-01-01');
+      final result = await workflow.saveDocument(item: _item('national_id'), birthDate: '1990-05-01', file: _file, expiresAt: '2030-01-01');
       expect(result.failure?.textKey, 'kyc_error_offline');
     });
   });
@@ -246,7 +254,7 @@ void main() {
       service.calls.clear();
       final seenBusy = <bool>[];
       m.addListener(() => seenBusy.add(m.busy));
-      final result = await m.saveDocument(_item('national_id'), _file, '2030-01-01', null);
+      final result = await m.saveDocument(_item('national_id'), _file, '2030-01-01', null, birthDate: '1990-05-01');
       expect(result.ok, isTrue);
       expect(seenBusy.first, isTrue);
       expect(m.busy, isFalse);
@@ -259,7 +267,7 @@ void main() {
       final m = model();
       await m.load();
       service.myKyc = () => never.future;
-      final result = await m.saveDocument(_item('national_id'), _file, '2030-01-01', null);
+      final result = await m.saveDocument(_item('national_id'), _file, '2030-01-01', null, birthDate: '1990-05-01');
       expect(result.ok, isTrue);
       expect(m.busy, isFalse);
       expect(m.isFetching, isTrue); // the reload is running in the background
@@ -280,8 +288,8 @@ void main() {
       final gate = Completer<KycUploadResult>();
       final slow = SlowKycFiles(gate);
       final m = KycScreenModel(fetch: () => service.getMyKyc('renter'), workflow: KycWorkflow(service: service, files: slow, clock: () => DateTime(2026, 11, 7)));
-      final first = m.saveDocument(_item('national_id'), _file, '2030-01-01', null);
-      final second = await m.saveDocument(_item('driving_licence'), _file, '2030-01-01', null);
+      final first = m.saveDocument(_item('national_id'), _file, '2030-01-01', null, birthDate: '1990-05-01');
+      final second = await m.saveDocument(_item('driving_licence'), _file, '2030-01-01', null, documentNumber: 'AB123456');
       expect(second.ok, isFalse);
       gate.complete(const KycUploadResult.ok('9f2c0000000000000000000000000001.jpeg'));
       await first;
@@ -291,7 +299,7 @@ void main() {
     test('a session lost during a deposit is flagged', () async {
       files.answer = KycUploadResult.failed(kycUploadFailureFor(401), httpStatus: 401);
       final m = model();
-      await m.saveDocument(_item('national_id'), _file, '2030-01-01', null);
+      await m.saveDocument(_item('national_id'), _file, '2030-01-01', null, birthDate: '1990-05-01');
       expect(m.sessionExpired, isTrue);
     });
 

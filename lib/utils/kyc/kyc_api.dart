@@ -8,8 +8,12 @@ import 'package:gozy/graphql/kyc/__generated__/get_my_kyc.data.gql.dart';
 import 'package:gozy/graphql/kyc/__generated__/get_my_kyc.req.gql.dart';
 import 'package:gozy/graphql/kyc/__generated__/replace_document.data.gql.dart';
 import 'package:gozy/graphql/kyc/__generated__/replace_document.req.gql.dart';
+import 'package:gozy/graphql/kyc/__generated__/save_birth_date.data.gql.dart';
+import 'package:gozy/graphql/kyc/__generated__/save_birth_date.req.gql.dart';
 import 'package:gozy/graphql/kyc/__generated__/save_kyc_profile.data.gql.dart';
 import 'package:gozy/graphql/kyc/__generated__/save_kyc_profile.req.gql.dart';
+import 'package:gozy/graphql/kyc/__generated__/save_license_number.data.gql.dart';
+import 'package:gozy/graphql/kyc/__generated__/save_license_number.req.gql.dart';
 import 'package:gozy/graphql/kyc/__generated__/submit_document.data.gql.dart';
 import 'package:gozy/graphql/kyc/__generated__/submit_document.req.gql.dart';
 import 'package:gozy/graphql/kyc/__generated__/submit_kyc.data.gql.dart';
@@ -28,12 +32,22 @@ abstract class KycService {
     int? listId,
     String? expiresAt,
     String? customLabel,
+    String? documentNumber,
+    String? birthDate,
   });
   Future<KycCall<KycDocumentInfo>> replaceDocument({
     required int documentId,
     required String fileName,
     String? expiresAt,
+    String? documentNumber,
+    String? birthDate,
   });
+
+  /// Identity document already uploaded without a date of birth (`needsBirthDate`).
+  Future<KycCall<KycDocumentInfo>> saveBirthDate(String birthDate);
+
+  /// Driving licence already uploaded without its number (`needsNumber`).
+  Future<KycCall<KycDocumentInfo>> saveLicenseNumber(String documentNumber);
   Future<KycCall<KycProfileInfo>> saveProfile(KycProfileDraft draft, {bool? certified});
   Future<KycCall<KycOverview>> submitKyc(String audience);
 }
@@ -76,6 +90,8 @@ class KycApi implements KycService {
     int? listId,
     String? expiresAt,
     String? customLabel,
+    String? documentNumber,
+    String? birthDate,
   }) async {
     final json = await _run<GsubmitDocumentData>(
       GsubmitDocumentReq((b) => b
@@ -83,7 +99,9 @@ class KycApi implements KycService {
         ..vars.fileName = fileName
         ..vars.listId = listId
         ..vars.expiresAt = expiresAt
-        ..vars.customLabel = customLabel),
+        ..vars.customLabel = customLabel
+        ..vars.documentNumber = documentNumber
+        ..vars.birthDate = birthDate),
       (data) => data.submitDocument?.toJson(),
     );
     return kycCallFromJson(json, (j) => KycDocumentInfo.fromJson(j['document']));
@@ -94,13 +112,35 @@ class KycApi implements KycService {
     required int documentId,
     required String fileName,
     String? expiresAt,
+    String? documentNumber,
+    String? birthDate,
   }) async {
     final json = await _run<GreplaceDocumentData>(
       GreplaceDocumentReq((b) => b
         ..vars.documentId = documentId
         ..vars.fileName = fileName
-        ..vars.expiresAt = expiresAt),
+        ..vars.expiresAt = expiresAt
+        ..vars.documentNumber = documentNumber
+        ..vars.birthDate = birthDate),
       (data) => data.replaceDocument?.toJson(),
+    );
+    return kycCallFromJson(json, (j) => KycDocumentInfo.fromJson(j['document']));
+  }
+
+  @override
+  Future<KycCall<KycDocumentInfo>> saveBirthDate(String birthDate) async {
+    final json = await _run<GsaveBirthDateData>(
+      GsaveBirthDateReq((b) => b..vars.birthDate = birthDate),
+      (data) => data.saveBirthDate?.toJson(),
+    );
+    return kycCallFromJson(json, (j) => KycDocumentInfo.fromJson(j['document']));
+  }
+
+  @override
+  Future<KycCall<KycDocumentInfo>> saveLicenseNumber(String documentNumber) async {
+    final json = await _run<GsaveLicenseNumberData>(
+      GsaveLicenseNumberReq((b) => b..vars.documentNumber = documentNumber),
+      (data) => data.saveLicenseNumber?.toJson(),
     );
     return kycCallFromJson(json, (j) => KycDocumentInfo.fromJson(j['document']));
   }

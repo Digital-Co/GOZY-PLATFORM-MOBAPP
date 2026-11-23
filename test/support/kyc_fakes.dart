@@ -39,17 +39,48 @@ class FakeKycService implements KycService {
     int? listId,
     String? expiresAt,
     String? customLabel,
+    String? documentNumber,
+    String? birthDate,
   }) async {
     calls.add('submitDocument');
-    submitted.add({'typeCode': typeCode, 'fileName': fileName, 'listId': listId, 'expiresAt': expiresAt, 'customLabel': customLabel});
+    submitted.add({
+      'typeCode': typeCode,
+      'fileName': fileName,
+      'listId': listId,
+      'expiresAt': expiresAt,
+      'customLabel': customLabel,
+      'documentNumber': documentNumber,
+      'birthDate': birthDate,
+    });
     return documentAnswer;
   }
 
   @override
-  Future<KycCall<KycDocumentInfo>> replaceDocument({required int documentId, required String fileName, String? expiresAt}) async {
+  Future<KycCall<KycDocumentInfo>> replaceDocument({
+    required int documentId,
+    required String fileName,
+    String? expiresAt,
+    String? documentNumber,
+    String? birthDate,
+  }) async {
     calls.add('replaceDocument');
-    replaced.add({'documentId': documentId, 'fileName': fileName, 'expiresAt': expiresAt});
+    replaced.add({'documentId': documentId, 'fileName': fileName, 'expiresAt': expiresAt, 'documentNumber': documentNumber, 'birthDate': birthDate});
     return documentAnswer;
+  }
+
+  /// Answers of the field-only saves (date of birth, licence number).
+  KycCall<KycDocumentInfo> fieldAnswer = const KycCall(kind: KycCallKind.success, data: KycDocumentInfo(id: 41, status: 'approved'));
+
+  @override
+  Future<KycCall<KycDocumentInfo>> saveBirthDate(String birthDate) async {
+    calls.add('saveBirthDate:$birthDate');
+    return fieldAnswer;
+  }
+
+  @override
+  Future<KycCall<KycDocumentInfo>> saveLicenseNumber(String documentNumber) async {
+    calls.add('saveLicenseNumber:$documentNumber');
+    return fieldAnswer;
   }
 
   @override

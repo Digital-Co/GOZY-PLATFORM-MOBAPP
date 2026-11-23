@@ -17,8 +17,10 @@ String kycText(String key, [Map<String, String>? params]) {
 
 /// Fallback text for [key] (French for `fr`, English otherwise).
 String kycFallbackText(String key, {String? languageCode, Map<String, String>? params}) {
-  final map = languageCode == 'fr' ? kycTextFr : kycTextEn;
-  var text = map[key] ?? kycTextEn[key] ?? key;
+  final fr = languageCode == 'fr';
+  final map = fr ? kycTextFr : kycTextEn;
+  final h4 = fr ? kycTextFrH4 : kycTextEnH4;
+  var text = map[key] ?? h4[key] ?? kycTextEn[key] ?? kycTextEnH4[key] ?? key;
   // Longest names first so a name is never half-replaced by a shorter one.
   final names = params?.keys.toList()?..sort((a, b) => b.length.compareTo(a.length));
   for (final name in names ?? const <String>[]) {
