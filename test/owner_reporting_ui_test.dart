@@ -209,9 +209,15 @@ void main() {
         period: OwnerReportingPeriod(preset: '30d', previousDays: 30),
         netRevenue: OwnerIndicator(value: 60000, previous: 0, trend: 'new', favorable: true),
         volume: OwnerIndicator(value: 68000, previous: 0, trend: 'new', favorable: true),
-        optionsAmount: OwnerIndicator(value: 13000, previous: 0, trend: 'new', favorable: true),
+        // Since GOZY-API 22c1a2a the server options total includes the delivery.
+        optionsAmount: OwnerIndicator(value: 18000, previous: 0, trend: 'new', favorable: true),
         revenue: OwnerRevenue(netRevenue: 60000, upcoming: 0, pendingPayout: 60000, paid: 0),
         breakdown: OwnerComponents(rental: 50000, options: 13000, delivery: 5000, other: 0),
+        optionLines: [
+          OwnerOptionLine(code: 'chauffeur', amount: 10000),
+          OwnerOptionLine(code: 'delivery', amount: 5000),
+          OwnerOptionLine(code: 'custom_1', label: 'Siège bébé', amount: 3000),
+        ],
         vehicles: [OwnerVehicleOption(listId: 1, title: 'Kia', isOnline: true)],
         count: 1,
         rows: [],
@@ -236,7 +242,10 @@ void main() {
     final card = find.byKey(const ValueKey('orp-options-total'));
     expect(find.descendant(of: card, matching: find.text(orpMoney(18000, 'XAF'))), findsOneWidget);
     expect(find.text('Livraison incluse.', skipOffstage: false), findsOneWidget);
-    // Split: rental + options + delivery, total = volume.
+    // Split: rental + one line per option (delivery once), total = volume.
+    expect(find.text(orpMoney(23000, 'XAF'), skipOffstage: false), findsNothing);
+    expect(find.textContaining('Siège bébé', skipOffstage: false), findsWidgets);
+    expect(find.textContaining('Chauffeur', skipOffstage: false), findsWidgets);
     expect(find.textContaining('Location voitures', skipOffstage: false), findsWidgets);
     expect(find.textContaining('Livraison', skipOffstage: false), findsWidgets);
     expect(find.text(orpMoney(68000, 'XAF'), skipOffstage: false), findsWidgets);

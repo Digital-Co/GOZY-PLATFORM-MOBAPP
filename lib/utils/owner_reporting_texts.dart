@@ -7,6 +7,7 @@ const Map<String, String> ownerReportingTextEn = {
   'orp_all_vehicles': 'All my vehicles',
   'orp_apply': 'Apply',
   'orp_bookings_count': 'Bookings: @count',
+  'orp_breakdown_chauffeur': 'Driver',
   'orp_breakdown_delivery': 'Delivery',
   'orp_breakdown_options': 'Options',
   'orp_breakdown_other': 'Other',
@@ -204,6 +205,7 @@ const Map<String, String> ownerReportingTextFr = {
   'orp_all_vehicles': 'Tous mes véhicules',
   'orp_apply': 'Appliquer',
   'orp_bookings_count': 'Réservations : @count',
+  'orp_breakdown_chauffeur': 'Chauffeur',
   'orp_breakdown_delivery': 'Livraison',
   'orp_breakdown_options': 'Options',
   'orp_breakdown_other': 'Autres',
@@ -398,4 +400,4 @@ const Map<String, String> ownerReportingTextFr = {
 
 /// Keys added by lot H (Docs/flutter-i18n-h7.json). They have no constant in
 /// app_lang.dart yet: the screens use the key string with the fallback above.
-const Set<String> ownerReportingLotHKeys = {'orp_kpi_options_hint'};
+const Set<String> ownerReportingLotHKeys = {'orp_kpi_options_hint', 'orp_breakdown_chauffeur'};

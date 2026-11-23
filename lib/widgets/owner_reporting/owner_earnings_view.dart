@@ -109,8 +109,7 @@ class OwnerEarningsView extends StatelessWidget {
     final noRevenueInPeriod = (d.count ?? 0) == 0 && !_hasListFilters && (d.revenue?.netRevenue ?? 0) == 0 && (d.volume?.value ?? 0) == 0;
     return [
       // Layout of the Canva p.11 mock-up: net revenue first, then the payout
-      // states, then volume and options (delivery included, see
-      // optionsIndicatorWithDelivery).
+      // states, then volume and options (delivery included by the server).
       const SizedBox(height: 10),
       OrpHeroCard(
         icon: Icons.account_balance_wallet_outlined,
@@ -134,7 +133,7 @@ class OwnerEarningsView extends StatelessWidget {
       OrpGrid(children: [
         OrpKpiTile(icon: Icons.calendar_month_outlined, label: orpText('orp_kpi_volume'), value: orpMoney(d.volume?.value, currency), indicator: d.volume, comparison: comparison),
         Builder(builder: (_) {
-          final options = optionsIndicatorWithDelivery(optionsAmount: d.optionsAmount, breakdown: d.breakdown);
+          final options = d.optionsAmount;
           return OrpKpiTile(
             key: const ValueKey('orp-options-total'),
             icon: Icons.add_circle_outline,
@@ -302,15 +301,12 @@ class _BreakdownSection extends StatelessWidget {
     final b = data.breakdown!;
     final colors = OrpColors.donut;
     final currency = data.currency;
-    // Car rental + one line per kind of option the API details (options,
-    // delivery, other): their sum is the booking volume.
-    const labels = {
-      'rental': 'orp_breakdown_rental',
-      'options': 'orp_breakdown_options',
-      'delivery': 'orp_breakdown_delivery',
-      'other': 'orp_breakdown_other',
-    };
-    final items = [for (final line in breakdownLines(b)) (orpText(labels[line.$1]!), line.$2)];
+    // Car rental + one line per option (optionLines, delivery included) [+ other]:
+    // their sum is the booking volume.
+    final items = [
+      for (final line in breakdownLines(b, optionLines: data.optionLines))
+        (line.label ?? orpText(line.textKey!), line.amount)
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

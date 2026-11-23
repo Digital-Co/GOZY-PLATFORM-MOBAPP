@@ -504,6 +504,25 @@ class OwnerEarningsRow {
       );
 }
 
+/// One option that generated revenue in the period (`getOwnerEarnings.optionLines`,
+/// GOZY-API 22c1a2a): delivery, chauffeur or a custom option with its label.
+/// Their sum is the options total (delivery included).
+class OwnerOptionLine {
+  const OwnerOptionLine({this.code, this.label, this.labelKey, this.amount});
+
+  final String? code;
+  final String? label;
+  final String? labelKey;
+  final double? amount;
+
+  static OwnerOptionLine fromJson(Map<String, dynamic> json) => OwnerOptionLine(
+        code: _toStr(json['code']),
+        label: _toStr(json['label']),
+        labelKey: _toStr(json['labelKey']),
+        amount: _toDouble(json['amount']),
+      );
+}
+
 class OwnerEarningsData {
   const OwnerEarningsData({
     this.currency,
@@ -513,6 +532,7 @@ class OwnerEarningsData {
     this.optionsAmount,
     this.revenue,
     this.breakdown,
+    this.optionLines = const [],
     this.series,
     this.vehicles = const [],
     this.tab,
@@ -532,6 +552,7 @@ class OwnerEarningsData {
   final OwnerIndicator? optionsAmount;
   final OwnerRevenue? revenue;
   final OwnerComponents? breakdown;
+  final List<OwnerOptionLine> optionLines;
   final OwnerSeries? series;
   final List<OwnerVehicleOption> vehicles;
   final String? tab;
@@ -555,6 +576,7 @@ class OwnerEarningsData {
       optionsAmount: indicator('optionsAmount'),
       revenue: OwnerRevenue.fromJson(_toMap(json['revenue'])),
       breakdown: OwnerComponents.fromJson(_toMap(json['breakdown'])),
+      optionLines: _toMapList(json['optionLines']).map(OwnerOptionLine.fromJson).toList(),
       series: OwnerSeries.fromJson(_toMap(json['series'])),
       vehicles:
           _toMapList(json['vehicles']).map(OwnerVehicleOption.fromJson).toList(),

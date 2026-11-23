@@ -317,34 +317,43 @@ String? reservationStateKey(String? state) {
   }
 }
 
-/// "Total amount of options" of Revenues & payouts, delivery INCLUDED (client
-/// rule, validated on QA: 50 000 + 10 000 + 3 000 + 5 000 = 68 000 FCFA).
-///
-/// The API (GOZY-API develop a97402f) sends `summary.optionsAmount` WITHOUT the
-/// delivery, and the delivery of the period separately in `breakdown.delivery`.
-/// The card shows `optionsAmount + breakdown.delivery`: a display addition of
-/// two server amounts, no rule of its own. The server variation of
-/// `optionsAmount` does not cover the delivery, so it is only kept when the
-/// period has no delivery; otherwise no trend is shown rather than a misleading
-/// one. Without a delivery amount, `optionsAmount` is shown as is.
-OwnerIndicator? optionsIndicatorWithDelivery({OwnerIndicator? optionsAmount, OwnerComponents? breakdown}) {
-  final delivery = breakdown?.delivery ?? 0;
-  if (delivery == 0) return optionsAmount;
-  final total = (optionsAmount?.value ?? 0) + delivery;
-  return OwnerIndicator(value: (total * 100).round() / 100);
+/// One slice of the "Revenue breakdown": a text key of the reporting texts
+/// (`orp_breakdown_*`) or, for a custom option, the label sent by the server.
+typedef OwnerBreakdownLine = ({String? textKey, String? label, double amount});
+
+/// Lines of the "Revenue breakdown": Car rental + one line per option
+/// (`optionLines`, delivery included) [+ other]; their sum is the booking
+/// volume sent by the server. The "Total amount of options" card shows
+/// `summary.optionsAmount` as is: since GOZY-API 22c1a2a it already includes
+/// the delivery (50 000 + 10 000 + 3 000 + 5 000 = 68 000 FCFA).
+/// Without `optionLines` (older server), options and delivery stay on two
+/// aggregated lines. A line equal to 0 is hidden, except the rental line.
+List<OwnerBreakdownLine> breakdownLines(OwnerComponents? breakdown, {List<OwnerOptionLine> optionLines = const []}) {
+  if (breakdown == null) return const [];
+  final lines = optionLines.where((l) => (l.amount ?? 0) != 0).toList();
+  return [
+    (textKey: 'orp_breakdown_rental', label: null, amount: breakdown.rental ?? 0),
+    if (lines.isNotEmpty)
+      for (final line in lines) optionLineSlice(line)
+    else ...[
+      if ((breakdown.options ?? 0) != 0) (textKey: 'orp_breakdown_options', label: null, amount: breakdown.options!),
+      if ((breakdown.delivery ?? 0) != 0) (textKey: 'orp_breakdown_delivery', label: null, amount: breakdown.delivery!),
+    ],
+    if ((breakdown.other ?? 0) != 0) (textKey: 'orp_breakdown_other', label: null, amount: breakdown.other!),
+  ];
 }
 
-/// Lines of the "Revenue breakdown" (Car rental + options + delivery [+ other]);
-/// their sum is the booking volume sent by the server. The API gives no
-/// per-option detail (no `optionLines` in GOZY-API develop): options other than
-/// delivery stay on one "Options" line. A line equal to 0 is hidden, except the
-/// rental line.
-List<(String, double)> breakdownLines(OwnerComponents? breakdown) {
-  if (breakdown == null) return const [];
-  return [
-    ('rental', breakdown.rental ?? 0),
-    if ((breakdown.options ?? 0) != 0) ('options', breakdown.options!),
-    if ((breakdown.delivery ?? 0) != 0) ('delivery', breakdown.delivery!),
-    if ((breakdown.other ?? 0) != 0) ('other', breakdown.other!),
-  ];
+/// Name of an option line: delivery and chauffeur have their own text, a
+/// custom option shows the label typed by the owner, anything else "Options".
+OwnerBreakdownLine optionLineSlice(OwnerOptionLine line) {
+  final amount = line.amount ?? 0;
+  switch (line.code) {
+    case 'delivery':
+      return (textKey: 'orp_breakdown_delivery', label: null, amount: amount);
+    case 'chauffeur':
+      return (textKey: 'orp_breakdown_chauffeur', label: null, amount: amount);
+  }
+  final label = line.label?.trim();
+  if (label != null && label.isNotEmpty) return (textKey: null, label: label, amount: amount);
+  return (textKey: 'orp_breakdown_options', label: null, amount: amount);
 }
