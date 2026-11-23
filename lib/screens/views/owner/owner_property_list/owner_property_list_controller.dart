@@ -9,7 +9,10 @@ import 'package:gozy/graphql/manageListings/__generated__/manageListings.data.gq
 import 'package:gozy/graphql/manageListings/__generated__/manageListings.req.gql.dart';
 import 'package:gozy/graphql/propertycreation/__generated__/propertycreation.req.gql.dart';
 import 'package:gozy/screens/views/base_controller.dart';
+import 'package:gozy/screens/views/owner/owner_property_list/owner_listing_status.dart';
 import 'package:gozy/screens/views/owner/owner_property_list/owner_property_list_navigator.dart';
+import 'package:gozy/screens/views/owner/owner_texts.dart';
+import 'package:gozy/widgets/common/custom_dialog/custom_dialog.dart';
 import 'package:gozy/utils/common_api_controller.dart';
 import 'package:gozy/utils/late_init.dart';
 import 'package:gozy/widgets/common_extension_functions.dart';
@@ -135,7 +138,21 @@ class OwnerPropertyListController extends BaseController {
         params,
         this,
         managePublishStatus,
+        // The answer is read here: a refusal (KYC of the owner not validated or
+        // expired...) is shown in a dialog with the server text, the vehicle
+        // stays a draft and nothing is marked as published.
+        isViewErrorMessage: false,
+        isToGet400Message: true,
       )?.then((res) {
+        final answer = res.data?.managePublishStatus;
+        final outcome = PublishOutcome.fromResponse(status: answer?.status, errorMessage: answer?.errorMessage);
+        if (!outcome.accepted) {
+          isPaginationLoader.value = false;
+          isLoading.value = false;
+          isShowLoader = false;
+          showPublishRefusal(outcome);
+          return;
+        }
         FerryLoggerClient.client?.cache
             .writeFragment(fragmentReq, data?.rebuild((b) => b..isPublished = updateStatus == 'publish'));
         isPaginationLoader.value = false;
@@ -159,6 +176,17 @@ class OwnerPropertyListController extends BaseController {
         }
       });
     }
+  }
+
+  void showPublishRefusal(PublishOutcome outcome) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      showAlertDialog(
+        title: ownerText('own_publish_refused_title'),
+        contentText: outcome.refusalText(ownerText),
+        okButtonContent: label_okay.tr,
+        onOkPressed: () => Get.back(),
+      );
+    });
   }
 
   void getDefaultSettingsData() {
