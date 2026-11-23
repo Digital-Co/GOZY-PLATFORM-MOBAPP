@@ -568,6 +568,34 @@ class _$GgetMyKycData_getMyKyc_requirements_documentSerializer
         ..add('replacesDocumentId')
         ..add(serializers.serialize(value, specifiedType: const FullType(int)));
     }
+    value = object.documentNumber;
+    if (value != null) {
+      result
+        ..add('documentNumber')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.birthDate;
+    if (value != null) {
+      result
+        ..add('birthDate')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.needsNumber;
+    if (value != null) {
+      result
+        ..add('needsNumber')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.needsBirthDate;
+    if (value != null) {
+      result
+        ..add('needsBirthDate')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
     return result;
   }
 
@@ -638,6 +666,22 @@ class _$GgetMyKycData_getMyKyc_requirements_documentSerializer
         case 'replacesDocumentId':
           result.replacesDocumentId = serializers.deserialize(value,
               specifiedType: const FullType(int)) as int?;
+          break;
+        case 'documentNumber':
+          result.documentNumber = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'birthDate':
+          result.birthDate = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'needsNumber':
+          result.needsNumber = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'needsBirthDate':
+          result.needsBirthDate = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
           break;
       }
     }
@@ -1773,6 +1817,14 @@ class _$GgetMyKycData_getMyKyc_requirements_document
   final String? createdAt;
   @override
   final int? replacesDocumentId;
+  @override
+  final String? documentNumber;
+  @override
+  final String? birthDate;
+  @override
+  final bool? needsNumber;
+  @override
+  final bool? needsBirthDate;
 
   factory _$GgetMyKycData_getMyKyc_requirements_document(
           [void Function(GgetMyKycData_getMyKyc_requirements_documentBuilder)?
@@ -1795,7 +1847,11 @@ class _$GgetMyKycData_getMyKyc_requirements_document
       this.rejectionComment,
       this.reviewedAt,
       this.createdAt,
-      this.replacesDocumentId})
+      this.replacesDocumentId,
+      this.documentNumber,
+      this.birthDate,
+      this.needsNumber,
+      this.needsBirthDate})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(G__typename,
         r'GgetMyKycData_getMyKyc_requirements_document', 'G__typename');
@@ -1828,7 +1884,11 @@ class _$GgetMyKycData_getMyKyc_requirements_document
         rejectionComment == other.rejectionComment &&
         reviewedAt == other.reviewedAt &&
         createdAt == other.createdAt &&
-        replacesDocumentId == other.replacesDocumentId;
+        replacesDocumentId == other.replacesDocumentId &&
+        documentNumber == other.documentNumber &&
+        birthDate == other.birthDate &&
+        needsNumber == other.needsNumber &&
+        needsBirthDate == other.needsBirthDate;
   }
 
   @override
@@ -1848,6 +1908,10 @@ class _$GgetMyKycData_getMyKyc_requirements_document
     _$hash = $jc(_$hash, reviewedAt.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, replacesDocumentId.hashCode);
+    _$hash = $jc(_$hash, documentNumber.hashCode);
+    _$hash = $jc(_$hash, birthDate.hashCode);
+    _$hash = $jc(_$hash, needsNumber.hashCode);
+    _$hash = $jc(_$hash, needsBirthDate.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -1869,7 +1933,11 @@ class _$GgetMyKycData_getMyKyc_requirements_document
           ..add('rejectionComment', rejectionComment)
           ..add('reviewedAt', reviewedAt)
           ..add('createdAt', createdAt)
-          ..add('replacesDocumentId', replacesDocumentId))
+          ..add('replacesDocumentId', replacesDocumentId)
+          ..add('documentNumber', documentNumber)
+          ..add('birthDate', birthDate)
+          ..add('needsNumber', needsNumber)
+          ..add('needsBirthDate', needsBirthDate))
         .toString();
   }
 }
@@ -1940,6 +2008,24 @@ class GgetMyKycData_getMyKyc_requirements_documentBuilder
   set replacesDocumentId(int? replacesDocumentId) =>
       _$this._replacesDocumentId = replacesDocumentId;
 
+  String? _documentNumber;
+  String? get documentNumber => _$this._documentNumber;
+  set documentNumber(String? documentNumber) =>
+      _$this._documentNumber = documentNumber;
+
+  String? _birthDate;
+  String? get birthDate => _$this._birthDate;
+  set birthDate(String? birthDate) => _$this._birthDate = birthDate;
+
+  bool? _needsNumber;
+  bool? get needsNumber => _$this._needsNumber;
+  set needsNumber(bool? needsNumber) => _$this._needsNumber = needsNumber;
+
+  bool? _needsBirthDate;
+  bool? get needsBirthDate => _$this._needsBirthDate;
+  set needsBirthDate(bool? needsBirthDate) =>
+      _$this._needsBirthDate = needsBirthDate;
+
   GgetMyKycData_getMyKyc_requirements_documentBuilder() {
     GgetMyKycData_getMyKyc_requirements_document._initializeBuilder(this);
   }
@@ -1961,6 +2047,10 @@ class GgetMyKycData_getMyKyc_requirements_documentBuilder
       _reviewedAt = $v.reviewedAt;
       _createdAt = $v.createdAt;
       _replacesDocumentId = $v.replacesDocumentId;
+      _documentNumber = $v.documentNumber;
+      _birthDate = $v.birthDate;
+      _needsNumber = $v.needsNumber;
+      _needsBirthDate = $v.needsBirthDate;
       _$v = null;
     }
     return this;
@@ -1999,7 +2089,11 @@ class GgetMyKycData_getMyKyc_requirements_documentBuilder
             rejectionComment: rejectionComment,
             reviewedAt: reviewedAt,
             createdAt: createdAt,
-            replacesDocumentId: replacesDocumentId);
+            replacesDocumentId: replacesDocumentId,
+            documentNumber: documentNumber,
+            birthDate: birthDate,
+            needsNumber: needsNumber,
+            needsBirthDate: needsBirthDate);
     replace(_$result);
     return _$result;
   }

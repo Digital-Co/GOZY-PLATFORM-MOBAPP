@@ -241,6 +241,34 @@ class _$GsubmitDocumentData_submitDocument_documentSerializer
         ..add('replacesDocumentId')
         ..add(serializers.serialize(value, specifiedType: const FullType(int)));
     }
+    value = object.documentNumber;
+    if (value != null) {
+      result
+        ..add('documentNumber')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.birthDate;
+    if (value != null) {
+      result
+        ..add('birthDate')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.needsNumber;
+    if (value != null) {
+      result
+        ..add('needsNumber')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.needsBirthDate;
+    if (value != null) {
+      result
+        ..add('needsBirthDate')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
     return result;
   }
 
@@ -291,6 +319,22 @@ class _$GsubmitDocumentData_submitDocument_documentSerializer
         case 'replacesDocumentId':
           result.replacesDocumentId = serializers.deserialize(value,
               specifiedType: const FullType(int)) as int?;
+          break;
+        case 'documentNumber':
+          result.documentNumber = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'birthDate':
+          result.birthDate = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'needsNumber':
+          result.needsNumber = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'needsBirthDate':
+          result.needsBirthDate = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
           break;
       }
     }
@@ -600,6 +644,14 @@ class _$GsubmitDocumentData_submitDocument_document
   final String? createdAt;
   @override
   final int? replacesDocumentId;
+  @override
+  final String? documentNumber;
+  @override
+  final String? birthDate;
+  @override
+  final bool? needsNumber;
+  @override
+  final bool? needsBirthDate;
 
   factory _$GsubmitDocumentData_submitDocument_document(
           [void Function(GsubmitDocumentData_submitDocument_documentBuilder)?
@@ -617,7 +669,11 @@ class _$GsubmitDocumentData_submitDocument_document
       this.expiresAt,
       this.daysLeft,
       this.createdAt,
-      this.replacesDocumentId})
+      this.replacesDocumentId,
+      this.documentNumber,
+      this.birthDate,
+      this.needsNumber,
+      this.needsBirthDate})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(G__typename,
         r'GsubmitDocumentData_submitDocument_document', 'G__typename');
@@ -645,7 +701,11 @@ class _$GsubmitDocumentData_submitDocument_document
         expiresAt == other.expiresAt &&
         daysLeft == other.daysLeft &&
         createdAt == other.createdAt &&
-        replacesDocumentId == other.replacesDocumentId;
+        replacesDocumentId == other.replacesDocumentId &&
+        documentNumber == other.documentNumber &&
+        birthDate == other.birthDate &&
+        needsNumber == other.needsNumber &&
+        needsBirthDate == other.needsBirthDate;
   }
 
   @override
@@ -660,6 +720,10 @@ class _$GsubmitDocumentData_submitDocument_document
     _$hash = $jc(_$hash, daysLeft.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jc(_$hash, replacesDocumentId.hashCode);
+    _$hash = $jc(_$hash, documentNumber.hashCode);
+    _$hash = $jc(_$hash, birthDate.hashCode);
+    _$hash = $jc(_$hash, needsNumber.hashCode);
+    _$hash = $jc(_$hash, needsBirthDate.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -676,7 +740,11 @@ class _$GsubmitDocumentData_submitDocument_document
           ..add('expiresAt', expiresAt)
           ..add('daysLeft', daysLeft)
           ..add('createdAt', createdAt)
-          ..add('replacesDocumentId', replacesDocumentId))
+          ..add('replacesDocumentId', replacesDocumentId)
+          ..add('documentNumber', documentNumber)
+          ..add('birthDate', birthDate)
+          ..add('needsNumber', needsNumber)
+          ..add('needsBirthDate', needsBirthDate))
         .toString();
   }
 }
@@ -725,6 +793,24 @@ class GsubmitDocumentData_submitDocument_documentBuilder
   set replacesDocumentId(int? replacesDocumentId) =>
       _$this._replacesDocumentId = replacesDocumentId;
 
+  String? _documentNumber;
+  String? get documentNumber => _$this._documentNumber;
+  set documentNumber(String? documentNumber) =>
+      _$this._documentNumber = documentNumber;
+
+  String? _birthDate;
+  String? get birthDate => _$this._birthDate;
+  set birthDate(String? birthDate) => _$this._birthDate = birthDate;
+
+  bool? _needsNumber;
+  bool? get needsNumber => _$this._needsNumber;
+  set needsNumber(bool? needsNumber) => _$this._needsNumber = needsNumber;
+
+  bool? _needsBirthDate;
+  bool? get needsBirthDate => _$this._needsBirthDate;
+  set needsBirthDate(bool? needsBirthDate) =>
+      _$this._needsBirthDate = needsBirthDate;
+
   GsubmitDocumentData_submitDocument_documentBuilder() {
     GsubmitDocumentData_submitDocument_document._initializeBuilder(this);
   }
@@ -741,6 +827,10 @@ class GsubmitDocumentData_submitDocument_documentBuilder
       _daysLeft = $v.daysLeft;
       _createdAt = $v.createdAt;
       _replacesDocumentId = $v.replacesDocumentId;
+      _documentNumber = $v.documentNumber;
+      _birthDate = $v.birthDate;
+      _needsNumber = $v.needsNumber;
+      _needsBirthDate = $v.needsBirthDate;
       _$v = null;
     }
     return this;
@@ -774,7 +864,11 @@ class GsubmitDocumentData_submitDocument_documentBuilder
             expiresAt: expiresAt,
             daysLeft: daysLeft,
             createdAt: createdAt,
-            replacesDocumentId: replacesDocumentId);
+            replacesDocumentId: replacesDocumentId,
+            documentNumber: documentNumber,
+            birthDate: birthDate,
+            needsNumber: needsNumber,
+            needsBirthDate: needsBirthDate);
     replace(_$result);
     return _$result;
   }

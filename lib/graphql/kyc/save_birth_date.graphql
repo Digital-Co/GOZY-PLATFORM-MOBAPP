@@ -1,0 +1,15 @@
+# Identity document already uploaded without a birth date (needsBirthDate): ask only for the date.
+mutation saveBirthDate($birthDate: String!) {
+  saveBirthDate(birthDate: $birthDate) {
+    status
+    errorCode
+    errorMessage
+    document {
+      id
+      status
+      effectiveStatus
+      birthDate
+      needsBirthDate
+    }
+  }
+}

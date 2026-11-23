@@ -2,6 +2,8 @@
 // ignore_for_file: type=lint
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:gozy/graphql/inspection/__generated__/dispute_fragment.ast.gql.dart'
+    as _i3;
 import 'package:gozy/graphql/inspection/__generated__/dispute_result_fragment.ast.gql.dart'
     as _i2;
 import 'package:gql/ast.dart' as _i1;
@@ -37,6 +39,15 @@ const openDispute = _i1.OperationDefinitionNode(
       defaultValue: _i1.DefaultValueNode(value: null),
       directives: [],
     ),
+    _i1.VariableDefinitionNode(
+      variable: _i1.VariableNode(name: _i1.NameNode(value: 'claimAmount')),
+      type: _i1.NamedTypeNode(
+        name: _i1.NameNode(value: 'Float'),
+        isNonNull: false,
+      ),
+      defaultValue: _i1.DefaultValueNode(value: null),
+      directives: [],
+    ),
   ],
   directives: [],
   selectionSet: _i1.SelectionSetNode(selections: [
@@ -56,6 +67,10 @@ const openDispute = _i1.OperationDefinitionNode(
           name: _i1.NameNode(value: 'comment'),
           value: _i1.VariableNode(name: _i1.NameNode(value: 'comment')),
         ),
+        _i1.ArgumentNode(
+          name: _i1.NameNode(value: 'claimAmount'),
+          value: _i1.VariableNode(name: _i1.NameNode(value: 'claimAmount')),
+        ),
       ],
       directives: [],
       selectionSet: _i1.SelectionSetNode(selections: [
@@ -70,4 +85,5 @@ const openDispute = _i1.OperationDefinitionNode(
 const document = _i1.DocumentNode(definitions: [
   openDispute,
   _i2.disputeResultFragment,
+  _i3.disputeFragment,
 ]);

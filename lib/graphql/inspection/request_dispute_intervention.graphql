@@ -1,0 +1,8 @@
+# import 'package:gozy/graphql/inspection/dispute_result_fragment.graphql'
+
+# "Demander l'intervention de GOZY". claimAmount is only meaningful for the owner; the server bounds it.
+mutation requestDisputeIntervention($disputeId: Int!, $version: Int, $comment: String, $claimAmount: Float) {
+  requestDisputeIntervention(disputeId: $disputeId, version: $version, comment: $comment, claimAmount: $claimAmount) {
+    ...disputeResultFragment
+  }
+}

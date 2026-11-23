@@ -1,0 +1,25 @@
+query getInspectionHistory($reservationId: Int!) {
+  getInspectionHistory(reservationId: $reservationId) {
+    status
+    errorMessage
+    results {
+      id
+      reservationId
+      inspectionId
+      inspectionType
+      disputeId
+      action
+      actorId
+      actorName
+      actorRole
+      comment
+      version
+      createdAt
+      changes {
+        field
+        oldValue
+        newValue
+      }
+    }
+  }
+}

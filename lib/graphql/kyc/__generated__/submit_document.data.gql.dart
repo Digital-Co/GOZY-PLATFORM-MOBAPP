@@ -96,6 +96,10 @@ abstract class GsubmitDocumentData_submitDocument_document
   int? get daysLeft;
   String? get createdAt;
   int? get replacesDocumentId;
+  String? get documentNumber;
+  String? get birthDate;
+  bool? get needsNumber;
+  bool? get needsBirthDate;
   static Serializer<GsubmitDocumentData_submitDocument_document>
       get serializer => _$gsubmitDocumentDataSubmitDocumentDocumentSerializer;
 

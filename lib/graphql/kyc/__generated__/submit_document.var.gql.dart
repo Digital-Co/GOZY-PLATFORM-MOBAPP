@@ -23,6 +23,7 @@ abstract class GsubmitDocumentVars
   String? get customLabel;
   String? get issuingCountry;
   String? get documentNumber;
+  String? get birthDate;
   static Serializer<GsubmitDocumentVars> get serializer =>
       _$gsubmitDocumentVarsSerializer;
 

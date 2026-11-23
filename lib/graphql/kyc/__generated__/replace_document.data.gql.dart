@@ -95,6 +95,10 @@ abstract class GreplaceDocumentData_replaceDocument_document
   String? get expiresAt;
   int? get daysLeft;
   int? get replacesDocumentId;
+  String? get documentNumber;
+  String? get birthDate;
+  bool? get needsNumber;
+  bool? get needsBirthDate;
   static Serializer<GreplaceDocumentData_replaceDocument_document>
       get serializer => _$greplaceDocumentDataReplaceDocumentDocumentSerializer;
 

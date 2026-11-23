@@ -66,6 +66,13 @@ class _$GsubmitDocumentVarsSerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
+    value = object.birthDate;
+    if (value != null) {
+      result
+        ..add('birthDate')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
     return result;
   }
 
@@ -109,6 +116,10 @@ class _$GsubmitDocumentVarsSerializer
           result.documentNumber = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
+        case 'birthDate':
+          result.birthDate = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
       }
     }
 
@@ -131,6 +142,8 @@ class _$GsubmitDocumentVars extends GsubmitDocumentVars {
   final String? issuingCountry;
   @override
   final String? documentNumber;
+  @override
+  final String? birthDate;
 
   factory _$GsubmitDocumentVars(
           [void Function(GsubmitDocumentVarsBuilder)? updates]) =>
@@ -143,7 +156,8 @@ class _$GsubmitDocumentVars extends GsubmitDocumentVars {
       this.expiresAt,
       this.customLabel,
       this.issuingCountry,
-      this.documentNumber})
+      this.documentNumber,
+      this.birthDate})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(
         typeCode, r'GsubmitDocumentVars', 'typeCode');
@@ -170,7 +184,8 @@ class _$GsubmitDocumentVars extends GsubmitDocumentVars {
         expiresAt == other.expiresAt &&
         customLabel == other.customLabel &&
         issuingCountry == other.issuingCountry &&
-        documentNumber == other.documentNumber;
+        documentNumber == other.documentNumber &&
+        birthDate == other.birthDate;
   }
 
   @override
@@ -183,6 +198,7 @@ class _$GsubmitDocumentVars extends GsubmitDocumentVars {
     _$hash = $jc(_$hash, customLabel.hashCode);
     _$hash = $jc(_$hash, issuingCountry.hashCode);
     _$hash = $jc(_$hash, documentNumber.hashCode);
+    _$hash = $jc(_$hash, birthDate.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -196,7 +212,8 @@ class _$GsubmitDocumentVars extends GsubmitDocumentVars {
           ..add('expiresAt', expiresAt)
           ..add('customLabel', customLabel)
           ..add('issuingCountry', issuingCountry)
-          ..add('documentNumber', documentNumber))
+          ..add('documentNumber', documentNumber)
+          ..add('birthDate', birthDate))
         .toString();
   }
 }
@@ -235,6 +252,10 @@ class GsubmitDocumentVarsBuilder
   set documentNumber(String? documentNumber) =>
       _$this._documentNumber = documentNumber;
 
+  String? _birthDate;
+  String? get birthDate => _$this._birthDate;
+  set birthDate(String? birthDate) => _$this._birthDate = birthDate;
+
   GsubmitDocumentVarsBuilder();
 
   GsubmitDocumentVarsBuilder get _$this {
@@ -247,6 +268,7 @@ class GsubmitDocumentVarsBuilder
       _customLabel = $v.customLabel;
       _issuingCountry = $v.issuingCountry;
       _documentNumber = $v.documentNumber;
+      _birthDate = $v.birthDate;
       _$v = null;
     }
     return this;
@@ -277,7 +299,8 @@ class GsubmitDocumentVarsBuilder
             expiresAt: expiresAt,
             customLabel: customLabel,
             issuingCountry: issuingCountry,
-            documentNumber: documentNumber);
+            documentNumber: documentNumber,
+            birthDate: birthDate);
     replace(_$result);
     return _$result;
   }

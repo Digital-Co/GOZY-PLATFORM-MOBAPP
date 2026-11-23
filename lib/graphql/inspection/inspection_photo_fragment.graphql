@@ -3,5 +3,6 @@ fragment inspectionPhotoFragment on InspectionPhoto {
   kind
   position
   uploadedBy
+  uploadedByRole
   createdAt
 }

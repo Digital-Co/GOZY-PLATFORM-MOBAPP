@@ -28,35 +28,17 @@ final BuiltSet<GPawaPayOperation> _$gPawaPayOperationValues =
   _$gPawaPayOperationPAYOUT,
 ]);
 
-Serializer<GPawaPayOperation> _$gPawaPayOperationSerializer =
-    new _$GPawaPayOperationSerializer();
 Serializer<GReservationOptionInput> _$gReservationOptionInputSerializer =
     new _$GReservationOptionInputSerializer();
+Serializer<GPawaPayOperation> _$gPawaPayOperationSerializer =
+    new _$GPawaPayOperationSerializer();
+Serializer<GInspectionInput> _$gInspectionInputSerializer =
+    new _$GInspectionInputSerializer();
 Serializer<GInspectionChecklistAnswerInput>
     _$gInspectionChecklistAnswerInputSerializer =
     new _$GInspectionChecklistAnswerInputSerializer();
-Serializer<GInspectionInput> _$gInspectionInputSerializer =
-    new _$GInspectionInputSerializer();
 Serializer<GCheckoutInput> _$gCheckoutInputSerializer =
     new _$GCheckoutInputSerializer();
-
-class _$GPawaPayOperationSerializer
-    implements PrimitiveSerializer<GPawaPayOperation> {
-  @override
-  final Iterable<Type> types = const <Type>[GPawaPayOperation];
-  @override
-  final String wireName = 'GPawaPayOperation';
-
-  @override
-  Object serialize(Serializers serializers, GPawaPayOperation object,
-          {FullType specifiedType = FullType.unspecified}) =>
-      object.name;
-
-  @override
-  GPawaPayOperation deserialize(Serializers serializers, Object serialized,
-          {FullType specifiedType = FullType.unspecified}) =>
-      GPawaPayOperation.valueOf(serialized as String);
-}
 
 class _$GReservationOptionInputSerializer
     implements StructuredSerializer<GReservationOptionInput> {
@@ -115,56 +97,22 @@ class _$GReservationOptionInputSerializer
   }
 }
 
-class _$GInspectionChecklistAnswerInputSerializer
-    implements StructuredSerializer<GInspectionChecklistAnswerInput> {
+class _$GPawaPayOperationSerializer
+    implements PrimitiveSerializer<GPawaPayOperation> {
   @override
-  final Iterable<Type> types = const [
-    GInspectionChecklistAnswerInput,
-    _$GInspectionChecklistAnswerInput
-  ];
+  final Iterable<Type> types = const <Type>[GPawaPayOperation];
   @override
-  final String wireName = 'GInspectionChecklistAnswerInput';
+  final String wireName = 'GPawaPayOperation';
 
   @override
-  Iterable<Object?> serialize(
-      Serializers serializers, GInspectionChecklistAnswerInput object,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = <Object?>[
-      'key',
-      serializers.serialize(object.key, specifiedType: const FullType(String)),
-      'present',
-      serializers.serialize(object.present,
-          specifiedType: const FullType(bool)),
-    ];
-
-    return result;
-  }
+  Object serialize(Serializers serializers, GPawaPayOperation object,
+          {FullType specifiedType = FullType.unspecified}) =>
+      object.name;
 
   @override
-  GInspectionChecklistAnswerInput deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = new GInspectionChecklistAnswerInputBuilder();
-
-    final iterator = serialized.iterator;
-    while (iterator.moveNext()) {
-      final key = iterator.current! as String;
-      iterator.moveNext();
-      final Object? value = iterator.current;
-      switch (key) {
-        case 'key':
-          result.key = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
-          break;
-        case 'present':
-          result.present = serializers.deserialize(value,
-              specifiedType: const FullType(bool))! as bool;
-          break;
-      }
-    }
-
-    return result.build();
-  }
+  GPawaPayOperation deserialize(Serializers serializers, Object serialized,
+          {FullType specifiedType = FullType.unspecified}) =>
+      GPawaPayOperation.valueOf(serialized as String);
 }
 
 class _$GInspectionInputSerializer
@@ -305,6 +253,58 @@ class _$GInspectionInputSerializer
   }
 }
 
+class _$GInspectionChecklistAnswerInputSerializer
+    implements StructuredSerializer<GInspectionChecklistAnswerInput> {
+  @override
+  final Iterable<Type> types = const [
+    GInspectionChecklistAnswerInput,
+    _$GInspectionChecklistAnswerInput
+  ];
+  @override
+  final String wireName = 'GInspectionChecklistAnswerInput';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GInspectionChecklistAnswerInput object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'key',
+      serializers.serialize(object.key, specifiedType: const FullType(String)),
+      'present',
+      serializers.serialize(object.present,
+          specifiedType: const FullType(bool)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GInspectionChecklistAnswerInput deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GInspectionChecklistAnswerInputBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'key':
+          result.key = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'present':
+          result.present = serializers.deserialize(value,
+              specifiedType: const FullType(bool))! as bool;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
 class _$GCheckoutInputSerializer
     implements StructuredSerializer<GCheckoutInput> {
   @override
@@ -387,6 +387,13 @@ class _$GCheckoutInputSerializer
         ..add('expectedVersion')
         ..add(serializers.serialize(value, specifiedType: const FullType(int)));
     }
+    value = object.claimAmount;
+    if (value != null) {
+      result
+        ..add('claimAmount')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(double)));
+    }
     return result;
   }
 
@@ -445,6 +452,10 @@ class _$GCheckoutInputSerializer
         case 'expectedVersion':
           result.expectedVersion = serializers.deserialize(value,
               specifiedType: const FullType(int)) as int?;
+          break;
+        case 'claimAmount':
+          result.claimAmount = serializers.deserialize(value,
+              specifiedType: const FullType(double)) as double?;
           break;
       }
     }
@@ -549,113 +560,6 @@ class GReservationOptionInputBuilder
             optionId: BuiltValueNullFieldError.checkNotNull(
                 optionId, r'GReservationOptionInput', 'optionId'),
             userInput: userInput);
-    replace(_$result);
-    return _$result;
-  }
-}
-
-class _$GInspectionChecklistAnswerInput
-    extends GInspectionChecklistAnswerInput {
-  @override
-  final String key;
-  @override
-  final bool present;
-
-  factory _$GInspectionChecklistAnswerInput(
-          [void Function(GInspectionChecklistAnswerInputBuilder)? updates]) =>
-      (new GInspectionChecklistAnswerInputBuilder()..update(updates))._build();
-
-  _$GInspectionChecklistAnswerInput._(
-      {required this.key, required this.present})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(
-        key, r'GInspectionChecklistAnswerInput', 'key');
-    BuiltValueNullFieldError.checkNotNull(
-        present, r'GInspectionChecklistAnswerInput', 'present');
-  }
-
-  @override
-  GInspectionChecklistAnswerInput rebuild(
-          void Function(GInspectionChecklistAnswerInputBuilder) updates) =>
-      (toBuilder()..update(updates)).build();
-
-  @override
-  GInspectionChecklistAnswerInputBuilder toBuilder() =>
-      new GInspectionChecklistAnswerInputBuilder()..replace(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(other, this)) return true;
-    return other is GInspectionChecklistAnswerInput &&
-        key == other.key &&
-        present == other.present;
-  }
-
-  @override
-  int get hashCode {
-    var _$hash = 0;
-    _$hash = $jc(_$hash, key.hashCode);
-    _$hash = $jc(_$hash, present.hashCode);
-    _$hash = $jf(_$hash);
-    return _$hash;
-  }
-
-  @override
-  String toString() {
-    return (newBuiltValueToStringHelper(r'GInspectionChecklistAnswerInput')
-          ..add('key', key)
-          ..add('present', present))
-        .toString();
-  }
-}
-
-class GInspectionChecklistAnswerInputBuilder
-    implements
-        Builder<GInspectionChecklistAnswerInput,
-            GInspectionChecklistAnswerInputBuilder> {
-  _$GInspectionChecklistAnswerInput? _$v;
-
-  String? _key;
-  String? get key => _$this._key;
-  set key(String? key) => _$this._key = key;
-
-  bool? _present;
-  bool? get present => _$this._present;
-  set present(bool? present) => _$this._present = present;
-
-  GInspectionChecklistAnswerInputBuilder();
-
-  GInspectionChecklistAnswerInputBuilder get _$this {
-    final $v = _$v;
-    if ($v != null) {
-      _key = $v.key;
-      _present = $v.present;
-      _$v = null;
-    }
-    return this;
-  }
-
-  @override
-  void replace(GInspectionChecklistAnswerInput other) {
-    ArgumentError.checkNotNull(other, 'other');
-    _$v = other as _$GInspectionChecklistAnswerInput;
-  }
-
-  @override
-  void update(void Function(GInspectionChecklistAnswerInputBuilder)? updates) {
-    if (updates != null) updates(this);
-  }
-
-  @override
-  GInspectionChecklistAnswerInput build() => _build();
-
-  _$GInspectionChecklistAnswerInput _build() {
-    final _$result = _$v ??
-        new _$GInspectionChecklistAnswerInput._(
-            key: BuiltValueNullFieldError.checkNotNull(
-                key, r'GInspectionChecklistAnswerInput', 'key'),
-            present: BuiltValueNullFieldError.checkNotNull(
-                present, r'GInspectionChecklistAnswerInput', 'present'));
     replace(_$result);
     return _$result;
   }
@@ -862,6 +766,113 @@ class GInspectionInputBuilder
   }
 }
 
+class _$GInspectionChecklistAnswerInput
+    extends GInspectionChecklistAnswerInput {
+  @override
+  final String key;
+  @override
+  final bool present;
+
+  factory _$GInspectionChecklistAnswerInput(
+          [void Function(GInspectionChecklistAnswerInputBuilder)? updates]) =>
+      (new GInspectionChecklistAnswerInputBuilder()..update(updates))._build();
+
+  _$GInspectionChecklistAnswerInput._(
+      {required this.key, required this.present})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        key, r'GInspectionChecklistAnswerInput', 'key');
+    BuiltValueNullFieldError.checkNotNull(
+        present, r'GInspectionChecklistAnswerInput', 'present');
+  }
+
+  @override
+  GInspectionChecklistAnswerInput rebuild(
+          void Function(GInspectionChecklistAnswerInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GInspectionChecklistAnswerInputBuilder toBuilder() =>
+      new GInspectionChecklistAnswerInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GInspectionChecklistAnswerInput &&
+        key == other.key &&
+        present == other.present;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, key.hashCode);
+    _$hash = $jc(_$hash, present.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GInspectionChecklistAnswerInput')
+          ..add('key', key)
+          ..add('present', present))
+        .toString();
+  }
+}
+
+class GInspectionChecklistAnswerInputBuilder
+    implements
+        Builder<GInspectionChecklistAnswerInput,
+            GInspectionChecklistAnswerInputBuilder> {
+  _$GInspectionChecklistAnswerInput? _$v;
+
+  String? _key;
+  String? get key => _$this._key;
+  set key(String? key) => _$this._key = key;
+
+  bool? _present;
+  bool? get present => _$this._present;
+  set present(bool? present) => _$this._present = present;
+
+  GInspectionChecklistAnswerInputBuilder();
+
+  GInspectionChecklistAnswerInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _key = $v.key;
+      _present = $v.present;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GInspectionChecklistAnswerInput other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GInspectionChecklistAnswerInput;
+  }
+
+  @override
+  void update(void Function(GInspectionChecklistAnswerInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GInspectionChecklistAnswerInput build() => _build();
+
+  _$GInspectionChecklistAnswerInput _build() {
+    final _$result = _$v ??
+        new _$GInspectionChecklistAnswerInput._(
+            key: BuiltValueNullFieldError.checkNotNull(
+                key, r'GInspectionChecklistAnswerInput', 'key'),
+            present: BuiltValueNullFieldError.checkNotNull(
+                present, r'GInspectionChecklistAnswerInput', 'present'));
+    replace(_$result);
+    return _$result;
+  }
+}
+
 class _$GCheckoutInput extends GCheckoutInput {
   @override
   final String? generalState;
@@ -883,6 +894,8 @@ class _$GCheckoutInput extends GCheckoutInput {
   final BuiltList<int>? photoIds;
   @override
   final int? expectedVersion;
+  @override
+  final double? claimAmount;
 
   factory _$GCheckoutInput([void Function(GCheckoutInputBuilder)? updates]) =>
       (new GCheckoutInputBuilder()..update(updates))._build();
@@ -897,7 +910,8 @@ class _$GCheckoutInput extends GCheckoutInput {
       this.hasDamage,
       this.damageDescription,
       this.photoIds,
-      this.expectedVersion})
+      this.expectedVersion,
+      this.claimAmount})
       : super._();
 
   @override
@@ -921,7 +935,8 @@ class _$GCheckoutInput extends GCheckoutInput {
         hasDamage == other.hasDamage &&
         damageDescription == other.damageDescription &&
         photoIds == other.photoIds &&
-        expectedVersion == other.expectedVersion;
+        expectedVersion == other.expectedVersion &&
+        claimAmount == other.claimAmount;
   }
 
   @override
@@ -937,6 +952,7 @@ class _$GCheckoutInput extends GCheckoutInput {
     _$hash = $jc(_$hash, damageDescription.hashCode);
     _$hash = $jc(_$hash, photoIds.hashCode);
     _$hash = $jc(_$hash, expectedVersion.hashCode);
+    _$hash = $jc(_$hash, claimAmount.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -953,7 +969,8 @@ class _$GCheckoutInput extends GCheckoutInput {
           ..add('hasDamage', hasDamage)
           ..add('damageDescription', damageDescription)
           ..add('photoIds', photoIds)
-          ..add('expectedVersion', expectedVersion))
+          ..add('expectedVersion', expectedVersion)
+          ..add('claimAmount', claimAmount))
         .toString();
   }
 }
@@ -1007,6 +1024,10 @@ class GCheckoutInputBuilder
   set expectedVersion(int? expectedVersion) =>
       _$this._expectedVersion = expectedVersion;
 
+  double? _claimAmount;
+  double? get claimAmount => _$this._claimAmount;
+  set claimAmount(double? claimAmount) => _$this._claimAmount = claimAmount;
+
   GCheckoutInputBuilder();
 
   GCheckoutInputBuilder get _$this {
@@ -1022,6 +1043,7 @@ class GCheckoutInputBuilder
       _damageDescription = $v.damageDescription;
       _photoIds = $v.photoIds?.toBuilder();
       _expectedVersion = $v.expectedVersion;
+      _claimAmount = $v.claimAmount;
       _$v = null;
     }
     return this;
@@ -1055,7 +1077,8 @@ class GCheckoutInputBuilder
               hasDamage: hasDamage,
               damageDescription: damageDescription,
               photoIds: _photoIds?.build(),
-              expectedVersion: expectedVersion);
+              expectedVersion: expectedVersion,
+              claimAmount: claimAmount);
     } catch (_) {
       late String _$failedField;
       try {

@@ -175,6 +175,10 @@ abstract class GgetMyKycData_getMyKyc_requirements_document
   String? get reviewedAt;
   String? get createdAt;
   int? get replacesDocumentId;
+  String? get documentNumber;
+  String? get birthDate;
+  bool? get needsNumber;
+  bool? get needsBirthDate;
   static Serializer<GgetMyKycData_getMyKyc_requirements_document>
       get serializer => _$ggetMyKycDataGetMyKycRequirementsDocumentSerializer;
 

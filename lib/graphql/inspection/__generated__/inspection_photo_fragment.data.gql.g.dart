@@ -56,6 +56,13 @@ class _$GinspectionPhotoFragmentDataSerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
+    value = object.uploadedByRole;
+    if (value != null) {
+      result
+        ..add('uploadedByRole')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
     value = object.createdAt;
     if (value != null) {
       result
@@ -98,6 +105,10 @@ class _$GinspectionPhotoFragmentDataSerializer
           result.uploadedBy = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
+        case 'uploadedByRole':
+          result.uploadedByRole = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
         case 'createdAt':
           result.createdAt = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
@@ -121,6 +132,8 @@ class _$GinspectionPhotoFragmentData extends GinspectionPhotoFragmentData {
   @override
   final String? uploadedBy;
   @override
+  final String? uploadedByRole;
+  @override
   final String? createdAt;
 
   factory _$GinspectionPhotoFragmentData(
@@ -133,6 +146,7 @@ class _$GinspectionPhotoFragmentData extends GinspectionPhotoFragmentData {
       this.kind,
       this.position,
       this.uploadedBy,
+      this.uploadedByRole,
       this.createdAt})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(
@@ -157,6 +171,7 @@ class _$GinspectionPhotoFragmentData extends GinspectionPhotoFragmentData {
         kind == other.kind &&
         position == other.position &&
         uploadedBy == other.uploadedBy &&
+        uploadedByRole == other.uploadedByRole &&
         createdAt == other.createdAt;
   }
 
@@ -168,6 +183,7 @@ class _$GinspectionPhotoFragmentData extends GinspectionPhotoFragmentData {
     _$hash = $jc(_$hash, kind.hashCode);
     _$hash = $jc(_$hash, position.hashCode);
     _$hash = $jc(_$hash, uploadedBy.hashCode);
+    _$hash = $jc(_$hash, uploadedByRole.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -181,6 +197,7 @@ class _$GinspectionPhotoFragmentData extends GinspectionPhotoFragmentData {
           ..add('kind', kind)
           ..add('position', position)
           ..add('uploadedBy', uploadedBy)
+          ..add('uploadedByRole', uploadedByRole)
           ..add('createdAt', createdAt))
         .toString();
   }
@@ -212,6 +229,11 @@ class GinspectionPhotoFragmentDataBuilder
   String? get uploadedBy => _$this._uploadedBy;
   set uploadedBy(String? uploadedBy) => _$this._uploadedBy = uploadedBy;
 
+  String? _uploadedByRole;
+  String? get uploadedByRole => _$this._uploadedByRole;
+  set uploadedByRole(String? uploadedByRole) =>
+      _$this._uploadedByRole = uploadedByRole;
+
   String? _createdAt;
   String? get createdAt => _$this._createdAt;
   set createdAt(String? createdAt) => _$this._createdAt = createdAt;
@@ -228,6 +250,7 @@ class GinspectionPhotoFragmentDataBuilder
       _kind = $v.kind;
       _position = $v.position;
       _uploadedBy = $v.uploadedBy;
+      _uploadedByRole = $v.uploadedByRole;
       _createdAt = $v.createdAt;
       _$v = null;
     }
@@ -257,6 +280,7 @@ class GinspectionPhotoFragmentDataBuilder
             kind: kind,
             position: position,
             uploadedBy: uploadedBy,
+            uploadedByRole: uploadedByRole,
             createdAt: createdAt);
     replace(_$result);
     return _$result;

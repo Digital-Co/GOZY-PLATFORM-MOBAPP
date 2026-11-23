@@ -33,6 +33,10 @@ query getMyKyc($audience: String!) {
         reviewedAt
         createdAt
         replacesDocumentId
+        documentNumber
+        birthDate
+        needsNumber
+        needsBirthDate
       }
       replacement {
         id

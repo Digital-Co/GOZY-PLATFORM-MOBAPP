@@ -1,5 +1,7 @@
 # import 'package:gozy/graphql/inspection/inspection_photo_fragment.graphql'
 
+# generalState / mileage / fuelLevel / keysConfirmed / checklist are deprecated (always empty since November 2026):
+# kept only until the old screens are removed; never display them.
 fragment inspectionFragment on Inspection {
   id
   reservationId
@@ -34,4 +36,27 @@ fragment inspectionFragment on Inspection {
   canEdit
   canValidate
   canContest
+  canRequestChanges
+  canAddEvidence
+  contentHash
+  changeRequest {
+    comment
+    byUserId
+    byName
+    at
+  }
+  contest {
+    comment
+    byUserId
+    byName
+    at
+    photoIds
+    disputeId
+  }
+  validations {
+    userId
+    name
+    role
+    validatedAt
+  }
 }

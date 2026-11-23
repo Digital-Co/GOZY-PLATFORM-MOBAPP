@@ -14,6 +14,7 @@ abstract class GinspectionPhotoFragment {
   String? get kind;
   int? get position;
   String? get uploadedBy;
+  String? get uploadedByRole;
   String? get createdAt;
   Map<String, dynamic> toJson();
 }
@@ -43,6 +44,8 @@ abstract class GinspectionPhotoFragmentData
   int? get position;
   @override
   String? get uploadedBy;
+  @override
+  String? get uploadedByRole;
   @override
   String? get createdAt;
   static Serializer<GinspectionPhotoFragmentData> get serializer =>

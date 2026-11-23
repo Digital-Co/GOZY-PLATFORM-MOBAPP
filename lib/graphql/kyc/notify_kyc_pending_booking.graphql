@@ -1,0 +1,8 @@
+# Called once both renter documents are uploaded before booking (Docs/api-kyc-contract.md § 6.7). Failure is ignored.
+mutation notifyKycPendingBooking($listId: Int!, $startDate: String, $endDate: String, $returnPath: String) {
+  notifyKycPendingBooking(listId: $listId, startDate: $startDate, endDate: $endDate, returnPath: $returnPath) {
+    status
+    errorCode
+    errorMessage
+  }
+}

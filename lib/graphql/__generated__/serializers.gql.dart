@@ -716,30 +716,66 @@ import 'package:gozy/graphql/inspection/__generated__/add_dispute_statement.data
         GaddDisputeStatementData,
         GaddDisputeStatementData_addDisputeStatement,
         GaddDisputeStatementData_addDisputeStatement_dispute,
+        GaddDisputeStatementData_addDisputeStatement_dispute_amicableAgreement,
         GaddDisputeStatementData_addDisputeStatement_dispute_decisions,
-        GaddDisputeStatementData_addDisputeStatement_dispute_statements;
+        GaddDisputeStatementData_addDisputeStatement_dispute_statements,
+        GaddDisputeStatementData_addDisputeStatement_dispute_timeline;
 import 'package:gozy/graphql/inspection/__generated__/add_dispute_statement.req.gql.dart'
     show GaddDisputeStatementReq;
 import 'package:gozy/graphql/inspection/__generated__/add_dispute_statement.var.gql.dart'
     show GaddDisputeStatementVars;
+import 'package:gozy/graphql/inspection/__generated__/confirm_amicable_agreement.data.gql.dart'
+    show
+        GconfirmAmicableAgreementData,
+        GconfirmAmicableAgreementData_confirmAmicableAgreement,
+        GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute,
+        GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_amicableAgreement,
+        GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_decisions,
+        GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_statements,
+        GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_timeline;
+import 'package:gozy/graphql/inspection/__generated__/confirm_amicable_agreement.req.gql.dart'
+    show GconfirmAmicableAgreementReq;
+import 'package:gozy/graphql/inspection/__generated__/confirm_amicable_agreement.var.gql.dart'
+    show GconfirmAmicableAgreementVars;
 import 'package:gozy/graphql/inspection/__generated__/contest_inspection.data.gql.dart'
     show
         GcontestInspectionData,
         GcontestInspectionData_contestInspection,
+        GcontestInspectionData_contestInspection_dispute,
+        GcontestInspectionData_contestInspection_dispute_amicableAgreement,
+        GcontestInspectionData_contestInspection_dispute_decisions,
+        GcontestInspectionData_contestInspection_dispute_statements,
+        GcontestInspectionData_contestInspection_dispute_timeline,
         GcontestInspectionData_contestInspection_inspection,
+        GcontestInspectionData_contestInspection_inspection_changeRequest,
         GcontestInspectionData_contestInspection_inspection_checklist,
+        GcontestInspectionData_contestInspection_inspection_contest,
         GcontestInspectionData_contestInspection_inspection_photos,
+        GcontestInspectionData_contestInspection_inspection_validations,
         GcontestInspectionData_contestInspection_viewerReview;
 import 'package:gozy/graphql/inspection/__generated__/contest_inspection.req.gql.dart'
     show GcontestInspectionReq;
 import 'package:gozy/graphql/inspection/__generated__/contest_inspection.var.gql.dart'
     show GcontestInspectionVars;
+import 'package:gozy/graphql/inspection/__generated__/dispute_fragment.data.gql.dart'
+    show
+        GdisputeFragmentData,
+        GdisputeFragmentData_amicableAgreement,
+        GdisputeFragmentData_decisions,
+        GdisputeFragmentData_statements,
+        GdisputeFragmentData_timeline;
+import 'package:gozy/graphql/inspection/__generated__/dispute_fragment.req.gql.dart'
+    show GdisputeFragmentReq;
+import 'package:gozy/graphql/inspection/__generated__/dispute_fragment.var.gql.dart'
+    show GdisputeFragmentVars;
 import 'package:gozy/graphql/inspection/__generated__/dispute_result_fragment.data.gql.dart'
     show
         GdisputeResultFragmentData,
         GdisputeResultFragmentData_dispute,
+        GdisputeResultFragmentData_dispute_amicableAgreement,
         GdisputeResultFragmentData_dispute_decisions,
-        GdisputeResultFragmentData_dispute_statements;
+        GdisputeResultFragmentData_dispute_statements,
+        GdisputeResultFragmentData_dispute_timeline;
 import 'package:gozy/graphql/inspection/__generated__/dispute_result_fragment.req.gql.dart'
     show GdisputeResultFragmentReq;
 import 'package:gozy/graphql/inspection/__generated__/dispute_result_fragment.var.gql.dart'
@@ -758,8 +794,10 @@ import 'package:gozy/graphql/inspection/__generated__/get_dispute.data.gql.dart'
         GgetDisputeData,
         GgetDisputeData_getDispute,
         GgetDisputeData_getDispute_dispute,
+        GgetDisputeData_getDispute_dispute_amicableAgreement,
         GgetDisputeData_getDispute_dispute_decisions,
-        GgetDisputeData_getDispute_dispute_statements;
+        GgetDisputeData_getDispute_dispute_statements,
+        GgetDisputeData_getDispute_dispute_timeline;
 import 'package:gozy/graphql/inspection/__generated__/get_dispute.req.gql.dart'
     show GgetDisputeReq;
 import 'package:gozy/graphql/inspection/__generated__/get_dispute.var.gql.dart'
@@ -768,9 +806,17 @@ import 'package:gozy/graphql/inspection/__generated__/get_inspection.data.gql.da
     show
         GgetInspectionData,
         GgetInspectionData_getInspection,
+        GgetInspectionData_getInspection_dispute,
+        GgetInspectionData_getInspection_dispute_amicableAgreement,
+        GgetInspectionData_getInspection_dispute_decisions,
+        GgetInspectionData_getInspection_dispute_statements,
+        GgetInspectionData_getInspection_dispute_timeline,
         GgetInspectionData_getInspection_inspection,
+        GgetInspectionData_getInspection_inspection_changeRequest,
         GgetInspectionData_getInspection_inspection_checklist,
+        GgetInspectionData_getInspection_inspection_contest,
         GgetInspectionData_getInspection_inspection_photos,
+        GgetInspectionData_getInspection_inspection_validations,
         GgetInspectionData_getInspection_viewerReview;
 import 'package:gozy/graphql/inspection/__generated__/get_inspection.req.gql.dart'
     show GgetInspectionReq;
@@ -785,11 +831,24 @@ import 'package:gozy/graphql/inspection/__generated__/get_inspection_comparison.
     show GgetInspectionComparisonReq;
 import 'package:gozy/graphql/inspection/__generated__/get_inspection_comparison.var.gql.dart'
     show GgetInspectionComparisonVars;
+import 'package:gozy/graphql/inspection/__generated__/get_inspection_history.data.gql.dart'
+    show
+        GgetInspectionHistoryData,
+        GgetInspectionHistoryData_getInspectionHistory,
+        GgetInspectionHistoryData_getInspectionHistory_results,
+        GgetInspectionHistoryData_getInspectionHistory_results_changes;
+import 'package:gozy/graphql/inspection/__generated__/get_inspection_history.req.gql.dart'
+    show GgetInspectionHistoryReq;
+import 'package:gozy/graphql/inspection/__generated__/get_inspection_history.var.gql.dart'
+    show GgetInspectionHistoryVars;
 import 'package:gozy/graphql/inspection/__generated__/inspection_fragment.data.gql.dart'
     show
         GinspectionFragmentData,
+        GinspectionFragmentData_changeRequest,
         GinspectionFragmentData_checklist,
-        GinspectionFragmentData_photos;
+        GinspectionFragmentData_contest,
+        GinspectionFragmentData_photos,
+        GinspectionFragmentData_validations;
 import 'package:gozy/graphql/inspection/__generated__/inspection_fragment.req.gql.dart'
     show GinspectionFragmentReq;
 import 'package:gozy/graphql/inspection/__generated__/inspection_fragment.var.gql.dart'
@@ -803,9 +862,17 @@ import 'package:gozy/graphql/inspection/__generated__/inspection_photo_fragment.
 import 'package:gozy/graphql/inspection/__generated__/inspection_result_fragment.data.gql.dart'
     show
         GinspectionResultFragmentData,
+        GinspectionResultFragmentData_dispute,
+        GinspectionResultFragmentData_dispute_amicableAgreement,
+        GinspectionResultFragmentData_dispute_decisions,
+        GinspectionResultFragmentData_dispute_statements,
+        GinspectionResultFragmentData_dispute_timeline,
         GinspectionResultFragmentData_inspection,
+        GinspectionResultFragmentData_inspection_changeRequest,
         GinspectionResultFragmentData_inspection_checklist,
+        GinspectionResultFragmentData_inspection_contest,
         GinspectionResultFragmentData_inspection_photos,
+        GinspectionResultFragmentData_inspection_validations,
         GinspectionResultFragmentData_viewerReview;
 import 'package:gozy/graphql/inspection/__generated__/inspection_result_fragment.req.gql.dart'
     show GinspectionResultFragmentReq;
@@ -816,12 +883,60 @@ import 'package:gozy/graphql/inspection/__generated__/open_dispute.data.gql.dart
         GopenDisputeData,
         GopenDisputeData_openDispute,
         GopenDisputeData_openDispute_dispute,
+        GopenDisputeData_openDispute_dispute_amicableAgreement,
         GopenDisputeData_openDispute_dispute_decisions,
-        GopenDisputeData_openDispute_dispute_statements;
+        GopenDisputeData_openDispute_dispute_statements,
+        GopenDisputeData_openDispute_dispute_timeline;
 import 'package:gozy/graphql/inspection/__generated__/open_dispute.req.gql.dart'
     show GopenDisputeReq;
 import 'package:gozy/graphql/inspection/__generated__/open_dispute.var.gql.dart'
     show GopenDisputeVars;
+import 'package:gozy/graphql/inspection/__generated__/propose_amicable_agreement.data.gql.dart'
+    show
+        GproposeAmicableAgreementData,
+        GproposeAmicableAgreementData_proposeAmicableAgreement,
+        GproposeAmicableAgreementData_proposeAmicableAgreement_dispute,
+        GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_amicableAgreement,
+        GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_decisions,
+        GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_statements,
+        GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_timeline;
+import 'package:gozy/graphql/inspection/__generated__/propose_amicable_agreement.req.gql.dart'
+    show GproposeAmicableAgreementReq;
+import 'package:gozy/graphql/inspection/__generated__/propose_amicable_agreement.var.gql.dart'
+    show GproposeAmicableAgreementVars;
+import 'package:gozy/graphql/inspection/__generated__/request_dispute_intervention.data.gql.dart'
+    show
+        GrequestDisputeInterventionData,
+        GrequestDisputeInterventionData_requestDisputeIntervention,
+        GrequestDisputeInterventionData_requestDisputeIntervention_dispute,
+        GrequestDisputeInterventionData_requestDisputeIntervention_dispute_amicableAgreement,
+        GrequestDisputeInterventionData_requestDisputeIntervention_dispute_decisions,
+        GrequestDisputeInterventionData_requestDisputeIntervention_dispute_statements,
+        GrequestDisputeInterventionData_requestDisputeIntervention_dispute_timeline;
+import 'package:gozy/graphql/inspection/__generated__/request_dispute_intervention.req.gql.dart'
+    show GrequestDisputeInterventionReq;
+import 'package:gozy/graphql/inspection/__generated__/request_dispute_intervention.var.gql.dart'
+    show GrequestDisputeInterventionVars;
+import 'package:gozy/graphql/inspection/__generated__/request_inspection_changes.data.gql.dart'
+    show
+        GrequestInspectionChangesData,
+        GrequestInspectionChangesData_requestInspectionChanges,
+        GrequestInspectionChangesData_requestInspectionChanges_dispute,
+        GrequestInspectionChangesData_requestInspectionChanges_dispute_amicableAgreement,
+        GrequestInspectionChangesData_requestInspectionChanges_dispute_decisions,
+        GrequestInspectionChangesData_requestInspectionChanges_dispute_statements,
+        GrequestInspectionChangesData_requestInspectionChanges_dispute_timeline,
+        GrequestInspectionChangesData_requestInspectionChanges_inspection,
+        GrequestInspectionChangesData_requestInspectionChanges_inspection_changeRequest,
+        GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist,
+        GrequestInspectionChangesData_requestInspectionChanges_inspection_contest,
+        GrequestInspectionChangesData_requestInspectionChanges_inspection_photos,
+        GrequestInspectionChangesData_requestInspectionChanges_inspection_validations,
+        GrequestInspectionChangesData_requestInspectionChanges_viewerReview;
+import 'package:gozy/graphql/inspection/__generated__/request_inspection_changes.req.gql.dart'
+    show GrequestInspectionChangesReq;
+import 'package:gozy/graphql/inspection/__generated__/request_inspection_changes.var.gql.dart'
+    show GrequestInspectionChangesVars;
 import 'package:gozy/graphql/inspection/__generated__/reservation_inspection_fragment.data.gql.dart'
     show
         GreservationInspectionFragmentData,
@@ -836,9 +951,17 @@ import 'package:gozy/graphql/inspection/__generated__/save_inspection_draft.data
     show
         GsaveInspectionDraftData,
         GsaveInspectionDraftData_saveInspectionDraft,
+        GsaveInspectionDraftData_saveInspectionDraft_dispute,
+        GsaveInspectionDraftData_saveInspectionDraft_dispute_amicableAgreement,
+        GsaveInspectionDraftData_saveInspectionDraft_dispute_decisions,
+        GsaveInspectionDraftData_saveInspectionDraft_dispute_statements,
+        GsaveInspectionDraftData_saveInspectionDraft_dispute_timeline,
         GsaveInspectionDraftData_saveInspectionDraft_inspection,
+        GsaveInspectionDraftData_saveInspectionDraft_inspection_changeRequest,
         GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist,
+        GsaveInspectionDraftData_saveInspectionDraft_inspection_contest,
         GsaveInspectionDraftData_saveInspectionDraft_inspection_photos,
+        GsaveInspectionDraftData_saveInspectionDraft_inspection_validations,
         GsaveInspectionDraftData_saveInspectionDraft_viewerReview;
 import 'package:gozy/graphql/inspection/__generated__/save_inspection_draft.req.gql.dart'
     show GsaveInspectionDraftReq;
@@ -848,9 +971,17 @@ import 'package:gozy/graphql/inspection/__generated__/submit_checkout.data.gql.d
     show
         GsubmitCheckoutData,
         GsubmitCheckoutData_submitCheckout,
+        GsubmitCheckoutData_submitCheckout_dispute,
+        GsubmitCheckoutData_submitCheckout_dispute_amicableAgreement,
+        GsubmitCheckoutData_submitCheckout_dispute_decisions,
+        GsubmitCheckoutData_submitCheckout_dispute_statements,
+        GsubmitCheckoutData_submitCheckout_dispute_timeline,
         GsubmitCheckoutData_submitCheckout_inspection,
+        GsubmitCheckoutData_submitCheckout_inspection_changeRequest,
         GsubmitCheckoutData_submitCheckout_inspection_checklist,
+        GsubmitCheckoutData_submitCheckout_inspection_contest,
         GsubmitCheckoutData_submitCheckout_inspection_photos,
+        GsubmitCheckoutData_submitCheckout_inspection_validations,
         GsubmitCheckoutData_submitCheckout_viewerReview;
 import 'package:gozy/graphql/inspection/__generated__/submit_checkout.req.gql.dart'
     show GsubmitCheckoutReq;
@@ -860,9 +991,17 @@ import 'package:gozy/graphql/inspection/__generated__/validate_inspection.data.g
     show
         GvalidateInspectionData,
         GvalidateInspectionData_validateInspection,
+        GvalidateInspectionData_validateInspection_dispute,
+        GvalidateInspectionData_validateInspection_dispute_amicableAgreement,
+        GvalidateInspectionData_validateInspection_dispute_decisions,
+        GvalidateInspectionData_validateInspection_dispute_statements,
+        GvalidateInspectionData_validateInspection_dispute_timeline,
         GvalidateInspectionData_validateInspection_inspection,
+        GvalidateInspectionData_validateInspection_inspection_changeRequest,
         GvalidateInspectionData_validateInspection_inspection_checklist,
+        GvalidateInspectionData_validateInspection_inspection_contest,
         GvalidateInspectionData_validateInspection_inspection_photos,
+        GvalidateInspectionData_validateInspection_inspection_validations,
         GvalidateInspectionData_validateInspection_viewerReview;
 import 'package:gozy/graphql/inspection/__generated__/validate_inspection.req.gql.dart'
     show GvalidateInspectionReq;
@@ -896,6 +1035,14 @@ import 'package:gozy/graphql/kyc/__generated__/get_my_kyc.req.gql.dart'
     show GgetMyKycReq;
 import 'package:gozy/graphql/kyc/__generated__/get_my_kyc.var.gql.dart'
     show GgetMyKycVars;
+import 'package:gozy/graphql/kyc/__generated__/notify_kyc_pending_booking.data.gql.dart'
+    show
+        GnotifyKycPendingBookingData,
+        GnotifyKycPendingBookingData_notifyKycPendingBooking;
+import 'package:gozy/graphql/kyc/__generated__/notify_kyc_pending_booking.req.gql.dart'
+    show GnotifyKycPendingBookingReq;
+import 'package:gozy/graphql/kyc/__generated__/notify_kyc_pending_booking.var.gql.dart'
+    show GnotifyKycPendingBookingVars;
 import 'package:gozy/graphql/kyc/__generated__/replace_document.data.gql.dart'
     show
         GreplaceDocumentData,
@@ -905,6 +1052,15 @@ import 'package:gozy/graphql/kyc/__generated__/replace_document.req.gql.dart'
     show GreplaceDocumentReq;
 import 'package:gozy/graphql/kyc/__generated__/replace_document.var.gql.dart'
     show GreplaceDocumentVars;
+import 'package:gozy/graphql/kyc/__generated__/save_birth_date.data.gql.dart'
+    show
+        GsaveBirthDateData,
+        GsaveBirthDateData_saveBirthDate,
+        GsaveBirthDateData_saveBirthDate_document;
+import 'package:gozy/graphql/kyc/__generated__/save_birth_date.req.gql.dart'
+    show GsaveBirthDateReq;
+import 'package:gozy/graphql/kyc/__generated__/save_birth_date.var.gql.dart'
+    show GsaveBirthDateVars;
 import 'package:gozy/graphql/kyc/__generated__/save_kyc_profile.data.gql.dart'
     show
         GsaveKycProfileData,
@@ -914,6 +1070,15 @@ import 'package:gozy/graphql/kyc/__generated__/save_kyc_profile.req.gql.dart'
     show GsaveKycProfileReq;
 import 'package:gozy/graphql/kyc/__generated__/save_kyc_profile.var.gql.dart'
     show GsaveKycProfileVars;
+import 'package:gozy/graphql/kyc/__generated__/save_license_number.data.gql.dart'
+    show
+        GsaveLicenseNumberData,
+        GsaveLicenseNumberData_saveLicenseNumber,
+        GsaveLicenseNumberData_saveLicenseNumber_document;
+import 'package:gozy/graphql/kyc/__generated__/save_license_number.req.gql.dart'
+    show GsaveLicenseNumberReq;
+import 'package:gozy/graphql/kyc/__generated__/save_license_number.var.gql.dart'
+    show GsaveLicenseNumberVars;
 import 'package:gozy/graphql/kyc/__generated__/submit_document.data.gql.dart'
     show
         GsubmitDocumentData,
@@ -2010,8 +2175,10 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GaddDisputeStatementData,
   GaddDisputeStatementData_addDisputeStatement,
   GaddDisputeStatementData_addDisputeStatement_dispute,
+  GaddDisputeStatementData_addDisputeStatement_dispute_amicableAgreement,
   GaddDisputeStatementData_addDisputeStatement_dispute_decisions,
   GaddDisputeStatementData_addDisputeStatement_dispute_statements,
+  GaddDisputeStatementData_addDisputeStatement_dispute_timeline,
   GaddDisputeStatementReq,
   GaddDisputeStatementVars,
   GaddPawaPayPayoutAccountData,
@@ -2069,6 +2236,15 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GchangePasswordData_changePassword,
   GchangePasswordReq,
   GchangePasswordVars,
+  GconfirmAmicableAgreementData,
+  GconfirmAmicableAgreementData_confirmAmicableAgreement,
+  GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute,
+  GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_amicableAgreement,
+  GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_decisions,
+  GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_statements,
+  GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_timeline,
+  GconfirmAmicableAgreementReq,
+  GconfirmAmicableAgreementVars,
   GconfirmPayPalExecuteData,
   GconfirmPayPalExecuteData_confirmPayPalExecute,
   GconfirmPayPalExecuteData_confirmPayPalExecute_results,
@@ -2160,9 +2336,17 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GcontactSupportVars,
   GcontestInspectionData,
   GcontestInspectionData_contestInspection,
+  GcontestInspectionData_contestInspection_dispute,
+  GcontestInspectionData_contestInspection_dispute_amicableAgreement,
+  GcontestInspectionData_contestInspection_dispute_decisions,
+  GcontestInspectionData_contestInspection_dispute_statements,
+  GcontestInspectionData_contestInspection_dispute_timeline,
   GcontestInspectionData_contestInspection_inspection,
+  GcontestInspectionData_contestInspection_inspection_changeRequest,
   GcontestInspectionData_contestInspection_inspection_checklist,
+  GcontestInspectionData_contestInspection_inspection_contest,
   GcontestInspectionData_contestInspection_inspection_photos,
+  GcontestInspectionData_contestInspection_inspection_validations,
   GcontestInspectionData_contestInspection_viewerReview,
   GcontestInspectionReq,
   GcontestInspectionVars,
@@ -2223,10 +2407,19 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GdeleteUserData_deleteUser,
   GdeleteUserReq,
   GdeleteUserVars,
+  GdisputeFragmentData,
+  GdisputeFragmentData_amicableAgreement,
+  GdisputeFragmentData_decisions,
+  GdisputeFragmentData_statements,
+  GdisputeFragmentData_timeline,
+  GdisputeFragmentReq,
+  GdisputeFragmentVars,
   GdisputeResultFragmentData,
   GdisputeResultFragmentData_dispute,
+  GdisputeResultFragmentData_dispute_amicableAgreement,
   GdisputeResultFragmentData_dispute_decisions,
   GdisputeResultFragmentData_dispute_statements,
+  GdisputeResultFragmentData_dispute_timeline,
   GdisputeResultFragmentReq,
   GdisputeResultFragmentVars,
   GgetAllPurchaseServicePlanData,
@@ -2370,8 +2563,10 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GgetDisputeData,
   GgetDisputeData_getDispute,
   GgetDisputeData_getDispute_dispute,
+  GgetDisputeData_getDispute_dispute_amicableAgreement,
   GgetDisputeData_getDispute_dispute_decisions,
   GgetDisputeData_getDispute_dispute_statements,
+  GgetDisputeData_getDispute_dispute_timeline,
   GgetDisputeReq,
   GgetDisputeVars,
   GgetExploreListingsData,
@@ -2425,10 +2620,24 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GgetInspectionComparisonVars,
   GgetInspectionData,
   GgetInspectionData_getInspection,
+  GgetInspectionData_getInspection_dispute,
+  GgetInspectionData_getInspection_dispute_amicableAgreement,
+  GgetInspectionData_getInspection_dispute_decisions,
+  GgetInspectionData_getInspection_dispute_statements,
+  GgetInspectionData_getInspection_dispute_timeline,
   GgetInspectionData_getInspection_inspection,
+  GgetInspectionData_getInspection_inspection_changeRequest,
   GgetInspectionData_getInspection_inspection_checklist,
+  GgetInspectionData_getInspection_inspection_contest,
   GgetInspectionData_getInspection_inspection_photos,
+  GgetInspectionData_getInspection_inspection_validations,
   GgetInspectionData_getInspection_viewerReview,
+  GgetInspectionHistoryData,
+  GgetInspectionHistoryData_getInspectionHistory,
+  GgetInspectionHistoryData_getInspectionHistory_results,
+  GgetInspectionHistoryData_getInspectionHistory_results_changes,
+  GgetInspectionHistoryReq,
+  GgetInspectionHistoryVars,
   GgetInspectionReq,
   GgetInspectionVars,
   GgetLayoutSettingsData,
@@ -2830,17 +3039,28 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GinitiatePawaPayDepositReq,
   GinitiatePawaPayDepositVars,
   GinspectionFragmentData,
+  GinspectionFragmentData_changeRequest,
   GinspectionFragmentData_checklist,
+  GinspectionFragmentData_contest,
   GinspectionFragmentData_photos,
+  GinspectionFragmentData_validations,
   GinspectionFragmentReq,
   GinspectionFragmentVars,
   GinspectionPhotoFragmentData,
   GinspectionPhotoFragmentReq,
   GinspectionPhotoFragmentVars,
   GinspectionResultFragmentData,
+  GinspectionResultFragmentData_dispute,
+  GinspectionResultFragmentData_dispute_amicableAgreement,
+  GinspectionResultFragmentData_dispute_decisions,
+  GinspectionResultFragmentData_dispute_statements,
+  GinspectionResultFragmentData_dispute_timeline,
   GinspectionResultFragmentData_inspection,
+  GinspectionResultFragmentData_inspection_changeRequest,
   GinspectionResultFragmentData_inspection_checklist,
+  GinspectionResultFragmentData_inspection_contest,
   GinspectionResultFragmentData_inspection_photos,
+  GinspectionResultFragmentData_inspection_validations,
   GinspectionResultFragmentData_viewerReview,
   GinspectionResultFragmentReq,
   GinspectionResultFragmentVars,
@@ -2886,11 +3106,17 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GmanagePublishStatusData_managePublishStatus,
   GmanagePublishStatusReq,
   GmanagePublishStatusVars,
+  GnotifyKycPendingBookingData,
+  GnotifyKycPendingBookingData_notifyKycPendingBooking,
+  GnotifyKycPendingBookingReq,
+  GnotifyKycPendingBookingVars,
   GopenDisputeData,
   GopenDisputeData_openDispute,
   GopenDisputeData_openDispute_dispute,
+  GopenDisputeData_openDispute_dispute_amicableAgreement,
   GopenDisputeData_openDispute_dispute_decisions,
   GopenDisputeData_openDispute_dispute_statements,
+  GopenDisputeData_openDispute_dispute_timeline,
   GopenDisputeReq,
   GopenDisputeVars,
   GownerEarningsComponentsFragmentData,
@@ -2914,6 +3140,15 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GpriceSettingsData_getSearchSettings_results,
   GpriceSettingsReq,
   GpriceSettingsVars,
+  GproposeAmicableAgreementData,
+  GproposeAmicableAgreementData_proposeAmicableAgreement,
+  GproposeAmicableAgreementData_proposeAmicableAgreement_dispute,
+  GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_amicableAgreement,
+  GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_decisions,
+  GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_statements,
+  GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_timeline,
+  GproposeAmicableAgreementReq,
+  GproposeAmicableAgreementVars,
   GreadMessageData,
   GreadMessageData_readMessage,
   GreadMessageReq,
@@ -2923,6 +3158,31 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GreplaceDocumentData_replaceDocument_document,
   GreplaceDocumentReq,
   GreplaceDocumentVars,
+  GrequestDisputeInterventionData,
+  GrequestDisputeInterventionData_requestDisputeIntervention,
+  GrequestDisputeInterventionData_requestDisputeIntervention_dispute,
+  GrequestDisputeInterventionData_requestDisputeIntervention_dispute_amicableAgreement,
+  GrequestDisputeInterventionData_requestDisputeIntervention_dispute_decisions,
+  GrequestDisputeInterventionData_requestDisputeIntervention_dispute_statements,
+  GrequestDisputeInterventionData_requestDisputeIntervention_dispute_timeline,
+  GrequestDisputeInterventionReq,
+  GrequestDisputeInterventionVars,
+  GrequestInspectionChangesData,
+  GrequestInspectionChangesData_requestInspectionChanges,
+  GrequestInspectionChangesData_requestInspectionChanges_dispute,
+  GrequestInspectionChangesData_requestInspectionChanges_dispute_amicableAgreement,
+  GrequestInspectionChangesData_requestInspectionChanges_dispute_decisions,
+  GrequestInspectionChangesData_requestInspectionChanges_dispute_statements,
+  GrequestInspectionChangesData_requestInspectionChanges_dispute_timeline,
+  GrequestInspectionChangesData_requestInspectionChanges_inspection,
+  GrequestInspectionChangesData_requestInspectionChanges_inspection_changeRequest,
+  GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist,
+  GrequestInspectionChangesData_requestInspectionChanges_inspection_contest,
+  GrequestInspectionChangesData_requestInspectionChanges_inspection_photos,
+  GrequestInspectionChangesData_requestInspectionChanges_inspection_validations,
+  GrequestInspectionChangesData_requestInspectionChanges_viewerReview,
+  GrequestInspectionChangesReq,
+  GrequestInspectionChangesVars,
   GreservationFragmentData,
   GreservationFragmentData_cancellation,
   GreservationFragmentData_cancellationDetails,
@@ -3018,11 +3278,24 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GreviewsFragmentData_userData_userVerification,
   GreviewsFragmentReq,
   GreviewsFragmentVars,
+  GsaveBirthDateData,
+  GsaveBirthDateData_saveBirthDate,
+  GsaveBirthDateData_saveBirthDate_document,
+  GsaveBirthDateReq,
+  GsaveBirthDateVars,
   GsaveInspectionDraftData,
   GsaveInspectionDraftData_saveInspectionDraft,
+  GsaveInspectionDraftData_saveInspectionDraft_dispute,
+  GsaveInspectionDraftData_saveInspectionDraft_dispute_amicableAgreement,
+  GsaveInspectionDraftData_saveInspectionDraft_dispute_decisions,
+  GsaveInspectionDraftData_saveInspectionDraft_dispute_statements,
+  GsaveInspectionDraftData_saveInspectionDraft_dispute_timeline,
   GsaveInspectionDraftData_saveInspectionDraft_inspection,
+  GsaveInspectionDraftData_saveInspectionDraft_inspection_changeRequest,
   GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist,
+  GsaveInspectionDraftData_saveInspectionDraft_inspection_contest,
   GsaveInspectionDraftData_saveInspectionDraft_inspection_photos,
+  GsaveInspectionDraftData_saveInspectionDraft_inspection_validations,
   GsaveInspectionDraftData_saveInspectionDraft_viewerReview,
   GsaveInspectionDraftReq,
   GsaveInspectionDraftVars,
@@ -3031,6 +3304,11 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GsaveKycProfileData_saveKycProfile_profile,
   GsaveKycProfileReq,
   GsaveKycProfileVars,
+  GsaveLicenseNumberData,
+  GsaveLicenseNumberData_saveLicenseNumber,
+  GsaveLicenseNumberData_saveLicenseNumber_document,
+  GsaveLicenseNumberReq,
+  GsaveLicenseNumberVars,
   GsaveListingOptionData,
   GsaveListingOptionData_saveListingOption,
   GsaveListingOptionData_saveListingOption_results,
@@ -3075,9 +3353,17 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GshowUserProfileVars,
   GsubmitCheckoutData,
   GsubmitCheckoutData_submitCheckout,
+  GsubmitCheckoutData_submitCheckout_dispute,
+  GsubmitCheckoutData_submitCheckout_dispute_amicableAgreement,
+  GsubmitCheckoutData_submitCheckout_dispute_decisions,
+  GsubmitCheckoutData_submitCheckout_dispute_statements,
+  GsubmitCheckoutData_submitCheckout_dispute_timeline,
   GsubmitCheckoutData_submitCheckout_inspection,
+  GsubmitCheckoutData_submitCheckout_inspection_changeRequest,
   GsubmitCheckoutData_submitCheckout_inspection_checklist,
+  GsubmitCheckoutData_submitCheckout_inspection_contest,
   GsubmitCheckoutData_submitCheckout_inspection_photos,
+  GsubmitCheckoutData_submitCheckout_inspection_validations,
   GsubmitCheckoutData_submitCheckout_viewerReview,
   GsubmitCheckoutReq,
   GsubmitCheckoutVars,
@@ -3143,9 +3429,17 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GuserVerifiedInfoFragmentVars,
   GvalidateInspectionData,
   GvalidateInspectionData_validateInspection,
+  GvalidateInspectionData_validateInspection_dispute,
+  GvalidateInspectionData_validateInspection_dispute_amicableAgreement,
+  GvalidateInspectionData_validateInspection_dispute_decisions,
+  GvalidateInspectionData_validateInspection_dispute_statements,
+  GvalidateInspectionData_validateInspection_dispute_timeline,
   GvalidateInspectionData_validateInspection_inspection,
+  GvalidateInspectionData_validateInspection_inspection_changeRequest,
   GvalidateInspectionData_validateInspection_inspection_checklist,
+  GvalidateInspectionData_validateInspection_inspection_contest,
   GvalidateInspectionData_validateInspection_inspection_photos,
+  GvalidateInspectionData_validateInspection_inspection_validations,
   GvalidateInspectionData_validateInspection_viewerReview,
   GvalidateInspectionReq,
   GvalidateInspectionVars,
