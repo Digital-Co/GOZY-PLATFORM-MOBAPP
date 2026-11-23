@@ -118,7 +118,10 @@ class _Renter {
         picker: picker!,
         previewLoader: _preview,
         datePicker: (context, first, last) async => DateTime(2030, 6, 15),
+        birthDatePicker: (context, initial, first, last) async => DateTime(1990, 5, 1),
         sourceChooser: (context) async => KycPickSource.files,
+        onSaveBirthDate: model.saveBirthDate,
+        onSaveNumber: model.saveLicenseNumber,
         disabled: model.busy,
         vehicle: vehicle,
         clock: () => DateTime(2026, 11, 7),
@@ -228,7 +231,7 @@ void main() {
       await tester.pumpWidget(r.view());
       await _settle(tester);
       expect(find.text('Soumis'), findsNWidgets(2));
-      expect(find.text('En vérification'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('kyc-state-badge')), matching: find.text('En vérification')), findsOneWidget);
       expect(find.textContaining('24 à 48'), findsOneWidget);
       expect(find.text("Date d'expiration : 15 juin 2030"), findsOneWidget);
     });
@@ -414,6 +417,8 @@ void main() {
       expect(find.text('cni.jpg'), findsOneWidget);
       await _tap(tester, 'kyc-date-national_id');
       await _settle(tester);
+      await _tap(tester, 'kyc-birth-national_id');
+      await _settle(tester);
       expect(find.text('15 juin 2030'), findsOneWidget);
       r.overview = _renter(state: 'pending', items: [_req('national_id', 'submitted', document: _doc('submitted', expiresAt: '2030-06-15'))]);
       await tester.ensureVisible(find.byKey(const ValueKey('kyc-save-national_id')));
@@ -423,7 +428,7 @@ void main() {
       expect(r.service.submitted.single['expiresAt'], '2030-06-15');
       expect(r.service.calls, ['submitDocument', 'getMyKyc:renter']);
       expect(find.text('Soumis'), findsWidgets);
-      expect(find.text('En vérification'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('kyc-state-badge')), matching: find.text('En vérification')), findsOneWidget);
     });
 
     testWidgets('the card is disabled while the file is being sent', (tester) async {
@@ -440,6 +445,8 @@ void main() {
       await _tap(tester, 'kyc-pick-national_id');
       await _settle(tester);
       await _tap(tester, 'kyc-date-national_id');
+      await _settle(tester);
+      await _tap(tester, 'kyc-birth-national_id');
       await _settle(tester);
       await tester.ensureVisible(find.byKey(const ValueKey('kyc-save-national_id')));
       await _tap(tester, 'kyc-save-national_id');
@@ -485,6 +492,8 @@ void main() {
         await _settle(tester);
         await _tap(tester, 'kyc-date-national_id');
         await _settle(tester);
+        await _tap(tester, 'kyc-birth-national_id');
+        await _settle(tester);
         await tester.ensureVisible(find.byKey(const ValueKey('kyc-save-national_id')));
         await _tap(tester, 'kyc-save-national_id');
         await _settle(tester);
@@ -505,6 +514,8 @@ void main() {
       await _settle(tester);
       await tester.ensureVisible(find.byKey(const ValueKey('kyc-date-national_id')));
       await _tap(tester, 'kyc-date-national_id');
+      await _settle(tester);
+      await _tap(tester, 'kyc-birth-national_id');
       await _settle(tester);
       await tester.ensureVisible(find.byKey(const ValueKey('kyc-save-national_id')));
       await _tap(tester, 'kyc-save-national_id');
@@ -562,6 +573,8 @@ void main() {
         await _tap(tester, 'kyc-pick-national_id');
         await _settle(tester);
         await _tap(tester, 'kyc-date-national_id');
+        await _settle(tester);
+        await _tap(tester, 'kyc-birth-national_id');
         await _settle(tester);
       }
 
@@ -997,7 +1010,7 @@ void main() {
         locale: const Locale('en'),
       ));
       await _settle(tester);
-      expect(find.text('Under review'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('kyc-state-badge')), matching: find.text('Under review')), findsOneWidget);
       expect(find.text('Submitted'), findsOneWidget);
       expect(kycText('kyc_retry'), 'Try again');
     });

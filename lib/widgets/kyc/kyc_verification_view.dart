@@ -5,6 +5,7 @@ import 'package:gozy/utils/kyc/kyc_logic.dart';
 import 'package:gozy/utils/kyc/kyc_models.dart';
 import 'package:gozy/widgets/kyc/kyc_common.dart';
 import 'package:gozy/widgets/kyc/kyc_owner_form.dart';
+import 'package:gozy/widgets/kyc/kyc_steps_help.dart';
 import 'package:gozy/widgets/owner_reporting/orp_common.dart';
 
 /// Body of the "Identity verification (KYC)" screen for one audience
@@ -53,10 +54,13 @@ class KycVerificationView extends StatelessWidget {
       );
     }
     final notices = kycExpiryNotices(data.requirements);
+    final owner = audience == 'owner';
+    final ownerHint = owner ? kycOwnerHintKey(data.profile) : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (isLoading) const KycRefreshingLine(),
+        KycSteps(state: data.state?.state),
         if (loadFailure != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -64,7 +68,15 @@ class KycVerificationView extends StatelessWidget {
           ),
         KycExpiryBanner(notices: notices),
         KycStatusPanel(state: data.state),
-        if (audience == 'owner')
+        if (ownerHint != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Semantics(
+              liveRegion: true,
+              child: Text(kycText(ownerHint), key: const ValueKey('kyc-owner-hint'), style: orpStyle(13, AppFont.semiBold, color: OrpColors.accent)),
+            ),
+          ),
+        if (owner)
           KycOwnerForm(
             // A new audience (type of account saved) keeps the typed values; the form reads the saved type.
             key: const ValueKey('kyc-owner-form'),
@@ -84,6 +96,8 @@ class KycVerificationView extends StatelessWidget {
           else
             for (final item in data.requirements) Padding(padding: const EdgeInsets.only(bottom: 12), child: cardBuilder(item)),
         ],
+        const SizedBox(height: 16),
+        KycHelpBlocks(state: data.state?.state, showBookingBlock: !owner),
         const SizedBox(height: 8),
         Text(kycText('kyc_privacy'), style: orpStyle(12, AppFont.regular, color: OrpColors.muted)),
       ],

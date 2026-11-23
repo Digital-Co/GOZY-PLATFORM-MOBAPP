@@ -53,8 +53,18 @@ IconData kycToneIcon(KycTone tone) {
 /// Text of a failure: the server message only for a code the app does not know.
 String kycFailureText(KycFailure failure) {
   final server = failure.serverMessage;
-  if (failure.textKey == 'kyc_error_upload' && server != null && server.trim().isNotEmpty) return server;
+  final hasServer = server != null && server.trim().isNotEmpty;
+  if (hasServer && (failure.preferServerMessage || failure.textKey == 'kyc_error_upload')) return server.trim();
   return kycText(failure.textKey);
+}
+
+/// Text of a KYC block returned by a booking or a publication (`kycRequired…`, `kycExpired…`,
+/// `kycLicenseNumberRequired`, `kycBirthDateRequired`, `renterUnderage`): the server message as is,
+/// the app text only when the server sent none. Null when the code is not a KYC block.
+String? kycBlockText({String? errorCode, String? errorMessage}) {
+  final block = kycBlockOf(errorCode: errorCode, errorMessage: errorMessage);
+  if (block == null) return null;
+  return block.message ?? kycText(block.key!);
 }
 
 class KycBadge extends StatelessWidget {

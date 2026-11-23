@@ -5,10 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gozy/resources/app_lang.dart' as lang;
 import 'package:gozy/utils/kyc/kyc_i18n.dart';
 import 'package:gozy/utils/kyc/kyc_logic.dart';
+import 'package:gozy/screens/views/profile/profile_h4_texts.dart';
 import 'package:gozy/utils/kyc/kyc_texts.dart';
 
-File? _docsFile() {
-  for (final path in ['../Docs/flutter-i18n-documents.json', '../../Docs/flutter-i18n-documents.json']) {
+File? _docsFile([String name = 'flutter-i18n-documents.json']) {
+  for (final path in ['../Docs/$name', '../../Docs/$name', '../../../../Docs/$name']) {
     final file = File(path);
     if (file.existsSync()) return file;
   }
@@ -40,8 +41,8 @@ void main() {
     }
     expect(keys, isNotEmpty);
     for (final key in keys) {
-      expect(kycTextEn.containsKey(key), isTrue, reason: 'missing English text $key');
-      expect(kycTextFr.containsKey(key), isTrue, reason: 'missing French text $key');
+      expect(kycTextEn.containsKey(key) || kycTextEnH4.containsKey(key), isTrue, reason: 'missing English text $key');
+      expect(kycTextFr.containsKey(key) || kycTextFrH4.containsKey(key), isTrue, reason: 'missing French text $key');
     }
   });
 
@@ -128,5 +129,49 @@ void main() {
     expect(kycFallbackText('kyc_expires_in_other', languageCode: 'fr', params: {'days': '13'}), 'Expire dans 13 jours');
     expect(kycFallbackText('kyc_expired_on', languageCode: 'en', params: {'date': '4 Nov 2026'}), 'Expired on 4 Nov 2026');
     expect(kycFallbackText('kyc_does_not_exist'), 'kyc_does_not_exist');
+  });
+
+  group('lot H, block H4 texts', () {
+    test('English and French have the same keys and parameters, none clashes with the documents texts', () {
+      expect(kycTextFrH4.keys.toSet(), kycTextEnH4.keys.toSet());
+      for (final key in kycTextEnH4.keys) {
+        expect(kycTextEn.containsKey(key), isFalse, reason: 'already a documents key: $key');
+        expect(kycTextEnH4[key]!.trim(), isNotEmpty, reason: key);
+        expect(kycTextFrH4[key]!.trim(), isNotEmpty, reason: key);
+      }
+    });
+
+    test('the import file Docs/flutter-i18n-h4.json has the H4 texts (kyc and profile) in en and fr', () {
+      final file = _docsFile('flutter-i18n-h4.json');
+      if (file == null) return; // Docs lives outside the repository
+      final json = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      final en = Map<String, String>.from(json['en'] as Map);
+      final fr = Map<String, String>.from(json['fr'] as Map);
+      expect(en, {...kycTextEnH4, ...profileTextEnH4});
+      expect(fr, {...kycTextFrH4, ...profileTextFrH4});
+    });
+
+    test('the texts of the Web and the server are kept word for word', () {
+      expect(kycTextFrH4['kyc_return_link'], 'Retour à ma réservation');
+      expect(kycTextFrH4['kyc_step_review'], 'En vérification');
+      expect(kycTextFrH4['kyc_block_underage'], 'Vous devez avoir au moins 18 ans pour réserver un véhicule.');
+      expect(kycFallbackText('kyc_birth_date', languageCode: 'fr'), 'Date de naissance');
+      expect(kycFallbackText('kyc_birth_date', languageCode: 'en'), 'Date of birth');
+      expect(kycFallbackText('kyc_state_expired_text', languageCode: 'de'), kycTextEnH4['kyc_state_expired_text']);
+    });
+
+    test('every block code and every new error code has a text', () {
+      for (final key in kycBlockCodeKeys.values) {
+        expect(kycTextEnH4.containsKey(key), isTrue, reason: key);
+      }
+      for (final code in ['licenseNumberRequired', 'invalidLicenseNumber', 'birthDateRequired', 'invalidBirthDate', 'birthDateInFuture']) {
+        final key = kycErrorCodeKeys[code];
+        expect(key, isNotNull, reason: code);
+        expect(kycTextEnH4.containsKey(key), isTrue, reason: '$code -> $key');
+      }
+      final expired = kycStateView('expired');
+      expect(kycTextEn.containsKey(expired.titleKey), isTrue);
+      expect(kycTextEnH4.containsKey(expired.textKey), isTrue);
+    });
   });
 }
