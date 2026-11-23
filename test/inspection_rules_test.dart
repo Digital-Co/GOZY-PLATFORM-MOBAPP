@@ -2,406 +2,483 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gozy/utils/inspection/inspection_models.dart';
 import 'package:gozy/utils/inspection/inspection_rules.dart';
 
+Map<String, dynamic> _json({
+  String type = inspectionTypeCheckin,
+  String status = statusToValidate,
+  int version = 2,
+  String? authorRole,
+  bool? hasDamage,
+  String? comment,
+  String? description,
+  List<Map<String, dynamic>> photos = const [],
+  Map<String, bool> flags = const {},
+  List<Map<String, dynamic>> validations = const [],
+  Map<String, dynamic>? changeRequest,
+  Map<String, dynamic>? contest,
+}) =>
+    {
+      'id': 7,
+      'reservationId': 42,
+      'type': type,
+      'status': status,
+      'version': version,
+      'authorRole': authorRole,
+      'hasDamage': hasDamage,
+      'comment': comment,
+      'damageDescription': description,
+      'photos': photos,
+      'validations': validations,
+      'changeRequest': changeRequest,
+      'contest': contest,
+      // Deprecated fields still sent by the fragment: never read.
+      'mileage': 45230,
+      'fuelLevel': 'full',
+      'checklist': [
+        {'key': 'registration_card', 'present': true}
+      ],
+      ...flags,
+    };
+
 InspectionRecord _record({
   String type = inspectionTypeCheckin,
   String status = statusToValidate,
-  int version = 1,
-  String? hostAt,
-  String? guestAt,
-  String? lockedAt,
+  String? authorRole,
   bool? hasDamage,
+  String? comment,
+  String? description,
+  List<Map<String, dynamic>> photos = const [],
+  Map<String, bool> flags = const {},
+  List<Map<String, dynamic>> validations = const [],
 }) =>
-    InspectionRecord(
-      id: 1,
-      reservationId: 10,
+    InspectionRecord.fromJson(_json(
       type: type,
       status: status,
-      version: version,
-      hostValidatedAt: hostAt,
-      guestValidatedAt: guestAt,
-      lockedAt: lockedAt,
+      authorRole: authorRole,
       hasDamage: hasDamage,
-    );
+      comment: comment,
+      description: description,
+      photos: photos,
+      flags: flags,
+      validations: validations,
+    ))!;
+
+Map<String, dynamic> _dispute({
+  String status = 'open',
+  List<Map<String, dynamic>> timeline = const [],
+  Map<String, dynamic> extra = const {},
+}) =>
+    {
+      'id': 5,
+      'reservationId': 42,
+      'status': status,
+      'version': 3,
+      'openedByRole': 'host',
+      'reasonCode': 'damage',
+      'motive': 'Rayure sur le pare-choc',
+      'isActive': status != 'closed',
+      'hasDeposit': false,
+      'claimAmount': 25000,
+      'currency': 'XAF',
+      'timeline': timeline,
+      'statements': [],
+      'decisions': [],
+      ...extra,
+    };
 
 void main() {
-  group('mileage', () {
-    test('accepts whole kilometres with spaces', () {
-      expect(parseMileage('45 230').value, 45230);
-      expect(parseMileage('0').value, 0);
-      expect(parseMileage(' 12 345 ').value, 12345);
-    });
-
-    test('refuses empty, negative, decimal and letters', () {
-      expect(parseMileage('').errorKey, 'insp_err_mileage_required');
-      expect(parseMileage(null).errorKey, 'insp_err_mileage_required');
-      expect(parseMileage('-5').errorKey, 'insp_err_mileage_invalid');
-      expect(parseMileage('12a').errorKey, 'insp_err_mileage_invalid');
-      expect(parseMileage('10000000').errorKey, 'insp_err_mileage_invalid');
-    });
-
-    test('the return mileage cannot be lower than the departure mileage', () {
-      expect(parseMileage('45229', minimum: 45230).errorKey,
-          'insp_err_mileage_decreasing');
-      expect(parseMileage('45230', minimum: 45230).isOk, isTrue);
-      expect(parseMileage('45980', minimum: 45230).value, 45980);
-    });
-  });
-
-  group('fuel', () {
-    test('five levels, in order', () {
-      expect(fuelLevels,
-          ['reserve', 'quarter', 'half', 'three_quarters', 'full']);
-      expect(isFuelLevel('half'), isTrue);
-      expect(isFuelLevel('1/2'), isFalse);
-      expect(isFuelLevel(null), isFalse);
-    });
-
-    test('delta in marks', () {
-      expect(fuelDelta('half', 'quarter'), -1);
-      expect(fuelDelta('reserve', 'full'), 4);
-      expect(fuelDelta('half', 'half'), 0);
-      expect(fuelDelta('half', null), 0);
-    });
-  });
-
-  group('photo slots', () {
-    test('8 at most, counting pictures stored and still queued', () {
-      expect(remainingPhotoSlots(stored: 0, queued: 0), 8);
-      expect(remainingPhotoSlots(stored: 5, queued: 2), 1);
-      expect(remainingPhotoSlots(stored: 8, queued: 0), 0);
-      expect(remainingPhotoSlots(stored: 7, queued: 4), 0);
-    });
-  });
-
-  group('check-in form', () {
-    final checklist = [
-      const ChecklistItemInfo(key: 'registration_card', required: true),
-      const ChecklistItemInfo(key: 'technical_inspection'),
-    ];
-
-    test('is complete with state, mileage and fuel', () {
-      final form = InspectionFormData(
-          generalState: 'clean', mileageText: '45 230', fuelLevel: 'half');
-      expect(validateCheckinForm(form, checklist), isEmpty);
-    });
-
-    test('lists every missing field', () {
-      final errors = validateCheckinForm(InspectionFormData(), checklist);
-      expect(errors.keys,
-          unorderedEquals(['generalState', 'mileage', 'fuelLevel']));
-    });
-
-    test('the comment is limited to 500 characters', () {
-      final form = InspectionFormData(
-          generalState: 'dirty',
-          mileageText: '1',
-          fuelLevel: 'full',
-          comment: 'x' * 501);
-      expect(validateCheckinForm(form, checklist)['comment'],
-          'insp_err_comment_long');
-      form.comment = 'x' * 500;
-      expect(validateCheckinForm(form, checklist), isEmpty);
-    });
-
-    test('the body answers every checklist item and sends no amount', () {
-      final form = InspectionFormData(
-        generalState: 'average',
-        mileageText: '45 230',
-        fuelLevel: 'three_quarters',
-        keysConfirmed: true,
-        comment: ' ok ',
-        checklist: {'registration_card': true},
-      );
-      final input = buildInspectionInput(form,
-          type: inspectionTypeCheckin, checklist: checklist, photoIds: [3, 4]);
-      expect(input['mileage'], 45230);
-      expect(input['fuelLevel'], 'three_quarters');
-      expect(input['generalState'], 'average');
-      expect(input['keysConfirmed'], true);
-      expect(input['comment'], 'ok');
-      expect(input['checklist'], [
-        {'key': 'registration_card', 'present': true},
-        {'key': 'technical_inspection', 'present': false},
-      ]);
-      expect(input['photoIds'], [3, 4]);
-      expect(input.keys.any((k) => k.toLowerCase().contains('price')), isFalse);
-    });
-  });
-
-  group('check-out form', () {
-    test('the Yes/No answer is required', () {
-      final form = InspectionFormData(mileageText: '46000', fuelLevel: 'half');
-      expect(validateCheckoutForm(form)['hasDamage'], 'insp_err_damage_answer');
-    });
-
-    test('without damage: mileage and fuel are enough', () {
-      final form = InspectionFormData(
-          hasDamage: false, mileageText: '45 980', fuelLevel: 'half');
-      expect(validateCheckoutForm(form, minMileage: 45230), isEmpty);
-    });
-
-    test('with damage: a description is required', () {
-      final form = InspectionFormData(
-          hasDamage: true, mileageText: '45 980', fuelLevel: 'half');
-      expect(validateCheckoutForm(form)['damageDescription'],
-          'insp_err_damage_description');
-      form.damageDescription = 'Rayure sur le pare-choc';
-      expect(validateCheckoutForm(form), isEmpty);
-    });
-
-    test('mileage below the check-in is refused', () {
-      final form = InspectionFormData(
-          hasDamage: false, mileageText: '100', fuelLevel: 'half');
-      expect(validateCheckoutForm(form, minMileage: 45230)['mileage'],
-          'insp_err_mileage_decreasing');
-    });
-
-    test('the body of a check-out without damage carries no description', () {
-      final form = InspectionFormData(
-          hasDamage: false,
-          mileageText: '45980',
-          fuelLevel: 'half',
-          damageDescription: 'leftover');
-      final input = buildInspectionInput(form, type: inspectionTypeCheckout);
-      expect(input['hasDamage'], false);
-      expect(input['damageDescription'], '');
-      expect(input.containsKey('generalState'), isFalse);
-      expect(input.containsKey('checklist'), isFalse);
-    });
-  });
-
-  group('review (existing review module)', () {
-    test('required for the renter: rating and text', () {
-      expect(validateReview(0, '', required: true).errors.keys,
-          unorderedEquals(['rating', 'review']));
-      expect(validateReview(4, '', required: true).errors.keys, ['review']);
-      expect(validateReview(4, 'Très bien', required: true).isOk, isTrue);
-    });
-
-    test('optional for the owner: empty means nothing is sent', () {
-      expect(validateReview(0, '', required: false).isOk, isTrue);
-      expect(hasReviewContent(0, ''), isFalse);
-      expect(validateReview(3, '', required: false).isOk, isFalse);
-      expect(hasReviewContent(3, ''), isTrue);
-    });
-  });
-
-  group('client state machine', () {
-    InspectionStage stage({
-      String type = inspectionTypeCheckin,
-      String? role = roleHost,
-      InspectionRecord? record,
-      bool open = true,
-      String? reason = 'open',
-    }) =>
-        resolveInspectionStage(
-            type: type,
-            viewerRole: role,
-            record: record,
-            windowOpen: open,
-            windowReason: reason);
-
-    test('feature switched off hides everything', () {
-      expect(stage(reason: 'inspectionDisabled', open: false),
-          InspectionStage.disabled);
-      expect(stage(record: _record(), reason: 'inspectionDisabled'),
-          InspectionStage.disabled);
-    });
-
-    test('before the window opens, after it closes, or not possible', () {
-      expect(stage(open: false, reason: 'notYetOpen'), InspectionStage.notOpen);
-      expect(stage(open: false, reason: 'closed'), InspectionStage.windowClosed);
-      expect(stage(open: false, reason: 'reservationState'),
-          InspectionStage.notAvailable);
-      expect(stage(open: false, reason: 'paymentNotCompleted'),
-          InspectionStage.notAvailable);
-    });
-
-    test('owner starts the check-in, renter waits for it', () {
-      expect(stage(role: roleHost), InspectionStage.todo);
-      expect(stage(role: roleGuest), InspectionStage.waitingForOwner);
-    });
-
-    test('either party can start a check-out', () {
-      expect(stage(type: inspectionTypeCheckout, role: roleGuest),
-          InspectionStage.todo);
-      expect(stage(type: inspectionTypeCheckout, role: roleHost),
-          InspectionStage.todo);
-    });
-
-    test('to validate: the author waits, the other party validates', () {
-      final record = _record(hostAt: '2026-10-27T10:00:00Z');
-      expect(stage(role: roleHost, record: record), InspectionStage.waitingForOther);
-      expect(stage(role: roleGuest, record: record), InspectionStage.toValidateByMe);
-    });
-
-    test('validated by both is final', () {
-      final record = _record(
-          status: statusValidated,
-          hostAt: '2026-10-27T10:00:00Z',
-          guestAt: '2026-10-27T10:05:00Z',
-          lockedAt: '2026-10-27T10:05:00Z');
-      expect(stage(role: roleGuest, record: record, open: false, reason: 'locked'),
-          InspectionStage.validated);
-    });
-
-    test('a draft of mine is still to do', () {
-      expect(stage(record: _record(status: statusDraft)), InspectionStage.todo);
-    });
-
-    test('every stage has a badge text', () {
-      for (final value in InspectionStage.values) {
-        expect(stageBadge(value).textKey, startsWith('insp_stage_'));
-      }
-    });
-  });
-
-  group('lists', () {
-    test('entry points only for confirmed or completed reservations', () {
-      for (final state in ['pending', 'declined', 'expired', 'cancelled', null]) {
-        expect(
-            inspectionEntryFor(reservationState: state, globalStatus: null)
-                .isVisible,
-            isFalse,
-            reason: '$state');
-      }
-      for (final state in ['approved', 'completed']) {
-        final entry =
-            inspectionEntryFor(reservationState: state, globalStatus: null);
-        expect(entry.showCheckin && entry.showCheckout, isTrue);
-        expect(entry.badgeKey, isNull);
-      }
-    });
-
-    test('badge follows the derived status sent by the API', () {
-      InspectionEntry entry(String status) => inspectionEntryFor(
-          reservationState: 'approved', globalStatus: status);
-      expect(entry('to_validate').badgeKey, isNull); // shown on each button instead
-      expect(entry('damage_declared').badgeTone, BadgeTone.danger);
-      expect(entry('dispute').badgeKey, 'insp_status_dispute');
-      expect(entry('dispute_closed').badgeKey, 'insp_status_dispute_closed');
-      expect(entry('upcoming').badgeKey, isNull);
-      expect(entry('in_progress').badgeKey, isNull);
-      expect(entry('completed').badgeKey, isNull);
-    });
-
-    test('a locked or disputed check-out is read only', () {
-      expect(isCheckoutReadOnly(_record(type: inspectionTypeCheckout), null), isFalse);
-      expect(
-          isCheckoutReadOnly(
-              _record(type: inspectionTypeCheckout, status: statusValidated), null),
-          isTrue);
-      expect(
-          isCheckoutReadOnly(
-              _record(type: inspectionTypeCheckout),
-              const DisputeRecord(id: 1, reservationId: 10, status: 'open')),
-          isTrue);
-    });
-
-    test('HTTP errors of the photo routes map to a text', () {
-      expect(photoHttpErrorKey(413), 'insp_err_photo_too_large');
-      expect(photoHttpErrorKey(415), 'insp_err_photo_format');
-      expect(photoHttpErrorKey(503), 'insp_err_unavailable');
-      expect(photoHttpErrorKey(409), 'insp_err_photo_limit');
-      expect(photoHttpErrorKey(418), 'insp_err_generic');
-    });
-  });
-
-  group('parsing the API answers', () {
-    test('an inspection with its photos', () {
-      final outcome = InspectionOutcome.fromJson({
-        'status': 200,
-        'errorMessage': null,
-        'windowOpen': true,
-        'windowReason': 'open',
-        'viewerRole': 'host',
-        'inspection': {
-          'id': 5,
-          'reservationId': 10,
-          'type': 'checkin',
-          'status': 'to_validate',
-          'version': 3,
-          'mileage': 45230,
-          'fuelLevel': 'half',
-          'keysConfirmed': true,
-          'hostValidatedAt': '2026-10-27T10:00:00.000Z',
-          'checklist': [
-            {'key': 'registration_card', 'present': true}
-          ],
-          'photos': [
-            {'id': 1, 'kind': 'vehicle', 'position': 1},
-            {'id': 2, 'kind': 'damage', 'position': 1},
-          ],
-          'canValidate': false,
-          'canEdit': true,
-        },
-      });
-      expect(outcome.isOk, isTrue);
-      final record = outcome.inspection!;
-      expect(record.version, 3);
-      expect(record.isToValidate, isTrue);
-      expect(record.validatedBy(roleHost), isTrue);
-      expect(record.validatedBy(roleGuest), isFalse);
-      expect(record.mainPhotos.map((p) => p.id), [1]);
-      expect(record.checklistValue('registration_card'), isTrue);
-      expect(record.checklistValue('unknown'), isNull);
+  group('models', () {
+    test('an inspection is read with the new fields and without the deprecated ones', () {
+      final record = InspectionRecord.fromJson(_json(
+        flags: {'canEdit': true, 'canValidate': false, 'canContest': true, 'canRequestChanges': true, 'canAddEvidence': true},
+        validations: [
+          {'role': 'guest', 'name': 'Awa', 'validatedAt': '2026-11-20T08:10:00.000Z', 'userId': 'u1'},
+          {'role': 'host', 'name': 'Paul', 'validatedAt': null},
+        ],
+        changeRequest: {'comment': 'Ajoutez le coffre', 'byName': 'Paul', 'at': '2026-11-20T09:00:00Z'},
+        contest: {'comment': 'Pas de rayure', 'photoIds': [3, 4], 'disputeId': 5},
+        photos: [
+          {'id': 1, 'kind': 'vehicle', 'uploadedByRole': 'guest'},
+          {'id': 'x'},
+        ],
+      ))!;
       expect(record.canEdit, isTrue);
+      expect(record.canValidate, isFalse);
+      expect(record.canContest, isTrue);
+      expect(record.canRequestChanges, isTrue);
+      expect(record.canAddEvidence, isTrue);
+      expect(record.validations.map((v) => v.name), ['Awa', 'Paul']);
+      expect(record.changeRequest!.comment, 'Ajoutez le coffre');
+      expect(record.contest!.photoIds, [3, 4]);
+      expect(record.contest!.disputeId, 5);
+      expect(record.photos.single.id, 1);
     });
 
-    test('no inspection yet', () {
+    test('a record without its identifiers is ignored', () {
+      expect(InspectionRecord.fromJson({'id': 1}), isNull);
+      expect(InspectionRecord.fromJson(null), isNull);
+    });
+
+    test('the author falls back on the R4 rule: departure renter, return owner', () {
+      expect(_record().declaredBy, roleGuest);
+      expect(_record(type: inspectionTypeCheckout).declaredBy, roleHost);
+      // An older return declared by the renter keeps its author.
+      expect(_record(type: inspectionTypeCheckout, authorRole: roleGuest).declaredBy, roleGuest);
+    });
+
+    test('return photos: the declaration of the author and the contest evidence of the other party', () {
+      final record = _record(type: inspectionTypeCheckout, authorRole: roleHost, hasDamage: true, photos: [
+        {'id': 1, 'uploadedByRole': 'host'},
+        {'id': 2, 'uploadedByRole': 'guest'},
+        {'id': 3, 'uploadedByRole': 'host'},
+      ]);
+      expect(record.declarationPhotos.map((p) => p.id), [1, 3]);
+      expect(record.evidencePhotos.map((p) => p.id), [2]);
+      // Departure: no evidence, every photo is the renter's declaration.
+      final checkin = _record(photos: [
+        {'id': 9, 'uploadedByRole': 'guest'},
+      ]);
+      expect(checkin.evidencePhotos, isEmpty);
+    });
+
+    test('the statement is the damage description of a return with damage, the comment otherwise', () {
+      expect(_record(type: inspectionTypeCheckout, hasDamage: true, description: 'Rayure', comment: 'x').statement, 'Rayure');
+      expect(_record(type: inspectionTypeCheckout, hasDamage: false, comment: 'RAS').statement, 'RAS');
+      expect(_record(comment: '  ').statement, isNull);
+    });
+
+    test('the result carries the dispute, the damage photo minimum and the server message', () {
       final outcome = InspectionOutcome.fromJson({
-        'status': 200,
-        'inspection': null,
-        'windowOpen': false,
-        'windowReason': 'notYetOpen',
-        'opensAt': '2026-11-10T00:00:00.000Z',
+        'status': 400,
+        'errorMessage': 'Un litige est ouvert pour le dommage déclaré : le retour ne peut plus être déclaré sans dommage.',
+        'damagePhotoMin': 2,
+        'photoMax': 8,
+        'dispute': _dispute(),
       });
-      expect(outcome.inspection, isNull);
-      expect(outcome.windowReason, 'notYetOpen');
-      expect(outcome.isDisabled, isFalse);
-    });
-
-    test('the disabled feature is recognised', () {
-      final outcome = InspectionOutcome.fromJson({
-        'status': 200,
-        'windowReason': 'inspectionDisabled',
-        'windowOpen': false,
-      });
-      expect(outcome.isDisabled, isTrue);
-    });
-
-    test('a server error keeps its message, a missing answer is a network failure', () {
-      final failed = InspectionOutcome.fromJson(
-          {'status': 400, 'errorMessage': 'Une nouvelle version existe'});
-      expect(failed.isOk, isFalse);
-      expect(failed.errorMessage, 'Une nouvelle version existe');
+      expect(outcome.isOk, isFalse);
+      expect(outcome.errorMessage, contains('litige est ouvert'));
+      expect(outcome.damagePhotoMin, 2);
+      expect(outcome.dispute!.claimAmount, 25000);
       expect(InspectionOutcome.fromJson(null).networkFailure, isTrue);
     });
 
-    test('a dispute with its statements and decision', () {
-      final outcome = DisputeOutcome.fromJson({
+    test('a dispute is read with its flags, timeline and agreement', () {
+      final dispute = DisputeRecord.fromJson(_dispute(extra: {
+        'canProposeAmicable': true,
+        'canConfirmAmicable': false,
+        'canRequestIntervention': true,
+        'canAddStatement': true,
+        'amicableAgreement': {'pending': true, 'hostName': 'Paul', 'hostConfirmedAt': '2026-11-21T10:00:00Z'},
+        'timeline': [
+          {'status': 'open', 'at': '2026-11-20T10:00:00Z'},
+          {'status': 'in_review', 'at': null},
+        ],
+        'decisions': [
+          {'id': 1, 'type': 'retain_part', 'retainedAmount': 10000, 'refundAmount': 40000, 'attachments': [4]},
+        ],
+      }))!;
+      expect(dispute.canProposeAmicable, isTrue);
+      expect(dispute.canRequestIntervention, isTrue);
+      expect(dispute.amicableAgreement.pending, isTrue);
+      expect(dispute.timeline.length, 2);
+      expect(dispute.decisions.single.attachments, [4]);
+      expect(dispute.hasDeposit, isFalse);
+    });
+
+    test('history lines are read, a refused answer gives nothing', () {
+      final lines = InspectionHistoryEntry.listFromJson({
         'status': 200,
-        'dispute': {
-          'id': 4,
-          'reservationId': 10,
-          'status': 'in_review',
-          'isActive': true,
-          'depositAmount': 300000,
-          'statements': [
-            {'id': 1, 'role': 'guest', 'content': 'Non', 'attachments': [8, 9]},
-          ],
-          'decisions': [
-            {'id': 1, 'type': 'retain_part', 'retainedAmount': 75000.0,
-             'refundAmount': 225000.0, 'motive': 'ok', 'currency': 'XAF'},
-          ],
-        },
+        'results': [
+          {
+            'id': 1,
+            'action': 'submitted',
+            'inspectionType': 'checkin',
+            'actorName': 'Awa',
+            'actorRole': 'guest',
+            'createdAt': '2026-11-20T08:00:00Z',
+            'changes': [
+              {'field': 'status', 'oldValue': 'draft', 'newValue': 'to_validate'}
+            ],
+          },
+          {'id': 2},
+        ],
       });
-      final dispute = outcome.dispute!;
-      expect(dispute.isActive, isTrue);
-      expect(dispute.statements.single.attachments, [8, 9]);
-      expect(dispute.decisions.single.refundAmount, 225000.0);
-      expect(dispute.hasDecision, isTrue);
-      expect(DisputeOutcome.fromJson({'status': 200, 'dispute': null}).dispute, isNull);
+      expect(lines.single.action, 'submitted');
+      expect(lines.single.changes.single.newValue, 'to_validate');
+      expect(InspectionHistoryEntry.listFromJson({'status': 500}), isEmpty);
+    });
+  });
+
+  group('state machine of the screens (flags of the server)', () {
+    InspectionMode mode(String type, String role, InspectionRecord? record, {bool open = true, bool editing = false}) =>
+        inspectionModeFor(type: type, viewerRole: role, record: record, windowOpen: open, editing: editing);
+
+    test('departure: the renter declares, the owner reviews', () {
+      expect(mode(inspectionTypeCheckin, roleGuest, null), InspectionMode.declare);
+      expect(mode(inspectionTypeCheckin, roleGuest, null, open: false), InspectionMode.empty);
+      expect(mode(inspectionTypeCheckin, roleHost, null), InspectionMode.empty);
+      final draft = _record(status: statusDraft, flags: {'canEdit': true});
+      expect(mode(inspectionTypeCheckin, roleGuest, draft), InspectionMode.declare);
+      expect(mode(inspectionTypeCheckin, roleHost, draft), InspectionMode.empty);
+      final submitted = _record(flags: {'canValidate': true, 'canRequestChanges': true});
+      expect(mode(inspectionTypeCheckin, roleHost, submitted), InspectionMode.review);
+      expect(mode(inspectionTypeCheckin, roleGuest, _record(flags: {'canEdit': true})), InspectionMode.readonly);
+      expect(mode(inspectionTypeCheckin, roleGuest, _record(flags: {'canEdit': true}), editing: true), InspectionMode.declare);
+    });
+
+    test('departure sent back for a correction: the renter edits again', () {
+      final record = _record(status: statusChangesRequested, flags: {'canEdit': true});
+      expect(mode(inspectionTypeCheckin, roleGuest, record), InspectionMode.declare);
+      expect(mode(inspectionTypeCheckin, roleHost, record), InspectionMode.readonly);
+    });
+
+    test('return (R4): the owner declares, the renter validates or contests', () {
+      expect(mode(inspectionTypeCheckout, roleHost, null), InspectionMode.declare);
+      expect(mode(inspectionTypeCheckout, roleGuest, null), InspectionMode.empty);
+      final submitted = _record(type: inspectionTypeCheckout, authorRole: roleHost, flags: {'canValidate': true, 'canContest': true});
+      expect(mode(inspectionTypeCheckout, roleGuest, submitted), InspectionMode.review);
+      expect(mode(inspectionTypeCheckout, roleHost, submitted), InspectionMode.readonly);
+    });
+
+    test('older return declared by the renter: still readable and the owner can follow up', () {
+      final old = _record(type: inspectionTypeCheckout, authorRole: roleGuest, flags: {'canValidate': true, 'canContest': true});
+      expect(mode(inspectionTypeCheckout, roleHost, old), InspectionMode.review);
+      expect(mode(inspectionTypeCheckout, roleGuest, old), InspectionMode.readonly);
+    });
+
+    test('no flag, no action: validated and contested records are read only', () {
+      for (final status in [statusValidated, statusContested]) {
+        final record = _record(type: inspectionTypeCheckout, status: status);
+        expect(mode(inspectionTypeCheckout, roleGuest, record), InspectionMode.readonly);
+        expect(mode(inspectionTypeCheckout, roleHost, record), InspectionMode.readonly);
+      }
+      // to_validate without any flag (e.g. window closed on the server): read only.
+      expect(mode(inspectionTypeCheckout, roleGuest, _record(type: inspectionTypeCheckout)), InspectionMode.readonly);
+      // the administrator never gets a form
+      expect(mode(inspectionTypeCheckout, roleAdmin, _record(type: inspectionTypeCheckout)), InspectionMode.readonly);
+    });
+
+    test('block buttons follow the flags and the author of each step', () {
+      expect(blockActionKey(record: null, type: inspectionTypeCheckin, viewerRole: roleGuest, stepOpen: true),
+          'edl_action_complete_departure');
+      expect(blockActionKey(record: null, type: inspectionTypeCheckin, viewerRole: roleGuest), isNull);
+      expect(blockActionKey(record: null, type: inspectionTypeCheckin, viewerRole: roleHost, stepOpen: true), isNull);
+      expect(
+          blockActionKey(
+              record: _record(status: statusChangesRequested, flags: {'canEdit': true}),
+              type: inspectionTypeCheckin,
+              viewerRole: roleGuest),
+          'edl_action_fix_departure');
+      expect(blockActionKey(record: _record(flags: {'canValidate': true}), type: inspectionTypeCheckin, viewerRole: roleHost),
+          'edl_action_review_departure');
+      expect(blockActionKey(record: null, type: inspectionTypeCheckout, viewerRole: roleHost, stepOpen: true),
+          'edl_action_declare_return');
+      expect(blockActionKey(record: null, type: inspectionTypeCheckout, viewerRole: roleGuest, stepOpen: true), isNull);
+      expect(
+          blockActionKey(
+              record: _record(type: inspectionTypeCheckout, flags: {'canContest': true}),
+              type: inspectionTypeCheckout,
+              viewerRole: roleGuest),
+          'edl_action_review_return');
+      expect(blockActionKey(record: _record(type: inspectionTypeCheckout), type: inspectionTypeCheckout, viewerRole: roleGuest),
+          isNull);
+      expect(blockActionKey(record: null, type: inspectionTypeCheckout, viewerRole: roleAdmin, stepOpen: true), isNull);
+    });
+
+    test('block badges', () {
+      expect(blockBadge(null, inspectionTypeCheckin).textKey, 'edl_status_pending');
+      expect(blockBadge(_record(status: statusValidated), inspectionTypeCheckin).textKey, 'edl_status_validated');
+      expect(blockBadge(_record(status: statusChangesRequested), inspectionTypeCheckin).textKey, 'edl_status_changes_requested');
+      expect(blockBadge(_record(type: inspectionTypeCheckout, hasDamage: true), inspectionTypeCheckout).textKey,
+          'edl_status_with_damage');
+      expect(blockBadge(_record(type: inspectionTypeCheckout, status: statusContested), inspectionTypeCheckout).tone,
+          BadgeTone.danger);
+    });
+
+    test('double validation: renter then owner, names and dates of the server', () {
+      final rows = validationRows(
+        _record(validations: [
+          {'role': 'host', 'name': 'Paul', 'validatedAt': '2026-11-20T09:00:00Z'},
+          {'role': 'guest', 'name': 'Awa', 'validatedAt': '2026-11-20T08:00:00Z'},
+        ]),
+        guestName: 'x',
+        hostName: 'y',
+      );
+      expect(rows.map((r) => r.role), [roleGuest, roleHost]);
+      expect(rows.map((r) => r.name), ['Awa', 'Paul']);
+      expect(rows.every((r) => r.done), isTrue);
+      final empty = validationRows(null, guestName: 'Awa', hostName: 'Paul');
+      expect(empty.map((r) => r.name), ['Awa', 'Paul']);
+      expect(empty.any((r) => r.done), isFalse);
+    });
+
+    test('damage banner: nothing before the return is sent, "no damage" once validated', () {
+      expect(damageBanner(null), isNull);
+      expect(damageBanner(_record(type: inspectionTypeCheckout, status: statusDraft, hasDamage: true)), isNull);
+      expect(damageBanner(_record(type: inspectionTypeCheckout, hasDamage: false)), isNull);
+      expect(damageBanner(_record(type: inspectionTypeCheckout, status: statusValidated, hasDamage: false))!.titleKey,
+          'edl_banner_no_damage_title');
+      expect(damageBanner(_record(type: inspectionTypeCheckout, hasDamage: true))!.titleKey, 'edl_banner_damage_title');
+      expect(damageBanner(_record(type: inspectionTypeCheckout, hasDamage: true), hasDispute: true)!.titleKey,
+          'edl_banner_dispute_title');
+    });
+
+    test('tracking: departure, rental, return', () {
+      final steps = trackingSteps(_record(status: statusValidated), null);
+      expect(steps.map((s) => s.state), [TrackState.done, TrackState.current, TrackState.pending]);
+      final end = trackingSteps(_record(status: statusValidated), _record(type: inspectionTypeCheckout, status: statusValidated));
+      expect(end.every((s) => s.state == TrackState.done), isTrue);
+    });
+
+    test('list buttons: status for the viewer, read only when closed', () {
+      final waiting = inspectionStepEntryFor(
+          step: const InspectionStepInfo(status: statusToValidate, open: true), isOwner: true, type: inspectionTypeCheckout);
+      expect(waiting.statusKey, 'edl_step_waiting_renter');
+      final mine = inspectionStepEntryFor(
+          step: const InspectionStepInfo(status: statusToValidate, awaitingViewer: true),
+          isOwner: false,
+          type: inspectionTypeCheckout);
+      expect(mine.statusKey, 'edl_step_to_validate_you');
+      expect(mine.readOnly, isFalse);
+      final done = inspectionStepEntryFor(
+          step: const InspectionStepInfo(status: statusValidated), isOwner: false, type: inspectionTypeCheckin);
+      expect(done.readOnly, isTrue);
+      expect(inspectionStepEntryFor(step: const InspectionStepInfo(), isOwner: false, type: inspectionTypeCheckin).visible,
+          isFalse);
+      expect(inspectionStepEntryFor(step: null, isOwner: false, type: inspectionTypeCheckin, legacyVisible: false).visible,
+          isFalse);
+    });
+  });
+
+  group('forms', () {
+    test('departure: at least one photo, 8 at most, comment of 500 characters', () {
+      expect(validateCheckin(comment: '', photoCount: 0), {'photos': 'edl_err_photo_min'});
+      expect(validateCheckin(comment: '', photoCount: 1), isEmpty);
+      expect(validateCheckin(comment: '', photoCount: 2, photoMin: 3), {'photos': 'edl_err_photo_min'});
+      expect(validateCheckin(comment: '', photoCount: 9), {'photos': 'edl_err_photo_max'});
+      expect(validateCheckin(comment: 'a' * 501, photoCount: 1), {'comment': 'edl_err_comment_long'});
+    });
+
+    test('return: the damage question is mandatory', () {
+      expect(validateCheckout(hasDamage: null), {'hasDamage': 'edl_err_damage_answer'});
+    });
+
+    test('return without damage: no description, no photo, no amount checked', () {
+      expect(validateCheckout(hasDamage: false, claim: 'abc'), isEmpty);
+      expect(validateCheckout(hasDamage: false, comment: 'a' * 501), {'comment': 'edl_err_comment_long'});
+    });
+
+    test('return with damage: description mandatory, photo minimum, optional valid amount', () {
+      expect(validateCheckout(hasDamage: true, description: '  '), {'description': 'edl_err_damage_description'});
+      expect(validateCheckout(hasDamage: true, description: 'Rayure'), isEmpty);
+      expect(validateCheckout(hasDamage: true, description: 'Rayure', damagePhotoMin: 2, photoCount: 1),
+          {'photos': 'edl_err_damage_photo_min'});
+      expect(validateCheckout(hasDamage: true, description: 'Rayure', claim: '-5'), {'claim': 'edl_err_claim_amount'});
+      expect(validateCheckout(hasDamage: true, description: 'Rayure', claim: '12 500,50'), isEmpty);
+    });
+
+    test('claimed amount: empty, rounded to the cent, bounded', () {
+      expect(parseClaimAmount('').isEmpty, isTrue);
+      expect(parseClaimAmount(' 12 500 ').value, 12500);
+      expect(parseClaimAmount('10,5').value, 10.5);
+      expect(parseClaimAmount('0').value, 0);
+      expect(parseClaimAmount('1000000000').value, 1000000000);
+      expect(parseClaimAmount('1000000001').invalid, isTrue);
+      expect(parseClaimAmount('12.345').invalid, isTrue);
+      expect(parseClaimAmount('12a').invalid, isTrue);
+    });
+
+    test('inputs: no amount without damage, photos only with damage', () {
+      final noDamage = buildCheckoutInput(hasDamage: false, comment: ' RAS ', claim: '500', photoIds: [1], expectedVersion: 3);
+      expect(noDamage, {'comment': 'RAS', 'photoIds': <int>[], 'expectedVersion': 3});
+      final damage = buildCheckoutInput(hasDamage: true, description: ' Rayure ', photoIds: [1, 2], claim: '1 000');
+      expect(damage, {'damageDescription': 'Rayure', 'photoIds': [1, 2], 'claimAmount': 1000.0});
+      expect(buildCheckoutInput(hasDamage: true, description: 'x').containsKey('claimAmount'), isFalse);
+      expect(buildCheckinInput(comment: ' ok ', photoIds: [3]), {'comment': 'ok', 'photoIds': [3]});
+    });
+
+    test('contest: motive mandatory; correction request: comment optional; statement mandatory', () {
+      expect(validateContest(' '), 'edl_err_contest_reason');
+      expect(validateContest('Rayure déjà présente'), isNull);
+      expect(validateContest('a' * 501), 'edl_err_comment_long');
+      expect(validateChangeRequest(''), isNull);
+      expect(validateChangeRequest('a' * 501), 'edl_err_comment_long');
+      expect(validateStatement(''), 'edl_err_statement_required');
+      expect(validateStatement('a' * 2001), 'edl_err_comment_long');
+    });
+
+    test('photo limits of the server, never above 8', () {
+      expect(effectivePhotoMax(null), 8);
+      expect(effectivePhotoMax(12), 8);
+      expect(effectivePhotoMax(5), 5);
+      expect(effectivePhotoMin(null), 0);
+      expect(effectivePhotoMin(2), 2);
+      expect(remainingPhotoSlots(stored: 6, queued: 3), 0);
+      expect(isInspectionEnabled(null), isTrue);
+      expect(isInspectionEnabled(false), isFalse);
+    });
+  });
+
+  group('dispute', () {
+    test('three statuses; resolved is the legacy name of closed', () {
+      expect(disputeStatusPill('open').textKey, 'edl_disp_status_open');
+      expect(disputeStatusPill('in_review').textKey, 'edl_disp_status_in_review');
+      expect(disputeStatusPill('resolved').textKey, 'edl_disp_status_closed');
+    });
+
+    test('chronology: dates of the server, review skipped by an amicable agreement', () {
+      final open = disputeTimelineSteps(DisputeRecord.fromJson(_dispute(timeline: [
+        {'status': 'open', 'at': '2026-11-20T10:00:00Z'},
+      ]))!);
+      expect(open.map((s) => s.state), [DisputeStepState.current, DisputeStepState.pending, DisputeStepState.pending]);
+      expect(open.first.at, '2026-11-20T10:00:00Z');
+      final amicable = disputeTimelineSteps(DisputeRecord.fromJson(_dispute(status: 'closed', timeline: [
+        {'status': 'open', 'at': '2026-11-20T10:00:00Z'},
+        {'status': 'closed', 'at': '2026-11-21T10:00:00Z'},
+      ]))!);
+      expect(amicable.map((s) => s.state), [DisputeStepState.done, DisputeStepState.skipped, DisputeStepState.done]);
+    });
+
+    test('resolution buttons only from the flags; none on a closed file', () {
+      DisputeRecord d(Map<String, dynamic> extra, {String status = 'open'}) =>
+          DisputeRecord.fromJson(_dispute(status: status, extra: extra))!;
+      final owner = partyResolution(d({'canProposeAmicable': true, 'canRequestIntervention': true}))!;
+      expect(owner.canPropose, isTrue);
+      expect(owner.canConfirm, isFalse);
+      final renter = partyResolution(d({'canConfirmAmicable': true, 'amicableAgreement': {'pending': true}}))!;
+      expect(renter.canConfirm, isTrue);
+      expect(renter.amicableWaiting, isFalse);
+      final proposed = partyResolution(d({'canProposeAmicable': true}), proposedLocally: true)!;
+      expect(proposed.canPropose, isFalse);
+      expect(proposed.amicableWaiting, isTrue);
+      expect(partyResolution(d({'canConfirmAmicable': true}, status: 'closed')), isNull);
+      expect(partyResolution(d({'readOnly': true, 'canRequestIntervention': true})), isNull);
+    });
+
+    test('the motive is not repeated in the statements', () {
+      final result = disputeDeclarations(
+        statements: const [
+          DisputeStatementItem(id: 1, role: 'host', content: 'Rayure sur le pare-choc'),
+          DisputeStatementItem(id: 2, role: 'guest', content: 'Rayure déjà présente au départ'),
+        ],
+        returnText: 'Rayure sur le pare-choc',
+        returnAuthorRole: 'host',
+        motive: 'Rayure sur le pare-choc',
+      );
+      expect(result.returnText, isNull);
+      expect(result.items.map((i) => i.id), [2]);
+    });
+
+    test('outcomes, reasons, roles and history labels', () {
+      expect(outcomeLabelKey('amicable'), 'edl_disp_outcome_amicable');
+      expect(outcomeLabelKey('no_action'), 'edl_disp_outcome_no_compensation');
+      expect(outcomeLabelKey('???'), 'edl_disp_outcome_unknown');
+      expect(reasonLabelKey('settlement'), 'edl_reason_settlement');
+      expect(reasonLabelKey(null), 'edl_reason_other');
+      expect(roleLabelKey('admin'), 'edl_role_gozy');
+      expect(historyActionKey('request_intervention'), 'edl_hist_intervention');
+      expect(historyActionKey('something_new'), 'edl_hist_updated');
+      expect(windowReasonKey('paymentNotCompleted'), 'edl_window_reservation_state');
+      expect(windowReasonKey(null), 'edl_window_closed');
     });
   });
 }
