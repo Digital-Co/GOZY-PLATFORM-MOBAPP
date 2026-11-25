@@ -36,6 +36,9 @@ import '../../../../widgets/common/custom_dialog/custom_dialog.dart';
 import '../../../../widgets/custom_popup_menu.dart';
 import '../../home/home_controller.dart';
 import 'my_trip_list_controller.dart';
+import 'trip_list_rules.dart';
+import 'trip_texts_h6.dart';
+import 'trip_widgets.dart';
 
 class MyTripsListPage extends CustomStatefulWidget {
   MyTripsListPageState state = MyTripsListPageState();
@@ -50,7 +53,14 @@ class MyTripsListPage extends CustomStatefulWidget {
 class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> with TickerProviderStateMixin {
   late MyTripListController controller = Get.find();
   FocusNode contactUsFocusNode = FocusNode();
-  final List<String> _tabs = [label_upcoming.tr, label_previous.tr];
+  /// Toutes / À venir / En cours / Terminées / Litiges / Annulées, with the counters of the server.
+  List<String> get _tabs => [
+        for (final key in tripListTabs)
+          controller.tripTabCounts.containsKey(key)
+              ? tripText('trip_tab_with_count',
+                  {'label': tripText(tripTabTextKey(key)), 'count': '${controller.tripTabCounts[key]}'})
+              : tripText(tripTabTextKey(key))
+      ];
   int _previousIndex = 0;
   double popupBorderRadius = 0;
   PageStorageKey inprogresskey = PageStorageKey('inprogress: ${Random().nextInt(10000)}'),
@@ -61,17 +71,18 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
   @override
   void initState() {
     isShowLoader = false;
-    int initialIndex = 0;
+    int initialIndex = initialTripTabIndex();
     if (widget.isPast != null || (isPastReservationSection != null && isPastReservationSection!)) {
-      initialIndex = 1;
+      initialIndex = initialTripTabIndex(past: true);
       isPastReservationSection = false;
     }
+    controller.tripTabCounts.clear();
 
     controller.tabController = TabController(length: _tabs.length, vsync: this, initialIndex: initialIndex);
     _previousIndex = initialIndex;
 
     controller.tabBaritems = List<TabBarItemModel>.generate(_tabs.length, (index) {
-      PageStorageKey pagekey = PageStorageKey('${_tabs[index]}: ${Random().nextInt(10000)}');
+      PageStorageKey pagekey = PageStorageKey('${tripListTabs[index]}: ${Random().nextInt(10000)}');
       TabBarItemModel tabbarmodal = (
         pageStorageKey: pagekey,
         totalCount: 1,
@@ -79,7 +90,7 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
         tabliistScrollController: ScrollController(),
         listCurrentpage: 1.obs,
         isTabLoading: true,
-        type: _tabs[index],
+        type: tripListTabs[index],
         nonFilterTabBarListData: []
       );
       return tabbarmodal;
@@ -173,33 +184,12 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
     if (_tripsTitle == label_theme2_trips.tr) {
       emptytitle = tabbar_theme1_trips.tr.toLowerCase();
     }
-    List<String> emptystr = [];
-    List<String> emptydesc = [];
-    emptystr = [
-      empty_title_you_dont_have.trParams({'field': emptytitle}),
-      empty_title_you_dont_have.trParams({'field': emptytitle}),
-    ];
-
-    if (appPreference.isOwner!) {
-      emptydesc = [
-        empty_label_you_dont_have_any_upcoming_reservations
-            .trParams({'field': label_upcoming.tr.toLowerCase()}),
-        empty_label_you_dont_have_any_upcoming_reservations
-            .trParams({'field': label_previous.tr.toLowerCase()}),
-      ];
-    } else {
-      emptydesc = [
-        label_empty_desc_trips.trParams({'field1': _tabs[0].toLowerCase(), 'field2': emptytitle}),
-        label_empty_desc_trips.trParams({'field1': _tabs[1].toLowerCase(), 'field2': emptytitle}),
-      ];
-    }
-
+    final bool allTab = controller.tripTabKeyAt(controller.tabController.index) == 'all';
     return CustomEmptyView(
-      emptyImageWidget:
-          Assets.drawableDrawableTripsEmptyIcon.toSVG(),
-      emptyTitle: emptystr.isEmpty ? '' : emptystr[controller.tabController.index],
-      emptyDescription: emptydesc[controller.tabController.index],
-      buttonText: appPreference.isOwner! ? '' : label_empty_start_explore.tr.toUpperLowerCase(),
+      emptyImageWidget: Assets.drawableDrawableTripsEmptyIcon.toSVG(),
+      emptyTitle: empty_title_you_dont_have.trParams({'field': emptytitle}),
+      emptyDescription: tripText('trip_tab_empty'),
+      buttonText: appPreference.isOwner! || !allTab ? '' : label_empty_start_explore.tr.toUpperLowerCase(),
       onTap: () {
         HomeController homeController = Get.find();
         homeController.change(rxVariable: homeController.rxSelectedTab, value: 0);
@@ -268,11 +258,6 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
               if (propertyList.isNotEmpty) {
                 item = propertyList[index];
                 item = controller.getReservationInfo(reservationId: item.id).$1 ?? item;
-                if (controller.tabController.index == 0 &&
-                    tabItem.type == _tabs[0] &&
-                    item?.reservationState == 'declined') {
-                  return const SizedBox.shrink();
-                }
               }
               String listTitle = "",
                   address = '',
@@ -312,6 +297,8 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
                 reservationstatus = item?.reservationState?.toString().toUpperLowerCase() ?? '';
                 bookingstatusColor =
                     controller.getReservationStatusColor(reservationstatus: reservationstatus);
+                // Confirmed reservations: status of the rental (À venir, En cours, Terminée, Clôturée, Litige).
+                bookingstatusColor = tripStatusColorOf(item) ?? bookingstatusColor;
               }
 
               if (item?.listData != null) {
@@ -553,6 +540,12 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
     );
   }
 
+  /// Cancelled, declined or expired reservation: the owner also sees the actual payout (Web reservationListAmount).
+  bool _isEndedWithoutRental(dynamic item) {
+    final state = TripSummary.of(item).state;
+    return state.contains('cancelled') || state == 'declined' || state == 'expired';
+  }
+
   Widget _showTheme1TripListItem(
       {required bool isshimmerloading,
       (Color, String)? bookingstatusColor,
@@ -593,13 +586,11 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
           _getEstimatedEarning(
               isshimmerloading: isshimmerloading,
               estimatedEarn: estimatedEarnings.toString(),
-              isCompleted: bookingstatusColor?.$2.toLowerCase() == "completed",
+              isCompleted: TripSummary.of(item).state == "completed",
               currency: item?.currency ?? defaultCurrency
           ).toPad(horizontal: 13),
         if (appPreference.isOwner! &&
-            bookingstatusColor?.$2.toLowerCase() != tab_completed.tr.toLowerCase() &&
-            bookingstatusColor?.$2.toLowerCase() != label_booking_status_pending.tr.toLowerCase() &&
-            bookingstatusColor?.$2.toLowerCase() != label_booking_status_approved.tr.toLowerCase() && item?.listData != null)
+            _isEndedWithoutRental(item) && item?.listData != null)
           _getActualEarning(
             isshimmerloading: isshimmerloading,
             actualEarnings: (item?.cancellationDetails?.payoutToHost ?? 0).toString(),
@@ -668,12 +659,10 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
         _getAddressView(isshimmerloading: isshimmerloading, address: address).toPad(horizontal: 12),
         if (appPreference.isOwner! && item?.listData != null)
           _getEstimatedEarning(
-              isshimmerloading: isshimmerloading, estimatedEarn: estimatedEarnings.toString(), isCompleted: bookingstatusColor?.$2.toLowerCase() == "completed", currency: item?.currency ?? defaultCurrency)
+              isshimmerloading: isshimmerloading, estimatedEarn: estimatedEarnings.toString(), isCompleted: TripSummary.of(item).state == "completed", currency: item?.currency ?? defaultCurrency)
               .toPad(horizontal: 12),
         if (appPreference.isOwner! &&
-            bookingstatusColor?.$2.toLowerCase() != tab_completed.tr.toLowerCase() &&
-            bookingstatusColor?.$2.toLowerCase() != label_booking_status_pending.tr.toLowerCase() &&
-            bookingstatusColor?.$2.toLowerCase() != label_booking_status_approved.tr.toLowerCase() && item?.listData != null)
+            _isEndedWithoutRental(item) && item?.listData != null)
           _getActualEarning(
               isshimmerloading: isshimmerloading,
               actualEarnings: (item?.cancellationDetails?.payoutToHost ?? 0).toString(),
@@ -769,14 +758,12 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
           _getEstimatedEarning(
             isshimmerloading: isshimmerloading,
             estimatedEarn: estimatedEarnings.toString(),
-            isCompleted: bookingstatusColor?.$2.toLowerCase() == "completed",
+            isCompleted: TripSummary.of(item).state == "completed",
               currency: item?.currency ?? defaultCurrency
           ).toPad(horizontal: 12)
         ],
         if (appPreference.isOwner! &&
-            bookingstatusColor?.$2.toLowerCase() != tab_completed.tr.toLowerCase() &&
-            bookingstatusColor?.$2.toLowerCase() != label_booking_status_pending.tr.toLowerCase() &&
-            bookingstatusColor?.$2.toLowerCase() != label_booking_status_approved.tr.toLowerCase() && item?.listData != null)
+            _isEndedWithoutRental(item) && item?.listData != null)
           _getActualEarning(
               isshimmerloading: isshimmerloading,
               currency: item?.currency ?? defaultCurrency,
@@ -837,11 +824,9 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
           if (((appPreference.isOwner ?? false) && item?.listData != null) || isshimmerloading) ...[
             _getEstimatedEarning(
                 currency: item?.currency ?? defaultCurrency,
-                isshimmerloading: isshimmerloading, estimatedEarn: estimatedEarnings.toString(), isCompleted: bookingstatusColor?.$2.toLowerCase() == "completed"),
+                isshimmerloading: isshimmerloading, estimatedEarn: estimatedEarnings.toString(), isCompleted: TripSummary.of(item).state == "completed"),
             if (appPreference.isOwner! &&
-                bookingstatusColor?.$2.toLowerCase() != tab_completed.tr.toLowerCase() &&
-                bookingstatusColor?.$2.toLowerCase() != label_booking_status_pending.tr.toLowerCase() &&
-                bookingstatusColor?.$2.toLowerCase() != label_booking_status_approved.tr.toLowerCase() && item?.listData != null)
+                _isEndedWithoutRental(item) && item?.listData != null)
                 _getActualEarning(
                     currency: item?.currency ?? defaultCurrency,
                     isshimmerloading: isshimmerloading,
@@ -863,8 +848,10 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
             IntrinsicHeight(child: fullWidthDashDivider().toFitToDeviceWidth(width: deviceWidth - 50)),
           ],
           12.toHeight(),
-          if (!isshimmerloading && item != null)
+          if (!isshimmerloading && item != null) ...[
+            TripInspectionLines(item: item),
             InspectionEntryRow(item: item, isOwner: appPreference.isOwner ?? false),
+          ],
           [
             !(appPreference.isOwner ?? false)
                 ? _getAmountView(
@@ -928,6 +915,7 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         statusRow,
+        TripInspectionLines(item: item),
         InspectionEntryRow(item: item, isOwner: appPreference.isOwner ?? false),
       ],
     );
