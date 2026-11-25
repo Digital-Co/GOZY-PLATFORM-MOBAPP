@@ -1,5 +1,9 @@
 import 'dart:async';
 
+import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_logic.dart';
+import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_service.dart';
+import 'package:gozy/screens/views/kyc/kyc_navigation.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:ferry/ferry.dart' show FetchPolicy;
@@ -49,12 +53,13 @@ class PaymentTypeController extends BaseController {
   double startTime = 0.0;
   double endTime = 0.0;
   String? message;
-  String? licenceNumber;
-  String? firstName;
   String? couponCode;
-  String? lastName;
-  String? dateOfBirth;
-  String? country;
+
+  /// Renter KYC read for the permanent banner of this page (R5). Null: not read (no banner).
+  final Rxn<BookingKycModel> kycModel = Rxn<BookingKycModel>();
+
+  /// errorMessage of a KYC refusal of createReservation (403), shown as is in the banner.
+  final RxnString kycServerMessage = RxnString();
   bool isViewErrorMessage = true;
   String? cardError;
   final TextEditingController pawaPayPhoneController = TextEditingController();
@@ -619,11 +624,6 @@ class PaymentTypeController extends BaseController {
         ..vars.checkOut = billingdata?.checkOut
         ..vars.startTime = startTime
         ..vars.endTime = endTime
-        ..vars.licenseNumber = licenceNumber
-        ..vars.firstName = firstName
-        ..vars.lastName = lastName
-        ..vars.dateOfBirth = dateOfBirth
-        ..vars.countryCode = country
         ..vars.currency = appPreference.preferredCurrency
         ..vars.discount = billingdata?.discount
         ..vars.discountType = billingdata?.discountLabel
@@ -662,6 +662,8 @@ class PaymentTypeController extends BaseController {
       reservationId = createReservationData.createReservation?.reservationId;
       redirectUrl = createReservationData.createReservation?.redirectUrl;
       this.createReservationData = createReservationData;
+      _afterReservationAnswer(createReservationData.createReservation?.status,
+          createReservationData.createReservation?.errorMessage);
       if (createReservationData.createReservation?.status == 400 &&
           bookingOptions.isNotEmpty) {
         unawaited(_reloadOptionsAfterError());
@@ -669,6 +671,32 @@ class PaymentTypeController extends BaseController {
       createreservationCompleter.complete(createReservationData);
     });
     return createreservationCompleter.future;
+  }
+
+  /// Reads the renter KYC for the banner (the driver form is gone: the licence number comes from the KYC).
+  Future<void> loadKycBanner({BookingKycGateway? gateway}) async {
+    final model = await (gateway ?? BookingKycApi(this)).loadRenterKyc();
+    if (model != null) kycModel.value = model;
+    if (model != null && model.validated) kycServerMessage.value = null;
+  }
+
+  /// "Identity verification" link of the banner: renter KYC with the return to this booking.
+  Future<void> openKycFromBanner() async {
+    await openKycForBooking();
+    await loadKycBanner();
+  }
+
+  /// KYC refusal of the server (403 kycRequired… / kycExpired… / kycBirthDateRequired, no errorCode
+  /// sent by createReservation): its message stays in the banner and the KYC is read again. A booking
+  /// accepted by the server no longer needs to be kept for a later resume.
+  void _afterReservationAnswer(int? status, String? errorMessage) {
+    if (status == 403) {
+      kycServerMessage.value = (errorMessage ?? '').trim().isEmpty ? null : errorMessage!.trim();
+      if (kycServerMessage.value == null) kycModel.value ??= const BookingKycModel();
+      unawaited(loadKycBanner());
+    } else if (status == 200) {
+      PendingBookingKeeper(PreferencePendingBookingStore()).clear();
+    }
   }
 
   /// The server refused the booking (option unavailable, total changed...) and

@@ -3,6 +3,7 @@ import 'package:gozy/widgets/booking/booking_option_price_lines.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_step_view.dart';
 import 'package:gozy/config/client.dart';
 import 'package:gozy/constant.dart';
 import 'package:gozy/generated/assets.dart';
@@ -86,14 +87,12 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
                   const [];
           controller.startTime = Get.arguments['startTime'];
           controller.endTime = Get.arguments['endTime'];
-          controller.licenceNumber = Get.arguments['licenceNumber'];
-          controller.firstName = Get.arguments['firstName'];
-          controller.lastName = Get.arguments['lastName'];
-          controller.dateOfBirth = Get.arguments['dateOfBirth'];
-          controller.country = Get.arguments['country'];
           controller.couponCode = Get.arguments['couponCode'] ?? "";
           controller.isPromoApplied = Get.arguments['isPromoApplied'] ?? false;
           controller.restorePendingPawaPay();
+          controller.kycModel.value = null;
+          controller.kycServerMessage.value = null;
+          controller.loadKycBanner();
         }
       }
       controller.checkNetwork(controller.getpaymentTypes);
@@ -123,6 +122,22 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
 
   Widget ShowContentWidget() {
     return [
+      // R5: permanent banner ("missing" / "being checked"), hidden once the KYC is validated.
+      if (isFromBooking)
+        Obx(() {
+          final model = controller.kycModel.value;
+          final message = controller.kycServerMessage.value;
+          if (BookingKycBanner.kindOf(model,
+                  serverRefused: (message ?? '').isNotEmpty) ==
+              null) {
+            return const SizedBox.shrink();
+          }
+          return BookingKycBanner(
+            model: model,
+            serverMessage: message,
+            onGo: controller.openKycFromBanner,
+          ).toPad(horizontal: AppDimen.startMargin, bottom: 8);
+        }),
       GetBuilder(
           id: controller.rxSelectedPaymentType.id,
           init: controller,
