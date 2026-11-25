@@ -20,6 +20,7 @@ import 'package:gozy/screens/binding/main_binding.dart';
 import 'package:gozy/screens/views/base_controller.dart';
 import 'package:gozy/screens/views/guest/view_message/view_message_controller.dart';
 import 'package:gozy/screens/views/home/home_controller.dart';
+import 'package:gozy/utils/push/push_target.dart';
 import 'package:gozy/screens/views/splash/splash.dart';
 import 'package:gozy/utils/common_api_controller.dart';
 import 'package:gozy/utils/text_editing_controller.dart';
@@ -410,6 +411,14 @@ class App extends StatelessWidget {
   static void _handleTripsNotification(
       Map<String, dynamic> message, String currentRoute) {
     debugPrint("_handleTripsNotification: ${message}");
+    // Inspection, dispute and reminder pushes are not a reservation status:
+    // refresh the reservation list (its inspection badges) instead.
+    if (isInspectionPushAction(message['actionType'])) {
+      if (currentRoute == '/guestHomePage' && Get.find<HomeController>().rxSelectedTab.value == 2) {
+        Get.find<MyTripListController>().getMyListData();
+      }
+      return;
+    }
     if (currentRoute == '/ViewMessagePage') {
       if (!isVerifyGuestHost(message: message)) return;
       _syncTripViewMessage(message);
