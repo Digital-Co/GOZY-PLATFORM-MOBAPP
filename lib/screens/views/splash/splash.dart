@@ -49,6 +49,8 @@ import '../profile/reviews/app_review_navigator.dart';
 import '../profile/reviews/app_reviews_controller.dart';
 import '../inspection/inspection_entry.dart';
 import '../../../utils/push/push_target.dart';
+import '../booking/kyc_step/booking_flow.dart';
+import '../guest/my_trips/trip_detail/trip_detail_screen.dart';
 
 class Splash extends StatefulWidget {
   StatefulWrapperState state = StatefulWrapperState();
@@ -271,6 +273,14 @@ class StatefulWrapperState extends State<Splash> with TickerProviderStateMixin i
                 ? uri.queryParameters
                 : {'isFromDocument': true});
       } else if (uri.path.contains('/cars/')) {
+        // "Reprendre ma réservation" (KYC validated by the admin: push resumePath or e-mail link):
+        // same vehicle, days, times and options (lot H, H5). Falls back to the plain car page.
+        if (uri.queryParameters.containsKey('startdate') &&
+            (appPreference.accessToken ?? '').isNotEmpty &&
+            await resumePendingBooking(splashController,
+                resumePath: uri.hasQuery ? '${uri.path}?${uri.query}' : uri.path)) {
+          return;
+        }
         await Future.delayed(const Duration(milliseconds: 200));
         print("hello1");
         if (Get.currentRoute == '/') splashController.resetFerryClient(isCacheClear: false);
@@ -711,7 +721,7 @@ class StatefulWrapperState extends State<Splash> with TickerProviderStateMixin i
 
   /// Inspection, dispute and reminder pushes (lot H, H3): the reservation list
   /// of the recipient's role (switching the role like the legacy reservation
-  /// pushes), then the screen of the reservation on top of it.
+  /// pushes), the reservation detail, then the screen of the push on top of it.
   Future<void> _openReservationPush(PushTarget target) async {
     final bool? wantsOwner = target.role == null ? null : target.role == PushRole.owner;
     final bool switchRole = wantsOwner != null && wantsOwner != (appPreference.isOwner ?? false);
@@ -726,13 +736,17 @@ class StatefulWrapperState extends State<Splash> with TickerProviderStateMixin i
     }
     await _waitForHome(leftHomeFirst: switchRole);
     final int id = target.reservationId!;
+    // The reservation detail (lot H, H6) under the screen of the push, so "back" lands on the reservation.
+    final String detailTab = target.kind == PushKind.dispute ? 'dispute' : 'inspections';
+    unawaited(openTripDetail(id, tab: detailTab));
+    await Future.delayed(const Duration(milliseconds: 350));
     switch (target.kind) {
       case PushKind.inspectionStep:
         await openInspectionStep(id, target.inspectionType ?? pushInspectionCheckin);
       case PushKind.dispute:
         await openReservationDispute(id);
       default:
-        await openReservationInspections(id);
+        break; // the detail is already on its "États des lieux" tab
     }
   }
 

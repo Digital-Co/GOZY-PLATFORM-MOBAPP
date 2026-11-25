@@ -4,6 +4,9 @@ import 'package:gozy/constant.dart';
 import 'package:gozy/resources/app_dimen.dart';
 import 'package:gozy/resources/app_font.dart';
 import 'package:gozy/screens/views/base_controller.dart';
+import 'package:gozy/screens/views/booking/kyc_step/booking_flow.dart';
+import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_service.dart';
+import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_step_view.dart';
 import 'package:gozy/screens/views/custom_scaffold.dart';
 import 'package:gozy/screens/views/kyc/kyc_controller.dart';
 import 'package:gozy/screens/views/kyc/kyc_navigation.dart';
@@ -37,11 +40,22 @@ class KycPageState extends CustomStatefulWidgetState<KycPage> {
   final KycController controller = Get.find();
   final KycPreviewLoader _previewLoader = defaultKycPreviewLoader();
 
+  /// A booking kept on this phone (14 days, lot H H5) while the page is opened from the profile:
+  /// "Reprendre ma réservation" banner, like the Web KYC page without a return link.
+  bool _hasPendingBooking = false;
+
   @override
   void initState() {
     isShowLoader = false;
     super.initState();
     controller.open(initial: widget.initialAudience, renterOnly: widget.forBooking);
+    if (!widget.forBooking) {
+      try {
+        _hasPendingBooking = PendingBookingKeeper(PreferencePendingBookingStore()).read() != null;
+      } catch (_) {
+        _hasPendingBooking = false;
+      }
+    }
   }
 
   KycExit _exit({bool backToBooking = false}) =>
@@ -78,6 +92,10 @@ class KycPageState extends CustomStatefulWidgetState<KycPage> {
                   const SizedBox(height: 12),
                   if (widget.forBooking)
                     KycReturnBanner(onReturn: () => Navigator.of(context).pop(_exit(backToBooking: true))),
+                  if (!widget.forBooking && _hasPendingBooking && audience == 'renter') ...[
+                    PendingBookingResumeBanner(onResume: () => resumePendingBooking(controller)),
+                    const SizedBox(height: 12),
+                  ],
                   if (controller.showTabs) ...[_tabs(audience), const SizedBox(height: 12)],
                   if (model.sessionExpired && model.overview != null)
                     KycSessionBanner(onLogin: () => controller.clearLoginSession()),
