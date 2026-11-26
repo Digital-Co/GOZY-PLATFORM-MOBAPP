@@ -114,13 +114,18 @@ void main() {
       for (final key in insp) {
         expect(inspectionTextEn.containsKey(key), isTrue, reason: 'missing text $key');
       }
-      // The former keys keep their constants in app_lang.dart (lot H8 adds the new ones).
+      // Every text (former insp_* and lot H edl_*) has its constant in app_lang.dart (lot H8).
       final constants = RegExp(r"const String (insp_[a-z0-9_]+) = '\1';")
           .allMatches(File('lib/resources/app_lang.dart').readAsStringSync())
           .map((m) => m.group(1)!)
           .toSet();
       expect(constants, inspectionTextEn.keys.toSet());
       expect(lang.insp_close, 'insp_close');
+      final edlConstants = RegExp(r"const String (edl_[a-z0-9_]+) = '\1';")
+          .allMatches(File('lib/resources/app_lang.dart').readAsStringSync())
+          .map((m) => m.group(1)!)
+          .toSet();
+      expect(edlConstants, edlTextEn.keys.toSet());
     });
 
     test('vocabulary: never "check-in / check-out", never "Dossier en lecture seule"', () {

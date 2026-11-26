@@ -524,7 +524,7 @@ const Map<String, String> edlTextFr = {
   'edl_request_changes_placeholder': 'Ex. Ajoutez une photo du pare-choc arrière…',
   'edl_request_changes_send': 'Envoyer la demande',
   'edl_retry': 'Réessayer',
-  'edl_return_card_title': 'État des lieux de retour',
+  'edl_return_card_title': 'État des lieux retour',
   'edl_return_declared_by_owner': 'État des lieux retour déclaré par le propriétaire',
   'edl_return_declared_by_renter': 'État des lieux retour déclaré par le locataire',
   'edl_return_title': 'État des lieux retour',
