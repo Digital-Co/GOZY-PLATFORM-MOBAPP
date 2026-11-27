@@ -1,0 +1,21 @@
+# import 'package:gozy/graphql/listing_fragment.graphql'
+
+# Public catalog of an owner (shared link /catalogue/:profileId): owner card + published listings.
+query getOwnerCatalog($profileId: Int!) {
+  showUserProfile(profileId: $profileId, isUser: false) {
+    results {
+      profileId
+      firstName
+      picture
+    }
+    status
+  }
+  getOwnerCatalog(profileId: $profileId) {
+    results {
+      id
+      ...viewListingShortFragment
+    }
+    status
+    errorMessage
+  }
+}

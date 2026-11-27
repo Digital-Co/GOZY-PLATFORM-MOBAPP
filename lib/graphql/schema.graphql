@@ -8,6 +8,7 @@ type Query {
   userSocialLogin(firstName: String, lastName: String, email: String!, dateOfBirth: String, deviceType: String!, deviceDetail: String, deviceId: String!, registerType: String, gender: String, profilePicture: String): UserCommon
   getMostViewedListing: AllList
   getRecommend: AllList
+  getOwnerCatalog(profileId: Int!): AllList
   viewListing(listId: Int, preview: Boolean): AllListing
   getListingDetails(listId: Int!, preview: Boolean): AllListing
   getListingOptions(listId: Int!): ListingOptionsResult

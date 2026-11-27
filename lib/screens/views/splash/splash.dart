@@ -1,3 +1,4 @@
+import 'package:gozy/screens/views/owner/owner_catalog/owner_catalog_page.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -272,6 +273,14 @@ class StatefulWrapperState extends State<Splash> with TickerProviderStateMixin i
             (uri.queryParameters != null && uri.queryParameters.isNotEmpty)
                 ? uri.queryParameters
                 : {'isFromDocument': true});
+      } else if (uri.pathSegments.length >= 2 && uri.pathSegments.first == 'catalogue') {
+        // Owner catalog shared from the web or the app: /catalogue/:profileId (readable without login).
+        final int? profileId = int.tryParse(uri.pathSegments[1]);
+        if (profileId == null) return;
+        // As for /cars: home first (so "back" stays in the app), then the catalog on top of it.
+        splashController.pendingDeeplinkCatalogId = profileId;
+        _isLinkRedirectionEnable = false;
+        splashController.navigator?.navigateScreen(SplashScreen.guestHome, {});
       } else if (uri.path.contains('/cars/')) {
         // "Reprendre ma réservation" (KYC validated by the admin: push resumePath or e-mail link):
         // same vehicle, days, times and options (lot H, H5). Falls back to the plain car page.
@@ -472,6 +481,11 @@ class StatefulWrapperState extends State<Splash> with TickerProviderStateMixin i
         }
         )
     };
+    if (screen == SplashScreen.guestHome && controller.pendingDeeplinkCatalogId != null) {
+      final int catalogId = controller.pendingDeeplinkCatalogId!;
+      controller.pendingDeeplinkCatalogId = null;
+      Future.delayed(const Duration(milliseconds: 500), () => openOwnerCatalog(profileId: catalogId));
+    }
     if (screen == SplashScreen.guestHome && controller.pendingDeeplinkItemDetail) {
       controller.pendingDeeplinkItemDetail = false;
       Future.delayed(const Duration(milliseconds: 500), () {

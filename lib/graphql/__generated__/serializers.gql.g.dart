@@ -1236,6 +1236,40 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GgetMyKycData_getMyKyc_state.serializer)
       ..add(GgetMyKycReq.serializer)
       ..add(GgetMyKycVars.serializer)
+      ..add(GgetOwnerCatalogData.serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog.serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results.serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results_carFeatures.serializer)
+      ..add(
+          GgetOwnerCatalogData_getOwnerCatalog_results_carFeatures_dynamicItemName
+              .serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results_carRules.serializer)
+      ..add(
+          GgetOwnerCatalogData_getOwnerCatalog_results_carRules_dynamicItemName
+              .serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results_dynamicCarType
+          .serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListDescription
+          .serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListTitle
+          .serializer)
+      ..add(
+          GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListingDescription
+              .serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListingTitle
+          .serializer)
+      ..add(
+          GgetOwnerCatalogData_getOwnerCatalog_results_dynamicModel.serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results_dynamicOdometer
+          .serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results_dynamicYear.serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results_dynamicmake.serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results_listPhotos.serializer)
+      ..add(GgetOwnerCatalogData_getOwnerCatalog_results_listingData.serializer)
+      ..add(GgetOwnerCatalogData_showUserProfile.serializer)
+      ..add(GgetOwnerCatalogData_showUserProfile_results.serializer)
+      ..add(GgetOwnerCatalogReq.serializer)
+      ..add(GgetOwnerCatalogVars.serializer)
       ..add(GgetOwnerDashboardData.serializer)
       ..add(GgetOwnerDashboardData_getOwnerDashboard.serializer)
       ..add(GgetOwnerDashboardData_getOwnerDashboard_indicators.serializer)
@@ -3327,6 +3361,48 @@ Serializers _$serializers = (new Serializers().toBuilder()
             const FullType.nullable(GgetMyKycData_getMyKyc_documents)
           ]),
           () => new ListBuilder<GgetMyKycData_getMyKyc_documents?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetOwnerCatalogData_getOwnerCatalog_results)
+          ]),
+          () =>
+              new ListBuilder<GgetOwnerCatalogData_getOwnerCatalog_results?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListingTitle)
+          ]),
+          () => new ListBuilder<
+              GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListingTitle?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListingDescription)
+          ]),
+          () => new ListBuilder<
+              GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListingDescription?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetOwnerCatalogData_getOwnerCatalog_results_carRules)
+          ]),
+          () => new ListBuilder<
+              GgetOwnerCatalogData_getOwnerCatalog_results_carRules?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetOwnerCatalogData_getOwnerCatalog_results_carFeatures)
+          ]),
+          () => new ListBuilder<
+              GgetOwnerCatalogData_getOwnerCatalog_results_carFeatures?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetOwnerCatalogData_getOwnerCatalog_results_listPhotos)
+          ]),
+          () => new ListBuilder<
+              GgetOwnerCatalogData_getOwnerCatalog_results_listPhotos?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(

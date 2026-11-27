@@ -104,6 +104,14 @@
                     android:host="@string/DEEPLINK_DOMAIN"
                     android:pathPrefix="/review/write"
                     android:scheme="https" />
+                <data
+                    android:host="@string/DEEPLINK_DOMAIN"
+                    android:pathPrefix="/catalogue"
+                    android:scheme="http" />
+                <data
+                    android:host="@string/DEEPLINK_DOMAIN"
+                    android:pathPrefix="/catalogue"
+                    android:scheme="https" />
 
             </intent-filter>
 
