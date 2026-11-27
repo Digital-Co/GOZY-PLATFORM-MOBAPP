@@ -4,8 +4,12 @@ import 'package:gozy/constant.dart';
 import 'package:gozy/resources/app_dimen.dart';
 import 'package:gozy/resources/app_font.dart';
 import 'package:gozy/screens/views/base_controller.dart';
+import 'package:gozy/screens/views/booking/kyc_step/booking_flow.dart';
+import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_service.dart';
+import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_step_view.dart';
 import 'package:gozy/screens/views/custom_scaffold.dart';
 import 'package:gozy/screens/views/kyc/kyc_controller.dart';
+import 'package:gozy/screens/views/kyc/kyc_navigation.dart';
 import 'package:gozy/utils/kyc/kyc_i18n.dart';
 import 'package:gozy/widgets/custom_stateful_widget.dart';
 import 'package:gozy/widgets/kyc/kyc_common.dart';
@@ -14,9 +18,19 @@ import 'package:gozy/widgets/kyc/kyc_verification_view.dart';
 import 'package:gozy/widgets/owner_reporting/orp_common.dart';
 
 /// "Identity verification (KYC)" (profile menu). Renter documents for everyone,
-/// owner documents behind a second tab for owners. Information only in phase 1.
+/// owner documents behind a second tab for owners. From a booking ([forBooking], see
+/// `openKycForBooking`): renter documents only, with a way back to the booking.
 class KycPage extends CustomStatefulWidget {
-  const KycPage({super.key});
+  const KycPage({super.key, this.initialAudience, this.forBooking = false, this.onLeave});
+
+  /// `renter` or `owner`: first tab shown.
+  final String? initialAudience;
+
+  /// Opened from a booking: renter only, "Back to my booking".
+  final bool forBooking;
+
+  /// Called once when the screen goes away, with the last renter state read.
+  final void Function(KycExit exit)? onLeave;
 
   @override
   KycPageState createState() => KycPageState();
@@ -26,11 +40,31 @@ class KycPageState extends CustomStatefulWidgetState<KycPage> {
   final KycController controller = Get.find();
   final KycPreviewLoader _previewLoader = defaultKycPreviewLoader();
 
+  /// A booking kept on this phone (14 days, lot H H5) while the page is opened from the profile:
+  /// "Reprendre ma réservation" banner, like the Web KYC page without a return link.
+  bool _hasPendingBooking = false;
+
   @override
   void initState() {
     isShowLoader = false;
     super.initState();
-    controller.open();
+    controller.open(initial: widget.initialAudience, renterOnly: widget.forBooking);
+    if (!widget.forBooking) {
+      try {
+        _hasPendingBooking = PendingBookingKeeper(PreferencePendingBookingStore()).read() != null;
+      } catch (_) {
+        _hasPendingBooking = false;
+      }
+    }
+  }
+
+  KycExit _exit({bool backToBooking = false}) =>
+      KycExit(state: controller.modelFor('renter').overview?.state?.state, backToBooking: backToBooking);
+
+  @override
+  void dispose() {
+    widget.onLeave?.call(_exit());
+    super.dispose();
   }
 
   @override
@@ -56,6 +90,12 @@ class KycPageState extends CustomStatefulWidgetState<KycPage> {
                 children: [
                   Text(kycText('kyc_lead'), style: orpStyle(13.5, AppFont.regular, color: OrpColors.muted, height: 1.35)),
                   const SizedBox(height: 12),
+                  if (widget.forBooking)
+                    KycReturnBanner(onReturn: () => Navigator.of(context).pop(_exit(backToBooking: true))),
+                  if (!widget.forBooking && _hasPendingBooking && audience == 'renter') ...[
+                    PendingBookingResumeBanner(onResume: () => resumePendingBooking(controller)),
+                    const SizedBox(height: 12),
+                  ],
                   if (controller.showTabs) ...[_tabs(audience), const SizedBox(height: 12)],
                   if (model.sessionExpired && model.overview != null)
                     KycSessionBanner(onLogin: () => controller.clearLoginSession()),

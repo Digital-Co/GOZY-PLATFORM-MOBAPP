@@ -18,6 +18,7 @@ abstract class GopenDisputeVars
   int get reservationId;
   String get reasonCode;
   String get comment;
+  double? get claimAmount;
   static Serializer<GopenDisputeVars> get serializer =>
       _$gopenDisputeVarsSerializer;
 

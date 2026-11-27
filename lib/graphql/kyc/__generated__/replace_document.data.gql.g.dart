@@ -228,6 +228,34 @@ class _$GreplaceDocumentData_replaceDocument_documentSerializer
         ..add('replacesDocumentId')
         ..add(serializers.serialize(value, specifiedType: const FullType(int)));
     }
+    value = object.documentNumber;
+    if (value != null) {
+      result
+        ..add('documentNumber')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.birthDate;
+    if (value != null) {
+      result
+        ..add('birthDate')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.needsNumber;
+    if (value != null) {
+      result
+        ..add('needsNumber')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.needsBirthDate;
+    if (value != null) {
+      result
+        ..add('needsBirthDate')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
     return result;
   }
 
@@ -270,6 +298,22 @@ class _$GreplaceDocumentData_replaceDocument_documentSerializer
         case 'replacesDocumentId':
           result.replacesDocumentId = serializers.deserialize(value,
               specifiedType: const FullType(int)) as int?;
+          break;
+        case 'documentNumber':
+          result.documentNumber = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'birthDate':
+          result.birthDate = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'needsNumber':
+          result.needsNumber = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'needsBirthDate':
+          result.needsBirthDate = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
           break;
       }
     }
@@ -578,6 +622,14 @@ class _$GreplaceDocumentData_replaceDocument_document
   final int? daysLeft;
   @override
   final int? replacesDocumentId;
+  @override
+  final String? documentNumber;
+  @override
+  final String? birthDate;
+  @override
+  final bool? needsNumber;
+  @override
+  final bool? needsBirthDate;
 
   factory _$GreplaceDocumentData_replaceDocument_document(
           [void Function(GreplaceDocumentData_replaceDocument_documentBuilder)?
@@ -593,7 +645,11 @@ class _$GreplaceDocumentData_replaceDocument_document
       this.effectiveStatus,
       this.expiresAt,
       this.daysLeft,
-      this.replacesDocumentId})
+      this.replacesDocumentId,
+      this.documentNumber,
+      this.birthDate,
+      this.needsNumber,
+      this.needsBirthDate})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(G__typename,
         r'GreplaceDocumentData_replaceDocument_document', 'G__typename');
@@ -619,7 +675,11 @@ class _$GreplaceDocumentData_replaceDocument_document
         effectiveStatus == other.effectiveStatus &&
         expiresAt == other.expiresAt &&
         daysLeft == other.daysLeft &&
-        replacesDocumentId == other.replacesDocumentId;
+        replacesDocumentId == other.replacesDocumentId &&
+        documentNumber == other.documentNumber &&
+        birthDate == other.birthDate &&
+        needsNumber == other.needsNumber &&
+        needsBirthDate == other.needsBirthDate;
   }
 
   @override
@@ -632,6 +692,10 @@ class _$GreplaceDocumentData_replaceDocument_document
     _$hash = $jc(_$hash, expiresAt.hashCode);
     _$hash = $jc(_$hash, daysLeft.hashCode);
     _$hash = $jc(_$hash, replacesDocumentId.hashCode);
+    _$hash = $jc(_$hash, documentNumber.hashCode);
+    _$hash = $jc(_$hash, birthDate.hashCode);
+    _$hash = $jc(_$hash, needsNumber.hashCode);
+    _$hash = $jc(_$hash, needsBirthDate.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -646,7 +710,11 @@ class _$GreplaceDocumentData_replaceDocument_document
           ..add('effectiveStatus', effectiveStatus)
           ..add('expiresAt', expiresAt)
           ..add('daysLeft', daysLeft)
-          ..add('replacesDocumentId', replacesDocumentId))
+          ..add('replacesDocumentId', replacesDocumentId)
+          ..add('documentNumber', documentNumber)
+          ..add('birthDate', birthDate)
+          ..add('needsNumber', needsNumber)
+          ..add('needsBirthDate', needsBirthDate))
         .toString();
   }
 }
@@ -687,6 +755,24 @@ class GreplaceDocumentData_replaceDocument_documentBuilder
   set replacesDocumentId(int? replacesDocumentId) =>
       _$this._replacesDocumentId = replacesDocumentId;
 
+  String? _documentNumber;
+  String? get documentNumber => _$this._documentNumber;
+  set documentNumber(String? documentNumber) =>
+      _$this._documentNumber = documentNumber;
+
+  String? _birthDate;
+  String? get birthDate => _$this._birthDate;
+  set birthDate(String? birthDate) => _$this._birthDate = birthDate;
+
+  bool? _needsNumber;
+  bool? get needsNumber => _$this._needsNumber;
+  set needsNumber(bool? needsNumber) => _$this._needsNumber = needsNumber;
+
+  bool? _needsBirthDate;
+  bool? get needsBirthDate => _$this._needsBirthDate;
+  set needsBirthDate(bool? needsBirthDate) =>
+      _$this._needsBirthDate = needsBirthDate;
+
   GreplaceDocumentData_replaceDocument_documentBuilder() {
     GreplaceDocumentData_replaceDocument_document._initializeBuilder(this);
   }
@@ -701,6 +787,10 @@ class GreplaceDocumentData_replaceDocument_documentBuilder
       _expiresAt = $v.expiresAt;
       _daysLeft = $v.daysLeft;
       _replacesDocumentId = $v.replacesDocumentId;
+      _documentNumber = $v.documentNumber;
+      _birthDate = $v.birthDate;
+      _needsNumber = $v.needsNumber;
+      _needsBirthDate = $v.needsBirthDate;
       _$v = null;
     }
     return this;
@@ -734,7 +824,11 @@ class GreplaceDocumentData_replaceDocument_documentBuilder
             effectiveStatus: effectiveStatus,
             expiresAt: expiresAt,
             daysLeft: daysLeft,
-            replacesDocumentId: replacesDocumentId);
+            replacesDocumentId: replacesDocumentId,
+            documentNumber: documentNumber,
+            birthDate: birthDate,
+            needsNumber: needsNumber,
+            needsBirthDate: needsBirthDate);
     replace(_$result);
     return _$result;
   }

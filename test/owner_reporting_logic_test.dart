@@ -222,4 +222,55 @@ void main() {
       expect(o.data!.vehicleOptions.single.title, isNull);
     });
   });
+
+  group('options with delivery and option lines (lot H, API 22c1a2a)', () {
+    // Validated example: rental 50 000, options 10 000 + 3 000, delivery 5 000.
+    const breakdown = OwnerComponents(rental: 50000, options: 13000, delivery: 5000, other: 0);
+    const optionLines = [
+      OwnerOptionLine(code: 'chauffeur', amount: 10000),
+      OwnerOptionLine(code: 'delivery', amount: 5000),
+      OwnerOptionLine(code: 'custom_1', label: 'Siège bébé', amount: 3000),
+    ];
+
+    test('one line per option, rental first, sum = volume (68 000)', () {
+      final lines = breakdownLines(breakdown, optionLines: optionLines);
+      expect(lines.map((l) => l.textKey ?? l.label),
+          ['orp_breakdown_rental', 'orp_breakdown_chauffeur', 'orp_breakdown_delivery', 'Siège bébé']);
+      expect(lines.fold<double>(0, (sum, l) => sum + l.amount), 68000);
+    });
+
+    test('the delivery is never counted twice', () {
+      final lines = breakdownLines(breakdown, optionLines: optionLines);
+      expect(lines.where((l) => l.textKey == 'orp_breakdown_delivery').length, 1);
+      expect(lines.any((l) => l.textKey == 'orp_breakdown_options'), isFalse);
+    });
+
+    test('without optionLines: aggregated options and delivery lines, same sum', () {
+      final lines = breakdownLines(breakdown);
+      expect(lines.map((l) => l.textKey), ['orp_breakdown_rental', 'orp_breakdown_options', 'orp_breakdown_delivery']);
+      expect(lines.fold<double>(0, (sum, l) => sum + l.amount), 68000);
+    });
+
+    test('option line without code nor label falls back to Options; zero lines hidden', () {
+      final lines = breakdownLines(const OwnerComponents(rental: 1),
+          optionLines: const [OwnerOptionLine(code: 'x', amount: 2), OwnerOptionLine(code: 'delivery', amount: 0)]);
+      expect(lines.map((l) => l.textKey), ['orp_breakdown_rental', 'orp_breakdown_options']);
+    });
+
+    test('optionLines are read from the API response', () {
+      final data = OwnerEarningsData.fromJson({
+        'optionLines': [
+          {'code': 'delivery', 'label': null, 'labelKey': 'x', 'amount': 5000},
+        ],
+      });
+      expect(data.optionLines.single.code, 'delivery');
+      expect(data.optionLines.single.amount, 5000);
+    });
+
+    test('other is listed only when not 0, rental always', () {
+      expect(breakdownLines(const OwnerComponents(rental: 0, options: 0, delivery: 0, other: 0)).map((l) => l.textKey), ['orp_breakdown_rental']);
+      expect(breakdownLines(const OwnerComponents(rental: 10, other: -2)).map((l) => l.textKey), ['orp_breakdown_rental', 'orp_breakdown_other']);
+      expect(breakdownLines(null), isEmpty);
+    });
+  });
 }

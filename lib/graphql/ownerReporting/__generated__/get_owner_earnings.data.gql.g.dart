@@ -32,6 +32,9 @@ Serializer<GgetOwnerEarningsData_getOwnerEarnings_revenue>
 Serializer<GgetOwnerEarningsData_getOwnerEarnings_breakdown>
     _$ggetOwnerEarningsDataGetOwnerEarningsBreakdownSerializer =
     new _$GgetOwnerEarningsData_getOwnerEarnings_breakdownSerializer();
+Serializer<GgetOwnerEarningsData_getOwnerEarnings_optionLines>
+    _$ggetOwnerEarningsDataGetOwnerEarningsOptionLinesSerializer =
+    new _$GgetOwnerEarningsData_getOwnerEarnings_optionLinesSerializer();
 Serializer<GgetOwnerEarningsData_getOwnerEarnings_series>
     _$ggetOwnerEarningsDataGetOwnerEarningsSeriesSerializer =
     new _$GgetOwnerEarningsData_getOwnerEarnings_seriesSerializer();
@@ -183,6 +186,16 @@ class _$GgetOwnerEarningsData_getOwnerEarningsSerializer
             specifiedType: const FullType(
                 GgetOwnerEarningsData_getOwnerEarnings_breakdown)));
     }
+    value = object.optionLines;
+    if (value != null) {
+      result
+        ..add('optionLines')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(BuiltList, const [
+              const FullType.nullable(
+                  GgetOwnerEarningsData_getOwnerEarnings_optionLines)
+            ])));
+    }
     value = object.series;
     if (value != null) {
       result
@@ -310,6 +323,13 @@ class _$GgetOwnerEarningsData_getOwnerEarningsSerializer
                   specifiedType: const FullType(
                       GgetOwnerEarningsData_getOwnerEarnings_breakdown))!
               as GgetOwnerEarningsData_getOwnerEarnings_breakdown);
+          break;
+        case 'optionLines':
+          result.optionLines.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType.nullable(
+                    GgetOwnerEarningsData_getOwnerEarnings_optionLines)
+              ]))! as BuiltList<Object?>);
           break;
         case 'series':
           result.series.replace(serializers.deserialize(value,
@@ -1077,6 +1097,99 @@ class _$GgetOwnerEarningsData_getOwnerEarnings_breakdownSerializer
           break;
         case 'other':
           result.other = serializers.deserialize(value,
+              specifiedType: const FullType(double)) as double?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetOwnerEarningsData_getOwnerEarnings_optionLinesSerializer
+    implements
+        StructuredSerializer<
+            GgetOwnerEarningsData_getOwnerEarnings_optionLines> {
+  @override
+  final Iterable<Type> types = const [
+    GgetOwnerEarningsData_getOwnerEarnings_optionLines,
+    _$GgetOwnerEarningsData_getOwnerEarnings_optionLines
+  ];
+  @override
+  final String wireName = 'GgetOwnerEarningsData_getOwnerEarnings_optionLines';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GgetOwnerEarningsData_getOwnerEarnings_optionLines object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.code;
+    if (value != null) {
+      result
+        ..add('code')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.label;
+    if (value != null) {
+      result
+        ..add('label')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.labelKey;
+    if (value != null) {
+      result
+        ..add('labelKey')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.amount;
+    if (value != null) {
+      result
+        ..add('amount')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(double)));
+    }
+    return result;
+  }
+
+  @override
+  GgetOwnerEarningsData_getOwnerEarnings_optionLines deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        new GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'code':
+          result.code = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'label':
+          result.label = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'labelKey':
+          result.labelKey = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'amount':
+          result.amount = serializers.deserialize(value,
               specifiedType: const FullType(double)) as double?;
           break;
       }
@@ -1917,6 +2030,9 @@ class _$GgetOwnerEarningsData_getOwnerEarnings
   @override
   final GgetOwnerEarningsData_getOwnerEarnings_breakdown? breakdown;
   @override
+  final BuiltList<GgetOwnerEarningsData_getOwnerEarnings_optionLines?>?
+      optionLines;
+  @override
   final GgetOwnerEarningsData_getOwnerEarnings_series? series;
   @override
   final BuiltList<GgetOwnerEarningsData_getOwnerEarnings_vehicles?>? vehicles;
@@ -1952,6 +2068,7 @@ class _$GgetOwnerEarningsData_getOwnerEarnings
       this.summary,
       this.revenue,
       this.breakdown,
+      this.optionLines,
       this.series,
       this.vehicles,
       this.tab,
@@ -1989,6 +2106,7 @@ class _$GgetOwnerEarningsData_getOwnerEarnings
         summary == other.summary &&
         revenue == other.revenue &&
         breakdown == other.breakdown &&
+        optionLines == other.optionLines &&
         series == other.series &&
         vehicles == other.vehicles &&
         tab == other.tab &&
@@ -2012,6 +2130,7 @@ class _$GgetOwnerEarningsData_getOwnerEarnings
     _$hash = $jc(_$hash, summary.hashCode);
     _$hash = $jc(_$hash, revenue.hashCode);
     _$hash = $jc(_$hash, breakdown.hashCode);
+    _$hash = $jc(_$hash, optionLines.hashCode);
     _$hash = $jc(_$hash, series.hashCode);
     _$hash = $jc(_$hash, vehicles.hashCode);
     _$hash = $jc(_$hash, tab.hashCode);
@@ -2038,6 +2157,7 @@ class _$GgetOwnerEarningsData_getOwnerEarnings
           ..add('summary', summary)
           ..add('revenue', revenue)
           ..add('breakdown', breakdown)
+          ..add('optionLines', optionLines)
           ..add('series', series)
           ..add('vehicles', vehicles)
           ..add('tab', tab)
@@ -2103,6 +2223,16 @@ class GgetOwnerEarningsData_getOwnerEarningsBuilder
   set breakdown(
           GgetOwnerEarningsData_getOwnerEarnings_breakdownBuilder? breakdown) =>
       _$this._breakdown = breakdown;
+
+  ListBuilder<GgetOwnerEarningsData_getOwnerEarnings_optionLines?>?
+      _optionLines;
+  ListBuilder<GgetOwnerEarningsData_getOwnerEarnings_optionLines?>
+      get optionLines => _$this._optionLines ??= new ListBuilder<
+          GgetOwnerEarningsData_getOwnerEarnings_optionLines?>();
+  set optionLines(
+          ListBuilder<GgetOwnerEarningsData_getOwnerEarnings_optionLines?>?
+              optionLines) =>
+      _$this._optionLines = optionLines;
 
   GgetOwnerEarningsData_getOwnerEarnings_seriesBuilder? _series;
   GgetOwnerEarningsData_getOwnerEarnings_seriesBuilder get series =>
@@ -2170,6 +2300,7 @@ class GgetOwnerEarningsData_getOwnerEarningsBuilder
       _summary = $v.summary?.toBuilder();
       _revenue = $v.revenue?.toBuilder();
       _breakdown = $v.breakdown?.toBuilder();
+      _optionLines = $v.optionLines?.toBuilder();
       _series = $v.series?.toBuilder();
       _vehicles = $v.vehicles?.toBuilder();
       _tab = $v.tab;
@@ -2214,6 +2345,7 @@ class GgetOwnerEarningsData_getOwnerEarningsBuilder
               summary: _summary?.build(),
               revenue: _revenue?.build(),
               breakdown: _breakdown?.build(),
+              optionLines: _optionLines?.build(),
               series: _series?.build(),
               vehicles: _vehicles?.build(),
               tab: tab,
@@ -2235,6 +2367,8 @@ class GgetOwnerEarningsData_getOwnerEarningsBuilder
         _revenue?.build();
         _$failedField = 'breakdown';
         _breakdown?.build();
+        _$failedField = 'optionLines';
+        _optionLines?.build();
         _$failedField = 'series';
         _series?.build();
         _$failedField = 'vehicles';
@@ -3457,6 +3591,161 @@ class GgetOwnerEarningsData_getOwnerEarnings_breakdownBuilder
             options: options,
             delivery: delivery,
             other: other);
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetOwnerEarningsData_getOwnerEarnings_optionLines
+    extends GgetOwnerEarningsData_getOwnerEarnings_optionLines {
+  @override
+  final String G__typename;
+  @override
+  final String? code;
+  @override
+  final String? label;
+  @override
+  final String? labelKey;
+  @override
+  final double? amount;
+
+  factory _$GgetOwnerEarningsData_getOwnerEarnings_optionLines(
+          [void Function(
+                  GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder)?
+              updates]) =>
+      (new GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GgetOwnerEarningsData_getOwnerEarnings_optionLines._(
+      {required this.G__typename,
+      this.code,
+      this.label,
+      this.labelKey,
+      this.amount})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(G__typename,
+        r'GgetOwnerEarningsData_getOwnerEarnings_optionLines', 'G__typename');
+  }
+
+  @override
+  GgetOwnerEarningsData_getOwnerEarnings_optionLines rebuild(
+          void Function(
+                  GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder toBuilder() =>
+      new GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder()
+        ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetOwnerEarningsData_getOwnerEarnings_optionLines &&
+        G__typename == other.G__typename &&
+        code == other.code &&
+        label == other.label &&
+        labelKey == other.labelKey &&
+        amount == other.amount;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, code.hashCode);
+    _$hash = $jc(_$hash, label.hashCode);
+    _$hash = $jc(_$hash, labelKey.hashCode);
+    _$hash = $jc(_$hash, amount.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GgetOwnerEarningsData_getOwnerEarnings_optionLines')
+          ..add('G__typename', G__typename)
+          ..add('code', code)
+          ..add('label', label)
+          ..add('labelKey', labelKey)
+          ..add('amount', amount))
+        .toString();
+  }
+}
+
+class GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder
+    implements
+        Builder<GgetOwnerEarningsData_getOwnerEarnings_optionLines,
+            GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder> {
+  _$GgetOwnerEarningsData_getOwnerEarnings_optionLines? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _code;
+  String? get code => _$this._code;
+  set code(String? code) => _$this._code = code;
+
+  String? _label;
+  String? get label => _$this._label;
+  set label(String? label) => _$this._label = label;
+
+  String? _labelKey;
+  String? get labelKey => _$this._labelKey;
+  set labelKey(String? labelKey) => _$this._labelKey = labelKey;
+
+  double? _amount;
+  double? get amount => _$this._amount;
+  set amount(double? amount) => _$this._amount = amount;
+
+  GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder() {
+    GgetOwnerEarningsData_getOwnerEarnings_optionLines._initializeBuilder(this);
+  }
+
+  GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _code = $v.code;
+      _label = $v.label;
+      _labelKey = $v.labelKey;
+      _amount = $v.amount;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetOwnerEarningsData_getOwnerEarnings_optionLines other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetOwnerEarningsData_getOwnerEarnings_optionLines;
+  }
+
+  @override
+  void update(
+      void Function(GgetOwnerEarningsData_getOwnerEarnings_optionLinesBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetOwnerEarningsData_getOwnerEarnings_optionLines build() => _build();
+
+  _$GgetOwnerEarningsData_getOwnerEarnings_optionLines _build() {
+    final _$result = _$v ??
+        new _$GgetOwnerEarningsData_getOwnerEarnings_optionLines._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename,
+                r'GgetOwnerEarningsData_getOwnerEarnings_optionLines',
+                'G__typename'),
+            code: code,
+            label: label,
+            labelKey: labelKey,
+            amount: amount);
     replace(_$result);
     return _$result;
   }

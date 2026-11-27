@@ -2,23 +2,25 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:gozy/config/client.dart';
-import 'package:gozy/graphql/Reviews/__generated__/Reviews.data.gql.dart';
-import 'package:gozy/graphql/Reviews/__generated__/Reviews.req.gql.dart';
 import 'package:gozy/graphql/__generated__/schema.schema.gql.dart';
 import 'package:gozy/graphql/inspection/__generated__/add_dispute_statement.data.gql.dart';
 import 'package:gozy/graphql/inspection/__generated__/add_dispute_statement.req.gql.dart';
+import 'package:gozy/graphql/inspection/__generated__/confirm_amicable_agreement.data.gql.dart';
+import 'package:gozy/graphql/inspection/__generated__/confirm_amicable_agreement.req.gql.dart';
 import 'package:gozy/graphql/inspection/__generated__/contest_inspection.data.gql.dart';
 import 'package:gozy/graphql/inspection/__generated__/contest_inspection.req.gql.dart';
-import 'package:gozy/graphql/inspection/__generated__/get_checklist.data.gql.dart';
-import 'package:gozy/graphql/inspection/__generated__/get_checklist.req.gql.dart';
 import 'package:gozy/graphql/inspection/__generated__/get_dispute.data.gql.dart';
 import 'package:gozy/graphql/inspection/__generated__/get_dispute.req.gql.dart';
 import 'package:gozy/graphql/inspection/__generated__/get_inspection.data.gql.dart';
 import 'package:gozy/graphql/inspection/__generated__/get_inspection.req.gql.dart';
-import 'package:gozy/graphql/inspection/__generated__/get_inspection_comparison.data.gql.dart';
-import 'package:gozy/graphql/inspection/__generated__/get_inspection_comparison.req.gql.dart';
-import 'package:gozy/graphql/inspection/__generated__/open_dispute.data.gql.dart';
-import 'package:gozy/graphql/inspection/__generated__/open_dispute.req.gql.dart';
+import 'package:gozy/graphql/inspection/__generated__/get_inspection_history.data.gql.dart';
+import 'package:gozy/graphql/inspection/__generated__/get_inspection_history.req.gql.dart';
+import 'package:gozy/graphql/inspection/__generated__/propose_amicable_agreement.data.gql.dart';
+import 'package:gozy/graphql/inspection/__generated__/propose_amicable_agreement.req.gql.dart';
+import 'package:gozy/graphql/inspection/__generated__/request_dispute_intervention.data.gql.dart';
+import 'package:gozy/graphql/inspection/__generated__/request_dispute_intervention.req.gql.dart';
+import 'package:gozy/graphql/inspection/__generated__/request_inspection_changes.data.gql.dart';
+import 'package:gozy/graphql/inspection/__generated__/request_inspection_changes.req.gql.dart';
 import 'package:gozy/graphql/inspection/__generated__/save_inspection_draft.data.gql.dart';
 import 'package:gozy/graphql/inspection/__generated__/save_inspection_draft.req.gql.dart';
 import 'package:gozy/graphql/inspection/__generated__/submit_checkout.data.gql.dart';
@@ -28,31 +30,32 @@ import 'package:gozy/graphql/inspection/__generated__/validate_inspection.req.gq
 import 'package:gozy/screens/views/base_controller.dart';
 import 'package:gozy/utils/inspection/inspection_models.dart';
 
-/// Departure / return comparison sent by the server (never computed here).
-class InspectionComparisonInfo {
-  const InspectionComparisonInfo({
-    this.kmDriven,
-    this.fuelDelta,
-    this.hasDamage,
-    this.newDamagePhotos,
-    this.globalStatus,
-  });
-  final int? kmDriven;
-  final int? fuelDelta;
-  final bool? hasDamage;
-  final int? newDamagePhotos;
-  final String? globalStatus;
+/// Calls of the departure / return inspections and of the dispute. Every
+/// method returns a plain model; a request that did not reach the server
+/// (offline, timeout) returns a "network failure" answer instead of throwing.
+/// An interface so the screens can be tested without a server.
+abstract class InspectionGateway {
+  Future<InspectionOutcome> getInspection(int reservationId, String type);
+  Future<DisputeOutcome> getDispute(int reservationId);
+  Future<List<InspectionHistoryEntry>?> getHistory(int reservationId);
+  Future<InspectionOutcome> saveDraft(int reservationId, String type, Map<String, dynamic> input, {int? expectedVersion});
+  Future<InspectionOutcome> validate(int reservationId, String type, int version);
+  Future<InspectionOutcome> requestChanges(int reservationId, String type, int version, String comment);
+  Future<InspectionOutcome> submitCheckout(int reservationId, bool hasDamage, Map<String, dynamic> input);
+  Future<InspectionOutcome> contest(int reservationId, String type, String comment, List<int> photoIds);
+  Future<DisputeOutcome> addStatement(int disputeId, String content, List<int> attachments);
+  Future<DisputeOutcome> proposeAmicable(int disputeId, int? version);
+  Future<DisputeOutcome> confirmAmicable(int disputeId, int? version);
+  Future<DisputeOutcome> requestIntervention(int disputeId, int? version, {String? comment, double? claimAmount});
 }
 
-/// GraphQL calls of the check-in / check-out feature. Every method returns a
-/// plain model; a request that did not reach the server (offline, timeout)
-/// returns a "network failure" answer instead of throwing.
-class InspectionApi {
+class InspectionApi implements InspectionGateway {
   InspectionApi(this.host);
 
   /// Controller of the screen (needed by the GraphQL client).
   final BaseController host;
 
+  @override
   Future<InspectionOutcome> getInspection(int reservationId, String type) async {
     final json = await _run<GgetInspectionData>(
       GgetInspectionReq((b) => b
@@ -63,40 +66,7 @@ class InspectionApi {
     return InspectionOutcome.fromJson(json);
   }
 
-  Future<List<ChecklistItemInfo>?> getChecklist(int reservationId) async {
-    final json = await _run<GgetChecklistData>(
-      GgetChecklistReq((b) => b..vars.reservationId = reservationId),
-      (data) => data.getChecklist?.toJson(),
-    );
-    if (json == null || json['status'] != 200) return null;
-    final results = json['results'];
-    if (results is! List) return const [];
-    return results
-        .whereType<Map>()
-        .map((row) => ChecklistItemInfo(
-              key: '${row['key']}',
-              labelKey: row['labelKey'] as String?,
-              required: row['required'] == true,
-            ))
-        .where((item) => item.key.isNotEmpty && item.key != 'null')
-        .toList();
-  }
-
-  Future<InspectionComparisonInfo?> getComparison(int reservationId) async {
-    final json = await _run<GgetInspectionComparisonData>(
-      GgetInspectionComparisonReq((b) => b..vars.reservationId = reservationId),
-      (data) => data.getInspectionComparison?.toJson(),
-    );
-    if (json == null || json['status'] != 200) return null;
-    return InspectionComparisonInfo(
-      kmDriven: (json['kmDriven'] as num?)?.toInt(),
-      fuelDelta: (json['fuelDelta'] as num?)?.toInt(),
-      hasDamage: json['hasDamage'] as bool?,
-      newDamagePhotos: (json['newDamagePhotos'] as num?)?.toInt(),
-      globalStatus: json['globalStatus'] as String?,
-    );
-  }
-
+  @override
   Future<DisputeOutcome> getDispute(int reservationId) async {
     final json = await _run<GgetDisputeData>(
       GgetDisputeReq((b) => b..vars.reservationId = reservationId),
@@ -105,13 +75,21 @@ class InspectionApi {
     return DisputeOutcome.fromJson(json);
   }
 
-  /// Creates (no [expectedVersion]) or edits an inspection.
-  Future<InspectionOutcome> saveDraft(
-    int reservationId,
-    String type,
-    Map<String, dynamic> input, {
-    int? expectedVersion,
-  }) async {
+  /// Null = not reached / refused (the history is then hidden).
+  @override
+  Future<List<InspectionHistoryEntry>?> getHistory(int reservationId) async {
+    final json = await _run<GgetInspectionHistoryData>(
+      GgetInspectionHistoryReq((b) => b..vars.reservationId = reservationId),
+      (data) => data.getInspectionHistory?.toJson(),
+    );
+    if (json == null || json['status'] != 200) return null;
+    return InspectionHistoryEntry.listFromJson(json);
+  }
+
+  /// Creates (no [expectedVersion]) or edits a record.
+  @override
+  Future<InspectionOutcome> saveDraft(int reservationId, String type, Map<String, dynamic> input,
+      {int? expectedVersion}) async {
     final json = await _run<GsaveInspectionDraftData>(
       GsaveInspectionDraftReq((b) => b
         ..vars.reservationId = reservationId
@@ -123,8 +101,8 @@ class InspectionApi {
     return InspectionOutcome.fromJson(json);
   }
 
-  Future<InspectionOutcome> validate(
-      int reservationId, String type, int version) async {
+  @override
+  Future<InspectionOutcome> validate(int reservationId, String type, int version) async {
     final json = await _run<GvalidateInspectionData>(
       GvalidateInspectionReq((b) => b
         ..vars.reservationId = reservationId
@@ -135,50 +113,47 @@ class InspectionApi {
     return InspectionOutcome.fromJson(json);
   }
 
-  Future<InspectionOutcome> contest(
-      int reservationId, String type, String comment) async {
-    final json = await _run<GcontestInspectionData>(
-      GcontestInspectionReq((b) => b
+  @override
+  Future<InspectionOutcome> requestChanges(int reservationId, String type, int version, String comment) async {
+    final json = await _run<GrequestInspectionChangesData>(
+      GrequestInspectionChangesReq((b) => b
         ..vars.reservationId = reservationId
         ..vars.type = type
-        ..vars.comment = comment),
-      (data) => data.contestInspection?.toJson(),
+        ..vars.version = version
+        ..vars.comment = comment.trim().isEmpty ? null : comment.trim()),
+      (data) => data.requestInspectionChanges?.toJson(),
     );
     return InspectionOutcome.fromJson(json);
   }
 
-  Future<InspectionOutcome> submitCheckout(
-    int reservationId,
-    bool hasDamage,
-    Map<String, dynamic> input, {
-    int? expectedVersion,
-  }) async {
-    final body = {...input, 'expectedVersion': expectedVersion}
-      ..removeWhere((key, value) => value == null);
+  @override
+  Future<InspectionOutcome> submitCheckout(int reservationId, bool hasDamage, Map<String, dynamic> input) async {
     final json = await _run<GsubmitCheckoutData>(
       GsubmitCheckoutReq((b) => b
         ..vars.reservationId = reservationId
         ..vars.hasDamage = hasDamage
-        ..vars.input = GCheckoutInput.fromJson(body)!.toBuilder()),
+        ..vars.input = GCheckoutInput.fromJson(input)!.toBuilder()),
       (data) => data.submitCheckout?.toJson(),
     );
     return InspectionOutcome.fromJson(json);
   }
 
-  Future<DisputeOutcome> openDispute(
-      int reservationId, String reasonCode, String comment) async {
-    final json = await _run<GopenDisputeData>(
-      GopenDisputeReq((b) => b
+  /// Contest of the return: motive and evidence photos, never an amount.
+  @override
+  Future<InspectionOutcome> contest(int reservationId, String type, String comment, List<int> photoIds) async {
+    final json = await _run<GcontestInspectionData>(
+      GcontestInspectionReq((b) => b
         ..vars.reservationId = reservationId
-        ..vars.reasonCode = reasonCode
-        ..vars.comment = comment),
-      (data) => data.openDispute?.toJson(),
+        ..vars.type = type
+        ..vars.comment = comment
+        ..vars.photoIds.replace(photoIds)),
+      (data) => data.contestInspection?.toJson(),
     );
-    return DisputeOutcome.fromJson(json);
+    return InspectionOutcome.fromJson(json);
   }
 
-  Future<DisputeOutcome> addStatement(
-      int disputeId, String content, List<int> attachments) async {
+  @override
+  Future<DisputeOutcome> addStatement(int disputeId, String content, List<int> attachments) async {
     final json = await _run<GaddDisputeStatementData>(
       GaddDisputeStatementReq((b) => b
         ..vars.disputeId = disputeId
@@ -189,33 +164,44 @@ class InspectionApi {
     return DisputeOutcome.fromJson(json);
   }
 
-  /// End-of-rental review through the existing review module (a separate
-  /// call: its failure never cancels the check-out). Returns null when it
-  /// was saved, otherwise a message (the server one when there is one).
-  Future<String?> writeReview({
-    required int reservationId,
-    required int listId,
-    required String receiverId,
-    required double rating,
-    required String content,
-  }) async {
-    final json = await _run<GwriteUserReviewData>(
-      GwriteUserReviewReq((b) => b
-        ..vars.reservationId = reservationId
-        ..vars.listId = listId
-        ..vars.receiverId = receiverId
-        ..vars.rating = rating
-        ..vars.reviewContent = content),
-      (data) => data.writeUserReview?.toJson(),
+  @override
+  Future<DisputeOutcome> proposeAmicable(int disputeId, int? version) async {
+    final json = await _run<GproposeAmicableAgreementData>(
+      GproposeAmicableAgreementReq((b) => b
+        ..vars.disputeId = disputeId
+        ..vars.version = version),
+      (data) => data.proposeAmicableAgreement?.toJson(),
     );
-    if (json != null && json['status'] == 200) return null;
-    return (json?['errorMessage'] as String?) ?? '';
+    return DisputeOutcome.fromJson(json);
   }
 
-  Future<Map<String, dynamic>?> _run<T>(
-    dynamic request,
-    Map<String, dynamic>? Function(T data) pick,
-  ) async {
+  @override
+  Future<DisputeOutcome> confirmAmicable(int disputeId, int? version) async {
+    final json = await _run<GconfirmAmicableAgreementData>(
+      GconfirmAmicableAgreementReq((b) => b
+        ..vars.disputeId = disputeId
+        ..vars.version = version),
+      (data) => data.confirmAmicableAgreement?.toJson(),
+    );
+    return DisputeOutcome.fromJson(json);
+  }
+
+  /// [claimAmount] is only given by the owner's screen (R4).
+  @override
+  Future<DisputeOutcome> requestIntervention(int disputeId, int? version, {String? comment, double? claimAmount}) async {
+    final text = comment?.trim();
+    final json = await _run<GrequestDisputeInterventionData>(
+      GrequestDisputeInterventionReq((b) => b
+        ..vars.disputeId = disputeId
+        ..vars.version = version
+        ..vars.comment = (text == null || text.isEmpty) ? null : text
+        ..vars.claimAmount = claimAmount),
+      (data) => data.requestDisputeIntervention?.toJson(),
+    );
+    return DisputeOutcome.fromJson(json);
+  }
+
+  Future<Map<String, dynamic>?> _run<T>(dynamic request, Map<String, dynamic>? Function(T data) pick) async {
     try {
       final res = await FerryLoggerClient.makeRequest(
         request,

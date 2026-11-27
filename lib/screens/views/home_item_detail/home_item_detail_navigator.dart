@@ -7,7 +7,6 @@ enum HomeItemDetailScreen {
   PaymentType,
   ContactHost,
   uploadProfile,
-  aboutLicencePage,
   aboutTrip,
 }
 

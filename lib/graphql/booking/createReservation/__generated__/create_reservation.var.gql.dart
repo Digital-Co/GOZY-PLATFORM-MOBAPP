@@ -38,11 +38,11 @@ abstract class GcreateReservationVars
   int? get days;
   double? get startTime;
   double? get endTime;
-  String get licenseNumber;
-  String get firstName;
+  String? get licenseNumber;
+  String? get firstName;
   String? get middleName;
-  String get lastName;
-  String get dateOfBirth;
+  String? get lastName;
+  String? get dateOfBirth;
   String? get countryCode;
   bool? get isDeliveryIncluded;
   String? get paymentCurrency;

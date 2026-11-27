@@ -15,8 +15,26 @@ typedef KycSaveDocument = Future<KycActionResult> Function(
   KycRequirementInfo item,
   KycPickedFile? file,
   String? expiresAt,
-  String? customLabel,
-);
+  String? customLabel, {
+  String? documentNumber,
+  String? birthDate,
+});
+
+/// Sends only the date of birth (`saveBirthDate`) or only the licence number (`saveLicenseNumber`).
+typedef KycSaveField = Future<KycActionResult> Function(String? value);
+
+/// Opens the date of birth chooser (initial, first, last); returns the chosen day. Faked in tests.
+typedef KycBirthDatePicker = Future<DateTime?> Function(BuildContext context, DateTime initial, DateTime first, DateTime last);
+
+Future<DateTime?> defaultKycBirthDatePicker(BuildContext context, DateTime initial, DateTime first, DateTime last) {
+  return showDatePicker(
+    context: context,
+    initialDate: initial,
+    firstDate: first,
+    lastDate: last,
+    initialDatePickerMode: DatePickerMode.year,
+  );
+}
 
 /// Opens a date chooser; returns the chosen calendar day. Faked in tests.
 typedef KycDatePicker = Future<DateTime?> Function(BuildContext context, DateTime first, DateTime last);
@@ -77,7 +95,10 @@ class KycDocumentCard extends StatefulWidget {
     required this.picker,
     required this.previewLoader,
     this.datePicker = defaultKycDatePicker,
+    this.birthDatePicker = defaultKycBirthDatePicker,
     this.sourceChooser = defaultKycSourceChooser,
+    this.onSaveBirthDate,
+    this.onSaveNumber,
     this.disabled = false,
     this.compact = false,
     this.vehicle = false,
@@ -89,7 +110,14 @@ class KycDocumentCard extends StatefulWidget {
   final KycFilePicker picker;
   final KycPreviewLoader previewLoader;
   final KycDatePicker datePicker;
+  final KycBirthDatePicker birthDatePicker;
   final KycSourceChooser sourceChooser;
+
+  /// Identity document on file without a date of birth: sends the date alone.
+  final KycSaveField? onSaveBirthDate;
+
+  /// Licence on file without its number: sends the number alone.
+  final KycSaveField? onSaveNumber;
 
   /// Another card (or the screen) is working: the card does not react.
   final bool disabled;
@@ -109,9 +137,14 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
   KycPickedFile? _file;
   String? _expiresAt;
   final TextEditingController _label = TextEditingController();
+  late final TextEditingController _number = TextEditingController(text: widget.item.document?.documentNumber ?? '');
+  String? _birthDate;
   KycFormErrors _errors = const KycFormErrors();
   String? _message;
   bool _justSaved = false;
+
+  /// Text shown after a success: a document sent, or a date / number saved alone.
+  String _savedKey = 'kyc_saved';
 
   @override
   void dispose() {
@@ -121,6 +154,7 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
     if (file != null) unawaited(picker.discard(file));
     unawaited(picker.clearTemporary());
     _label.dispose();
+    _number.dispose();
     super.dispose();
   }
 
@@ -135,11 +169,24 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
   bool get _replacing => kycIsReplacement(item);
   bool get _showForm => !_replacing || _open;
   bool get _locked => _busy || widget.disabled;
+  bool get _isLicence => item.typeCode == kycLicenceTypeCode;
+  bool get _isIdentity => item.typeCode == kycIdentityTypeCode;
+
+  /// Licence on file without its number: the number alone is asked, the document stays as it is.
+  bool get _needsNumber => _isLicence && (item.document?.needsNumber ?? false) && widget.onSaveNumber != null;
+
+  /// Identity document on file without a date of birth: the date alone is asked, the document stays as it is.
+  bool get _needsBirthDate => _isIdentity && (item.document?.needsBirthDate ?? false) && widget.onSaveBirthDate != null;
+
+  /// Date shown in the form: the one chosen, else the one on file (a replacement keeps the holder).
+  String? get _birthValue => _birthDate ?? item.document?.birthDate;
 
   void _reset() {
     _dropFile();
     _expiresAt = null;
+    _birthDate = null;
     _label.clear();
+    _number.text = item.document?.documentNumber ?? '';
     _errors = const KycFormErrors();
     _message = null;
     _open = false;
@@ -155,14 +202,14 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
       setState(() {
         _dropFile(); // the file replaced by this choice
         _file = picked;
-        _errors = KycFormErrors(expiry: _errors.expiry, label: _errors.label);
+        _errors = _errors.copyWith(file: () => null);
         _message = null;
       });
     } on KycFileException catch (e) {
       if (!mounted) return;
       setState(() {
         _dropFile();
-        _errors = KycFormErrors(file: kycFileErrorKey(e.error), expiry: _errors.expiry, label: _errors.label);
+        _errors = _errors.copyWith(file: () => kycFileErrorKey(e.error));
       });
     }
   }
@@ -174,13 +221,73 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
     final picked = await widget.datePicker(context, first, DateTime(first.year + 50, 12, 31));
     if (!mounted || picked == null) return;
     setState(() {
-      _expiresAt = _isoDay(picked);
-      _errors = KycFormErrors(file: _errors.file, label: _errors.label);
+      _expiresAt = kycIsoDay(picked);
+      _errors = _errors.copyWith(expiry: () => null);
     });
   }
 
-  String _isoDay(DateTime d) =>
-      '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  Future<void> _pickBirthDate() async {
+    if (_locked) return;
+    final now = widget.clock();
+    final today = DateTime(now.year, now.month, now.day);
+    final first = DateTime(1900, 1, 1);
+    final current = parseKycDay(_birthValue);
+    final initial = current ?? DateTime(today.year - 18, today.month, today.day.clamp(1, 28));
+    final picked = await widget.birthDatePicker(context, initial.isAfter(today) ? today : initial, first, today);
+    if (!mounted || picked == null) return;
+    setState(() {
+      _birthDate = kycIsoDay(picked);
+      _errors = _errors.copyWith(birthDate: () => null);
+      _message = null;
+    });
+  }
+
+  /// Saves the date of birth or the licence number alone (document already on file).
+  Future<void> _saveField(KycSaveField save, String? value) async {
+    if (_locked) return;
+    setState(() {
+      _busy = true;
+      _message = null;
+      _justSaved = false;
+    });
+    KycActionResult result;
+    try {
+      result = await save(value);
+    } catch (_) {
+      result = const KycActionResult.failed(KycFailure('kyc_error_upload'));
+    }
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      if (result.ok) {
+        _birthDate = null;
+        _errors = const KycFormErrors();
+        _justSaved = true;
+        _savedKey = 'kyc_field_saved';
+      } else if (result.formErrors != null) {
+        _errors = result.formErrors!;
+      } else if (result.failure != null) {
+        _applyFailure(result.failure!);
+      }
+    });
+  }
+
+  void _applyFailure(KycFailure failure) {
+    switch (failure.field) {
+      case 'file':
+        _errors = _errors.copyWith(file: () => failure.textKey);
+      case 'number':
+        _errors = _errors.copyWith(number: () => failure.textKey);
+      case 'birthDate':
+        _errors = _errors.copyWith(birthDate: () => failure.textKey);
+      case 'expiry':
+        _errors = _errors.copyWith(expiry: () => failure.textKey);
+      case 'label':
+        _errors = _errors.copyWith(label: () => failure.textKey);
+      default:
+        _message = kycFailureText(failure);
+    }
+  }
 
   Future<void> _submit() async {
     if (_locked) return;
@@ -191,7 +298,14 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
     });
     KycActionResult result;
     try {
-      result = await widget.onSave(item, _file, _expiresAt, _label.text);
+      result = await widget.onSave(
+        item,
+        _file,
+        _expiresAt,
+        _label.text,
+        documentNumber: _isLicence ? _number.text : null,
+        birthDate: _isIdentity ? _birthValue : null,
+      );
     } catch (_) {
       result = const KycActionResult.failed(KycFailure('kyc_error_upload'));
     }
@@ -206,15 +320,11 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
       if (result.ok) {
         _reset();
         _justSaved = true;
+        _savedKey = 'kyc_saved';
       } else if (result.formErrors != null) {
         _errors = result.formErrors!;
       } else if (result.failure != null) {
-        final failure = result.failure!;
-        if (failure.field == 'file') {
-          _errors = KycFormErrors(file: failure.textKey, expiry: _errors.expiry, label: _errors.label);
-        } else {
-          _message = kycFailureText(failure);
-        }
+        _applyFailure(result.failure!);
       }
     });
   }
@@ -258,6 +368,18 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (_isLicence && (document.documentNumber ?? '').isNotEmpty)
+                    Text(
+                      '${kycText('kyc_licence_number')} : ${document.documentNumber}',
+                      key: const ValueKey('kyc-number-meta'),
+                      style: orpStyle(13, AppFont.regular),
+                    ),
+                  if (_isIdentity && (document.birthDate ?? '').isNotEmpty)
+                    Text(
+                      '${kycText('kyc_birth_date')} : ${kycDisplayDate(document.birthDate, locale)}',
+                      key: const ValueKey('kyc-birth-meta'),
+                      style: orpStyle(13, AppFont.regular),
+                    ),
                   if (document.expiresAt != null)
                     Text(
                       '${kycText('kyc_expiry_date')} : ${kycDisplayDate(document.expiresAt, locale)}',
@@ -285,6 +407,24 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
               ),
             ]),
           ],
+          if (_needsBirthDate && !_showForm) ...[
+            const SizedBox(height: 10),
+            _fieldOnly(
+              noteKey: 'kyc_birth_date_missing',
+              field: _birthField(),
+              buttonKey: 'kyc-save-birth',
+              onTap: () => _saveField(widget.onSaveBirthDate!, _birthValue),
+            ),
+          ],
+          if (_needsNumber && !_showForm) ...[
+            const SizedBox(height: 10),
+            _fieldOnly(
+              noteKey: 'kyc_licence_number_missing',
+              field: _numberField(),
+              buttonKey: 'kyc-save-number',
+              onTap: () => _saveField(widget.onSaveNumber!, _number.text),
+            ),
+          ],
           if (document != null && document.isRejected) ...[
             const SizedBox(height: 10),
             KycRejectionNote(document: document),
@@ -303,7 +443,7 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
           ],
           if (_justSaved && !_open) ...[
             const SizedBox(height: 10),
-            Text(kycText('kyc_saved'), key: const ValueKey('kyc-saved'), style: orpStyle(12.5, AppFont.semiBold, color: OrpColors.good)),
+            Text(kycText(_savedKey), key: const ValueKey('kyc-saved'), style: orpStyle(12.5, AppFont.semiBold, color: OrpColors.good)),
           ],
           if (_replacing && !_open) ...[
             const SizedBox(height: 12),
@@ -373,6 +513,8 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
           child: Text(kycText('kyc_formats'), style: orpStyle(12, AppFont.regular, color: OrpColors.muted)),
         ),
         if (_errors.file != null) _error(_errors.file!, 'kyc-file-error'),
+        if (_isLicence) ...[const SizedBox(height: 12), _numberField()],
+        if (_isIdentity) ...[const SizedBox(height: 12), _birthField()],
         const SizedBox(height: 12),
         if (mode != 'none') ...[
           Text.rich(TextSpan(children: [
@@ -416,6 +558,81 @@ class _KycDocumentCardState extends State<KycDocumentCard> {
             ),
         ]),
       ],
+    );
+  }
+
+  Widget _requiredLabel(String key) => Text.rich(TextSpan(children: [
+        TextSpan(text: kycText(key), style: orpStyle(13, AppFont.semiBold)),
+        TextSpan(text: ' *', style: orpStyle(13, AppFont.bold, color: OrpColors.bad)),
+      ]));
+
+  Widget _numberField() => Column(
+        key: ValueKey('kyc-number-field-${item.typeCode}'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _requiredLabel('kyc_licence_number'),
+          const SizedBox(height: 4),
+          TextField(
+            key: ValueKey('kyc-number-${item.typeCode}'),
+            controller: _number,
+            maxLength: 30,
+            enabled: !_locked,
+            autocorrect: false,
+            enableSuggestions: false,
+            textCapitalization: TextCapitalization.characters,
+            style: orpStyle(14, AppFont.regular),
+            decoration: _decoration(error: _errors.number),
+            onChanged: (_) {
+              if (_errors.number != null) setState(() => _errors = _errors.copyWith(number: () => null));
+            },
+          ),
+          if (_errors.number != null) _error(_errors.number!, 'kyc-number-error'),
+        ],
+      );
+
+  Widget _birthField() {
+    final value = _birthValue;
+    return Column(
+      key: ValueKey('kyc-birth-field-${item.typeCode}'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _requiredLabel('kyc_birth_date'),
+        const SizedBox(height: 6),
+        KycButton(
+          key: ValueKey('kyc-birth-${item.typeCode}'),
+          label: (value ?? '').isEmpty ? kycText('kyc_birth_date_placeholder') : kycDisplayDate(value, kycLocale()),
+          icon: Icons.cake_outlined,
+          onTap: _locked ? null : _pickBirthDate,
+        ),
+        if (_errors.birthDate != null) _error(_errors.birthDate!, 'kyc-birth-error'),
+      ],
+    );
+  }
+
+  /// The date of birth or the licence number alone, for a document already on file.
+  Widget _fieldOnly({required String noteKey, required Widget field, required String buttonKey, required VoidCallback onTap}) {
+    return AbsorbPointer(
+      absorbing: _locked,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(kycText(noteKey), key: ValueKey('$buttonKey-note'), style: orpStyle(12.5, AppFont.semiBold, color: kycToneColor(KycTone.warning))),
+        const SizedBox(height: 8),
+        field,
+        if (_message != null && !_showForm) ...[
+          const SizedBox(height: 8),
+          Semantics(
+            liveRegion: true,
+            child: Text(_message!, key: const ValueKey('kyc-field-message'), style: orpStyle(13, AppFont.semiBold, color: OrpColors.bad)),
+          ),
+        ],
+        const SizedBox(height: 10),
+        KycButton(
+          key: ValueKey(buttonKey),
+          label: kycText(_busy ? 'kyc_sending' : 'kyc_send'),
+          filled: true,
+          busy: _busy,
+          onTap: _locked ? null : onTap,
+        ),
+      ]),
     );
   }
 

@@ -1,0 +1,68 @@
+# Damage dispute (contract: Docs/lot-b-contrat-graphql.md, § 15 R4). The can* flags drive every action button.
+fragment disputeFragment on Dispute {
+  id
+  reservationId
+  version
+  openedBy
+  openedByName
+  openedByRole
+  reasonCode
+  motive
+  status
+  outcome
+  isActive
+  readOnly
+  hasDeposit
+  depositAmount
+  depositStatus
+  depositRefundAmount
+  depositRetainedAmount
+  claimAmount
+  currency
+  createdAt
+  reviewStartedAt
+  interventionRequestedAt
+  interventionRequestedByRole
+  closedAt
+  closedByRole
+  canAddStatement
+  canProposeAmicable
+  canConfirmAmicable
+  canRequestIntervention
+  canStartReview
+  canDecide
+  decisionTypes
+  timeline {
+    status
+    at
+  }
+  amicableAgreement {
+    pending
+    proposedByRole
+    hostName
+    hostConfirmedAt
+    guestName
+    guestConfirmedAt
+  }
+  statements {
+    id
+    disputeId
+    userId
+    role
+    content
+    attachments
+    createdAt
+  }
+  decisions {
+    id
+    type
+    outcome
+    retainedAmount
+    refundAmount
+    requestedAmount
+    currency
+    motive
+    attachments
+    createdAt
+  }
+}

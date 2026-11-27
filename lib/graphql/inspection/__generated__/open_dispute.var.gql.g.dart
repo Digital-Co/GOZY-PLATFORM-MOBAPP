@@ -30,7 +30,14 @@ class _$GopenDisputeVarsSerializer
       serializers.serialize(object.comment,
           specifiedType: const FullType(String)),
     ];
-
+    Object? value;
+    value = object.claimAmount;
+    if (value != null) {
+      result
+        ..add('claimAmount')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(double)));
+    }
     return result;
   }
 
@@ -58,6 +65,10 @@ class _$GopenDisputeVarsSerializer
           result.comment = serializers.deserialize(value,
               specifiedType: const FullType(String))! as String;
           break;
+        case 'claimAmount':
+          result.claimAmount = serializers.deserialize(value,
+              specifiedType: const FullType(double)) as double?;
+          break;
       }
     }
 
@@ -72,6 +83,8 @@ class _$GopenDisputeVars extends GopenDisputeVars {
   final String reasonCode;
   @override
   final String comment;
+  @override
+  final double? claimAmount;
 
   factory _$GopenDisputeVars(
           [void Function(GopenDisputeVarsBuilder)? updates]) =>
@@ -80,7 +93,8 @@ class _$GopenDisputeVars extends GopenDisputeVars {
   _$GopenDisputeVars._(
       {required this.reservationId,
       required this.reasonCode,
-      required this.comment})
+      required this.comment,
+      this.claimAmount})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(
         reservationId, r'GopenDisputeVars', 'reservationId');
@@ -104,7 +118,8 @@ class _$GopenDisputeVars extends GopenDisputeVars {
     return other is GopenDisputeVars &&
         reservationId == other.reservationId &&
         reasonCode == other.reasonCode &&
-        comment == other.comment;
+        comment == other.comment &&
+        claimAmount == other.claimAmount;
   }
 
   @override
@@ -113,6 +128,7 @@ class _$GopenDisputeVars extends GopenDisputeVars {
     _$hash = $jc(_$hash, reservationId.hashCode);
     _$hash = $jc(_$hash, reasonCode.hashCode);
     _$hash = $jc(_$hash, comment.hashCode);
+    _$hash = $jc(_$hash, claimAmount.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -122,7 +138,8 @@ class _$GopenDisputeVars extends GopenDisputeVars {
     return (newBuiltValueToStringHelper(r'GopenDisputeVars')
           ..add('reservationId', reservationId)
           ..add('reasonCode', reasonCode)
-          ..add('comment', comment))
+          ..add('comment', comment)
+          ..add('claimAmount', claimAmount))
         .toString();
   }
 }
@@ -144,6 +161,10 @@ class GopenDisputeVarsBuilder
   String? get comment => _$this._comment;
   set comment(String? comment) => _$this._comment = comment;
 
+  double? _claimAmount;
+  double? get claimAmount => _$this._claimAmount;
+  set claimAmount(double? claimAmount) => _$this._claimAmount = claimAmount;
+
   GopenDisputeVarsBuilder();
 
   GopenDisputeVarsBuilder get _$this {
@@ -152,6 +173,7 @@ class GopenDisputeVarsBuilder
       _reservationId = $v.reservationId;
       _reasonCode = $v.reasonCode;
       _comment = $v.comment;
+      _claimAmount = $v.claimAmount;
       _$v = null;
     }
     return this;
@@ -179,7 +201,8 @@ class GopenDisputeVarsBuilder
             reasonCode: BuiltValueNullFieldError.checkNotNull(
                 reasonCode, r'GopenDisputeVars', 'reasonCode'),
             comment: BuiltValueNullFieldError.checkNotNull(
-                comment, r'GopenDisputeVars', 'comment'));
+                comment, r'GopenDisputeVars', 'comment'),
+            claimAmount: claimAmount);
     replace(_$result);
     return _$result;
   }

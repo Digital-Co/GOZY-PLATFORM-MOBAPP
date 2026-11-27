@@ -42,6 +42,13 @@ const inspectionPhotoFragment = _i1.FragmentDefinitionNode(
       selectionSet: null,
     ),
     _i1.FieldNode(
+      name: _i1.NameNode(value: 'uploadedByRole'),
+      alias: null,
+      arguments: [],
+      directives: [],
+      selectionSet: null,
+    ),
+    _i1.FieldNode(
       name: _i1.NameNode(value: 'createdAt'),
       alias: null,
       arguments: [],

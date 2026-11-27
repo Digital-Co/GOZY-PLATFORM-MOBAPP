@@ -7,6 +7,7 @@ import 'package:gozy/screens/views/base_controller.dart';
 import 'package:gozy/screens/views/custom_scaffold.dart';
 import 'package:gozy/screens/views/inspection/inspection_api.dart';
 import 'package:gozy/screens/views/inspection/inspection_context.dart';
+import 'package:gozy/screens/views/inspection/inspection_dispute_view.dart';
 import 'package:gozy/screens/views/inspection/inspection_services.dart';
 import 'package:gozy/screens/views/inspection/inspection_widgets.dart';
 import 'package:gozy/utils/inspection/inspection_i18n.dart';
@@ -15,25 +16,33 @@ import 'package:gozy/utils/inspection/inspection_photo_processor.dart';
 import 'package:gozy/utils/inspection/inspection_photo_service.dart';
 import 'package:gozy/utils/inspection/inspection_rules.dart';
 import 'package:gozy/utils/inspection/inspection_upload_queue.dart';
-import 'package:gozy/widgets/booking/booking_options_section.dart';
 import 'package:gozy/widgets/custom_stateful_widget.dart';
 
-/// State of the dispute screen.
+/// At most 8 attachments can wait for a statement (server limit).
+const int inspectionAttachmentLimit = 8;
+
+/// State of the "Litige" screen: the dispute, plus the departure and return
+/// records for the photos and the return declaration.
 class InspectionDisputeController extends BaseController {
-  InspectionDisputeController(this.ctx);
-  final InspectionContext ctx;
-  late final InspectionApi api = InspectionApi(this);
+  InspectionDisputeController({required this.reservationId, InspectionGateway? gateway}) : _gateway = gateway;
+  final int reservationId;
+  final InspectionGateway? _gateway;
+  late final InspectionGateway api = _gateway ?? InspectionApi(this);
   final InspectionServices services = InspectionServices.instance;
 
   DisputeRecord? dispute;
+  InspectionRecord? checkin;
+  InspectionRecord? checkout;
+  String? viewerRole;
   String? loadError;
+  String? actionError;
   bool loaded = false;
+  bool proposedLocally = false;
   final RxBool sending = false.obs;
   final RxBool processing = false.obs;
 
-  List<UploadItem> get attachments => !services.isReady
-      ? const []
-      : services.queue.itemsFor(ctx.reservationId, 'attachment');
+  List<UploadItem> get attachments =>
+      !services.isReady ? const [] : services.queue.itemsFor(reservationId, 'attachment');
 
   @override
   void onInit() {
@@ -52,21 +61,67 @@ class InspectionDisputeController extends BaseController {
 
   Future<void> load() async {
     isLoading.value = true;
-    final result = await api.getDispute(ctx.reservationId);
-    isLoading.value = false;
-    loaded = true;
+    final result = await api.getDispute(reservationId);
     if (result.networkFailure) {
-      loadError = inspText('insp_err_network');
+      loadError = inspText('edl_err_network');
     } else if (!result.isOk) {
-      loadError = result.errorMessage ?? inspText('insp_err_generic');
+      loadError = result.errorMessage ?? inspText('edl_err_generic');
     } else {
       loadError = null;
       dispute = result.dispute;
+      final a = await api.getInspection(reservationId, inspectionTypeCheckin);
+      final b = await api.getInspection(reservationId, inspectionTypeCheckout);
+      checkin = a.inspection;
+      checkout = b.inspection;
+      viewerRole = b.viewerRole ?? a.viewerRole ?? checkout?.viewerRole ?? checkin?.viewerRole;
     }
+    isLoading.value = false;
+    loaded = true;
     update();
   }
 
-  /// Compresses the chosen files (pictures or PDF) and queues them.
+  Future<void> _act(Future<DisputeOutcome> Function() call, String successKey) async {
+    if (sending.value) return;
+    sending.value = true;
+    actionError = null;
+    final result = await call();
+    sending.value = false;
+    if (result.isOk) {
+      if (result.dispute != null) dispute = result.dispute;
+      proposedLocally = successKey == 'edl_disp_toast_amicable_proposed';
+      showSnackBar(inspText(successKey), isltralign: true);
+      update();
+      await load();
+      return;
+    }
+    actionError = result.networkFailure
+        ? inspText('edl_err_network')
+        : ((result.errorMessage ?? '').isEmpty ? inspText('edl_err_generic') : result.errorMessage);
+    // A refusal is often a stale screen: show the current file.
+    await load();
+  }
+
+  Future<void> propose() async {
+    final d = dispute;
+    if (d != null) await _act(() => api.proposeAmicable(d.id, d.version), 'edl_disp_toast_amicable_proposed');
+  }
+
+  Future<void> confirm() async {
+    final d = dispute;
+    if (d != null) await _act(() => api.confirmAmicable(d.id, d.version), 'edl_disp_toast_amicable_confirmed');
+  }
+
+  /// The amount is only sent by the owner's screen (R4).
+  Future<void> requestIntervention(InterventionRequest request) async {
+    final d = dispute;
+    if (d == null) return;
+    await _act(
+      () => api.requestIntervention(d.id, d.version,
+          comment: request.comment, claimAmount: viewerRole == roleHost ? request.claimAmount : null),
+      'edl_disp_toast_intervention',
+    );
+  }
+
   Future<void> addAttachments(List<String> paths) async {
     final slots = inspectionAttachmentLimit - attachments.length;
     if (paths.isEmpty || slots <= 0) return;
@@ -76,7 +131,7 @@ class InspectionDisputeController extends BaseController {
       try {
         if (path.toLowerCase().endsWith('.pdf')) {
           final pdf = await preparePdfAttachment(path);
-          await services.queue.enqueue(reservationId: ctx.reservationId, type: 'attachment', filePath: pdf.path);
+          await services.queue.enqueue(reservationId: reservationId, type: 'attachment', filePath: pdf.path);
         } else {
           final prepared = await prepareInspectionPhotos([path]);
           for (final photo in prepared.photos) {
@@ -84,7 +139,7 @@ class InspectionDisputeController extends BaseController {
               errors.add('insp_err_photo_too_large');
               continue;
             }
-            await services.queue.enqueue(reservationId: ctx.reservationId, type: 'attachment', filePath: photo.path);
+            await services.queue.enqueue(reservationId: reservationId, type: 'attachment', filePath: photo.path);
           }
           errors.addAll(prepared.errors);
         }
@@ -104,8 +159,8 @@ class InspectionDisputeController extends BaseController {
   Future<bool> sendStatement(String text) async {
     final current = dispute;
     if (current == null || sending.value) return false;
-    if (services.queue.hasActive(ctx.reservationId, 'attachment')) {
-      showSnackBar(inspText('insp_wait_uploads'), isltralign: true);
+    if (services.queue.hasActive(reservationId, 'attachment')) {
+      showSnackBar(inspText('edl_wait_uploads'), isltralign: true);
       return false;
     }
     final ids = attachments
@@ -117,37 +172,37 @@ class InspectionDisputeController extends BaseController {
     sending.value = false;
     if (result.isOk) {
       dispute = result.dispute ?? dispute;
-      await services.queue.clearDone(ctx.reservationId, 'attachment');
-      showSnackBar(inspText('insp_statement_sent'), isltralign: true);
+      await services.queue.clearDone(reservationId, 'attachment');
+      showSnackBar(inspText('edl_disp_toast_statement'), isltralign: true);
       update();
       return true;
     }
     showSnackBar(
-        result.networkFailure ? inspText('insp_err_network') : (result.errorMessage ?? inspText('insp_err_generic')),
+        result.networkFailure ? inspText('edl_err_network') : (result.errorMessage ?? inspText('edl_err_generic')),
         isltralign: true);
     return false;
   }
 }
 
-/// Dispute rattached to the reservation: status, deposit, statements of both
-/// parties with attachments, and the decision of the administrator when there
-/// is one. GOZY is an intermediary: no insurance (rule R16).
+/// "Litige" screen of a reservation (see [DisputeView]).
 class InspectionDisputeScreen extends CustomStatefulWidget {
-  const InspectionDisputeScreen({super.key, required this.ctx});
-  final InspectionContext ctx;
+  const InspectionDisputeScreen({super.key, required this.reservationId, this.ctx});
+  final int reservationId;
+  final InspectionContext? ctx;
 
   @override
   CustomStatefulWidgetState<InspectionDisputeScreen> createState() => _InspectionDisputeScreenState();
 }
 
 class _InspectionDisputeScreenState extends CustomStatefulWidgetState<InspectionDisputeScreen> {
-  late final String _tag = 'insp_${widget.ctx.reservationId}_dispute';
+  late final String _tag = 'edl_${widget.reservationId}_dispute';
   late final InspectionDisputeController c;
   final TextEditingController _text = TextEditingController();
+  String? _statementError;
 
   @override
   void initState() {
-    c = Get.put(InspectionDisputeController(widget.ctx), tag: _tag);
+    c = Get.put(InspectionDisputeController(reservationId: widget.reservationId), tag: _tag);
     super.initState();
   }
 
@@ -158,16 +213,15 @@ class _InspectionDisputeScreenState extends CustomStatefulWidgetState<Inspection
     super.dispose();
   }
 
+  void _openPhotos(List<int> ids, int index) => Get.to(() => InspPhotoViewer(photoIds: ids, initial: index));
+
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
       controller: c,
       isShowAppBar: true,
-      backIconWidget: getBackIconWidget(
-        themeType: overALLThemeType,
-        onTap: () => Get.back(),
-      ),
-      title: inspText('insp_dispute_title'),
+      backIconWidget: getBackIconWidget(themeType: overALLThemeType, onTap: () => Get.back()),
+      title: inspText('edl_disp_title'),
       isShowBGOnLoader: false,
       loader: LottieLoaders.three_dots_loader,
       resizeToAvoidBottomInset: true,
@@ -176,6 +230,7 @@ class _InspectionDisputeScreenState extends CustomStatefulWidgetState<Inspection
         Obx(() {
           c.sending.value;
           c.isLoading.value;
+          c.processing.value;
           return GetBuilder<InspectionDisputeController>(tag: _tag, builder: (_) => _content(context));
         }),
       ),
@@ -190,7 +245,7 @@ class _InspectionDisputeScreenState extends CustomStatefulWidgetState<Inspection
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           InspBanner(text: c.loadError!, tone: BadgeTone.danger),
           const SizedBox(height: 14),
-          InspButton(label: inspText('insp_retry'), onTap: c.load),
+          InspButton(label: inspText('edl_retry'), onTap: c.load),
         ]),
       );
     }
@@ -198,196 +253,110 @@ class _InspectionDisputeScreenState extends CustomStatefulWidgetState<Inspection
     if (dispute == null) {
       return Padding(
         padding: const EdgeInsets.all(24),
-        child: InspBanner(text: inspText('insp_dispute_none')),
+        child: InspBanner(text: inspText('edl_disp_none'), tone: BadgeTone.info),
       );
     }
-    final deposit = dispute.depositAmount ?? 0;
-    final active = dispute.isActive;
+    final checkout = c.checkout;
     return RefreshIndicator(
       onRefresh: c.load,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.fromLTRB(AppDimen.startMargin - 8, 8, AppDimen.startMargin - 8, 32),
         children: [
-          InspSummaryCard(ctx: widget.ctx),
-          InspCard(
-            title: inspText('insp_dispute_details'),
-            trailing: InspBadge(
-              text: inspText('insp_dispute_status_${dispute.status}'),
-              tone: active ? BadgeTone.danger : BadgeTone.neutral,
-            ),
-            child: Column(children: [
-              if (dispute.reasonCode != null)
-                InspValueRow(label: inspText('insp_dispute_reason'), value: inspText('insp_reason_${dispute.reasonCode}')),
-              if (dispute.openedByRole != null)
-                InspValueRow(
-                    label: inspText('insp_dispute_opened_by'),
-                    value: dispute.openedByRole == roleHost ? inspText('insp_owner') : inspText('insp_renter')),
-              if (dispute.createdAt != null)
-                InspValueRow(label: inspText('insp_dispute_opened_on'), value: inspStamp(dispute.createdAt)),
-            ]),
+          if (widget.ctx != null) InspSummaryCard(ctx: widget.ctx!),
+          if (c.actionError != null) ...[
+            InspBanner(text: c.actionError!, tone: BadgeTone.danger),
+            const SizedBox(height: 12),
+          ],
+          DisputeView(
+            dispute: dispute,
+            viewerRole: c.viewerRole,
+            hostName: widget.ctx?.hostName ?? '',
+            guestName: widget.ctx?.guestName ?? '',
+            departurePhotos: c.checkin?.declarationPhotos ?? const [],
+            returnPhotos: checkout?.photos ?? const [],
+            returnText: checkout?.statement,
+            returnAuthorRole: checkout?.declaredBy,
+            returnAt: checkout?.updatedAt,
+            busy: c.sending.value,
+            proposedLocally: c.proposedLocally,
+            onPropose: c.propose,
+            onConfirm: c.confirm,
+            onIntervention: c.requestIntervention,
+            onOpenPhotos: _openPhotos,
+            statementForm: _statementForm(),
           ),
-          InspCard(
-            title: inspText('insp_deposit'),
-            child: deposit > 0
-                ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(formatBookingAmount(deposit, fromCurrency: widget.ctx.currency),
-                        style: inspStyle(AppDimen.textSize_18, AppFont.semiBold)),
-                    const SizedBox(height: 4),
-                    Text(inspText('insp_deposit_pending'),
-                        style: inspStyle(12, AppFont.regular, color: appColors.textfieldHintColor)),
-                  ])
-                : Text(inspText('insp_no_deposit'), style: inspStyle(14, AppFont.regular)),
-          ),
-          if (dispute.hasDecision) ..._decisions(dispute),
-          InspCard(
-            title: inspText('insp_statements'),
-            child: dispute.statements.isEmpty
-                ? Text(inspText('insp_statements_none'),
-                    style: inspStyle(13, AppFont.regular, color: appColors.textfieldHintColor))
-                : Column(children: [for (final s in dispute.statements) _statement(s)]),
-          ),
-          if (active) _newStatement() else InspBanner(text: inspText('insp_dispute_closed_help')),
-          const SizedBox(height: 12),
-          InspBanner(text: inspText('insp_dispute_intermediary')),
         ],
       ),
     );
   }
 
-  List<Widget> _decisions(DisputeRecord dispute) {
-    return [
-      for (final decision in dispute.decisions)
-        InspCard(
-          title: inspText('insp_decision_title'),
-          subtitle: inspStamp(decision.createdAt),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(inspText('insp_decision_${decision.type}'), style: inspStyle(15, AppFont.semiBold)),
-            // Amounts are the ones decided and computed by the server.
-            if (decision.retainedAmount != null && decision.retainedAmount! > 0)
-              InspValueRow(
-                  label: inspText('insp_decision_retained'),
-                  value: formatBookingAmount(decision.retainedAmount!, fromCurrency: decision.currency ?? widget.ctx.currency)),
-            if (decision.refundAmount != null && decision.refundAmount! > 0)
-              InspValueRow(
-                  label: inspText('insp_decision_refund'),
-                  value: formatBookingAmount(decision.refundAmount!, fromCurrency: decision.currency ?? widget.ctx.currency)),
-            if (decision.requestedAmount != null && decision.requestedAmount! > 0)
-              InspValueRow(
-                  label: inspText('insp_decision_requested'),
-                  value: formatBookingAmount(decision.requestedAmount!, fromCurrency: decision.currency ?? widget.ctx.currency)),
-            const SizedBox(height: 6),
-            Text(inspText('insp_decision_motive'), style: inspStyle(12, AppFont.medium, color: appColors.textfieldHintColor)),
-            Text(decision.motive ?? '', style: inspStyle(14, AppFont.regular)),
-          ]),
-        ),
-    ];
-  }
-
-  Widget _statement(DisputeStatementItem statement) {
-    final mine = statement.role == (widget.ctx.isOwner ? roleHost : roleGuest);
-    final who = statement.role == roleAdmin
-        ? inspText('insp_admin')
-        : statement.role == roleHost
-            ? inspText('insp_owner')
-            : inspText('insp_renter');
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: mine ? appColors.primaryColor.withValues(alpha: 0.07) : appColors.myTripsBGColor,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(child: Text(mine ? '$who (${inspText('insp_you')})' : who, style: inspStyle(13, AppFont.semiBold))),
-          Text(inspStamp(statement.createdAt), style: inspStyle(11, AppFont.regular, color: appColors.textfieldHintColor)),
-        ]),
-        const SizedBox(height: 4),
-        Text(statement.content ?? '', style: inspStyle(14, AppFont.regular)),
-        if (statement.attachments.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Row(children: [
-            Icon(Icons.attach_file, size: 16, color: appColors.textfieldHintColor),
-            Text(inspText('insp_attachments_count', {'count': '${statement.attachments.length}'}),
-                style: inspStyle(12, AppFont.regular, color: appColors.textfieldHintColor)),
-          ]),
-        ],
-      ]),
-    );
-  }
-
-  Widget _newStatement() {
+  Widget _statementForm() {
     final items = c.attachments;
-    return InspCard(
-      title: inspText('insp_statement_add'),
-      subtitle: inspText('insp_statement_add_help'),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        InspTextField(
-          controller: _text,
-          hint: inspText('insp_statement_hint'),
-          maxLength: inspectionStatementMax,
-          maxLines: 5,
-        ),
-        const SizedBox(height: 8),
-        if (items.isNotEmpty)
-          Wrap(spacing: 6, runSpacing: 6, children: [
-            for (final item in items)
-              InputChip(
-                avatar: Icon(
-                  item.status == UploadStatus.done
-                      ? Icons.check_circle
-                      : item.status == UploadStatus.failed
-                          ? Icons.error_outline
-                          : Icons.schedule,
-                  size: 16,
-                  color: item.status == UploadStatus.failed ? appColors.errorRed : null,
-                ),
-                label: Text(
-                    item.status == UploadStatus.failed
-                        ? (item.errorMessage?.isNotEmpty ?? false ? item.errorMessage! : inspText('insp_upload_failed'))
-                        : item.filePath.toLowerCase().endsWith('.pdf')
-                            ? 'PDF'
-                            : inspText('insp_photo_label'),
-                    style: const TextStyle(fontSize: 12)),
-                onPressed: item.status == UploadStatus.failed ? () => c.retryAttachment(item.localId) : null,
-                onDeleted: () => c.cancelAttachment(item.localId),
-                deleteButtonTooltipMessage: inspText('insp_upload_cancel'),
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text(inspText('edl_disp_add_statement'), style: inspStyle(13, AppFont.semiBold)),
+      const SizedBox(height: 6),
+      InspTextField(
+        key: const ValueKey('edl-disp-statement'),
+        controller: _text,
+        hint: '',
+        maxLength: inspectionStatementMax,
+        maxLines: 5,
+        errorText: _statementError,
+      ),
+      const SizedBox(height: 8),
+      if (items.isNotEmpty)
+        Wrap(spacing: 6, runSpacing: 6, children: [
+          for (final item in items)
+            InputChip(
+              avatar: Icon(
+                item.status == UploadStatus.done
+                    ? Icons.check_circle
+                    : item.status == UploadStatus.failed
+                        ? Icons.error_outline
+                        : Icons.schedule,
+                size: 16,
+                color: item.status == UploadStatus.failed ? appColors.errorRed : null,
               ),
-          ]),
-        const SizedBox(height: 8),
-        InspButton(
-          label: inspText('insp_attach_files'),
-          primary: false,
-          icon: Icons.attach_file,
-          loading: c.processing.value,
-          onTap: items.length >= inspectionAttachmentLimit
-              ? null
-              : () async => c.addAttachments(await pickAttachmentFiles(limit: inspectionAttachmentLimit - items.length)),
-        ),
-        const SizedBox(height: 4),
-        Text(inspText('insp_attach_help'), style: inspStyle(11, AppFont.regular, color: appColors.textfieldHintColor)),
-        const SizedBox(height: 10),
-        InspButton(
-          label: inspText('insp_statement_send'),
-          loading: c.sending.value,
-          onTap: c.sending.value
-              ? null
-              : () async {
-                  final text = _text.text.trim();
-                  if (text.isEmpty) {
-                    c.showSnackBar(inspText('insp_err_text_required'), isltralign: true);
-                    return;
-                  }
-                  FocusManager.instance.primaryFocus?.unfocus();
-                  if (await c.sendStatement(text)) _text.clear();
-                },
-        ),
-      ]),
-    );
+              label: Text(
+                  item.status == UploadStatus.failed
+                      ? (item.errorMessage?.isNotEmpty ?? false ? item.errorMessage! : inspText('insp_upload_failed'))
+                      : item.filePath.toLowerCase().endsWith('.pdf')
+                          ? 'PDF'
+                          : inspText('insp_photo_label'),
+                  style: const TextStyle(fontSize: 12)),
+              onPressed: item.status == UploadStatus.failed ? () => c.retryAttachment(item.localId) : null,
+              onDeleted: () => c.cancelAttachment(item.localId),
+              deleteButtonTooltipMessage: inspText('insp_upload_cancel'),
+            ),
+        ]),
+      const SizedBox(height: 8),
+      InspButton(
+        label: inspText('insp_attach_files'),
+        primary: false,
+        icon: Icons.attach_file,
+        loading: c.processing.value,
+        onTap: items.length >= inspectionAttachmentLimit
+            ? null
+            : () async => c.addAttachments(await pickAttachmentFiles(limit: inspectionAttachmentLimit - items.length)),
+      ),
+      const SizedBox(height: 4),
+      Text(inspText('insp_attach_help'), style: inspStyle(11, AppFont.regular, color: appColors.textfieldHintColor)),
+      const SizedBox(height: 10),
+      InspButton(
+        key: const ValueKey('edl-disp-send-statement'),
+        label: inspText('edl_disp_send_statement'),
+        loading: c.sending.value,
+        onTap: c.sending.value
+            ? null
+            : () async {
+                final error = validateStatement(_text.text);
+                setState(() => _statementError = error == null ? null : inspText(error));
+                if (error != null) return;
+                FocusManager.instance.primaryFocus?.unfocus();
+                if (await c.sendStatement(_text.text.trim())) _text.clear();
+              },
+      ),
+    ]);
   }
 }
-
-/// At most 8 attachments can wait for a statement (server limit).
-const int inspectionAttachmentLimit = 8;

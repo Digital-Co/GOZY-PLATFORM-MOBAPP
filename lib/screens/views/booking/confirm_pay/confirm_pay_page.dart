@@ -13,7 +13,7 @@ import 'package:gozy/resources/app_lang.dart';
 import 'package:gozy/resources/app_layout.dart';
 import 'package:gozy/screens/binding/booking_binding.dart';
 import 'package:gozy/screens/views/base_controller.dart';
-import 'package:gozy/screens/views/booking/about_license_trip/about_license.dart';
+import 'package:gozy/screens/views/booking/kyc_step/booking_flow.dart';
 import 'package:gozy/screens/views/booking/generate_with_ai/generate_with_ai.dart';
 import 'package:gozy/screens/views/custom_scaffold.dart';
 import 'package:gozy/screens/views/guest/filter/filter_calendar.dart';
@@ -679,13 +679,9 @@ class ConfirmAndPayPageState
                                     boText('bo_err_delivery_location'));
                                 return;
                               }
-                              if (widget.controller.isEmailVerified()) {
-                                _openAboutLicenceFromConfirmPay();
-                              } else {
-                                confirmpaycontroller.showSnackBar(
-                                    label_error_msg_email_is_not_verified_please_verify_it
-                                        .tr);
-                              }
+                              // R5 order: profile photo → confirmed e-mail →
+                              // identity verification (KYC) → information → payment.
+                              BookingFlow(widget.controller).start();
                             },
                             padding: pad(w: 10))
                         .toStretch(isExpanded: true)
@@ -856,15 +852,6 @@ class ConfirmAndPayPageState
         }
       }
     });
-  }
-
-  void _openAboutLicenceFromConfirmPay() {
-    if (widget.controller.homeItemDetailNavigator != null) {
-      widget.controller.homeItemDetailNavigator
-          ?.navigateScreen(HomeItemDetailScreen.aboutLicencePage, '');
-      return;
-    }
-    Get.to(AboutLicense(), binding: BookingBinding());
   }
 
   Widget? _getPriceDetailItemWidget(

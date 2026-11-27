@@ -1,3 +1,4 @@
+import 'package:gozy/screens/views/guest/my_trips/trip_detail/trip_detail_screen.dart';
 import 'package:get/get.dart';
 import 'package:gozy/screens/views/profile/reviews/app_reviews.dart';
 import 'package:gozy/screens/views/profile/reviews/write_review/write_review.dart';
@@ -13,7 +14,13 @@ class AppReviewsNavigator {
   void navigateScreen(AppReviewsScreen screen, [Map<String, dynamic>? param]) {
     switch (screen) {
       case AppReviewsScreen.reservationDetail:
-        Get.to(() => ReservationDetail(), arguments: param, binding: BookingBinding());
+        // Lot H: the reservation detail of the lists (Détails / États des lieux / Litige).
+        final id = int.tryParse('${param?['reservationId'] ?? ''}');
+        if (id != null && id > 0) {
+          openTripDetail(id);
+        } else {
+          Get.to(() => ReservationDetail(), arguments: param, binding: BookingBinding());
+        }
       case AppReviewsScreen.writeReview:
         Get.off(() => WriteReview(), arguments: param, binding: BookingBinding());
       case AppReviewsScreen.notFound:

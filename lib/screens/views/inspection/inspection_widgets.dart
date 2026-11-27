@@ -87,8 +87,9 @@ class InspBadge extends StatelessWidget {
 
 /// Information, warning or error banner.
 class InspBanner extends StatelessWidget {
-  const InspBanner({super.key, required this.text, this.title, this.tone = BadgeTone.info});
+  const InspBanner({super.key, this.text = '', this.title, this.tone = BadgeTone.info, this.child});
   final String text;
+  final Widget? child;
   final String? title;
   final BadgeTone tone;
 
@@ -110,7 +111,8 @@ class InspBanner extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (title != null)
               Text(title!, style: inspStyle(14, AppFont.semiBold, color: color)),
-            Text(text, style: inspStyle(13, AppFont.regular)),
+            if (text.isNotEmpty) Text(text, style: inspStyle(13, AppFont.regular)),
+            if (child != null) child!,
           ]),
         ),
       ]),
@@ -304,144 +306,6 @@ class InspTextField extends StatelessWidget {
   }
 }
 
-/// Fuel selector: Reserve, 1/4, 1/2, 3/4, Full (five marks, as in the mock-ups).
-class FuelSelector extends StatelessWidget {
-  const FuelSelector({super.key, required this.value, required this.onChanged, this.enabled = true});
-  final String? value;
-  final ValueChanged<String> onChanged;
-  final bool enabled;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(children: [
-      for (final level in fuelLevels)
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 2),
-            child: _SelectTile(
-              selected: value == level,
-              enabled: enabled,
-              label: inspText(fuelTextKey(level)),
-              icon: Icons.local_gas_station,
-              onTap: () => onChanged(level),
-            ),
-          ),
-        ),
-    ]);
-  }
-}
-
-class _SelectTile extends StatelessWidget {
-  const _SelectTile({required this.selected, required this.enabled, required this.label, required this.icon, required this.onTap});
-  final bool selected;
-  final bool enabled;
-  final String label;
-  final IconData icon;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = selected ? appColors.primaryColor : appColors.textfieldHintColor;
-    return Semantics(
-      button: true,
-      selected: selected,
-      enabled: enabled,
-      label: label,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(8),
-        onTap: enabled ? onTap : null,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 56),
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
-          decoration: BoxDecoration(
-            color: selected ? appColors.primaryColor.withValues(alpha: 0.1) : Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: selected ? appColors.primaryColor : appColors.customBorderColor, width: selected ? 1.6 : 1),
-          ),
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(selected ? Icons.check_circle : icon, size: 20, color: color),
-            const SizedBox(height: 3),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(label, style: inspStyle(12, selected ? AppFont.semiBold : AppFont.regular, color: color)),
-            ),
-          ]),
-        ),
-      ),
-    );
-  }
-}
-
-/// General state: Clean, Average, Dirty (icon + text + description).
-class GeneralStateSelector extends StatelessWidget {
-  const GeneralStateSelector({super.key, required this.value, required this.onChanged, this.enabled = true});
-  final String? value;
-  final ValueChanged<String> onChanged;
-  final bool enabled;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(children: [
-      for (final state in generalStates)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: _StateTile(state: state, selected: value == state, enabled: enabled, onTap: () => onChanged(state)),
-        ),
-    ]);
-  }
-}
-
-class _StateTile extends StatelessWidget {
-  const _StateTile({required this.state, required this.selected, required this.enabled, required this.onTap});
-  final String state;
-  final bool selected;
-  final bool enabled;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final tone = switch (state) {
-      'clean' => BadgeTone.success,
-      'average' => BadgeTone.warning,
-      _ => BadgeTone.danger,
-    };
-    final color = toneColor(tone);
-    final label = inspText(generalStateTextKey(state));
-    final description = inspText('${generalStateTextKey(state)}_help');
-    return Semantics(
-      button: true,
-      selected: selected,
-      enabled: enabled,
-      label: '$label. $description',
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: enabled ? onTap : null,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 56),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: selected ? color.withValues(alpha: 0.1) : Colors.transparent,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: selected ? color : appColors.customBorderColor, width: selected ? 1.6 : 1),
-          ),
-          child: Row(children: [
-            Icon(selected ? Icons.radio_button_checked : Icons.radio_button_unchecked, color: selected ? color : appColors.textfieldHintColor, size: 22),
-            const SizedBox(width: 10),
-            Icon(Icons.directions_car, color: color, size: 22),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(label, style: inspStyle(14, AppFont.semiBold, color: color)),
-                Text(description, style: inspStyle(12, AppFont.regular, color: appColors.textfieldHintColor)),
-              ]),
-            ),
-          ]),
-        ),
-      ),
-    );
-  }
-}
-
 /// Read-only line "label  value".
 class InspValueRow extends StatelessWidget {
   const InspValueRow({super.key, required this.label, required this.value, this.tone});
@@ -461,34 +325,6 @@ class InspValueRow extends StatelessWidget {
         ),
       ]),
     );
-  }
-}
-
-/// Stars of a review (1 to 5). Tap to rate unless [onChanged] is null.
-class InspStars extends StatelessWidget {
-  const InspStars({super.key, required this.rating, this.onChanged});
-  final double rating;
-  final ValueChanged<double>? onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(mainAxisSize: MainAxisSize.min, children: [
-      for (var i = 1; i <= 5; i++)
-        Semantics(
-          button: onChanged != null,
-          label: inspText('insp_stars_n', {'n': '$i'}),
-          selected: rating >= i,
-          child: InkWell(
-            onTap: onChanged == null ? null : () => onChanged!(i.toDouble()),
-            child: SizedBox(
-              width: 44,
-              height: 44,
-              child: Icon(rating >= i ? Icons.star : Icons.star_border,
-                  size: 32, color: rating >= i ? const Color(0xFFF5A623) : appColors.ratingBarDefaultColor),
-            ),
-          ),
-        ),
-    ]);
   }
 }
 
@@ -863,40 +699,3 @@ Future<String?> showPhotoSourceSheet(BuildContext context) {
 
 /// Date and time stamp line, used for "Validated by ... on ...".
 String inspStamp(String? iso) => formatInspectionDateTime(iso, Get.locale?.toString() ?? 'en');
-
-/// Label of a document / equipment line. The server sends a label key; the
-/// text comes from the language files, then from the built-in fallback, then
-/// from a readable version of the item key.
-String inspChecklistLabel(String key, String? labelKey) {
-  if (labelKey != null && labelKey.isNotEmpty) {
-    final translated = labelKey.tr;
-    if (translated != labelKey && translated.isNotEmpty) return translated;
-  }
-  final fallbackKey = checklistFallbackKey(key);
-  final text = inspText(fallbackKey);
-  if (text != fallbackKey) return text;
-  final words = key.replaceAll('_', ' ').trim();
-  return words.isEmpty ? key : '${words[0].toUpperCase()}${words.substring(1)}';
-}
-
-/// "Why can't I use it now" explanation of a stage that blocks the screen.
-String? inspStageMessage(InspectionStage stage, {String? opensAt, String? closesAt, required String type}) {
-  final locale = Get.locale?.toString() ?? 'en';
-  switch (stage) {
-    case InspectionStage.disabled:
-      return inspText('insp_msg_disabled');
-    case InspectionStage.notOpen:
-      final date = formatInspectionDate(opensAt, locale);
-      return date.isEmpty
-          ? inspText(type == inspectionTypeCheckin ? 'insp_msg_checkin_not_open' : 'insp_msg_checkout_not_open')
-          : inspText(type == inspectionTypeCheckin ? 'insp_msg_checkin_opens_on' : 'insp_msg_checkout_opens_on', {'date': date});
-    case InspectionStage.windowClosed:
-      return inspText('insp_msg_window_closed');
-    case InspectionStage.waitingForOwner:
-      return inspText('insp_msg_waiting_owner');
-    case InspectionStage.notAvailable:
-      return inspText('insp_msg_not_available');
-    default:
-      return null;
-  }
-}

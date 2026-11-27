@@ -1,5 +1,5 @@
-mutation replaceDocument($documentId: Int!, $fileName: String!, $expiresAt: String) {
-  replaceDocument(documentId: $documentId, fileName: $fileName, expiresAt: $expiresAt) {
+mutation replaceDocument($documentId: Int!, $fileName: String!, $expiresAt: String, $documentNumber: String, $birthDate: String) {
+  replaceDocument(documentId: $documentId, fileName: $fileName, expiresAt: $expiresAt, documentNumber: $documentNumber, birthDate: $birthDate) {
     status
     errorCode
     errorMessage
@@ -10,6 +10,10 @@ mutation replaceDocument($documentId: Int!, $fileName: String!, $expiresAt: Stri
       expiresAt
       daysLeft
       replacesDocumentId
+      documentNumber
+      birthDate
+      needsNumber
+      needsBirthDate
     }
   }
 }

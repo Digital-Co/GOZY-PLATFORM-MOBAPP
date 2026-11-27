@@ -1,0 +1,55 @@
+# import 'package:gozy/graphql/reservation_fragment.graphql'
+# import 'package:gozy/graphql/inspection/reservation_inspection_fragment.graphql'
+
+# Trips / bookings list by tab (Docs/api-h-gaps-contract.md § 1). tab: all | upcoming | in_progress | completed | dispute | cancelled.
+# tabCounts are computed by the server (sum of the five tabs = all); never recompute them in the app.
+query getReservationTab(
+  $userType: String
+  $tab: String
+  $currentPage: Int
+  $pageSize: Int
+  $listId: Int
+  $startDate: String
+  $endDate: String
+  $orderBy: String
+  $searchKey: String
+) {
+  getAllReservation(
+    userType: $userType
+    tab: $tab
+    currentPage: $currentPage
+    pageSize: $pageSize
+    listId: $listId
+    startDate: $startDate
+    endDate: $endDate
+    orderBy: $orderBy
+    searchKey: $searchKey
+  ) {
+    status
+    errorMessage
+    tab
+    count
+    totalCount
+    currentPage
+    result {
+      ...reservationFragment
+      ...reservationInspectionFragment
+    }
+    tabCounts {
+      all
+      upcoming
+      inProgress
+      completed
+      dispute
+      cancelled
+    }
+    summaryCounts {
+      all
+      upcoming
+      inProgress
+      completed
+      dispute
+      cancelled
+    }
+  }
+}

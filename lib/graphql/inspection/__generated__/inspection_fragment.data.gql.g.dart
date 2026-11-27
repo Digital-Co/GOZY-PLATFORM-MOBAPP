@@ -14,6 +14,15 @@ Serializer<GinspectionFragmentData_checklist>
 Serializer<GinspectionFragmentData_photos>
     _$ginspectionFragmentDataPhotosSerializer =
     new _$GinspectionFragmentData_photosSerializer();
+Serializer<GinspectionFragmentData_changeRequest>
+    _$ginspectionFragmentDataChangeRequestSerializer =
+    new _$GinspectionFragmentData_changeRequestSerializer();
+Serializer<GinspectionFragmentData_contest>
+    _$ginspectionFragmentDataContestSerializer =
+    new _$GinspectionFragmentData_contestSerializer();
+Serializer<GinspectionFragmentData_validations>
+    _$ginspectionFragmentDataValidationsSerializer =
+    new _$GinspectionFragmentData_validationsSerializer();
 
 class _$GinspectionFragmentDataSerializer
     implements StructuredSerializer<GinspectionFragmentData> {
@@ -231,6 +240,51 @@ class _$GinspectionFragmentDataSerializer
         ..add(
             serializers.serialize(value, specifiedType: const FullType(bool)));
     }
+    value = object.canRequestChanges;
+    if (value != null) {
+      result
+        ..add('canRequestChanges')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.canAddEvidence;
+    if (value != null) {
+      result
+        ..add('canAddEvidence')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.contentHash;
+    if (value != null) {
+      result
+        ..add('contentHash')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.changeRequest;
+    if (value != null) {
+      result
+        ..add('changeRequest')
+        ..add(serializers.serialize(value,
+            specifiedType:
+                const FullType(GinspectionFragmentData_changeRequest)));
+    }
+    value = object.contest;
+    if (value != null) {
+      result
+        ..add('contest')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GinspectionFragmentData_contest)));
+    }
+    value = object.validations;
+    if (value != null) {
+      result
+        ..add('validations')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(BuiltList, const [
+              const FullType.nullable(GinspectionFragmentData_validations)
+            ])));
+    }
     return result;
   }
 
@@ -366,6 +420,36 @@ class _$GinspectionFragmentDataSerializer
           result.canContest = serializers.deserialize(value,
               specifiedType: const FullType(bool)) as bool?;
           break;
+        case 'canRequestChanges':
+          result.canRequestChanges = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'canAddEvidence':
+          result.canAddEvidence = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'contentHash':
+          result.contentHash = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'changeRequest':
+          result.changeRequest.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(GinspectionFragmentData_changeRequest))!
+              as GinspectionFragmentData_changeRequest);
+          break;
+        case 'contest':
+          result.contest.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(GinspectionFragmentData_contest))!
+              as GinspectionFragmentData_contest);
+          break;
+        case 'validations':
+          result.validations.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType.nullable(GinspectionFragmentData_validations)
+              ]))! as BuiltList<Object?>);
+          break;
       }
     }
 
@@ -487,6 +571,13 @@ class _$GinspectionFragmentData_photosSerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
+    value = object.uploadedByRole;
+    if (value != null) {
+      result
+        ..add('uploadedByRole')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
     value = object.createdAt;
     if (value != null) {
       result
@@ -529,8 +620,306 @@ class _$GinspectionFragmentData_photosSerializer
           result.uploadedBy = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
+        case 'uploadedByRole':
+          result.uploadedByRole = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
         case 'createdAt':
           result.createdAt = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GinspectionFragmentData_changeRequestSerializer
+    implements StructuredSerializer<GinspectionFragmentData_changeRequest> {
+  @override
+  final Iterable<Type> types = const [
+    GinspectionFragmentData_changeRequest,
+    _$GinspectionFragmentData_changeRequest
+  ];
+  @override
+  final String wireName = 'GinspectionFragmentData_changeRequest';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GinspectionFragmentData_changeRequest object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.comment;
+    if (value != null) {
+      result
+        ..add('comment')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.byUserId;
+    if (value != null) {
+      result
+        ..add('byUserId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.byName;
+    if (value != null) {
+      result
+        ..add('byName')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.at;
+    if (value != null) {
+      result
+        ..add('at')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    return result;
+  }
+
+  @override
+  GinspectionFragmentData_changeRequest deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GinspectionFragmentData_changeRequestBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'comment':
+          result.comment = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'byUserId':
+          result.byUserId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'byName':
+          result.byName = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'at':
+          result.at = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GinspectionFragmentData_contestSerializer
+    implements StructuredSerializer<GinspectionFragmentData_contest> {
+  @override
+  final Iterable<Type> types = const [
+    GinspectionFragmentData_contest,
+    _$GinspectionFragmentData_contest
+  ];
+  @override
+  final String wireName = 'GinspectionFragmentData_contest';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GinspectionFragmentData_contest object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.comment;
+    if (value != null) {
+      result
+        ..add('comment')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.byUserId;
+    if (value != null) {
+      result
+        ..add('byUserId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.byName;
+    if (value != null) {
+      result
+        ..add('byName')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.at;
+    if (value != null) {
+      result
+        ..add('at')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.photoIds;
+    if (value != null) {
+      result
+        ..add('photoIds')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                BuiltList, const [const FullType.nullable(int)])));
+    }
+    value = object.disputeId;
+    if (value != null) {
+      result
+        ..add('disputeId')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
+    return result;
+  }
+
+  @override
+  GinspectionFragmentData_contest deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GinspectionFragmentData_contestBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'comment':
+          result.comment = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'byUserId':
+          result.byUserId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'byName':
+          result.byName = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'at':
+          result.at = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'photoIds':
+          result.photoIds.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      BuiltList, const [const FullType.nullable(int)]))!
+              as BuiltList<Object?>);
+          break;
+        case 'disputeId':
+          result.disputeId = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GinspectionFragmentData_validationsSerializer
+    implements StructuredSerializer<GinspectionFragmentData_validations> {
+  @override
+  final Iterable<Type> types = const [
+    GinspectionFragmentData_validations,
+    _$GinspectionFragmentData_validations
+  ];
+  @override
+  final String wireName = 'GinspectionFragmentData_validations';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GinspectionFragmentData_validations object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.userId;
+    if (value != null) {
+      result
+        ..add('userId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.name;
+    if (value != null) {
+      result
+        ..add('name')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.role;
+    if (value != null) {
+      result
+        ..add('role')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.validatedAt;
+    if (value != null) {
+      result
+        ..add('validatedAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    return result;
+  }
+
+  @override
+  GinspectionFragmentData_validations deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GinspectionFragmentData_validationsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'userId':
+          result.userId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'name':
+          result.name = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'role':
+          result.role = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'validatedAt':
+          result.validatedAt = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
       }
@@ -599,6 +988,18 @@ class _$GinspectionFragmentData extends GinspectionFragmentData {
   final bool? canValidate;
   @override
   final bool? canContest;
+  @override
+  final bool? canRequestChanges;
+  @override
+  final bool? canAddEvidence;
+  @override
+  final String? contentHash;
+  @override
+  final GinspectionFragmentData_changeRequest? changeRequest;
+  @override
+  final GinspectionFragmentData_contest? contest;
+  @override
+  final BuiltList<GinspectionFragmentData_validations?>? validations;
 
   factory _$GinspectionFragmentData(
           [void Function(GinspectionFragmentDataBuilder)? updates]) =>
@@ -633,7 +1034,13 @@ class _$GinspectionFragmentData extends GinspectionFragmentData {
       this.windowReason,
       this.canEdit,
       this.canValidate,
-      this.canContest})
+      this.canContest,
+      this.canRequestChanges,
+      this.canAddEvidence,
+      this.contentHash,
+      this.changeRequest,
+      this.contest,
+      this.validations})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(
         G__typename, r'GinspectionFragmentData', 'G__typename');
@@ -680,7 +1087,13 @@ class _$GinspectionFragmentData extends GinspectionFragmentData {
         windowReason == other.windowReason &&
         canEdit == other.canEdit &&
         canValidate == other.canValidate &&
-        canContest == other.canContest;
+        canContest == other.canContest &&
+        canRequestChanges == other.canRequestChanges &&
+        canAddEvidence == other.canAddEvidence &&
+        contentHash == other.contentHash &&
+        changeRequest == other.changeRequest &&
+        contest == other.contest &&
+        validations == other.validations;
   }
 
   @override
@@ -715,6 +1128,12 @@ class _$GinspectionFragmentData extends GinspectionFragmentData {
     _$hash = $jc(_$hash, canEdit.hashCode);
     _$hash = $jc(_$hash, canValidate.hashCode);
     _$hash = $jc(_$hash, canContest.hashCode);
+    _$hash = $jc(_$hash, canRequestChanges.hashCode);
+    _$hash = $jc(_$hash, canAddEvidence.hashCode);
+    _$hash = $jc(_$hash, contentHash.hashCode);
+    _$hash = $jc(_$hash, changeRequest.hashCode);
+    _$hash = $jc(_$hash, contest.hashCode);
+    _$hash = $jc(_$hash, validations.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -750,7 +1169,13 @@ class _$GinspectionFragmentData extends GinspectionFragmentData {
           ..add('windowReason', windowReason)
           ..add('canEdit', canEdit)
           ..add('canValidate', canValidate)
-          ..add('canContest', canContest))
+          ..add('canContest', canContest)
+          ..add('canRequestChanges', canRequestChanges)
+          ..add('canAddEvidence', canAddEvidence)
+          ..add('contentHash', contentHash)
+          ..add('changeRequest', changeRequest)
+          ..add('contest', contest)
+          ..add('validations', validations))
         .toString();
   }
 }
@@ -886,6 +1311,42 @@ class GinspectionFragmentDataBuilder
   bool? get canContest => _$this._canContest;
   set canContest(bool? canContest) => _$this._canContest = canContest;
 
+  bool? _canRequestChanges;
+  bool? get canRequestChanges => _$this._canRequestChanges;
+  set canRequestChanges(bool? canRequestChanges) =>
+      _$this._canRequestChanges = canRequestChanges;
+
+  bool? _canAddEvidence;
+  bool? get canAddEvidence => _$this._canAddEvidence;
+  set canAddEvidence(bool? canAddEvidence) =>
+      _$this._canAddEvidence = canAddEvidence;
+
+  String? _contentHash;
+  String? get contentHash => _$this._contentHash;
+  set contentHash(String? contentHash) => _$this._contentHash = contentHash;
+
+  GinspectionFragmentData_changeRequestBuilder? _changeRequest;
+  GinspectionFragmentData_changeRequestBuilder get changeRequest =>
+      _$this._changeRequest ??=
+          new GinspectionFragmentData_changeRequestBuilder();
+  set changeRequest(
+          GinspectionFragmentData_changeRequestBuilder? changeRequest) =>
+      _$this._changeRequest = changeRequest;
+
+  GinspectionFragmentData_contestBuilder? _contest;
+  GinspectionFragmentData_contestBuilder get contest =>
+      _$this._contest ??= new GinspectionFragmentData_contestBuilder();
+  set contest(GinspectionFragmentData_contestBuilder? contest) =>
+      _$this._contest = contest;
+
+  ListBuilder<GinspectionFragmentData_validations?>? _validations;
+  ListBuilder<GinspectionFragmentData_validations?> get validations =>
+      _$this._validations ??=
+          new ListBuilder<GinspectionFragmentData_validations?>();
+  set validations(
+          ListBuilder<GinspectionFragmentData_validations?>? validations) =>
+      _$this._validations = validations;
+
   GinspectionFragmentDataBuilder() {
     GinspectionFragmentData._initializeBuilder(this);
   }
@@ -922,6 +1383,12 @@ class GinspectionFragmentDataBuilder
       _canEdit = $v.canEdit;
       _canValidate = $v.canValidate;
       _canContest = $v.canContest;
+      _canRequestChanges = $v.canRequestChanges;
+      _canAddEvidence = $v.canAddEvidence;
+      _contentHash = $v.contentHash;
+      _changeRequest = $v.changeRequest?.toBuilder();
+      _contest = $v.contest?.toBuilder();
+      _validations = $v.validations?.toBuilder();
       _$v = null;
     }
     return this;
@@ -975,7 +1442,13 @@ class GinspectionFragmentDataBuilder
               windowReason: windowReason,
               canEdit: canEdit,
               canValidate: canValidate,
-              canContest: canContest);
+              canContest: canContest,
+              canRequestChanges: canRequestChanges,
+              canAddEvidence: canAddEvidence,
+              contentHash: contentHash,
+              changeRequest: _changeRequest?.build(),
+              contest: _contest?.build(),
+              validations: _validations?.build());
     } catch (_) {
       late String _$failedField;
       try {
@@ -984,6 +1457,13 @@ class GinspectionFragmentDataBuilder
 
         _$failedField = 'photos';
         _photos?.build();
+
+        _$failedField = 'changeRequest';
+        _changeRequest?.build();
+        _$failedField = 'contest';
+        _contest?.build();
+        _$failedField = 'validations';
+        _validations?.build();
       } catch (e) {
         throw new BuiltValueNestedFieldError(
             r'GinspectionFragmentData', _$failedField, e.toString());
@@ -1126,6 +1606,8 @@ class _$GinspectionFragmentData_photos extends GinspectionFragmentData_photos {
   @override
   final String? uploadedBy;
   @override
+  final String? uploadedByRole;
+  @override
   final String? createdAt;
 
   factory _$GinspectionFragmentData_photos(
@@ -1138,6 +1620,7 @@ class _$GinspectionFragmentData_photos extends GinspectionFragmentData_photos {
       this.kind,
       this.position,
       this.uploadedBy,
+      this.uploadedByRole,
       this.createdAt})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(
@@ -1162,6 +1645,7 @@ class _$GinspectionFragmentData_photos extends GinspectionFragmentData_photos {
         kind == other.kind &&
         position == other.position &&
         uploadedBy == other.uploadedBy &&
+        uploadedByRole == other.uploadedByRole &&
         createdAt == other.createdAt;
   }
 
@@ -1173,6 +1657,7 @@ class _$GinspectionFragmentData_photos extends GinspectionFragmentData_photos {
     _$hash = $jc(_$hash, kind.hashCode);
     _$hash = $jc(_$hash, position.hashCode);
     _$hash = $jc(_$hash, uploadedBy.hashCode);
+    _$hash = $jc(_$hash, uploadedByRole.hashCode);
     _$hash = $jc(_$hash, createdAt.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -1186,6 +1671,7 @@ class _$GinspectionFragmentData_photos extends GinspectionFragmentData_photos {
           ..add('kind', kind)
           ..add('position', position)
           ..add('uploadedBy', uploadedBy)
+          ..add('uploadedByRole', uploadedByRole)
           ..add('createdAt', createdAt))
         .toString();
   }
@@ -1217,6 +1703,11 @@ class GinspectionFragmentData_photosBuilder
   String? get uploadedBy => _$this._uploadedBy;
   set uploadedBy(String? uploadedBy) => _$this._uploadedBy = uploadedBy;
 
+  String? _uploadedByRole;
+  String? get uploadedByRole => _$this._uploadedByRole;
+  set uploadedByRole(String? uploadedByRole) =>
+      _$this._uploadedByRole = uploadedByRole;
+
   String? _createdAt;
   String? get createdAt => _$this._createdAt;
   set createdAt(String? createdAt) => _$this._createdAt = createdAt;
@@ -1233,6 +1724,7 @@ class GinspectionFragmentData_photosBuilder
       _kind = $v.kind;
       _position = $v.position;
       _uploadedBy = $v.uploadedBy;
+      _uploadedByRole = $v.uploadedByRole;
       _createdAt = $v.createdAt;
       _$v = null;
     }
@@ -1262,7 +1754,483 @@ class GinspectionFragmentData_photosBuilder
             kind: kind,
             position: position,
             uploadedBy: uploadedBy,
+            uploadedByRole: uploadedByRole,
             createdAt: createdAt);
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GinspectionFragmentData_changeRequest
+    extends GinspectionFragmentData_changeRequest {
+  @override
+  final String G__typename;
+  @override
+  final String? comment;
+  @override
+  final String? byUserId;
+  @override
+  final String? byName;
+  @override
+  final String? at;
+
+  factory _$GinspectionFragmentData_changeRequest(
+          [void Function(GinspectionFragmentData_changeRequestBuilder)?
+              updates]) =>
+      (new GinspectionFragmentData_changeRequestBuilder()..update(updates))
+          ._build();
+
+  _$GinspectionFragmentData_changeRequest._(
+      {required this.G__typename,
+      this.comment,
+      this.byUserId,
+      this.byName,
+      this.at})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename, r'GinspectionFragmentData_changeRequest', 'G__typename');
+  }
+
+  @override
+  GinspectionFragmentData_changeRequest rebuild(
+          void Function(GinspectionFragmentData_changeRequestBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GinspectionFragmentData_changeRequestBuilder toBuilder() =>
+      new GinspectionFragmentData_changeRequestBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GinspectionFragmentData_changeRequest &&
+        G__typename == other.G__typename &&
+        comment == other.comment &&
+        byUserId == other.byUserId &&
+        byName == other.byName &&
+        at == other.at;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, comment.hashCode);
+    _$hash = $jc(_$hash, byUserId.hashCode);
+    _$hash = $jc(_$hash, byName.hashCode);
+    _$hash = $jc(_$hash, at.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GinspectionFragmentData_changeRequest')
+          ..add('G__typename', G__typename)
+          ..add('comment', comment)
+          ..add('byUserId', byUserId)
+          ..add('byName', byName)
+          ..add('at', at))
+        .toString();
+  }
+}
+
+class GinspectionFragmentData_changeRequestBuilder
+    implements
+        Builder<GinspectionFragmentData_changeRequest,
+            GinspectionFragmentData_changeRequestBuilder> {
+  _$GinspectionFragmentData_changeRequest? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _comment;
+  String? get comment => _$this._comment;
+  set comment(String? comment) => _$this._comment = comment;
+
+  String? _byUserId;
+  String? get byUserId => _$this._byUserId;
+  set byUserId(String? byUserId) => _$this._byUserId = byUserId;
+
+  String? _byName;
+  String? get byName => _$this._byName;
+  set byName(String? byName) => _$this._byName = byName;
+
+  String? _at;
+  String? get at => _$this._at;
+  set at(String? at) => _$this._at = at;
+
+  GinspectionFragmentData_changeRequestBuilder() {
+    GinspectionFragmentData_changeRequest._initializeBuilder(this);
+  }
+
+  GinspectionFragmentData_changeRequestBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _comment = $v.comment;
+      _byUserId = $v.byUserId;
+      _byName = $v.byName;
+      _at = $v.at;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GinspectionFragmentData_changeRequest other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GinspectionFragmentData_changeRequest;
+  }
+
+  @override
+  void update(
+      void Function(GinspectionFragmentData_changeRequestBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GinspectionFragmentData_changeRequest build() => _build();
+
+  _$GinspectionFragmentData_changeRequest _build() {
+    final _$result = _$v ??
+        new _$GinspectionFragmentData_changeRequest._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GinspectionFragmentData_changeRequest', 'G__typename'),
+            comment: comment,
+            byUserId: byUserId,
+            byName: byName,
+            at: at);
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GinspectionFragmentData_contest
+    extends GinspectionFragmentData_contest {
+  @override
+  final String G__typename;
+  @override
+  final String? comment;
+  @override
+  final String? byUserId;
+  @override
+  final String? byName;
+  @override
+  final String? at;
+  @override
+  final BuiltList<int?>? photoIds;
+  @override
+  final int? disputeId;
+
+  factory _$GinspectionFragmentData_contest(
+          [void Function(GinspectionFragmentData_contestBuilder)? updates]) =>
+      (new GinspectionFragmentData_contestBuilder()..update(updates))._build();
+
+  _$GinspectionFragmentData_contest._(
+      {required this.G__typename,
+      this.comment,
+      this.byUserId,
+      this.byName,
+      this.at,
+      this.photoIds,
+      this.disputeId})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename, r'GinspectionFragmentData_contest', 'G__typename');
+  }
+
+  @override
+  GinspectionFragmentData_contest rebuild(
+          void Function(GinspectionFragmentData_contestBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GinspectionFragmentData_contestBuilder toBuilder() =>
+      new GinspectionFragmentData_contestBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GinspectionFragmentData_contest &&
+        G__typename == other.G__typename &&
+        comment == other.comment &&
+        byUserId == other.byUserId &&
+        byName == other.byName &&
+        at == other.at &&
+        photoIds == other.photoIds &&
+        disputeId == other.disputeId;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, comment.hashCode);
+    _$hash = $jc(_$hash, byUserId.hashCode);
+    _$hash = $jc(_$hash, byName.hashCode);
+    _$hash = $jc(_$hash, at.hashCode);
+    _$hash = $jc(_$hash, photoIds.hashCode);
+    _$hash = $jc(_$hash, disputeId.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GinspectionFragmentData_contest')
+          ..add('G__typename', G__typename)
+          ..add('comment', comment)
+          ..add('byUserId', byUserId)
+          ..add('byName', byName)
+          ..add('at', at)
+          ..add('photoIds', photoIds)
+          ..add('disputeId', disputeId))
+        .toString();
+  }
+}
+
+class GinspectionFragmentData_contestBuilder
+    implements
+        Builder<GinspectionFragmentData_contest,
+            GinspectionFragmentData_contestBuilder> {
+  _$GinspectionFragmentData_contest? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _comment;
+  String? get comment => _$this._comment;
+  set comment(String? comment) => _$this._comment = comment;
+
+  String? _byUserId;
+  String? get byUserId => _$this._byUserId;
+  set byUserId(String? byUserId) => _$this._byUserId = byUserId;
+
+  String? _byName;
+  String? get byName => _$this._byName;
+  set byName(String? byName) => _$this._byName = byName;
+
+  String? _at;
+  String? get at => _$this._at;
+  set at(String? at) => _$this._at = at;
+
+  ListBuilder<int?>? _photoIds;
+  ListBuilder<int?> get photoIds =>
+      _$this._photoIds ??= new ListBuilder<int?>();
+  set photoIds(ListBuilder<int?>? photoIds) => _$this._photoIds = photoIds;
+
+  int? _disputeId;
+  int? get disputeId => _$this._disputeId;
+  set disputeId(int? disputeId) => _$this._disputeId = disputeId;
+
+  GinspectionFragmentData_contestBuilder() {
+    GinspectionFragmentData_contest._initializeBuilder(this);
+  }
+
+  GinspectionFragmentData_contestBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _comment = $v.comment;
+      _byUserId = $v.byUserId;
+      _byName = $v.byName;
+      _at = $v.at;
+      _photoIds = $v.photoIds?.toBuilder();
+      _disputeId = $v.disputeId;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GinspectionFragmentData_contest other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GinspectionFragmentData_contest;
+  }
+
+  @override
+  void update(void Function(GinspectionFragmentData_contestBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GinspectionFragmentData_contest build() => _build();
+
+  _$GinspectionFragmentData_contest _build() {
+    _$GinspectionFragmentData_contest _$result;
+    try {
+      _$result = _$v ??
+          new _$GinspectionFragmentData_contest._(
+              G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                  r'GinspectionFragmentData_contest', 'G__typename'),
+              comment: comment,
+              byUserId: byUserId,
+              byName: byName,
+              at: at,
+              photoIds: _photoIds?.build(),
+              disputeId: disputeId);
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'photoIds';
+        _photoIds?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GinspectionFragmentData_contest', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GinspectionFragmentData_validations
+    extends GinspectionFragmentData_validations {
+  @override
+  final String G__typename;
+  @override
+  final String? userId;
+  @override
+  final String? name;
+  @override
+  final String? role;
+  @override
+  final String? validatedAt;
+
+  factory _$GinspectionFragmentData_validations(
+          [void Function(GinspectionFragmentData_validationsBuilder)?
+              updates]) =>
+      (new GinspectionFragmentData_validationsBuilder()..update(updates))
+          ._build();
+
+  _$GinspectionFragmentData_validations._(
+      {required this.G__typename,
+      this.userId,
+      this.name,
+      this.role,
+      this.validatedAt})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename, r'GinspectionFragmentData_validations', 'G__typename');
+  }
+
+  @override
+  GinspectionFragmentData_validations rebuild(
+          void Function(GinspectionFragmentData_validationsBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GinspectionFragmentData_validationsBuilder toBuilder() =>
+      new GinspectionFragmentData_validationsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GinspectionFragmentData_validations &&
+        G__typename == other.G__typename &&
+        userId == other.userId &&
+        name == other.name &&
+        role == other.role &&
+        validatedAt == other.validatedAt;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, userId.hashCode);
+    _$hash = $jc(_$hash, name.hashCode);
+    _$hash = $jc(_$hash, role.hashCode);
+    _$hash = $jc(_$hash, validatedAt.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GinspectionFragmentData_validations')
+          ..add('G__typename', G__typename)
+          ..add('userId', userId)
+          ..add('name', name)
+          ..add('role', role)
+          ..add('validatedAt', validatedAt))
+        .toString();
+  }
+}
+
+class GinspectionFragmentData_validationsBuilder
+    implements
+        Builder<GinspectionFragmentData_validations,
+            GinspectionFragmentData_validationsBuilder> {
+  _$GinspectionFragmentData_validations? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _userId;
+  String? get userId => _$this._userId;
+  set userId(String? userId) => _$this._userId = userId;
+
+  String? _name;
+  String? get name => _$this._name;
+  set name(String? name) => _$this._name = name;
+
+  String? _role;
+  String? get role => _$this._role;
+  set role(String? role) => _$this._role = role;
+
+  String? _validatedAt;
+  String? get validatedAt => _$this._validatedAt;
+  set validatedAt(String? validatedAt) => _$this._validatedAt = validatedAt;
+
+  GinspectionFragmentData_validationsBuilder() {
+    GinspectionFragmentData_validations._initializeBuilder(this);
+  }
+
+  GinspectionFragmentData_validationsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _userId = $v.userId;
+      _name = $v.name;
+      _role = $v.role;
+      _validatedAt = $v.validatedAt;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GinspectionFragmentData_validations other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GinspectionFragmentData_validations;
+  }
+
+  @override
+  void update(
+      void Function(GinspectionFragmentData_validationsBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GinspectionFragmentData_validations build() => _build();
+
+  _$GinspectionFragmentData_validations _build() {
+    final _$result = _$v ??
+        new _$GinspectionFragmentData_validations._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                r'GinspectionFragmentData_validations', 'G__typename'),
+            userId: userId,
+            name: name,
+            role: role,
+            validatedAt: validatedAt);
     replace(_$result);
     return _$result;
   }

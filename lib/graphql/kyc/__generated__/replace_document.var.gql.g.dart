@@ -39,6 +39,20 @@ class _$GreplaceDocumentVarsSerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
+    value = object.documentNumber;
+    if (value != null) {
+      result
+        ..add('documentNumber')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.birthDate;
+    if (value != null) {
+      result
+        ..add('birthDate')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
     return result;
   }
 
@@ -66,6 +80,14 @@ class _$GreplaceDocumentVarsSerializer
           result.expiresAt = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
+        case 'documentNumber':
+          result.documentNumber = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'birthDate':
+          result.birthDate = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
       }
     }
 
@@ -80,13 +102,21 @@ class _$GreplaceDocumentVars extends GreplaceDocumentVars {
   final String fileName;
   @override
   final String? expiresAt;
+  @override
+  final String? documentNumber;
+  @override
+  final String? birthDate;
 
   factory _$GreplaceDocumentVars(
           [void Function(GreplaceDocumentVarsBuilder)? updates]) =>
       (new GreplaceDocumentVarsBuilder()..update(updates))._build();
 
   _$GreplaceDocumentVars._(
-      {required this.documentId, required this.fileName, this.expiresAt})
+      {required this.documentId,
+      required this.fileName,
+      this.expiresAt,
+      this.documentNumber,
+      this.birthDate})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(
         documentId, r'GreplaceDocumentVars', 'documentId');
@@ -109,7 +139,9 @@ class _$GreplaceDocumentVars extends GreplaceDocumentVars {
     return other is GreplaceDocumentVars &&
         documentId == other.documentId &&
         fileName == other.fileName &&
-        expiresAt == other.expiresAt;
+        expiresAt == other.expiresAt &&
+        documentNumber == other.documentNumber &&
+        birthDate == other.birthDate;
   }
 
   @override
@@ -118,6 +150,8 @@ class _$GreplaceDocumentVars extends GreplaceDocumentVars {
     _$hash = $jc(_$hash, documentId.hashCode);
     _$hash = $jc(_$hash, fileName.hashCode);
     _$hash = $jc(_$hash, expiresAt.hashCode);
+    _$hash = $jc(_$hash, documentNumber.hashCode);
+    _$hash = $jc(_$hash, birthDate.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -127,7 +161,9 @@ class _$GreplaceDocumentVars extends GreplaceDocumentVars {
     return (newBuiltValueToStringHelper(r'GreplaceDocumentVars')
           ..add('documentId', documentId)
           ..add('fileName', fileName)
-          ..add('expiresAt', expiresAt))
+          ..add('expiresAt', expiresAt)
+          ..add('documentNumber', documentNumber)
+          ..add('birthDate', birthDate))
         .toString();
   }
 }
@@ -148,6 +184,15 @@ class GreplaceDocumentVarsBuilder
   String? get expiresAt => _$this._expiresAt;
   set expiresAt(String? expiresAt) => _$this._expiresAt = expiresAt;
 
+  String? _documentNumber;
+  String? get documentNumber => _$this._documentNumber;
+  set documentNumber(String? documentNumber) =>
+      _$this._documentNumber = documentNumber;
+
+  String? _birthDate;
+  String? get birthDate => _$this._birthDate;
+  set birthDate(String? birthDate) => _$this._birthDate = birthDate;
+
   GreplaceDocumentVarsBuilder();
 
   GreplaceDocumentVarsBuilder get _$this {
@@ -156,6 +201,8 @@ class GreplaceDocumentVarsBuilder
       _documentId = $v.documentId;
       _fileName = $v.fileName;
       _expiresAt = $v.expiresAt;
+      _documentNumber = $v.documentNumber;
+      _birthDate = $v.birthDate;
       _$v = null;
     }
     return this;
@@ -182,7 +229,9 @@ class GreplaceDocumentVarsBuilder
                 documentId, r'GreplaceDocumentVars', 'documentId'),
             fileName: BuiltValueNullFieldError.checkNotNull(
                 fileName, r'GreplaceDocumentVars', 'fileName'),
-            expiresAt: expiresAt);
+            expiresAt: expiresAt,
+            documentNumber: documentNumber,
+            birthDate: birthDate);
     replace(_$result);
     return _$result;
   }

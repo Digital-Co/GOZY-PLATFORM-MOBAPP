@@ -1,1013 +1,4 @@
-"""Exposes a URL that specifies the behavior of this scalar."""
-directive @specifiedBy(
-  """The URL that specifies the behavior of this scalar."""
-  url: String!
-) on SCALAR
-
-"""
-Indicates exactly one field must be supplied and this field must not be `null`.
-"""
-directive @oneOf on INPUT_OBJECT
-
-type AdminListing {
-  id: Int
-  userId: String
-  title: String
-  description: String
-  bedrooms: String
-  buildingSize: String
-  beds: Int
-  personCapacity: Int
-  bathrooms: Float
-  country: String
-  street: String
-  buildingName: String
-  city: String
-  state: String
-  zipcode: String
-  lat: Float
-  lng: Float
-  coverPhoto: Int
-}
-
-type AllBillingType {
-  result: BillingType
-  status: Int
-  errorMessage: String
-}
-
-type AllCountry {
-  results: [Country]
-  status: Int
-  errorMessage: String
-}
-
-type AllCurrenciesType {
-  results: [Currencies]
-  status: Int
-  errorMessage: String
-}
-
-type AllDocumentType {
-  results: [DocumentVerification]
-  status: Int
-  errorMessage: String
-}
-
-type AllEmailToken {
-  results: emailToken
-  status: Int
-  errorMessage: String
-}
-
-type AllList {
-  results: [ShowListing]
-  status: Int
-  errorMessage: String
-}
-
-type AllListing {
-  results: ShowListing
-  status: Int
-  errorMessage: String
-}
-
-type allListSettingTypes {
-  id: Int
-  itemName: String
-  dynamicItemName: DynamicListTitleObjectType
-}
-
-type AllRatesType {
-  currencyCode: String
-  rate: Float
-  base: String
-  rates: String
-}
-
-type AllReservation {
-  reservationData: [Reservation]
-  result: [Reservation]
-  results: [Reservation]
-  currentPage: Int
-  count: Int
-  status: Int
-  errorMessage: String
-  totalData: [Reservation]
-  totalCount: Int
-  pendingPayouts: Float
-  paidOut: Float
-  convertCurrency: String
-}
-
-type AllReview {
-  results: [Reviews]
-  count: Int
-  status: Int
-}
-
-type AllSearchSettingsType {
-  results: SearchSettingsType
-  status: Int
-  errorMessage: String
-}
-
-type AllThreads {
-  results: [Threads]
-  count: Int
-  status: Int
-  errorMessage: String
-}
-
-type AllWishListGroup {
-  results: [WishListGroup]
-  count: Int
-  status: Int
-  errorMessage: String
-}
-
-type ApplicationVersion {
-  appStoreUrl: String
-  playStoreUrl: String
-}
-
-type availabilityWindowType {
-  itemValue: String
-  itemName: String
-}
-
-type BillingType {
-  availableStatus: String
-  checkIn: String
-  checkOut: String
-  startTime: Float
-  endTime: Float
-  days: Int
-  basePrice: Float
-  delivery: Float
-  options: [BookingOptionLineType]
-  optionsTotal: Float
-  currency: String
-  discount: Float
-  discountLabel: String
-  guestServiceFee: Float
-  hostServiceFee: Float
-  total: Float
-  guestServiceFeePercentage: Float
-  hostServiceFeePercentage: Float
-  weeklyDiscountPercentage: Float
-  monthlyDiscountPercentage: Float
-  subtotal: Float
-  guests: Int
-  averagePrice: Float
-  priceForDays: Float
-  specialPricing: [SpecialPricingType]
-  isSpecialPriceAssigned: Boolean
-  securityDeposit: Float
-  hostServiceFeeType: String
-  hostServiceFeeValue: Float
-  guestServiceFeeType: String
-  guestServiceFeeValue: Float
-  promoDiscount: Float
-  promoId: Int
-  promoCode: String
-  promoCodeDescription: String
-  promoCodeType: String
-}
-
-type Cancellation {
-  id: Int
-  policyName: String
-  policyContent: String
-  priorDays: Int
-  accommodationPriorCheckIn: Float
-  accommodationBeforeCheckIn: Float
-  accommodationDuringCheckIn: Float
-  guestFeePriorCheckIn: Float
-  guestFeeBeforeCheckIn: Float
-  guestFeeDuringCheckIn: Float
-  hostFeePriorCheckIn: Float
-  hostFeeBeforeCheckIn: Float
-  hostFeeDuringCheckIn: Float
-  isEnable: Boolean
-  status: String
-  subTitle: String
-  subContent: String
-  content1: String
-  content2: String
-  content3: String
-}
-
-type CancellationDetails {
-  id: Int
-  reservationId: Int
-  cancellationPolicy: String
-  refundToGuest: Float
-  payoutToHost: Float
-  guestServiceFee: Float
-  hostServiceFee: Float
-  total: Float
-  currency: String
-  status: Int
-  createdAt: String
-  errorMessage: String
-}
-
-type CancellationResponse {
-  results: ReservationCancel
-  status: Int
-  errorMessage: String
-}
-
-type CommonReservationType {
-  result: Reservation
-  results: [Reservation]
-  count: Int
-  currentPage: Int
-  status: Int
-  errorMessage: String
-}
-
-type CommonType {
-  errorMessage: String
-  status: Int
-}
-
-type CompletedTotal {
-  totalAmount: Float
-  currency: String
-}
-
-type ContactHostAvailability {
-  listId: Int!
-  startDate: String!
-  endDate: String!
-  status: String
-  errorMessage: String
-}
-
-type Country {
-  id: Int
-  countryCode: String
-  countryName: String
-  isEnable: Boolean
-  status: String
-  dialCode: String
-}
-
-type CreateListing {
-  listId: Int
-  carType: String
-  make: String
-  model: String
-  year: String
-  transmission: String
-  odometer: String
-  personCapacity: Int
-  country: String
-  street: String
-  buildingName: String
-  city: String
-  state: String
-  zipcode: String
-  status: String
-  lat: Float
-  lng: Float
-  errorMessage: String
-  actionType: String
-  carFeatures: [Int]
-  isMapTouched: Boolean
-}
-
-type Currencies {
-  id: Int
-  symbol: String
-  isEnable: Boolean
-  isPayment: Boolean
-  isBaseCurrency: Boolean
-  status: Int
-}
-
-type Currency {
-  base: String
-  date: String
-  rates: String
-  status: Int
-  errorMessage: String
-  result: AllRatesType
-}
-
-type DateAvailability {
-  blockedDates: [String]
-  status: Int
-}
-
-type DateAvailabilityType {
-  results: [DateAvailability]
-  status: Int
-  errorMessage: String
-}
-
-type DocumentVerification {
-  id: Int
-  userId: ID!
-  fileName: String
-  fileType: String
-  photosCount: Int
-  documentStatus: String
-  status: Int
-  errorMessage: String
-}
-
-type DynamicListDescriptionType {
-  id: Int
-  listId: Int
-  language: String
-  listDescription: String
-}
-
-type DynamicListSettingsType {
-  id: Int
-  typeId: Int
-  listSettingsId: Int
-  language: String
-  itemName: String
-  otherItemName: String
-  itemDescription: String
-}
-
-type DynamicListTitleDescriptionType {
-  dynamicListTitle: [DynamicListTitleType]
-  dynamicListDescription: [DynamicListDescriptionType]
-}
-
-type DynamicListTitleObjectType {
-  en: String
-  es: String
-  fr: String
-  ar: String
-  it: String
-  pt: String
-}
-
-type DynamicListTitleType {
-  id: Int
-  listId: Int
-  language: String
-  listTitle: String
-}
-
-type EditListing {
-  id: Int
-  listId: Int
-  title: String
-  description: String
-  carType: String
-  make: String
-  personCapacity: Int
-  bathrooms: Float
-  transmission: String
-  country: String
-  street: String
-  buildingName: String
-  city: String
-  state: String
-  zipcode: String
-  lat: Float
-  lng: Float
-  carFeatures: [Int]
-  carRules: [Int]
-  bookingNoticeTime: String
-  checkInStart: String
-  checkInEnd: String
-  maxDaysNotice: String
-  minDay: Int
-  maxDay: Int
-  basePrice: Float
-  delivery: Float
-  currency: String
-  weeklyDiscount: Float
-  monthlyDiscount: Float
-  coverPhoto: Int
-  blockedDates: [String]
-  bookingType: String
-  cancellationPolicy: String
-  securityDeposit: Float
-}
-
-type EditListingResponse {
-  results: EditListing
-  status: Int
-  errorMessage: String
-  actionType: String
-  id: Int
-}
-
-type emailToken {
-  id: String
-  userId: String
-  profile: userProfile
-  token: String
-  email: String
-  createdAt: String
-  status: String
-}
-
-type Enquiry {
-  result: ThreadItems
-  status: Int
-  errorMessage: String
-}
-
-type FutureTransactionTotal {
-  totalAmount: Float
-  currency: String
-}
-
-type GetAllDynamicListSettingsType {
-  status: Int
-  errorMessage: Int
-  result: Int
-  results: [DynamicListSettingsType]
-}
-
-type GetAllDynamicListTitleType {
-  status: Int
-  errorMessage: Int
-  result: Int
-  results: DynamicListTitleDescriptionType
-}
-
-type GetListSettingsItemNameType {
-  status: Int
-  errorMessage: String
-  count: Int
-  results: [GetListSettingsType]
-}
-
-type GetListSettingsType {
-  id: Int
-  typeId: Int
-  itemName: String
-  dynamicItemName: DynamicListTitleObjectType
-}
-
-type GetPaymentKey {
-  result: StripeKeysType
-  status: Int
-  errorMessage: String
-}
-
-type GetPaymentType {
-  results: [PaymentMethods]
-  status: Int
-  errorMessage: String
-}
-
-type GetPayoutType {
-  results: [Payout]
-  status: Int
-  errorMessage: String
-  connectUrl: String
-  successUrl: String
-  failureUrl: String
-  stripeAccountId: String
-}
-
-type GetWishListType {
-  results: WishListGroup
-  status: Int
-  errorMessage: String
-}
-
-type ImageBanner {
-  id: Int
-  title: String
-  description: String
-  buttonLabel: String
-  image: String
-  status: String
-  buttonLabel2: String
-  buttonLink1: String
-  buttonLink2: String
-}
-
-type ImageBannerType {
-  result: ImageBanner
-  status: Int
-  errorMessage: String
-}
-
-type LanguageItemType {
-  label: String
-  value: String
-}
-
-type LayoutSettings {
-  id: Int
-  name: String
-  type: String
-  themeType: Int
-  orderType: Int
-  isEnable: Boolean
-}
-
-type LayoutSettingsType {
-  status: Int
-  errorMessage: String
-  result: themePage
-}
-
-type listBlockedDates {
-  id: Int
-  blockedDates: String
-  reservationId: Int
-  listId: Int
-  calendarStatus: String
-  isSpecialPrice: Float
-}
-
-type ListBlockedDates {
-  id: Int
-  listId: Int
-  reservationId: Int
-  calendarId: Int
-  blockedDates: String
-  status: Int
-  errorMessage: String
-  calendarStatus: String
-  isSpecialPrice: Float
-  listCurrency: String
-}
-
-type ListBlockedDatesResponseType {
-  results: [ListBlockedDates]
-  status: Int
-  errorMessage: String
-}
-
-type ListCalendar {
-  id: Int!
-  listId: Int!
-  name: String
-  url: String
-  status: String
-}
-
-type listingData {
-  bookingNoticeTime: String
-  checkInStart: String
-  checkInEnd: String
-  maxDaysNotice: String
-  minDay: Int
-  minDayItemLabel: String
-  minDayOtherItemLabel: String
-  maxDay: Int
-  maxDayItemLabel: String
-  maxDayOtherItemLabel: String
-  basePrice: Float
-  delivery: Float
-  currency: String
-  weeklyDiscount: Float
-  monthlyDiscount: Float
-  cancellationPolicy: Int
-  securityDeposit: Float
-  cancellation: Cancellation
-}
-
-type ListingResponse {
-  results: CreateListing
-  status: Int
-  errorMessage: String
-  actionType: String
-  id: Int
-}
-
-"""Represents listing field types for the frontend"""
-type listingSettingCommonTypes {
-  status: Int
-  errorMessage: String
-  results: [listingSettingsTypesCommon]
-}
-
-"""Represents listing field values for the frontend"""
-type listingSettings {
-  id: Int
-  typeId: Int
-  itemName: String
-  dynamicItemName: DynamicListTitleObjectType
-  otherItemName: String
-  dynamicOtherItemName: DynamicListTitleObjectType
-  maximum: Int
-  minimum: Int
-  startValue: Int
-  endValue: Int
-  isEnable: String
-  makeType: Int
-}
-
-"""Represents listing field values for the frontend"""
-type listingSettingsCommon {
-  id: Int
-  typeId: Int
-  itemName: String
-  dynamicItemName: DynamicListTitleObjectType
-  otherItemName: String
-  dynamicOtherItemName: DynamicListTitleObjectType
-  maximum: Int
-  minimum: Int
-  startValue: Int
-  endValue: Int
-  isEnable: String
-  makeType: Int
-}
-
-"""Represents listing field types for the frontend"""
-type listingSettingsCommonTypes {
-  status: Int
-  errorMessage: String
-  results: settingsType
-}
-
-"""Represents listing field types for the frontend"""
-type listingSettingsTypes {
-  id: Int
-  typeName: String
-  typeLabel: String
-  step: String
-  fieldType: String
-  isMultiValue: Boolean
-  isEnable: String
-  status: String
-  listSettings: [listingSettings]
-}
-
-"""Represents listing field types for the frontend"""
-type listingSettingsTypesCommon {
-  id: Int
-  typeName: String
-  typeLabel: String
-  step: String
-  fieldType: String
-  isMultiValue: Boolean
-  isEnable: String
-  status: String
-  count: Int
-  listSettings: [listingSettingsCommon]
-}
-
-type ListPhotos {
-  id: Int!
-  listId: Int!
-  name: String
-  type: String
-  isCover: Int
-  photosCount: Int
-  status: String
-  listPhotoSizes: ListPhotoSizeType
-}
-
-type ListPhotosCommon {
-  results: [ListPhotos]
-  status: Int
-  errorMessage: String
-}
-
-type listPhotosData {
-  id: Int
-  listId: Int
-  name: String
-  type: String
-  status: String
-  listPhotoSizes: ListPhotoSize
-}
-
-type ListPhotoSize {
-  xSmallImage: String
-  smallImage: String
-  mediumImage: String
-  largeImage: String
-  xxLargeImage: String
-}
-
-type ListPhotoSizeType {
-  xSmallImage: String
-  smallImage: String
-  mediumImage: String
-  largeImage: String
-  xxLargeImage: String
-}
-
-type listSettingsTypes {
-  id: Int
-  typeName: String
-  typeLabel: String
-  step: String
-  fieldType: String
-  isEnable: String
-  status: String
-}
-
-type LocationItem {
-  address: String
-  street: String
-  country: String
-  city: String
-  state: String
-  zipcode: String
-  lat: Float
-  lng: Float
-  status: Int
-}
-
-type MobileLanguageType {
-  id: Int
-  language: String
-  languageCode: String
-  isActive: Boolean
-  isEnable: Boolean
-  jsonFile: String
-}
-
-type Mutation {
-  submitDocument(typeCode: String!, listId: Int, fileName: String!, expiresAt: String, customLabel: String, issuingCountry: String, documentNumber: String): KycDocumentResult
-  replaceDocument(documentId: Int!, fileName: String!, expiresAt: String): KycDocumentResult
-  saveKycProfile(accountType: String!, operatingCountry: String, companyName: String, registrationCountry: String, registrationNumber: String, legalRepName: String, legalRepRole: String, legalRepPhone: String, legalRepEmail: String, headquartersAddress: String, certified: Boolean): KycProfileResult
-  submitKyc(audience: String!): KycResult
-  saveInspectionDraft(reservationId: Int!, type: String!, input: InspectionInput!, expectedVersion: Int): InspectionResult
-  validateInspection(reservationId: Int!, type: String!, version: Int!): InspectionResult
-  contestInspection(reservationId: Int!, type: String!, comment: String!): InspectionResult
-  submitCheckout(reservationId: Int!, hasDamage: Boolean!, input: CheckoutInput!): InspectionResult
-  openDispute(reservationId: Int!, reasonCode: String!, comment: String!): DisputeResult
-  addDisputeStatement(disputeId: Int!, content: String!, attachments: [Int!]): DisputeResult
-  createUser(firstName: String, lastName: String, email: String!, password: String!, dateOfBirth: String, deviceType: String!, deviceDetail: String, deviceId: String!, registerType: String): UserCommon
-  userLogout(deviceType: String!, deviceId: String!): UserType
-  userUpdate(userId: String!, fieldName: String!, fieldValue: String, deviceType: String!, deviceId: String!): UserType
-  requestEmailChange(newEmail: String!): userEditProfile
-  confirmEmailChange(token: String!, email: String!): userEditProfile
-  userForgotPassword(email: String!): UserType
-  updateForgotPassword(email: String!, password: String!, token: String!): UserType
-  CreateEnquiry(listId: Int!, hostId: String!, content: String!, userId: String!, type: String, startDate: String!, endDate: String!, personCapacity: Int, startTime: Float, endTime: Float): Enquiry
-  saveListingOption(listId: Int!, slot: String, label: String, description: String, price: Float!, billingMode: String, icon: String, isActive: Boolean): ListingOptionsResult
-  setListingOptionActive(listId: Int!, slot: String!, isActive: Boolean!): ListingOptionsResult
-  deleteListingOption(listId: Int!, slot: String!): ListingOptionsResult
-  createReservation(listId: Int!, checkIn: String!, checkOut: String!, guests: Int!, message: String!, basePrice: Float!, delivery: Float, currency: String!, discount: Float, discountType: String, guestServiceFee: Float, hostServiceFee: Float, total: Float!, bookingType: String, paymentType: Int, cardToken: String, averagePrice: Float, days: Int, startTime: Float, endTime: Float, licenseNumber: String!, firstName: String!, middleName: String, lastName: String!, dateOfBirth: String!, countryCode: String, isDeliveryIncluded: Boolean, paymentCurrency: String, threadId: Int, promoCode: String, options: [ReservationOptionInput]): ReservationPayment
-  confirmReservation(reservationId: Int!, paymentIntentId: String!, paymentType: Int!): ReservationPayment
-  sendMessage(threadId: Int!, content: String, type: String, startDate: String, endDate: String, personCapacity: Int, reservationId: Int, startTime: Float, endTime: Float): SendMessage
-  readMessage(threadId: Int!): SendMessage
-  createReportUser(reporterId: String, userId: String, reportType: String, profileId: Int, reporterName: String, reportId: Int): ReportUserResult
-  userUpdateCommon(userId: String!, deviceType: String!, deviceId: String!, firstName: String, lastName: String, gender: String, location: String, dateOfBirth: String): UserType
-  CreateWishList(listId: Int, wishListGroupId: Int, eventKey: Boolean): WishList
-  CreateWishListGroup(name: String, isPublic: String, id: Int): GetWishListType
-  DeleteWishListGroup(id: Int): WishListGroup
-  UpdateWishListGroup(isPublic: Int, id: Int): WishListGroup
-  AddPhoneNumber(countryCode: String!, phoneNumber: String!, countryName: String): UserAccount
-  RemovePhoneNumber: UserAccount
-  EmailVerification(token: String!, email: String!): AllEmailToken
-  VerifyPhoneNumber(verificationCode: Int!): UserAccount
-  SocialVerification(verificationType: String!, actionType: String!): SocialVerification
-  createListing(listId: Int, carType: String, make: String, model: String, year: String, transmission: String, odometer: String, personCapacity: Int, country: String, street: String, buildingName: String, city: String, state: String, zipcode: String, lat: Float, lng: Float, isMapTouched: Boolean, carFeatures: [Int]): ListingResponse
-  updateListingStep2(id: Int, title: String, description: String, coverPhoto: Int, dynamicListTitleandDesc: String): EditListingResponse
-  ManageListingSteps(listId: String!, currentStep: Int!): ShowListingCommon
-  updateListingStep3(id: Int, carRules: [Int], bookingNoticeTime: String, checkInStart: String, checkInEnd: String, maxDaysNotice: String, minDay: Int, maxDay: Int, basePrice: Float, delivery: Float, currency: String, weeklyDiscount: Float, monthlyDiscount: Float, blockedDates: [String], bookingType: String!, cancellationPolicy: Int, securityDeposit: Float): EditListingResponse
-  managePublishStatus(listId: Int!, action: String!): AllList
-  RemoveListPhotos(listId: Int!, name: String): ListPhotosCommon
-  setDefaultPayout(id: Int!, type: String!): Payout
-  addPayout(methodId: Int, payEmail: String, address1: String, address2: String, city: String, state: String, country: String, zipcode: String, currency: String, firstname: String, lastname: String, accountNumber: String, routingNumber: String, businessType: String, accountToken: String, personToken: String): GetPayoutType
-  RemoveListing(listId: Int!): ListPhotosCommon
-  RemoveMultiPhotos(photos: String): ListPhotosCommon
-  UpdateListBlockedDates(listId: Int!, blockedDates: [String]): ListBlockedDatesResponseType
-  ReservationStatus(threadId: Int!, content: String, type: String, startDate: String, endDate: String, personCapacity: Int, reservationId: Int, actionType: String, startTime: Float, endTime: Float): SendMessage
-  userFeedback(type: String, message: String): ReportUserResult
-  UpdateSpecialPrice(listId: Int!, blockedDates: [String], calendarStatus: String, isSpecialPrice: Float): ListBlockedDatesResponseType
-  CancelReservation(reservationId: Int!, cancellationPolicy: String!, refundToGuest: Float!, payoutToHost: Float!, guestServiceFee: Float!, hostServiceFee: Float!, total: Float!, currency: String!, threadId: Int!, cancelledBy: String!, message: String!, checkIn: String!, checkOut: String!, guests: Int!, startTime: Float!, endTime: Float!, promoDiscount: Float, promoCodeType: String): Reservationlist
-  verifyPayout(stripeAccount: String): GetPayoutType
-  confirmPayout(currentAccountId: String): PayoutWholeType
-  deleteUser: UserCommon
-  updateClaim(reservationId: Int!, claimAmount: Float!, claimReason: String!, claimImages: [String], currency: String!): ReservationPayment
-  completeReservationTest(reservationId: Int!, checkIn: String!, checkOut: String!): UserCommon
-  confirmPayPalExecute(paymentId: String!, payerId: String!, isServicePlan: Boolean, userType: String): ReservationPayment
-  writeUserReview(reservationId: Int!, listId: Int!, reviewContent: String!, rating: Float!, receiverId: String!): CommonType
-  changePassword(oldPassword: String, newPassword: String, confirmPassword: String): UserType
-  removeDocuments(fileName: String): DocumentVerification
-  updatePayoutForReservation(payoutId: Int!, reservationId: Int!): AllReservation
-  createPurchaseServicePlan(servicePlanId: Int!, startDate: String!, endDate: String!, paymentType: Int, cardToken: String, paymentCurrency: String): PurchaseServicePlanCommonType
-  cancelPurchasePlan(id: Int!): PurchaseServicePlanCommonType
-  confirmPurchaseServicePlan(servicePlanId: Int!, paymentIntentId: String!): PurchaseServicePlanCommonType
-  initiatePawaPayDeposit(reservationId: Int!, country: String!, currency: String!, phoneNumber: String!, provider: String!): PawaPayDeposit
-  addPawaPayPayoutAccount(phoneNumber: String!, country: String!, currency: String!, provider: String!): PawaPayPayoutAccount
-}
-
-enum PawaPayOperation {
-  DEPOSIT
-  PAYOUT
-}
-
-type PawaPayProvider {
-  provider: String
-  displayName: String
-}
-
-type PawaPayCurrency {
-  currency: String
-  providers: [PawaPayProvider]
-}
-
-type PawaPayCountry {
-  country: String
-  displayName: String
-  prefix: String
-  flag: String
-  currencies: [PawaPayCurrency]
-}
-
-type PawaPayOptions {
-  status: Int
-  errorMessage: String
-  recommendedCountry: String
-  countries: [PawaPayCountry]
-}
-
-type PawaPayDeposit {
-  status: Int
-  errorMessage: String
-  depositId: String
-  paymentStatus: String
-  reservation: Reservation
-}
-
-type PawaPayPayoutAccount {
-  status: Int
-  errorMessage: String
-  result: Payout
-}
-
-type NewThreadsCommonType {
-  results: NewThreadsType
-  status: Int
-  errorMessage: String
-}
-
-type NewThreadsType {
-  listId: Int
-  guest: String
-  threadItems: [ThreadItems]
-  hostProfile: userProfile
-  guestProfile: userProfile
-  getThreadCount: Int
-  threadItemForType: ThreadItems
-}
-
-type PaymentMethods {
-  id: Int
-  name: String
-  paymentName: String
-  paymentSubtitle: String
-  processedIn: String
-  fees: String
-  currency: String
-  details: String
-  isEnable: Boolean
-  createdAt: String
-  updatedAt: String
-  status: String
-  paymentType: Int
-  imageUrl: String
-  errorMessage: String
-}
-
-type Payout {
-  id: Int
-  methodId: Int
-  paymentMethod: PaymentMethods
-  userId: String
-  payEmail: String
-  address1: String
-  address2: String
-  city: String
-  state: String
-  zipcode: String
-  country: String
-  currency: String
-  default: Boolean
-  createdAt: String
-  updatedAt: String
-  status: Int
-  last4Digits: Int
-  errorMessage: String
-  firstName: String
-  lastName: String
-  routingNumber: String
-  accountNumber: String
-  ssn4Digits: String
-  isVerified: Boolean
-}
-
-type PayoutWholeType {
-  results: [Payout]
-  status: Int
-  errorMessage: String
-}
-
-type PopularLocationCommonType {
-  status: Int
-  errorMessage: String
-  result: PopularLocationListing
-  results: [PopularLocationListing]
-}
-
-type PopularLocationListing {
-  id: Int
-  location: String
-  locationAddress: String
-  image: String
-  isEnable: String
-  createdAt: String
-  updatedAt: String
-  status: String
-}
-
-type profile {
-  profileId: Int
-  firstName: String
-  lastName: String
-  displayName: String
-  dateOfBirth: String
-  picture: String
-  location: String
-  info: String
-  createdAt: String
-}
-
-type PromoCode {
-  id: Int
-  title: String
-  description: String
-  code: String
-  promoValue: Float
-  expiryDate: String
-  isEnable: Boolean
-  isPrivate: Boolean
-  createdAt: String
-  updatedAt: String
-  deductionType: String
-}
-
-type PromoCodeType {
-  result: PromoCode
-  results: [PromoCode]
-  count: Int
-  status: Int
-  errorMessage: String
-}
-
-type PurchaseServicePlanCommonType {
-  result: PurchaseServicePlanType
-  results: [PurchaseServicePlanType]
-  count: Int
-  status: Int
-  errorMessage: String
-  requireAdditionalAction: Boolean
-  paymentIntentSecret: String
-  redirectUrl: String
-}
-
-type PurchaseServicePlanType {
-  id: Int
-  userId: String
-  price: Float
-  currency: String
-  userType: String
-  startDate: String
-  endDate: String
-  serviceFee: Float
-  duration: String
-  servicePlanId: Int
-  servicePlanName: String
-  serviceDescription: String
-  serviceAIFeature: Boolean
-  paymentType: Int
-  servicePlanStatus: String
-  paymentState: String
-  createdAt: String
-  updatedAt: String
-  features: [PurchaseSpecialFeaturesType]
-  PurchaserData: userProfile
-  servicePlanData: ServicePlansType
-}
-
-type PurchaseSpecialFeaturesType {
-  serviceFee: Float
-  serviceAIFeature: Boolean
-}
-
 type Query {
-  getMyKyc(audience: String!): KycResult
-  getListingDocuments(listId: Int!): KycResult
-  getInspection(reservationId: Int!, type: String!): InspectionResult
-  getInspectionComparison(reservationId: Int!): InspectionComparison
-  getChecklist(reservationId: Int!): ChecklistResult
-  getDispute(reservationId: Int!): DisputeResult
   validateEmailExist(email: String!): CommonType
   userLogin(email: String!, password: String!, deviceType: String!, deviceDetail: String, deviceId: String!): UserCommon
   userAccount: WholeAccount
@@ -1019,15 +10,20 @@ type Query {
   getRecommend: AllList
   viewListing(listId: Int, preview: Boolean): AllListing
   getListingDetails(listId: Int!, preview: Boolean): AllListing
+  getListingOptions(listId: Int!): ListingOptionsResult
+  getInspection(reservationId: Int!, type: String!): InspectionResult
+  getInspectionHistory(reservationId: Int!): InspectionHistoryResult
+  getInspectionComparison(reservationId: Int!): InspectionComparison
+  getChecklist(reservationId: Int!): ChecklistResult
+  getDispute(reservationId: Int!): DisputeResult
   getSimilarListing(lat: Float, lng: Float, listId: Int, limit: Int): AllList
   getReviews(listId: Int, currentPage: Int, hostId: String!): AllReview
   SearchListing(personCapacity: Int, dates: String, currentPage: Int, lat: Float, lng: Float, carType: [Int], carFeatures: [Int], carRules: [Int], priceRange: [Int], bookingType: String, address: String, currency: String, make: Int, transmission: Int): SearchListing
   dateAvailability(listId: Int!, startDate: String!, endDate: String!): DateAvailabilityType
   getListingSettingsCommon(step: String, isValue: Boolean): listingSettingCommonTypes
-  getAllReservation(userType: String, currentPage: Int, dateFilter: String): AllReservation
+  getAllReservation(userType: String, currentPage: Int, dateFilter: String, tab: String, listId: Int, startDate: String, endDate: String, orderBy: String, searchKey: String, pageSize: Int): AllReservation
   getBillingCalculation(listId: Int!, startDate: String!, endDate: String!, guests: Int!, convertCurrency: String!, startTime: Float, endTime: Float, isDeliveryIncluded: Boolean, userLanguage: String, userId: String, promoCode: String, options: [ReservationOptionInput]): AllBillingType
   getCurrencies: AllCurrenciesType
-  getListingOptions(listId: Int!): ListingOptionsResult
   Currency: Currency
   getSearchSettings: AllSearchSettingsType
   getDateAvailability(listId: Int!, startDate: String!, endDate: String!): ContactHostAvailability
@@ -1053,8 +49,6 @@ type Query {
   getPayouts: PayoutWholeType
   ManageListings(requestType: String, currentPage: Int): WholeManageListingsType
   getPaymentMethods(operation: String = "checkout", supportedPaymentTypes: [Int!]): GetPaymentType
-  getPawaPayOptions(operation: PawaPayOperation!): PawaPayOptions
-  getPawaPayDepositStatus(reservationId: Int!): PawaPayDeposit
   getListBlockedDates(listId: Int!): AllListing
   getListingSpecialPrice(listId: Int!): ListBlockedDatesResponseType
   getActiveSocialLogins: socialLoginsType
@@ -1075,6 +69,8 @@ type Query {
   getOwnerDashboard(period: String, startDate: String, endDate: String, listId: Int, granularity: String, convertCurrency: String): OwnerDashboard
   getOwnerEarnings(period: String, startDate: String, endDate: String, listId: Int, tab: String, search: String, sortBy: String, sortDir: String, page: Int, pageSize: Int, granularity: String, convertCurrency: String): OwnerEarnings
   showDocumentList: AllDocumentType
+  getMyKyc(audience: String!): KycResult
+  getListingDocuments(listId: Int!): KycResult
   getAllDynamicListSettings(locale: String): GetAllDynamicListSettingsType
   getDynamicListingDetails(locale: String): GetAllDynamicListTitleType
   getAllReportType: ReportCommonType
@@ -1085,324 +81,146 @@ type Query {
   getUserPurchasePlans(userType: String!): PurchaseServicePlanCommonType
   getAllPurchaseServicePlan(currentPage: Int, searchKey: String, userType: String): PurchaseServicePlanCommonType
   getPurchaseServicePlan(id: Int!): PurchaseServicePlanCommonType
+  getPawaPayOptions(operation: PawaPayOperation!): PawaPayOptions
+  getPawaPayDepositStatus(reservationId: Int!): PawaPayDeposit
 }
 
-type recommend {
-  id: Int
-  listId: Int
-  status: String
+type CommonType {
+  errorMessage: String
+  status: Int
 }
 
-type ReportCommonType {
-  results: [ReportType]
+type UserCommon {
+  result: UserType
   status: Int
   errorMessage: String
 }
 
-type ReportType {
-  id: Int
-  reportContent: String
-  reportType: String
-  isActive: Boolean
-}
-
-type ReportUser {
-  id: Int
-  reporterId: String
+type UserType {
+  id: ID!
+  email: String
+  emailConfirmed: Boolean
+  type: String
+  userBanStatus: Int
+  status: Int
+  errorMessage: String
   userId: String
-  reportType: String
-  status: String
-  createdAt: String
+  userToken: String
+  forgotLink: String
   firstName: String
-  reporterName: String
-  reporterData: userProfile
-  userData: userProfile
-  userEmail: UserType
-  reporterEmail: UserType
-  userProfileId: userProfile
-}
-
-type ReportUserResult {
-  results: ReportUser
-  status: Int
-  errorMessage: String
-}
-
-type Reservation {
-  id: Int
-  listId: Int
-  days: Int
-  listTitle: String
-  listData: ShowListing
-  hostId: String
-  hostPayout: Payout
-  hostTransaction: TransactionHistory
-  hostData: userProfile
-  guestId: String
-  guestData: userProfile
-  transaction: TransactionType
-  refundStatus: TransactionType
-  guestUser: UserType
-  hostUser: UserType
-  checkIn: String
-  checkOut: String
-  guests: Int
-  message: String
-  basePrice: Float
-  delivery: Float
-  optionsTotal: Float
-  closureState: String
-  inspectionStatus: String
-  inspectionEnabled: Boolean
-  inspectionSteps: InspectionSteps
-  reservationOptions: [ReservationOptionSnapshot]
-  currency: String
-  isCancelEnabled: Boolean
-  discount: Float
-  discountType: String
-  guestServiceFee: Float
-  hostServiceFee: Float
-  total: Float
-  totalWithGuestServiceFee: Float
-  totalWithoutSecurityFee: Float
-  confirmationCode: Int
-  reservationState: String
-  paymentState: String
-  payoutId: Int
-  paymentMethodId: Int
-  messageData: Threads
-  cancellationDetails: CancellationDetails
-  cancellation: Cancellation
-  createdAt: String
-  updatedAt: String
-  count: Int
-  status: String
-  errorMessage: String
-  cardToken: String
-  threadData: ThreadItems
-  cancellationPolicy: Int
-  isSpecialPriceAverage: Float
-  isSpecialPriceAssigned: Boolean
-  dayDifference: Float
-  startTime: Float
-  endTime: Float
-  licenseNumber: String
-  firstName: String
-  middleName: String
   lastName: String
+  gender: String
   dateOfBirth: String
+  user: userEditProfile
+  createListingCount: Int
+  overallRating: Int
+}
+
+type userEditProfile {
+  userId: ID
+  firstName: String
+  lastName: String
+  gender: String
+  dateOfBirth: String
+  email: String
+  phoneNumber: String
+  preferredLanguage: String
+  preferredCurrency: String
+  location: String
+  info: String
+  status: String
+  userToken: String
+  country: Int
+  verificationCode: Int
+  profileId: Int
+  appTheme: String
+  picture: String
+  createdAt: String
+  verification: UserVerifiedInfo
+  userData: UserProfile
+  displayName: String
   countryCode: String
-  countryLabel: String
-  paymentIntentId: String
-  securityDeposit: Float
-  claimStatus: String
-  claimAmount: Float
-  claimPayout: Float
-  claimRefund: Float
-  claimReason: String
-  claimImages: [String]
-  claimRefundedAt: String
-  actualEarnings: Float
-  isClaimCancelStatus: Boolean
-  hostServiceFeeType: String
-  hostServiceFeeValue: Float
-  bookingType: String
-  dynamicListTitle: DynamicListTitleObjectType
-  promoId: Int
-  promoDiscount: Float
-  promoCode: String
-  promoCodeType: Boolean
-  promoCodeDescription: String
-  cancellationStatus: Boolean
-  completedTotal: CompletedTotal
-  futureTransactionTotal: FutureTransactionTotal
+  renterServicePlanAIFeatureStatus: Boolean
+  ownerServicePlanAIFeatureStatus: Boolean
 }
 
-type ReservationCancel {
-  reservationId: Int
-  cancellationPolicy: String
-  refundToGuest: Float
-  payoutToHost: Float
-  threadId: Int
-  checkIn: String
-  checkOut: String
-  startTime: Float
-  endTime: Float
-  guests: Int
-  cancelledBy: String
-  startedIn: Int
-  rentingFor: Float
-  currency: String
-  hostEmail: String
-  listId: Int
-  guestServiceFee: Float
-  hostServiceFee: Float
-  total: Float
-  confirmationCode: Int
-  listTitle: String
-  nonRefundableDayPrice: Float
-  guestEmail: String
-  hostName: String
+type UserVerifiedInfo {
+  id: Int
+  userId: ID!
+  isEmailConfirmed: Boolean
+  isFacebookConnected: Boolean
+  isGoogleConnected: Boolean
+  isIdVerification: Boolean
+  idVerificationStatus: Int
+  isPhoneVerified: Boolean
   status: String
-  guestName: String
-  errorMessage: String
-  hostProfilePicture: String
-  guestProfilePicture: String
-  listData: ShowListing
-  isSpecialPriceAverage: Float
-  guestCreatedAt: String
-  hostCreatedAt: String
-  promoDiscount: Float
-  promoCodeType: String
 }
 
-type Reservationlist {
-  results: Reservation
-  status: Int
-  errorMessage: String
-  convertedBasePrice: Float
-  convertedIsSpecialAverage: Float
-  convertedTotalDaysAmount: Float
-  convertedGuestServicefee: Float
-  convertedHostServiceFee: Float
-  convertTotalWithGuestServiceFee: Float
-  convertedDeliveryPrice: Float
-  convertedOptionsTotal: Float
-  convertedOptions: [BookingOptionLineType]
-  convertedDiscount: Float
-  convertedTotalWithHostServiceFee: Float
-  convertedSecurityDeposit: Float
-  convertTotalWithoutSecurityDeposit: Float
-  convertedClaimRefund: Float
-  convertedClaimAmount: Float
-  convertedClaimPayout: Float
-  actualEarnings: Float
-  convertedClaimPaidAmount: Float
-  convertedPromoDiscount: Float
-}
-
-type ReservationPayment {
-  results: Reservation
-  status: Int
-  errorMessage: String
-  requireAdditionalAction: Boolean
-  paymentIntentSecret: String
-  paymentIntentId: String
-  reservationId: Int
-  redirectUrl: String
-  purchasePlanId: Int
-}
-
-type resultType {
-  facebook: Boolean
-  google: Boolean
-}
-
-type Reviewlist {
-  results: [Reviews]
-  status: Int
-  errorMessage: String
-  count: Int
-  currentPage: Int
-  ownerType: String
-}
-
-type ReviewResponse {
-  id: Int
-  reservationId: Int
-  listId: Int
-  authorId: String
-  authorData: userProfile
-  userId: String
-  userData: userProfile
-  reviewContent: String
-  rating: Float
-  privateFeedback: String
-  parentId: Int
-  automated: Boolean
-  createdAt: String
-  updatedAt: String
+type UserProfile {
+  id: ID!
+  email: String
+  type: String
   status: String
-  isAdmin: Boolean
+  userBanStatus: Int
 }
 
-type Reviews {
-  id: Int
-  reservationId: Int
-  loadCount: Int
-  listId: Int
-  listData: AdminListing
-  authorId: String
-  authorData: userProfile
-  userId: String
-  userData: userProfile
-  reviewContent: String
-  rating: Float
-  privateFeedback: String
-  parentId: Int
-  automated: Boolean
-  response: ReviewResponse
-  yourReviewsCount: Int
-  reviewsCount: Int
+type WholeAccount {
+  result: UserAccount
+  status: Int
+  errorMessage: String
+}
+
+type UserAccount {
+  userId: ID
+  profileId: Int
+  firstName: String
+  lastName: String
+  displayName: String
+  gender: String
+  dateOfBirth: String
+  iosDOB: String
+  email: String
+  userBanStatus: Int
+  phoneNumber: String
+  preferredLanguage: String
+  preferredLanguageName: String
+  preferredCurrency: String
+  location: String
+  info: String
   createdAt: String
-  updatedAt: String
-  status: String
-  isAdmin: Boolean
-  reservationTitle: String
-  singleReservationData: SingleReservation
+  userDeletedAt: String
+  status: Int
+  picture: String
+  verification: UserVerifiedInfo
+  userData: UserType
+  country: Int
+  verificationCode: Int
+  countryCode: String
+  errorMessage: String
+  loginUserType: String
+  isAddedList: Boolean
+  phoneNumberStatus: String
+  renterServicePlanAIFeatureStatus: Boolean
+  ownerServicePlanAIFeatureStatus: Boolean
 }
 
-type SearchListing {
-  count: Int
-  currentPage: Int
-  results: [ShowListing]
+type UserLanguagesType {
+  errorMessage: String
+  status: Int
+  languages: [LanguageItemType]
+  result: [LanguageItemType]
+}
+
+type LanguageItemType {
+  label: String
+  value: String
+}
+
+"""Represents listing field types for the frontend"""
+type listingSettingsCommonTypes {
   status: Int
   errorMessage: String
-}
-
-type SearchSettingsType {
-  id: Int
-  minPrice: Float
-  maxPrice: Float
-  priceRangeCurrency: String
-}
-
-type SendMessage {
-  results: ThreadItems
-  status: Int
-  message: String
-  errorMessage: String
-  actionType: String
-}
-
-type ServicePlanCommonType {
-  result: ServicePlansType
-  results: [ServicePlansType]
-  count: Int
-  status: Int
-  errorMessage: String
-}
-
-type ServicePlansType {
-  id: Int
-  userType: String
-  planName: String
-  duration: String
-  currency: String
-  description: String
-  price: Float
-  serviceFee: Float
-  serviceType: String
-  mediaImage: String
-  aiFeaturesStatus: Boolean
-  isEnable: Boolean
-  createdAt: String
-  updatedAt: String
-  servicePlanStartDate: String
-  features: [PurchaseSpecialFeaturesType]
-  servicePlanEndDate: String
-  purchaseStatus: Boolean
-  PurchaseData: PurchaseServicePlanType
+  results: settingsType
 }
 
 """Represents listing field types for the frontend"""
@@ -1424,6 +242,78 @@ type settingsType {
   odometer: listingSettingsTypes
   cancellationPolicy: [Cancellation]
   availabilityWindow: [availabilityWindowType]
+}
+
+"""Represents listing field types for the frontend"""
+type listingSettingsTypes {
+  id: Int
+  typeName: String
+  typeLabel: String
+  step: String
+  fieldType: String
+  isMultiValue: Boolean
+  isEnable: String
+  status: String
+  listSettings: [listingSettings]
+}
+
+"""Represents listing field values for the frontend"""
+type listingSettings {
+  id: Int
+  typeId: Int
+  itemName: String
+  dynamicItemName: DynamicListTitleObjectType
+  otherItemName: String
+  dynamicOtherItemName: DynamicListTitleObjectType
+  maximum: Int
+  minimum: Int
+  startValue: Int
+  endValue: Int
+  isEnable: String
+  makeType: Int
+}
+
+type DynamicListTitleObjectType {
+  en: String
+  es: String
+  fr: String
+  ar: String
+  it: String
+  pt: String
+}
+
+type Cancellation {
+  id: Int
+  policyName: String
+  policyContent: String
+  priorDays: Int
+  accommodationPriorCheckIn: Float
+  accommodationBeforeCheckIn: Float
+  accommodationDuringCheckIn: Float
+  guestFeePriorCheckIn: Float
+  guestFeeBeforeCheckIn: Float
+  guestFeeDuringCheckIn: Float
+  hostFeePriorCheckIn: Float
+  hostFeeBeforeCheckIn: Float
+  hostFeeDuringCheckIn: Float
+  isEnable: Boolean
+  status: String
+  subTitle: String
+  subContent: String
+  content1: String
+  content2: String
+  content3: String
+}
+
+type availabilityWindowType {
+  itemValue: String
+  itemName: String
+}
+
+type AllList {
+  results: [ShowListing]
+  status: Int
+  errorMessage: String
 }
 
 type ShowListing {
@@ -1492,51 +382,46 @@ type ShowListing {
   dynamicListingDescription: [DynamicListDescriptionType]
 }
 
-type ShowListingCommon {
-  results: ShowListingSteps
-  status: Int
-  errorMessage: String
-}
-
-type ShowListingSteps {
+type listPhotosData {
   id: Int
   listId: Int
-  step1: String
-  step2: String
-  step3: String
-  listing: ShowListing
-  currentStep: Int
-  status: Int
-  errorMessage: String
-  isPhotosAdded: Boolean
+  name: String
+  type: String
+  status: String
+  listPhotoSizes: ListPhotoSize
 }
 
-type ShowUserProfile {
-  userId: String
+type ListPhotoSize {
+  xSmallImage: String
+  smallImage: String
+  mediumImage: String
+  largeImage: String
+  xxLargeImage: String
+}
+
+type user {
+  email: String
+  profile: profile
+  verification: UserVerifiedInfo
+  userBanStatus: Int
+}
+
+type profile {
   profileId: Int
   firstName: String
   lastName: String
-  gender: String
+  displayName: String
   dateOfBirth: String
-  phoneNumber: String
-  preferredLanguage: String
-  preferredCurrency: String
+  picture: String
   location: String
   info: String
   createdAt: String
-  picture: String
-  country: String
-  profileBanStatus: UserType
-  userVerifiedInfo: UserVerifiedInfo
-  reviewsCount: Int
-  userData: userProfile
-  reviews: [Reviews]
 }
 
-type ShowUserProfileCommon {
-  results: ShowUserProfile
-  status: Int
-  errorMessage: String
+type userListingData {
+  id: Int
+  settingsId: Int
+  listsettings: singleListSettings
 }
 
 type singleListSettings {
@@ -1553,6 +438,162 @@ type singleListSettings {
   isEnable: String
   makeType: Int
   settingsType: listSettingsTypes
+}
+
+type listSettingsTypes {
+  id: Int
+  typeName: String
+  typeLabel: String
+  step: String
+  fieldType: String
+  isEnable: String
+  status: String
+}
+
+type listingData {
+  bookingNoticeTime: String
+  checkInStart: String
+  checkInEnd: String
+  maxDaysNotice: String
+  minDay: Int
+  minDayItemLabel: String
+  minDayOtherItemLabel: String
+  maxDay: Int
+  maxDayItemLabel: String
+  maxDayOtherItemLabel: String
+  basePrice: Float
+  delivery: Float
+  currency: String
+  weeklyDiscount: Float
+  monthlyDiscount: Float
+  cancellationPolicy: Int
+  securityDeposit: Float
+  cancellation: Cancellation
+}
+
+type ListingOption {
+  id: Int
+  listId: Int
+  slot: String
+  code: String
+  isFixed: Boolean
+  label: String
+  description: String
+  price: Float
+  billingMode: String
+  isActive: Boolean
+  adminDisabled: Boolean
+  icon: String
+  sortOrder: Int
+}
+
+type listBlockedDates {
+  id: Int
+  blockedDates: String
+  reservationId: Int
+  listId: Int
+  calendarStatus: String
+  isSpecialPrice: Float
+}
+
+type userListingSteps {
+  id: Int
+  listId: Int
+  step1: String
+  step2: String
+  step3: String
+  currentStep: Int
+  status: String
+}
+
+type recommend {
+  id: Int
+  listId: Int
+  status: String
+}
+
+type Reviews {
+  id: Int
+  reservationId: Int
+  loadCount: Int
+  listId: Int
+  listData: AdminListing
+  authorId: String
+  authorData: userProfile
+  userId: String
+  userData: userProfile
+  reviewContent: String
+  rating: Float
+  privateFeedback: String
+  parentId: Int
+  automated: Boolean
+  response: ReviewResponse
+  yourReviewsCount: Int
+  reviewsCount: Int
+  createdAt: String
+  updatedAt: String
+  status: String
+  isAdmin: Boolean
+  reservationTitle: String
+  singleReservationData: SingleReservation
+}
+
+type AdminListing {
+  id: Int
+  userId: String
+  title: String
+  description: String
+  bedrooms: String
+  buildingSize: String
+  beds: Int
+  personCapacity: Int
+  bathrooms: Float
+  country: String
+  street: String
+  buildingName: String
+  city: String
+  state: String
+  zipcode: String
+  lat: Float
+  lng: Float
+  coverPhoto: Int
+}
+
+type userProfile {
+  userId: String
+  userData: UserType
+  userVerification: UserVerifiedInfo
+  reviewsCount: Int
+  profileId: Int
+  firstName: String
+  lastName: String
+  displayName: String
+  dateOfBirth: String
+  picture: String
+  location: String
+  phoneNumber: String
+  fullPhoneNumber: String
+  info: String
+  createdAt: String
+}
+
+type ReviewResponse {
+  id: Int
+  reservationId: Int
+  listId: Int
+  authorId: String
+  authorData: userProfile
+  userId: String
+  userData: userProfile
+  reviewContent: String
+  rating: Float
+  privateFeedback: String
+  parentId: Int
+  automated: Boolean
+  createdAt: String
+  updatedAt: String
+  status: String
+  isAdmin: Boolean
 }
 
 type SingleReservation {
@@ -1584,115 +625,507 @@ type SingleReservation {
   cancellationPolicy: Int
 }
 
-type SiteSettings {
-  id: Int
-  title: String
+type ListCalendar {
+  id: Int!
+  listId: Int!
   name: String
-  value: String
-  type: String
+  url: String
   status: String
 }
 
-type SiteSettingsCommon {
-  results: [SiteSettings]
-  mobileLanguage: [MobileLanguageType]
-  travelReasons: [TravelReasonsType]
-  targetedGuests: [TargetedGuestType]
-  status: Int
-  errorMessage: String
-  result: ApplicationVersion
-}
-
-type socialLoginsType {
-  errorMessage: String
-  status: Int
-  results: resultType
-}
-
-type SocialVerification {
-  verificationType: String
-  actionType: String
-  status: Int
-  errorMessage: String
-}
-
-type SpecialPricingType {
-  blockedDates: String
-  isSpecialPrice: Float
-}
-
-type StaticPageCommonType {
-  status: Int
-  errorMessage: String
-  result: StaticPageType
-  results: [StaticPageType]
-}
-
-type StaticPageType {
+type allListSettingTypes {
   id: Int
-  pageName: String
-  metaTitle: String
-  metaDescription: String
-  content: String
-  createdAt: String
+  itemName: String
+  dynamicItemName: DynamicListTitleObjectType
 }
 
-type StripeKeysType {
-  secretKey: String
-  publishableKey: String
-}
-
-type TargetedGuestType {
-  id: Int
-  label: String
-  value: String
-}
-
-type themePage {
-  theme: [LayoutSettings]
-  explore: [LayoutSettings]
-}
-
-type ThreadItems {
-  id: Int
-  threadId: Int
-  reservationId: Int
-  sentBy: String
-  content: String
-  type: String
-  startDate: String
-  endDate: String
-  startTime: Float
-  endTime: Float
-  personCapacity: Int
-  isRead: Boolean
-  createdAt: String
-  status: Int
-  userBanStatus: Int
-  cancelData: CancellationDetails
-  errorMessage: String
-}
-
-type Threads {
+type DynamicListTitleType {
   id: Int
   listId: Int
-  userBanStatus: Int
-  host: String
-  guest: String
-  createdAt: String
+  language: String
+  listTitle: String
+}
+
+type DynamicListDescriptionType {
+  id: Int
+  listId: Int
+  language: String
+  listDescription: String
+}
+
+type AllListing {
+  results: ShowListing
+  status: Int
+  errorMessage: String
+}
+
+type ListingOptionsResult {
+  status: Int
+  errorMessage: String
+  results: [ListingOption]
+  maxCustom: Int
+  customCount: Int
+}
+
+type InspectionResult {
+  status: Int
+  errorMessage: String
+  inspection: Inspection
+  windowOpen: Boolean
+  windowReason: String
+  opensAt: String
+  closesAt: String
+  viewerRole: String
+  inspectionEnabled: Boolean
+  photoMin: Int
+  damagePhotoMin: Int
+  photoMax: Int
+  viewerReview: ViewerReview
+  dispute: Dispute
+}
+
+type Inspection {
+  id: Int
+  reservationId: Int
+  type: String
   status: String
+  version: Int
+  authorId: String
+  authorRole: String
+  generalState: String @deprecated(reason: "No longer part of the check-in / check-out flow (November 2026): always empty.")
+  mileage: Int @deprecated(reason: "No longer part of the check-in / check-out flow (November 2026): always empty.")
+  fuelLevel: String @deprecated(reason: "No longer part of the check-in / check-out flow (November 2026): always empty.")
+  keysConfirmed: Boolean @deprecated(reason: "No longer part of the check-in / check-out flow (November 2026): always empty.")
+  hasDamage: Boolean
+  damageDescription: String
+  comment: String
+  checklist: [InspectionChecklistAnswer] @deprecated(reason: "No longer part of the check-in / check-out flow (November 2026): always empty.")
+  hostValidatedAt: String
+  guestValidatedAt: String
+  validations: [InspectionValidation]
+  changeRequest: InspectionChangeRequest
+  contest: InspectionContest
+  contestedAt: String
+  contentHash: String
+  lockedAt: String
+  createdAt: String
+  updatedAt: String
+  photos: [InspectionPhoto]
+  viewerRole: String
+  windowOpen: Boolean
+  windowReason: String
+  canEdit: Boolean
+  canValidate: Boolean
+  canRequestChanges: Boolean
+  canContest: Boolean
+  canAddEvidence: Boolean
+}
+
+type InspectionChecklistAnswer {
+  key: String
+  present: Boolean
+}
+
+type InspectionValidation {
+  role: String
+  userId: String
+  name: String
+  validatedAt: String
+}
+
+type InspectionChangeRequest {
+  comment: String
+  at: String
+  byUserId: String
+  byName: String
+}
+
+type InspectionContest {
+  comment: String
+  at: String
+  byUserId: String
+  byName: String
+  photoIds: [Int]
+  disputeId: Int
+}
+
+type InspectionPhoto {
+  id: Int
+  kind: String
+  position: Int
+  sha256: String
+  uploadedBy: String
+  uploadedByRole: String
+  createdAt: String
+}
+
+type ViewerReview {
+  id: Int
+  rating: Float
+  reviewContent: String
+}
+
+type Dispute {
+  id: Int
+  reservationId: Int
+  openedBy: String
+  openedByRole: String
+  openedByName: String
+  reasonCode: String
+  motive: String
+  status: String
+  outcome: String
+  version: Int
+  isActive: Boolean
+  readOnly: Boolean
+  hasDeposit: Boolean
+  depositAmount: Float
+  currency: String
+  depositRetainedAmount: Float
+  depositRefundAmount: Float
+  depositStatus: String
+  claimAmount: Float
+  amicableAgreement: DisputeAmicableAgreement
+  interventionRequestedAt: String
+  interventionRequestedByRole: String
+  reviewStartedAt: String
+  createdAt: String
+  closedAt: String
+  closedByRole: String
+  timeline: [DisputeTimelineStep]
+  statements: [DisputeStatement]
+  decisions: [DisputeDecision]
+  canProposeAmicable: Boolean
+  canConfirmAmicable: Boolean
+  canRequestIntervention: Boolean
+  canAddStatement: Boolean
+  canStartReview: Boolean
+  canDecide: Boolean
+  decisionTypes: [String]
+}
+
+type DisputeAmicableAgreement {
+  pending: Boolean
+  proposedByRole: String
+  hostConfirmedAt: String
+  guestConfirmedAt: String
+  hostName: String
+  guestName: String
+}
+
+type DisputeTimelineStep {
+  status: String
+  at: String
+}
+
+type DisputeStatement {
+  id: Int
+  disputeId: Int
+  userId: String
+  role: String
+  content: String
+  attachments: [Int]
+  isInternal: Boolean
+  createdAt: String
+}
+
+type DisputeDecision {
+  id: Int
+  disputeId: Int
+  adminId: String
+  type: String
+  outcome: String
+  retainedAmount: Float
+  refundAmount: Float
+  requestedAmount: Float
+  currency: String
+  motive: String
+  attachments: [Int]
+  createdAt: String
+}
+
+type InspectionHistoryResult {
+  status: Int
+  errorMessage: String
+  results: [InspectionHistoryEntry]
+}
+
+type InspectionHistoryEntry {
+  id: Int
+  reservationId: Int
+  inspectionId: Int
+  inspectionType: String
+  disputeId: Int
+  action: String
+  actorId: String
+  actorRole: String
+  actorName: String
+  version: Int
+  comment: String
+  changes: [InspectionHistoryChange]
+  createdAt: String
+}
+
+type InspectionHistoryChange {
+  field: String
+  oldValue: String
+  newValue: String
+}
+
+type InspectionComparison {
+  status: Int
+  errorMessage: String
+  kmDriven: Int @deprecated(reason: "No longer part of the check-in / check-out flow (November 2026): always empty.")
+  fuelDelta: Int @deprecated(reason: "No longer part of the check-in / check-out flow (November 2026): always empty.")
+  hasDamage: Boolean
+  newDamagePhotos: Int
+  alerts: [InspectionAlert]
+  checkin: Inspection
+  checkout: Inspection
+  globalStatus: String
+}
+
+type InspectionAlert {
+  code: String
+  severity: String
+  value: Float
+}
+
+type ChecklistResult {
+  status: Int
+  errorMessage: String
+  results: [ChecklistItem]
+}
+
+type ChecklistItem {
+  key: String
+  labelKey: String
+  required: Boolean
+  sortOrder: Int
+}
+
+type DisputeResult {
+  status: Int
+  errorMessage: String
+  dispute: Dispute
+}
+
+type AllReview {
+  results: [Reviews]
+  count: Int
+  status: Int
+}
+
+type SearchListing {
+  count: Int
+  currentPage: Int
+  results: [ShowListing]
+  status: Int
+  errorMessage: String
+}
+
+type DateAvailabilityType {
+  results: [DateAvailability]
+  status: Int
+  errorMessage: String
+}
+
+type DateAvailability {
+  blockedDates: [String]
+  status: Int
+}
+
+"""Represents listing field types for the frontend"""
+type listingSettingCommonTypes {
+  status: Int
+  errorMessage: String
+  results: [listingSettingsTypesCommon]
+}
+
+"""Represents listing field types for the frontend"""
+type listingSettingsTypesCommon {
+  id: Int
+  typeName: String
+  typeLabel: String
+  step: String
+  fieldType: String
+  isMultiValue: Boolean
+  isEnable: String
+  status: String
+  count: Int
+  listSettings: [listingSettingsCommon]
+}
+
+"""Represents listing field values for the frontend"""
+type listingSettingsCommon {
+  id: Int
+  typeId: Int
+  itemName: String
+  dynamicItemName: DynamicListTitleObjectType
+  otherItemName: String
+  dynamicOtherItemName: DynamicListTitleObjectType
+  maximum: Int
+  minimum: Int
+  startValue: Int
+  endValue: Int
+  isEnable: String
+  makeType: Int
+}
+
+type AllReservation {
+  reservationData: [Reservation]
+  result: [Reservation]
+  results: [Reservation]
+  currentPage: Int
+  count: Int
+  status: Int
+  errorMessage: String
+  totalData: [Reservation]
+  totalCount: Int
+  pendingPayouts: Float
+  paidOut: Float
+  convertCurrency: String
+  tab: String
+  tabCounts: ReservationListCounts
+  summaryCounts: ReservationListCounts
+}
+
+type Reservation {
+  id: Int
+  listId: Int
+  days: Int
+  listTitle: String
   listData: ShowListing
-  hostProfile: userProfile
-  hostUserData: UserType
-  guestProfile: userProfile
-  guestUserData: UserType
-  threadItems: [ThreadItems]
-  threadItemsCount: Int
-  threadItem: ThreadItems
-  threadItemForType: ThreadItems
-  threadItemUnread: ThreadItems
-  hostUnreadCount: Int
-  isRead: Boolean
+  hostId: String
+  hostPayout: Payout
+  hostTransaction: TransactionHistory
+  hostData: userProfile
+  guestId: String
+  guestData: userProfile
+  transaction: TransactionType
+  refundStatus: TransactionType
+  guestUser: UserType
+  hostUser: UserType
+  checkIn: String
+  checkOut: String
+  guests: Int
+  message: String
+  basePrice: Float
+  delivery: Float
+  optionsTotal: Float
+  reservationOptions: [ReservationOptionSnapshot]
+  closureState: String
+  inspectionStatus: String
+  inspectionSteps: InspectionSteps
+  inspectionEnabled: Boolean
+  currency: String
+  isCancelEnabled: Boolean
+  discount: Float
+  discountType: String
+  guestServiceFee: Float
+  hostServiceFee: Float
+  total: Float
+  totalWithGuestServiceFee: Float
+  totalWithoutSecurityFee: Float
+  confirmationCode: Int
+  reservationState: String
+  paymentState: String
+  payoutId: Int
+  paymentMethodId: Int
+  messageData: Threads
+  cancellationDetails: CancellationDetails
+  cancellation: Cancellation
+  createdAt: String
+  updatedAt: String
+  count: Int
+  status: String
+  errorMessage: String
+  cardToken: String
+  threadData: ThreadItems
+  cancellationPolicy: Int
+  isSpecialPriceAverage: Float
+  isSpecialPriceAssigned: Boolean
+  dayDifference: Float
+  startTime: Float
+  endTime: Float
+  licenseNumber: String
+  firstName: String
+  middleName: String
+  lastName: String
+  dateOfBirth: String
+  countryCode: String
+  countryLabel: String
+  paymentIntentId: String
+  securityDeposit: Float
+  claimStatus: String
+  claimAmount: Float
+  claimPayout: Float
+  claimRefund: Float
+  claimReason: String
+  claimImages: [String]
+  claimRefundedAt: String
+  actualEarnings: Float
+  isClaimCancelStatus: Boolean
+  hostServiceFeeType: String
+  hostServiceFeeValue: Float
+  bookingType: String
+  dynamicListTitle: DynamicListTitleObjectType
+  promoId: Int
+  promoDiscount: Float
+  promoCode: String
+  promoCodeType: Boolean
+  dynamicPromoCodeDetails: String
+  promoCodeDescription: String
+  cancellationStatus: Boolean
+  completedTotal: CompletedTotal
+  futureTransactionTotal: FutureTransactionTotal
+}
+
+type Payout {
+  id: Int
+  methodId: Int
+  paymentMethod: PaymentMethods
+  userId: String
+  payEmail: String
+  address1: String
+  address2: String
+  city: String
+  state: String
+  zipcode: String
+  country: String
+  currency: String
+  default: Boolean
+  createdAt: String
+  updatedAt: String
+  status: Int
+  last4Digits: Int
+  errorMessage: String
+  firstName: String
+  lastName: String
+  routingNumber: String
+  accountNumber: String
+  ssn4Digits: String
+  isVerified: Boolean
+}
+
+type PaymentMethods {
+  id: Int
+  name: String
+  processedIn: String
+  fees: String
+  currency: String
+  details: String
+  checkoutEnabled: Boolean
+  payoutEnabled: Boolean
+  isEnable: Boolean
+  createdAt: String
+  updatedAt: String
+  status: String
+  paymentType: Int
+  paymentName: String
+  paymentSubtitle: String
+  imageUrl: String
+  errorMessage: String
 }
 
 type TransactionHistory {
@@ -1727,10 +1160,264 @@ type TransactionType {
   paymentMethodId: Int
 }
 
-type TravelReasonsType {
+type ReservationOptionSnapshot {
   id: Int
+  code: String
+  isFixed: Boolean
   label: String
-  value: String
+  labelKey: String
+  description: String
+  billingMode: String
+  unitPrice: Float
+  quantity: Int
+  amount: Float
+  currency: String
+  userInput: String
+}
+
+type InspectionSteps {
+  checkin: InspectionStep
+  checkout: InspectionStep
+}
+
+type InspectionStep {
+  status: String
+  open: Boolean
+  awaitingViewer: Boolean
+}
+
+type Threads {
+  id: Int
+  listId: Int
+  userBanStatus: Int
+  host: String
+  guest: String
+  createdAt: String
+  status: String
+  listData: ShowListing
+  hostProfile: userProfile
+  hostUserData: UserType
+  guestProfile: userProfile
+  guestUserData: UserType
+  threadItems: [ThreadItems]
+  threadItemsCount: Int
+  threadItem: ThreadItems
+  threadItemForType: ThreadItems
+  threadItemUnread: ThreadItems
+  hostUnreadCount: Int
+  isRead: Boolean
+}
+
+type ThreadItems {
+  id: Int
+  threadId: Int
+  reservationId: Int
+  sentBy: String
+  content: String
+  type: String
+  startDate: String
+  endDate: String
+  startTime: Float
+  endTime: Float
+  personCapacity: Int
+  isRead: Boolean
+  createdAt: String
+  status: Int
+  userBanStatus: Int
+  cancelData: CancellationDetails
+  errorMessage: String
+}
+
+type CancellationDetails {
+  id: Int
+  reservationId: Int
+  cancellationPolicy: String
+  refundToGuest: Float
+  payoutToHost: Float
+  guestServiceFee: Float
+  hostServiceFee: Float
+  total: Float
+  currency: String
+  status: Int
+  createdAt: String
+  errorMessage: String
+}
+
+type CompletedTotal {
+  totalAmount: Float
+  currency: String
+}
+
+type FutureTransactionTotal {
+  totalAmount: Float
+  currency: String
+}
+
+type ReservationListCounts {
+  all: Int
+  upcoming: Int
+  inProgress: Int
+  completed: Int
+  dispute: Int
+  cancelled: Int
+  damage: Int
+}
+
+type AllBillingType {
+  result: BillingType
+  status: Int
+  errorMessage: String
+}
+
+type BillingType {
+  availableStatus: String
+  checkIn: String
+  checkOut: String
+  startTime: Float
+  endTime: Float
+  days: Int
+  basePrice: Float
+  delivery: Float
+  options: [BookingOptionLineType]
+  optionsTotal: Float
+  currency: String
+  discount: Float
+  discountLabel: String
+  guestServiceFee: Float
+  hostServiceFee: Float
+  total: Float
+  guestServiceFeePercentage: Float
+  hostServiceFeePercentage: Float
+  weeklyDiscountPercentage: Float
+  monthlyDiscountPercentage: Float
+  subtotal: Float
+  guests: Int
+  averagePrice: Float
+  priceForDays: Float
+  specialPricing: [SpecialPricingType]
+  isSpecialPriceAssigned: Boolean
+  securityDeposit: Float
+  hostServiceFeeType: String
+  hostServiceFeeValue: Float
+  guestServiceFeeType: String
+  guestServiceFeeValue: Float
+  promoDiscount: Float
+  promoId: Int
+  promoCode: String
+  dynamicPromoCodeDetails: String
+  promoCodeDescription: String
+  promoCodeType: String
+  promoDiscountValue: Float
+}
+
+type BookingOptionLineType {
+  listingOptionId: Int
+  code: String
+  isFixed: Boolean
+  label: String
+  labelKey: String
+  description: String
+  billingMode: String
+  unitPrice: Float
+  quantity: Int
+  amount: Float
+  currency: String
+  userInput: String
+}
+
+type SpecialPricingType {
+  blockedDates: String
+  isSpecialPrice: Float
+}
+
+input ReservationOptionInput {
+  optionId: Int!
+  userInput: String
+}
+
+type AllCurrenciesType {
+  results: [Currencies]
+  paypalCurrencies: [String]
+  paypalDefaultCurrency: String
+  status: Int
+  errorMessage: String
+}
+
+type Currencies {
+  id: Int
+  symbol: String
+  isEnable: Boolean
+  isPayment: Boolean
+  isBaseCurrency: Boolean
+  status: Int
+}
+
+type Currency {
+  base: String
+  date: String
+  rates: String
+  status: Int
+  errorMessage: String
+  result: AllRatesType
+}
+
+type AllRatesType {
+  currencyCode: String
+  rate: Float
+  base: String
+  rates: String
+}
+
+type AllSearchSettingsType {
+  results: SearchSettingsType
+  status: Int
+  errorMessage: String
+}
+
+type SearchSettingsType {
+  id: Int
+  minPrice: Float
+  maxPrice: Float
+  priceRangeCurrency: String
+}
+
+type ContactHostAvailability {
+  listId: Int!
+  startDate: String!
+  endDate: String!
+  status: String
+  errorMessage: String
+}
+
+type Reservationlist {
+  results: Reservation
+  status: Int
+  errorMessage: String
+  convertedBasePrice: Float
+  convertedIsSpecialAverage: Float
+  convertedTotalDaysAmount: Float
+  convertedGuestServicefee: Float
+  convertedHostServiceFee: Float
+  convertTotalWithGuestServiceFee: Float
+  convertedDeliveryPrice: Float
+  convertedOptionsTotal: Float
+  convertedOptions: [BookingOptionLineType]
+  convertedDiscount: Float
+  convertedTotalWithHostServiceFee: Float
+  convertedSecurityDeposit: Float
+  convertTotalWithoutSecurityDeposit: Float
+  convertedClaimRefund: Float
+  convertedClaimAmount: Float
+  convertedClaimPayout: Float
+  actualEarnings: Float
+  convertedClaimPaidAmount: Float
+  convertedPromoDiscount: Float
+}
+
+type UnreadThreadsCount {
+  results: UnReadCount
+  status: Int
+  errorMessage: String
 }
 
 type UnReadCount {
@@ -1742,209 +1429,115 @@ type UnReadCount {
   messageCount: Int
 }
 
-type UnreadThreadsCount {
-  results: UnReadCount
+type AllThreads {
+  results: [Threads]
+  count: Int
   status: Int
   errorMessage: String
 }
 
-type user {
-  email: String
-  profile: profile
-  verification: UserVerifiedInfo
-  userBanStatus: Int
-}
-
-type UserAccount {
-  userId: ID
-  profileId: Int
-  firstName: String
-  lastName: String
-  displayName: String
-  gender: String
-  dateOfBirth: String
-  iosDOB: String
-  email: String
-  userBanStatus: Int
-  phoneNumber: String
-  preferredLanguage: String
-  preferredLanguageName: String
-  preferredCurrency: String
-  location: String
-  info: String
-  createdAt: String
-  userDeletedAt: String
-  status: Int
-  picture: String
-  verification: UserVerifiedInfo
-  userData: UserType
-  country: Int
-  verificationCode: Int
-  countryCode: String
-  errorMessage: String
-  loginUserType: String
-  isAddedList: Boolean
-  phoneNumberStatus: String
-  renterServicePlanAIFeatureStatus: Boolean
-  ownerServicePlanAIFeatureStatus: Boolean
-}
-
-type UserCommon {
-  result: UserType
+type NewThreadsCommonType {
+  results: NewThreadsType
   status: Int
   errorMessage: String
 }
 
-type userEditProfile {
-  userId: ID
-  firstName: String
-  lastName: String
-  gender: String
-  dateOfBirth: String
-  email: String
-  phoneNumber: String
-  preferredLanguage: String
-  preferredCurrency: String
-  location: String
-  info: String
-  status: String
-  userToken: String
-  country: Int
-  verificationCode: Int
-  profileId: Int
-  appTheme: String
-  picture: String
-  createdAt: String
-  verification: UserVerifiedInfo
-  userData: UserProfile
-  displayName: String
-  countryCode: String
-  renterServicePlanAIFeatureStatus: Boolean
-  ownerServicePlanAIFeatureStatus: Boolean
-}
-
-type UserLanguagesType {
-  errorMessage: String
-  status: Int
-  languages: [LanguageItemType]
-  result: [LanguageItemType]
-}
-
-type userListingData {
-  id: Int
-  settingsId: Int
-  listsettings: singleListSettings
-}
-
-type userListingSteps {
-  id: Int
+type NewThreadsType {
   listId: Int
-  step1: String
-  step2: String
-  step3: String
-  currentStep: Int
-  status: String
+  guest: String
+  threadItems: [ThreadItems]
+  hostProfile: userProfile
+  guestProfile: userProfile
+  getThreadCount: Int
+  threadItemForType: ThreadItems
 }
 
-type userProfile {
+type ShowUserProfileCommon {
+  results: ShowUserProfile
+  status: Int
+  errorMessage: String
+}
+
+type ShowUserProfile {
   userId: String
-  userData: UserType
-  userVerification: UserVerifiedInfo
+  profileId: Int
+  firstName: String
+  lastName: String
+  gender: String
+  dateOfBirth: String
+  phoneNumber: String
+  preferredLanguage: String
+  preferredCurrency: String
+  location: String
+  info: String
+  createdAt: String
+  picture: String
+  country: String
+  profileBanStatus: UserType
+  userVerifiedInfo: UserVerifiedInfo
   reviewsCount: Int
-  profileId: Int
-  firstName: String
-  lastName: String
-  displayName: String
-  dateOfBirth: String
-  picture: String
-  location: String
-  phoneNumber: String
-  fullPhoneNumber: String
-  info: String
-  createdAt: String
+  userData: userProfile
+  reviews: [Reviews]
 }
 
-type UserProfile {
-  id: ID!
-  email: String
-  type: String
-  status: String
-  userBanStatus: Int
-}
-
-type UserType {
-  id: ID!
-  email: String
-  emailConfirmed: Boolean
-  type: String
-  userBanStatus: Int
-  status: Int
-  errorMessage: String
-  userId: String
-  userToken: String
-  forgotLink: String
-  firstName: String
-  lastName: String
-  gender: String
-  dateOfBirth: String
-  user: userEditProfile
-  createListingCount: Int
-  overallRating: Int
-}
-
-type UserVerifiedInfo {
-  id: Int
-  userId: ID!
-  isEmailConfirmed: Boolean
-  isFacebookConnected: Boolean
-  isGoogleConnected: Boolean
-  isIdVerification: Boolean
-  idVerificationStatus: Int
-  isPhoneVerified: Boolean
-  status: String
-}
-
-type WholeAccount {
-  result: UserAccount
-  status: Int
-  errorMessage: String
-}
-
-type WholeManageListingsType {
-  results: [ShowListing]
+type Reviewlist {
+  results: [Reviews]
   status: Int
   errorMessage: String
   count: Int
+  currentPage: Int
+  ownerType: String
 }
 
-type WhyHostCommonType {
+type CancellationResponse {
+  results: ReservationCancel
   status: Int
   errorMessage: String
-  result: WhyHostType
-  results: [WhyHostType]
 }
 
-type WhyHostType {
-  id: Int
-  imageName: String
-  title: String
-  buttonLabel: String
-}
-
-type WishList {
-  id: Int
-  wishListGroupId: Int
-  eventkey: Boolean
+type ReservationCancel {
+  reservationId: Int
+  cancellationPolicy: String
+  refundToGuest: Float
+  payoutToHost: Float
+  threadId: Int
+  checkIn: String
+  checkOut: String
+  startTime: Float
+  endTime: Float
+  guests: Int
+  cancelledBy: String
+  startedIn: Int
+  rentingFor: Float
+  currency: String
+  hostEmail: String
   listId: Int
-  results: WishListTypeData
-  userId: ID!
-  createdAt: String
-  updatedAt: String
+  guestServiceFee: Float
+  hostServiceFee: Float
+  total: Float
+  confirmationCode: Int
+  listTitle: String
+  nonRefundableDayPrice: Float
+  guestEmail: String
+  hostName: String
+  status: String
+  guestName: String
+  errorMessage: String
+  hostProfilePicture: String
+  guestProfilePicture: String
+  listData: ShowListing
+  isSpecialPriceAverage: Float
+  guestCreatedAt: String
+  hostCreatedAt: String
+  promoDiscount: Float
+  promoCodeType: String
+}
+
+type AllWishListGroup {
+  results: [WishListGroup]
+  count: Int
   status: Int
   errorMessage: String
-  listData: ShowListing
-  count: Int
-  isListActive: Boolean
 }
 
 type WishListGroup {
@@ -1963,256 +1556,335 @@ type WishListGroup {
   wishListIds: [Int]
 }
 
+type WishList {
+  id: Int
+  wishListGroupId: Int
+  eventkey: Boolean
+  listId: Int
+  results: WishListTypeData
+  userId: ID!
+  createdAt: String
+  updatedAt: String
+  status: Int
+  errorMessage: String
+  listData: ShowListing
+  count: Int
+  isListActive: Boolean
+}
+
 type WishListTypeData {
   wishListGroupId: Int
   listId: Int
   eventkeyValue: Boolean
 }
 
-type ListingOption {
+type GetWishListType {
+  results: WishListGroup
+  status: Int
+  errorMessage: String
+}
+
+type AllCountry {
+  results: [Country]
+  status: Int
+  errorMessage: String
+}
+
+type Country {
+  id: Int
+  countryCode: String
+  countryName: String
+  isEnable: Boolean
+  status: String
+  dialCode: String
+}
+
+type AllEmailToken {
+  results: emailToken
+  status: Int
+  errorMessage: String
+}
+
+type emailToken {
+  id: String
+  userId: String
+  profile: userProfile
+  token: String
+  email: String
+  createdAt: String
+  status: String
+}
+
+type LocationItem {
+  address: String
+  street: String
+  country: String
+  city: String
+  state: String
+  zipcode: String
+  lat: Float
+  lng: Float
+  status: Int
+}
+
+type ShowListingCommon {
+  results: ShowListingSteps
+  status: Int
+  errorMessage: String
+}
+
+type ShowListingSteps {
   id: Int
   listId: Int
-  slot: String
-  code: String
-  isFixed: Boolean
-  label: String
-  description: String
-  price: Float
-  billingMode: String
-  isActive: Boolean
-  adminDisabled: Boolean
-  icon: String
-  sortOrder: Int
-}
-
-type ListingOptionsResult {
+  step1: String
+  step2: String
+  step3: String
+  listing: ShowListing
+  currentStep: Int
   status: Int
   errorMessage: String
-  results: [ListingOption]
-  maxCustom: Int
-  customCount: Int
+  isPhotosAdded: Boolean
 }
 
-type BookingOptionLineType {
-  listingOptionId: Int
-  code: String
-  isFixed: Boolean
-  label: String
-  labelKey: String
-  description: String
-  billingMode: String
-  unitPrice: Float
-  quantity: Int
-  amount: Float
-  currency: String
-  userInput: String
+type ListPhotosCommon {
+  results: [ListPhotos]
+  status: Int
+  errorMessage: String
 }
 
-type ReservationOptionSnapshot {
+type ListPhotos {
+  id: Int!
+  listId: Int!
+  name: String
+  type: String
+  isCover: Int
+  photosCount: Int
+  status: String
+  listPhotoSizes: ListPhotoSizeType
+}
+
+type ListPhotoSizeType {
+  xSmallImage: String
+  smallImage: String
+  mediumImage: String
+  largeImage: String
+  xxLargeImage: String
+}
+
+type PayoutWholeType {
+  results: [Payout]
+  status: Int
+  errorMessage: String
+}
+
+type WholeManageListingsType {
+  results: [ShowListing]
+  status: Int
+  errorMessage: String
+  count: Int
+}
+
+type GetPaymentType {
+  results: [PaymentMethods]
+  status: Int
+  errorMessage: String
+}
+
+type ListBlockedDatesResponseType {
+  results: [ListBlockedDates]
+  status: Int
+  errorMessage: String
+}
+
+type ListBlockedDates {
   id: Int
-  code: String
-  isFixed: Boolean
-  label: String
-  labelKey: String
-  description: String
-  billingMode: String
-  unitPrice: Float
-  quantity: Int
-  amount: Float
-  currency: String
-  userInput: String
+  listId: Int
+  reservationId: Int
+  calendarId: Int
+  blockedDates: String
+  status: Int
+  errorMessage: String
+  calendarStatus: String
+  isSpecialPrice: Float
+  listCurrency: String
 }
 
-input ReservationOptionInput {
-  optionId: Int!
-  userInput: String
+type socialLoginsType {
+  errorMessage: String
+  status: Int
+  results: resultType
 }
 
-type InspectionPhoto {
+type resultType {
+  facebook: Boolean
+  google: Boolean
+}
+
+type GetPaymentKey {
+  result: StripeKeysType
+  status: Int
+  errorMessage: String
+}
+
+type StripeKeysType {
+  secretKey: String
+  publishableKey: String
+}
+
+type StaticPageCommonType {
+  status: Int
+  errorMessage: String
+  result: StaticPageType
+  results: [StaticPageType]
+}
+
+type StaticPageType {
   id: Int
-  kind: String
-  position: Int
-  sha256: String
-  uploadedBy: String
+  pageName: String
+  metaTitle: String
+  metaDescription: String
+  content: String
   createdAt: String
 }
 
-type InspectionChecklistAnswer {
-  key: String
-  present: Boolean
+type PopularLocationCommonType {
+  status: Int
+  errorMessage: String
+  result: PopularLocationListing
+  results: [PopularLocationListing]
 }
 
-input InspectionChecklistAnswerInput {
-  key: String!
-  present: Boolean!
-}
-
-input InspectionInput {
-  generalState: String
-  mileage: Int
-  fuelLevel: String
-  keysConfirmed: Boolean
-  comment: String
-  checklist: [InspectionChecklistAnswerInput!]
-  hasDamage: Boolean
-  damageDescription: String
-  photoIds: [Int!]
-}
-
-input CheckoutInput {
-  generalState: String
-  mileage: Int
-  fuelLevel: String
-  keysConfirmed: Boolean
-  comment: String
-  checklist: [InspectionChecklistAnswerInput!]
-  hasDamage: Boolean
-  damageDescription: String
-  photoIds: [Int!]
-  expectedVersion: Int
-}
-
-type Inspection {
+type PopularLocationListing {
   id: Int
-  reservationId: Int
-  type: String
-  status: String
-  version: Int
-  authorId: String
-  authorRole: String
-  generalState: String
-  mileage: Int
-  fuelLevel: String
-  keysConfirmed: Boolean
-  hasDamage: Boolean
-  damageDescription: String
-  comment: String
-  checklist: [InspectionChecklistAnswer]
-  hostValidatedAt: String
-  guestValidatedAt: String
-  contestedAt: String
-  contentHash: String
-  lockedAt: String
+  location: String
+  locationAddress: String
+  image: String
+  isEnable: String
   createdAt: String
   updatedAt: String
-  photos: [InspectionPhoto]
-  viewerRole: String
-  windowOpen: Boolean
-  windowReason: String
-  canEdit: Boolean
-  canValidate: Boolean
-  canContest: Boolean
-}
-
-type InspectionResult {
-  status: Int
-  errorMessage: String
-  inspection: Inspection
-  windowOpen: Boolean
-  windowReason: String
-  opensAt: String
-  closesAt: String
-  viewerRole: String
-  inspectionEnabled: Boolean
-  photoMin: Int
-  photoMax: Int
-  viewerReview: ViewerReview
-}
-
-type InspectionSteps {
-  checkin: InspectionStep
-  checkout: InspectionStep
-}
-
-type InspectionStep {
   status: String
-  open: Boolean
-  awaitingViewer: Boolean
 }
 
-type ViewerReview {
-  id: Int
-  rating: Float
-  reviewContent: String
-}
-
-type InspectionAlert {
-  code: String
-  severity: String
-  value: Float
-}
-
-type InspectionComparison {
+type ImageBannerType {
+  result: ImageBanner
   status: Int
   errorMessage: String
-  kmDriven: Int
-  fuelDelta: Int
-  hasDamage: Boolean
-  newDamagePhotos: Int
-  alerts: [InspectionAlert]
-  checkin: Inspection
-  checkout: Inspection
-  globalStatus: String
 }
 
-type ChecklistItem {
-  key: String
-  labelKey: String
-  required: Boolean
-  sortOrder: Int
+type ImageBanner {
+  id: Int
+  title: String
+  description: String
+  buttonLabel: String
+  image: String
+  status: String
+  buttonLabel2: String
+  buttonLink1: String
+  buttonLink2: String
 }
 
-type ChecklistResult {
+type SiteSettingsCommon {
+  results: [SiteSettings]
+  mobileLanguage: [MobileLanguageType]
+  travelReasons: [TravelReasonsType]
+  targetedGuests: [TargetedGuestType]
   status: Int
   errorMessage: String
-  results: [ChecklistItem]
+  result: ApplicationVersion
 }
 
-type DisputeStatement {
+type SiteSettings {
   id: Int
-  disputeId: Int
-  userId: String
-  role: String
-  content: String
-  attachments: [Int]
-  isInternal: Boolean
-  createdAt: String
-}
-
-type DisputeDecision {
-  id: Int
-  disputeId: Int
-  adminId: String
+  title: String
+  name: String
+  value: String
   type: String
-  retainedAmount: Float
-  refundAmount: Float
-  requestedAmount: Float
-  currency: String
-  motive: String
-  attachments: [Int]
-  createdAt: String
-}
-
-type Dispute {
-  id: Int
-  reservationId: Int
-  openedBy: String
-  openedByRole: String
-  reasonCode: String
   status: String
-  isActive: Boolean
-  depositAmount: Float
-  depositStatus: String
-  createdAt: String
-  closedAt: String
-  statements: [DisputeStatement]
-  decisions: [DisputeDecision]
 }
 
-type DisputeResult {
+type MobileLanguageType {
+  id: Int
+  language: String
+  languageCode: String
+  isActive: Boolean
+  isEnable: Boolean
+  jsonFile: String
+}
+
+type TravelReasonsType {
+  id: Int
+  label: String
+  value: String
+}
+
+type TargetedGuestType {
+  id: Int
+  label: String
+  value: String
+}
+
+type ApplicationVersion {
+  appStoreUrl: String
+  playStoreUrl: String
+}
+
+type CommonReservationType {
+  result: Reservation
+  results: [Reservation]
+  count: Int
+  currentPage: Int
   status: Int
   errorMessage: String
-  dispute: Dispute
+}
+
+type WhyHostCommonType {
+  status: Int
+  errorMessage: String
+  result: WhyHostType
+  results: [WhyHostType]
+}
+
+type WhyHostType {
+  id: Int
+  imageName: String
+  title: String
+  buttonLabel: String
+}
+
+type LayoutSettingsType {
+  status: Int
+  errorMessage: String
+  result: themePage
+}
+
+type themePage {
+  theme: [LayoutSettings]
+  explore: [LayoutSettings]
+}
+
+type LayoutSettings {
+  id: Int
+  name: String
+  type: String
+  themeType: Int
+  orderType: Int
+  isEnable: Boolean
+}
+
+type OwnerDashboard {
+  status: Int
+  errorMessage: String
+  convertCurrency: String
+  period: OwnerReportingPeriod
+  indicators: OwnerDashboardIndicators
+  revenue: OwnerReportingRevenue
+  series: OwnerReportingSeries
+  vehicleCount: Int
+  vehicles: [OwnerDashboardVehicle]
+  vehicleOptions: [OwnerDashboardVehicleOption]
+  reservationsSplit: OwnerDashboardReservationsSplit
+  recentActivity: [OwnerDashboardActivity]
+  operational: OwnerDashboardOperational
 }
 
 type OwnerReportingPeriod {
@@ -2223,6 +1895,15 @@ type OwnerReportingPeriod {
   previousStart: String
   previousEnd: String
   previousDays: Int
+}
+
+type OwnerDashboardIndicators {
+  netRevenue: OwnerReportingIndicator
+  volume: OwnerReportingIndicator
+  bookings: OwnerReportingIndicator
+  rentedDays: OwnerReportingIndicator
+  occupancy: OwnerReportingIndicator
+  cancellations: OwnerReportingIndicator
 }
 
 type OwnerReportingIndicator {
@@ -2241,14 +1922,6 @@ type OwnerReportingRevenue {
   paidAmount: Float
 }
 
-type OwnerReportingSeriesPoint {
-  key: String
-  start: String
-  end: String
-  netRevenue: Float
-  bookings: Int
-}
-
 type OwnerReportingSeries {
   granularity: String
   start: String
@@ -2256,13 +1929,12 @@ type OwnerReportingSeries {
   points: [OwnerReportingSeriesPoint]
 }
 
-type OwnerDashboardIndicators {
-  netRevenue: OwnerReportingIndicator
-  volume: OwnerReportingIndicator
-  bookings: OwnerReportingIndicator
-  rentedDays: OwnerReportingIndicator
-  occupancy: OwnerReportingIndicator
-  cancellations: OwnerReportingIndicator
+type OwnerReportingSeriesPoint {
+  key: String
+  start: String
+  end: String
+  netRevenue: Float
+  bookings: Int
 }
 
 type OwnerDashboardVehicle {
@@ -2309,20 +1981,25 @@ type OwnerDashboardOperational {
   averageDuration: Float
 }
 
-type OwnerDashboard {
+type OwnerEarnings {
   status: Int
   errorMessage: String
   convertCurrency: String
   period: OwnerReportingPeriod
-  indicators: OwnerDashboardIndicators
+  summary: OwnerEarningsSummary
   revenue: OwnerReportingRevenue
+  breakdown: OwnerEarningsBreakdown
+  optionLines: [OwnerEarningsOptionLine]
   series: OwnerReportingSeries
-  vehicleCount: Int
-  vehicles: [OwnerDashboardVehicle]
-  vehicleOptions: [OwnerDashboardVehicleOption]
-  reservationsSplit: OwnerDashboardReservationsSplit
-  recentActivity: [OwnerDashboardActivity]
-  operational: OwnerDashboardOperational
+  vehicles: [OwnerEarningsVehicle]
+  tab: String
+  sortBy: String
+  sortDir: String
+  page: Int
+  pageSize: Int
+  count: Int
+  pageCount: Int
+  rows: [OwnerEarningsRow]
 }
 
 type OwnerEarningsSummary {
@@ -2338,11 +2015,11 @@ type OwnerEarningsBreakdown {
   other: Float
 }
 
-type OwnerEarningsPayment {
-  method: String
-  reference: String
-  providerStatus: String
-  paidAmount: Float
+type OwnerEarningsOptionLine {
+  code: String
+  label: String
+  labelKey: String
+  amount: Float
 }
 
 type OwnerEarningsVehicle {
@@ -2371,45 +2048,40 @@ type OwnerEarningsRow {
   payoutId: Int
 }
 
-type OwnerEarnings {
-  status: Int
-  errorMessage: String
-  convertCurrency: String
-  period: OwnerReportingPeriod
-  summary: OwnerEarningsSummary
-  revenue: OwnerReportingRevenue
-  breakdown: OwnerEarningsBreakdown
-  series: OwnerReportingSeries
-  vehicles: [OwnerEarningsVehicle]
-  tab: String
-  sortBy: String
-  sortDir: String
-  page: Int
-  pageSize: Int
-  count: Int
-  pageCount: Int
-  rows: [OwnerEarningsRow]
+type OwnerEarningsPayment {
+  method: String
+  reference: String
+  providerStatus: String
+  paidAmount: Float
 }
 
-type KycDocument {
+type AllDocumentType {
+  results: [DocumentVerification]
+  status: Int
+  errorMessage: String
+}
+
+type DocumentVerification {
   id: Int
-  subjectType: String
-  listingId: Int
-  typeCode: String
-  customLabel: String
+  userId: ID!
+  fileName: String
   fileType: String
-  fileSize: Int
-  issuingCountry: String
-  documentNumber: String
-  expiresAt: String
+  photosCount: Int
+  documentStatus: String
+  status: Int
+  errorMessage: String
+}
+
+type KycResult {
   status: String
-  effectiveStatus: String
-  daysLeft: Int
-  rejectionReasonCode: String
-  rejectionComment: String
-  reviewedAt: String
-  createdAt: String
-  replacesDocumentId: Int
+  errorCode: String
+  errorMessage: String
+  audience: String
+  countryCode: String
+  state: KycState
+  requirements: [KycRequirement]
+  documents: [KycDocument]
+  profile: KycProfile
 }
 
 type KycState {
@@ -2429,6 +2101,30 @@ type KycRequirement {
   replacement: KycDocument
 }
 
+type KycDocument {
+  id: Int
+  subjectType: String
+  listingId: Int
+  typeCode: String
+  customLabel: String
+  fileType: String
+  fileSize: Int
+  issuingCountry: String
+  documentNumber: String
+  needsNumber: Boolean
+  birthDate: String
+  needsBirthDate: Boolean
+  expiresAt: String
+  status: String
+  effectiveStatus: String
+  daysLeft: Int
+  rejectionReasonCode: String
+  rejectionComment: String
+  reviewedAt: String
+  createdAt: String
+  replacesDocumentId: Int
+}
+
 type KycProfile {
   accountType: String
   operatingCountry: String
@@ -2443,16 +2139,442 @@ type KycProfile {
   certifiedAt: String
 }
 
-type KycResult {
-  status: String
-  errorCode: String
+type GetAllDynamicListSettingsType {
+  status: Int
+  errorMessage: Int
+  result: Int
+  results: [DynamicListSettingsType]
+}
+
+type DynamicListSettingsType {
+  id: Int
+  typeId: Int
+  listSettingsId: Int
+  language: String
+  itemName: String
+  otherItemName: String
+  itemDescription: String
+}
+
+type GetAllDynamicListTitleType {
+  status: Int
+  errorMessage: Int
+  result: Int
+  results: DynamicListTitleDescriptionType
+}
+
+type DynamicListTitleDescriptionType {
+  dynamicListTitle: [DynamicListTitleType]
+  dynamicListDescription: [DynamicListDescriptionType]
+}
+
+type ReportCommonType {
+  results: [ReportType]
+  status: Int
   errorMessage: String
-  audience: String
-  countryCode: String
-  state: KycState
-  requirements: [KycRequirement]
-  documents: [KycDocument]
-  profile: KycProfile
+}
+
+type ReportType {
+  id: Int
+  reportContent: String
+  reportType: String
+  isActive: Boolean
+}
+
+type GetListSettingsItemNameType {
+  status: Int
+  errorMessage: String
+  count: Int
+  results: [GetListSettingsType]
+}
+
+type GetListSettingsType {
+  id: Int
+  typeId: Int
+  itemName: String
+  dynamicItemName: DynamicListTitleObjectType
+}
+
+type PromoCodeType {
+  result: PromoCode
+  results: [PromoCode]
+  count: Int
+  status: Int
+  errorMessage: String
+}
+
+type PromoCode {
+  id: Int
+  title: String
+  description: String
+  code: String
+  promoValue: Float
+  expiryDate: String
+  isEnable: Boolean
+  isPrivate: Boolean
+  createdAt: String
+  updatedAt: String
+  deductionType: String
+}
+
+type ServicePlanCommonType {
+  result: ServicePlansType
+  results: [ServicePlansType]
+  count: Int
+  status: Int
+  errorMessage: String
+}
+
+type ServicePlansType {
+  id: Int
+  userType: String
+  planName: String
+  duration: String
+  currency: String
+  description: String
+  price: Float
+  serviceFee: Float
+  serviceType: String
+  mediaImage: String
+  aiFeaturesStatus: Boolean
+  isEnable: Boolean
+  createdAt: String
+  updatedAt: String
+  servicePlanStartDate: String
+  features: [PurchaseSpecialFeaturesType]
+  servicePlanEndDate: String
+  purchaseStatus: Boolean
+  PurchaseData: PurchaseServicePlanType
+}
+
+type PurchaseSpecialFeaturesType {
+  serviceFee: Float
+  serviceAIFeature: Boolean
+}
+
+type PurchaseServicePlanType {
+  id: Int
+  userId: String
+  price: Float
+  currency: String
+  userType: String
+  startDate: String
+  endDate: String
+  serviceFee: Float
+  duration: String
+  servicePlanId: Int
+  dynamicServicePlanDetails: String
+  servicePlanName: String
+  serviceDescription: String
+  serviceAIFeature: Boolean
+  paymentType: Int
+  servicePlanStatus: String
+  paymentState: String
+  createdAt: String
+  updatedAt: String
+  features: [PurchaseSpecialFeaturesType]
+  PurchaserData: userProfile
+  servicePlanData: ServicePlansType
+}
+
+type PurchaseServicePlanCommonType {
+  result: PurchaseServicePlanType
+  results: [PurchaseServicePlanType]
+  count: Int
+  status: Int
+  errorMessage: String
+  requireAdditionalAction: Boolean
+  paymentIntentSecret: String
+  redirectUrl: String
+}
+
+type PawaPayOptions {
+  status: Int
+  errorMessage: String
+  recommendedCountry: String
+  countries: [PawaPayCountry]
+}
+
+type PawaPayCountry {
+  country: String
+  displayName: String
+  prefix: String
+  flag: String
+  currencies: [PawaPayCurrency]
+}
+
+type PawaPayCurrency {
+  currency: String
+  providers: [PawaPayProvider]
+}
+
+type PawaPayProvider {
+  provider: String
+  displayName: String
+}
+
+enum PawaPayOperation {
+  DEPOSIT
+  PAYOUT
+}
+
+type PawaPayDeposit {
+  status: Int
+  errorMessage: String
+  depositId: String
+  paymentStatus: String
+  reservation: Reservation
+}
+
+type Mutation {
+  createUser(firstName: String, lastName: String, email: String!, password: String!, dateOfBirth: String, deviceType: String!, deviceDetail: String, deviceId: String!, registerType: String): UserCommon
+  userLogout(deviceType: String!, deviceId: String!): UserType
+  userUpdate(userId: String!, fieldName: String!, fieldValue: String, deviceType: String!, deviceId: String!): UserType
+  userForgotPassword(email: String!): UserType
+  updateForgotPassword(email: String!, password: String!, token: String!): UserType
+  CreateEnquiry(listId: Int!, hostId: String!, content: String!, userId: String!, type: String, startDate: String!, endDate: String!, personCapacity: Int, startTime: Float, endTime: Float): Enquiry
+  createReservation(listId: Int!, checkIn: String!, checkOut: String!, guests: Int!, message: String!, basePrice: Float!, delivery: Float, currency: String!, discount: Float, discountType: String, guestServiceFee: Float, hostServiceFee: Float, total: Float!, bookingType: String, paymentType: Int, cardToken: String, averagePrice: Float, days: Int, startTime: Float, endTime: Float, licenseNumber: String, firstName: String, middleName: String, lastName: String, dateOfBirth: String, countryCode: String, isDeliveryIncluded: Boolean, paymentCurrency: String, threadId: Int, promoCode: String, options: [ReservationOptionInput]): ReservationPayment
+  confirmReservation(reservationId: Int!, paymentIntentId: String!, paymentType: Int!): ReservationPayment
+  sendMessage(threadId: Int!, content: String, type: String, startDate: String, endDate: String, personCapacity: Int, reservationId: Int, startTime: Float, endTime: Float): SendMessage
+  readMessage(threadId: Int!): SendMessage
+  createReportUser(reporterId: String, userId: String, reportType: String, profileId: Int, reporterName: String, reportId: Int): ReportUserResult
+  userUpdateCommon(userId: String!, deviceType: String!, deviceId: String!, firstName: String, lastName: String, gender: String, location: String, dateOfBirth: String): UserType
+  CreateWishList(listId: Int, wishListGroupId: Int, eventKey: Boolean): WishList
+  CreateWishListGroup(name: String, isPublic: String, id: Int): GetWishListType
+  DeleteWishListGroup(id: Int): WishListGroup
+  UpdateWishListGroup(isPublic: Int, id: Int): WishListGroup
+  AddPhoneNumber(countryCode: String!, phoneNumber: String!, countryName: String): UserAccount
+  RemovePhoneNumber: UserAccount
+  EmailVerification(token: String!, email: String!): AllEmailToken
+  VerifyPhoneNumber(verificationCode: Int!): UserAccount
+  SocialVerification(verificationType: String!, actionType: String!): SocialVerification
+  createListing(listId: Int, carType: String, make: String, model: String, year: String, transmission: String, odometer: String, personCapacity: Int, country: String, street: String, buildingName: String, city: String, state: String, zipcode: String, lat: Float, lng: Float, isMapTouched: Boolean, carFeatures: [Int]): ListingResponse
+  updateListingStep2(id: Int, title: String, description: String, coverPhoto: Int, dynamicListTitleandDesc: String): EditListingResponse
+  ManageListingSteps(listId: String!, currentStep: Int!): ShowListingCommon
+  updateListingStep3(id: Int, carRules: [Int], bookingNoticeTime: String, checkInStart: String, checkInEnd: String, maxDaysNotice: String, minDay: Int, maxDay: Int, basePrice: Float, delivery: Float, currency: String, weeklyDiscount: Float, monthlyDiscount: Float, blockedDates: [String], bookingType: String!, cancellationPolicy: Int, securityDeposit: Float): EditListingResponse
+  saveListingOption(listId: Int!, slot: String, label: String, description: String, price: Float!, billingMode: String, icon: String, isActive: Boolean): ListingOptionsResult
+  setListingOptionActive(listId: Int!, slot: String!, isActive: Boolean!): ListingOptionsResult
+  deleteListingOption(listId: Int!, slot: String!): ListingOptionsResult
+  adminSetListingOptionDisabled(listId: Int!, slot: String!, disabled: Boolean!, reason: String): ListingOptionsResult
+  saveInspectionDraft(reservationId: Int!, type: String!, input: InspectionInput!, expectedVersion: Int): InspectionResult
+  validateInspection(reservationId: Int!, type: String!, version: Int!): InspectionResult
+  requestInspectionChanges(reservationId: Int!, type: String!, version: Int!, comment: String): InspectionResult
+  contestInspection(reservationId: Int!, type: String!, comment: String!, photoIds: [Int!], reasonCode: String, claimAmount: Float): InspectionResult
+  submitCheckout(reservationId: Int!, hasDamage: Boolean!, input: CheckoutInput!): InspectionResult
+  openDispute(reservationId: Int!, reasonCode: String!, comment: String!, claimAmount: Float): DisputeResult
+  addDisputeStatement(disputeId: Int!, content: String!, attachments: [Int!]): DisputeResult
+  proposeAmicableAgreement(disputeId: Int!, version: Int): DisputeResult
+  confirmAmicableAgreement(disputeId: Int!, version: Int): DisputeResult
+  requestDisputeIntervention(disputeId: Int!, comment: String, version: Int, claimAmount: Float): DisputeResult
+  managePublishStatus(listId: Int!, action: String!): AllList
+  RemoveListPhotos(listId: Int!, name: String): ListPhotosCommon
+  setDefaultPayout(id: Int!, type: String!): Payout
+  addPayout(methodId: Int, payEmail: String, address1: String, address2: String, city: String, state: String, country: String, zipcode: String, currency: String, firstname: String, lastname: String, accountNumber: String, routingNumber: String, businessType: String, accountToken: String, personToken: String): GetPayoutType
+  RemoveListing(listId: Int!): ListPhotosCommon
+  RemoveMultiPhotos(photos: String): ListPhotosCommon
+  UpdateListBlockedDates(listId: Int!, blockedDates: [String]): ListBlockedDatesResponseType
+  ReservationStatus(threadId: Int!, content: String, type: String, startDate: String, endDate: String, personCapacity: Int, reservationId: Int, actionType: String, startTime: Float, endTime: Float): SendMessage
+  userFeedback(type: String, message: String): ReportUserResult
+  UpdateSpecialPrice(listId: Int!, blockedDates: [String], calendarStatus: String, isSpecialPrice: Float): ListBlockedDatesResponseType
+  CancelReservation(reservationId: Int!, cancellationPolicy: String!, refundToGuest: Float!, payoutToHost: Float!, guestServiceFee: Float!, hostServiceFee: Float!, total: Float!, currency: String!, threadId: Int!, cancelledBy: String!, message: String!, checkIn: String!, checkOut: String!, guests: Int!, startTime: Float!, endTime: Float!, promoDiscount: Float, promoCodeType: String): Reservationlist
+  verifyPayout(stripeAccount: String): GetPayoutType
+  confirmPayout(currentAccountId: String): PayoutWholeType
+  deleteUser: UserCommon
+  updateClaim(reservationId: Int!, claimAmount: Float!, claimReason: String!, claimImages: [String], currency: String!): ReservationPayment
+  completeReservationTest(reservationId: Int!, checkIn: String!, checkOut: String!): UserCommon
+  confirmPayPalExecute(paymentId: String!, payerId: String!, isServicePlan: Boolean, userType: String): ReservationPayment
+  writeUserReview(reservationId: Int!, listId: Int!, reviewContent: String!, rating: Float!, receiverId: String!): CommonType
+  changePassword(oldPassword: String, newPassword: String, confirmPassword: String): UserType
+  requestEmailChange(newEmail: String!): userEditProfile
+  confirmEmailChange(token: String!, email: String!): userEditProfile
+  removeDocuments(fileName: String): DocumentVerification
+  submitDocument(typeCode: String!, listId: Int, fileName: String!, expiresAt: String, customLabel: String, issuingCountry: String, documentNumber: String, birthDate: String): KycDocumentResult
+  replaceDocument(documentId: Int!, fileName: String!, expiresAt: String, documentNumber: String, birthDate: String): KycDocumentResult
+  saveLicenseNumber(documentNumber: String!): KycDocumentResult
+  saveBirthDate(birthDate: String!): KycDocumentResult
+  saveKycProfile(accountType: String!, operatingCountry: String, companyName: String, registrationCountry: String, registrationNumber: String, legalRepName: String, legalRepRole: String, legalRepPhone: String, legalRepEmail: String, headquartersAddress: String, certified: Boolean): KycProfileResult
+  submitKyc(audience: String!): KycResult
+  notifyKycPendingBooking(listId: Int!, startDate: String, endDate: String, returnPath: String): DocumentSimpleResult
+  updatePayoutForReservation(payoutId: Int!, reservationId: Int!): AllReservation
+  createPurchaseServicePlan(servicePlanId: Int!, startDate: String!, endDate: String!, paymentType: Int, cardToken: String, paymentCurrency: String): PurchaseServicePlanCommonType
+  cancelPurchasePlan(id: Int!): PurchaseServicePlanCommonType
+  confirmPurchaseServicePlan(servicePlanId: Int!, paymentIntentId: String!): PurchaseServicePlanCommonType
+  initiatePawaPayDeposit(reservationId: Int!, country: String!, currency: String!, phoneNumber: String!, provider: String!): PawaPayDeposit
+  addPawaPayPayoutAccount(phoneNumber: String!, country: String!, currency: String!, provider: String!): PawaPayPayoutAccount
+}
+
+type Enquiry {
+  result: ThreadItems
+  status: Int
+  errorMessage: String
+}
+
+type ReservationPayment {
+  results: Reservation
+  status: Int
+  errorMessage: String
+  requireAdditionalAction: Boolean
+  paymentIntentSecret: String
+  paymentIntentId: String
+  reservationId: Int
+  redirectUrl: String
+  purchasePlanId: Int
+}
+
+type SendMessage {
+  results: ThreadItems
+  status: Int
+  message: String
+  errorMessage: String
+  actionType: String
+}
+
+type ReportUserResult {
+  results: ReportUser
+  status: Int
+  errorMessage: String
+}
+
+type ReportUser {
+  id: Int
+  reporterId: String
+  userId: String
+  reportType: String
+  status: String
+  createdAt: String
+  firstName: String
+  reporterName: String
+  reporterData: userProfile
+  userData: userProfile
+  userEmail: UserType
+  reporterEmail: UserType
+  userProfileId: userProfile
+}
+
+type SocialVerification {
+  verificationType: String
+  actionType: String
+  status: Int
+  errorMessage: String
+}
+
+type ListingResponse {
+  results: CreateListing
+  status: Int
+  errorMessage: String
+  actionType: String
+  id: Int
+}
+
+type CreateListing {
+  listId: Int
+  carType: String
+  make: String
+  model: String
+  year: String
+  transmission: String
+  odometer: String
+  personCapacity: Int
+  country: String
+  street: String
+  buildingName: String
+  city: String
+  state: String
+  zipcode: String
+  status: String
+  lat: Float
+  lng: Float
+  errorMessage: String
+  actionType: String
+  carFeatures: [Int]
+  isMapTouched: Boolean
+}
+
+type EditListingResponse {
+  results: EditListing
+  status: Int
+  errorMessage: String
+  actionType: String
+  id: Int
+}
+
+type EditListing {
+  id: Int
+  listId: Int
+  title: String
+  description: String
+  carType: String
+  make: String
+  personCapacity: Int
+  bathrooms: Float
+  transmission: String
+  country: String
+  street: String
+  buildingName: String
+  city: String
+  state: String
+  zipcode: String
+  lat: Float
+  lng: Float
+  carFeatures: [Int]
+  carRules: [Int]
+  bookingNoticeTime: String
+  checkInStart: String
+  checkInEnd: String
+  maxDaysNotice: String
+  minDay: Int
+  maxDay: Int
+  basePrice: Float
+  delivery: Float
+  currency: String
+  weeklyDiscount: Float
+  monthlyDiscount: Float
+  coverPhoto: Int
+  blockedDates: [String]
+  bookingType: String
+  cancellationPolicy: String
+  securityDeposit: Float
+}
+
+input InspectionInput {
+  generalState: String @deprecated(reason: "Ignored by the server since November 2026 (no longer part of the check-in / check-out flow).")
+  mileage: Int @deprecated(reason: "Ignored by the server since November 2026 (no longer part of the check-in / check-out flow).")
+  fuelLevel: String @deprecated(reason: "Ignored by the server since November 2026 (no longer part of the check-in / check-out flow).")
+  keysConfirmed: Boolean @deprecated(reason: "Ignored by the server since November 2026 (no longer part of the check-in / check-out flow).")
+  comment: String
+  checklist: [InspectionChecklistAnswerInput!] @deprecated(reason: "Ignored by the server since November 2026 (no longer part of the check-in / check-out flow).")
+  hasDamage: Boolean
+  damageDescription: String
+  photoIds: [Int!]
+}
+
+input InspectionChecklistAnswerInput {
+  key: String!
+  present: Boolean!
+}
+
+input CheckoutInput {
+  generalState: String @deprecated(reason: "Ignored by the server since November 2026 (no longer part of the check-in / check-out flow).")
+  mileage: Int @deprecated(reason: "Ignored by the server since November 2026 (no longer part of the check-in / check-out flow).")
+  fuelLevel: String @deprecated(reason: "Ignored by the server since November 2026 (no longer part of the check-in / check-out flow).")
+  keysConfirmed: Boolean @deprecated(reason: "Ignored by the server since November 2026 (no longer part of the check-in / check-out flow).")
+  comment: String
+  checklist: [InspectionChecklistAnswerInput!] @deprecated(reason: "Ignored by the server since November 2026 (no longer part of the check-in / check-out flow).")
+  hasDamage: Boolean
+  damageDescription: String
+  photoIds: [Int!]
+  expectedVersion: Int
+  claimAmount: Float
+}
+
+type GetPayoutType {
+  results: [Payout]
+  status: Int
+  errorMessage: String
+  connectUrl: String
+  successUrl: String
+  failureUrl: String
+  stripeAccountId: String
 }
 
 type KycDocumentResult {
@@ -2467,4 +2589,16 @@ type KycProfileResult {
   errorCode: String
   errorMessage: String
   profile: KycProfile
+}
+
+type DocumentSimpleResult {
+  status: String
+  errorCode: String
+  errorMessage: String
+}
+
+type PawaPayPayoutAccount {
+  status: Int
+  errorMessage: String
+  result: Payout
 }

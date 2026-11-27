@@ -2,6 +2,8 @@
 // ignore_for_file: type=lint
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:gozy/graphql/inspection/__generated__/dispute_fragment.ast.gql.dart'
+    as _i4;
 import 'package:gozy/graphql/inspection/__generated__/inspection_fragment.ast.gql.dart'
     as _i2;
 import 'package:gozy/graphql/inspection/__generated__/inspection_photo_fragment.ast.gql.dart'
@@ -88,6 +90,25 @@ const inspectionResultFragment = _i1.FragmentDefinitionNode(
       selectionSet: null,
     ),
     _i1.FieldNode(
+      name: _i1.NameNode(value: 'damagePhotoMin'),
+      alias: null,
+      arguments: [],
+      directives: [],
+      selectionSet: null,
+    ),
+    _i1.FieldNode(
+      name: _i1.NameNode(value: 'dispute'),
+      alias: null,
+      arguments: [],
+      directives: [],
+      selectionSet: _i1.SelectionSetNode(selections: [
+        _i1.FragmentSpreadNode(
+          name: _i1.NameNode(value: 'disputeFragment'),
+          directives: [],
+        )
+      ]),
+    ),
+    _i1.FieldNode(
       name: _i1.NameNode(value: 'viewerReview'),
       alias: null,
       arguments: [],
@@ -134,4 +155,5 @@ const document = _i1.DocumentNode(definitions: [
   inspectionResultFragment,
   _i2.inspectionFragment,
   _i3.inspectionPhotoFragment,
+  _i4.disputeFragment,
 ]);

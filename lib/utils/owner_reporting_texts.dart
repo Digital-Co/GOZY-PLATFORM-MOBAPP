@@ -7,6 +7,7 @@ const Map<String, String> ownerReportingTextEn = {
   'orp_all_vehicles': 'All my vehicles',
   'orp_apply': 'Apply',
   'orp_bookings_count': 'Bookings: @count',
+  'orp_breakdown_chauffeur': 'Driver',
   'orp_breakdown_delivery': 'Delivery',
   'orp_breakdown_options': 'Options',
   'orp_breakdown_other': 'Other',
@@ -80,6 +81,7 @@ const Map<String, String> ownerReportingTextEn = {
   'orp_help_volume': 'Total amount of your reservations before GOZY\'s commission (rental, options and delivery included), cancelled reservations excluded.',
   'orp_kpi_net_revenue': 'Net revenue',
   'orp_kpi_options': 'Total amount of options',
+  'orp_kpi_options_hint': 'Delivery included.',
   'orp_kpi_volume': 'Booking volume',
   'orp_loading': 'Loading your revenue',
   'orp_menu_dashboard': 'Dashboard',
@@ -203,6 +205,7 @@ const Map<String, String> ownerReportingTextFr = {
   'orp_all_vehicles': 'Tous mes véhicules',
   'orp_apply': 'Appliquer',
   'orp_bookings_count': 'Réservations : @count',
+  'orp_breakdown_chauffeur': 'Chauffeur',
   'orp_breakdown_delivery': 'Livraison',
   'orp_breakdown_options': 'Options',
   'orp_breakdown_other': 'Autres',
@@ -276,6 +279,7 @@ const Map<String, String> ownerReportingTextFr = {
   'orp_help_volume': 'Montant total de vos réservations avant la commission de GOZY (location, options et livraison comprises), hors réservations annulées.',
   'orp_kpi_net_revenue': 'Revenus nets',
   'orp_kpi_options': 'Montant total des options',
+  'orp_kpi_options_hint': 'Livraison incluse.',
   'orp_kpi_volume': 'Volume de réservations',
   'orp_loading': 'Chargement de vos revenus',
   'orp_menu_dashboard': 'Tableau de bord',
@@ -393,3 +397,7 @@ const Map<String, String> ownerReportingTextFr = {
   'orp_vs_previous': 'vs la période précédente',
   'orp_vs_yesterday': 'vs hier',
 };
+
+/// Keys added by lot H: they are listed in Docs/flutter-i18n-h7.json (not in
+/// Docs/flutter-i18n-owner-reporting.json); their constants are in app_lang.dart.
+const Set<String> ownerReportingLotHKeys = {'orp_kpi_options_hint', 'orp_breakdown_chauffeur'};

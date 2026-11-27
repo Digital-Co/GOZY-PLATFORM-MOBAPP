@@ -6,6 +6,7 @@ mutation submitDocument(
   $customLabel: String
   $issuingCountry: String
   $documentNumber: String
+  $birthDate: String
 ) {
   submitDocument(
     typeCode: $typeCode
@@ -15,6 +16,7 @@ mutation submitDocument(
     customLabel: $customLabel
     issuingCountry: $issuingCountry
     documentNumber: $documentNumber
+    birthDate: $birthDate
   ) {
     status
     errorCode
@@ -28,6 +30,10 @@ mutation submitDocument(
       daysLeft
       createdAt
       replacesDocumentId
+      documentNumber
+      birthDate
+      needsNumber
+      needsBirthDate
     }
   }
 }

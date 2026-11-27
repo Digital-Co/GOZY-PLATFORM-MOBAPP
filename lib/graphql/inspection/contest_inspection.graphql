@@ -1,7 +1,9 @@
 # import 'package:gozy/graphql/inspection/inspection_result_fragment.graphql'
 
-mutation contestInspection($reservationId: Int!, $type: String!, $comment: String!) {
-  contestInspection(reservationId: $reservationId, type: $type, comment: $comment) {
+# Renter contest of the return inspection: reason mandatory, evidence photos optional.
+# Never send a claimed amount from the app (the server ignores it for a renter).
+mutation contestInspection($reservationId: Int!, $type: String!, $comment: String!, $reasonCode: String, $photoIds: [Int!]) {
+  contestInspection(reservationId: $reservationId, type: $type, comment: $comment, reasonCode: $reasonCode, photoIds: $photoIds) {
     ...inspectionResultFragment
   }
 }

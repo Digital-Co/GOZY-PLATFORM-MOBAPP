@@ -57,6 +57,13 @@ query getOwnerEarnings(
     breakdown {
       ...ownerEarningsComponentsFragment
     }
+    # One line per option that generated revenue (delivery included), sorted by amount; sum = options total.
+    optionLines {
+      code
+      label
+      labelKey
+      amount
+    }
     series {
       ...ownerReportingSeriesFragment
     }

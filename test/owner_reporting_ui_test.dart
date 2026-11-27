@@ -202,6 +202,91 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
     expect(received.last, "' OR 1=1 --");
   });
+
+  // Validated QA example: rental 50 000, options 10 000 + 3 000, delivery 5 000.
+  OwnerEarningsData earningsWithDelivery() => const OwnerEarningsData(
+        currency: 'XAF',
+        period: OwnerReportingPeriod(preset: '30d', previousDays: 30),
+        netRevenue: OwnerIndicator(value: 60000, previous: 0, trend: 'new', favorable: true),
+        volume: OwnerIndicator(value: 68000, previous: 0, trend: 'new', favorable: true),
+        // Since GOZY-API 22c1a2a the server options total includes the delivery.
+        optionsAmount: OwnerIndicator(value: 18000, previous: 0, trend: 'new', favorable: true),
+        revenue: OwnerRevenue(netRevenue: 60000, upcoming: 0, pendingPayout: 60000, paid: 0),
+        breakdown: OwnerComponents(rental: 50000, options: 13000, delivery: 5000, other: 0),
+        optionLines: [
+          OwnerOptionLine(code: 'chauffeur', amount: 10000),
+          OwnerOptionLine(code: 'delivery', amount: 5000),
+          OwnerOptionLine(code: 'custom_1', label: 'Siège bébé', amount: 3000),
+        ],
+        vehicles: [OwnerVehicleOption(listId: 1, title: 'Kia', isOnline: true)],
+        count: 1,
+        rows: [],
+      );
+
+  Widget earningsView(OwnerEarningsData data) => _host(OwnerEarningsView(
+        filters: const OwnerReportingFilters(),
+        data: data,
+        vehicleOptions: data.vehicles,
+        isFetching: false,
+        errorMessage: null,
+        onFiltersChanged: (_) {},
+        onPageChanged: (_) {},
+        onResetFilters: () {},
+        onRetry: () {},
+        onAddVehicle: () {},
+        onSeeTransactions: () {},
+      ));
+
+  testWidgets('earnings: options total includes the delivery and the split adds up to the volume', (tester) async {
+    await tester.pumpWidget(earningsView(earningsWithDelivery()));
+    final card = find.byKey(const ValueKey('orp-options-total'));
+    expect(find.descendant(of: card, matching: find.text(orpMoney(18000, 'XAF'))), findsOneWidget);
+    expect(find.text('Livraison incluse.', skipOffstage: false), findsOneWidget);
+    // Split: rental + one line per option (delivery once), total = volume.
+    expect(find.text(orpMoney(23000, 'XAF'), skipOffstage: false), findsNothing);
+    expect(find.textContaining('Siège bébé', skipOffstage: false), findsWidgets);
+    expect(find.textContaining('Chauffeur', skipOffstage: false), findsWidgets);
+    expect(find.textContaining('Location voitures', skipOffstage: false), findsWidgets);
+    expect(find.textContaining('Livraison', skipOffstage: false), findsWidgets);
+    expect(find.text(orpMoney(68000, 'XAF'), skipOffstage: false), findsWidgets);
+    expect(find.byType(OrpHeroCard), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('dashboard: 6 indicators in a 2 column grid and operational indicators in columns', (tester) async {
+    await tester.pumpWidget(_dashboardView(data: _dashboard()));
+    expect(find.byType(OrpKpiTile), findsNWidgets(6));
+    expect(find.byType(OrpStatColumn, skipOffstage: false), findsNWidgets(3));
+    final first = tester.getTopLeft(find.byType(OrpKpiTile).at(0));
+    final second = tester.getTopLeft(find.byType(OrpKpiTile).at(1));
+    expect(first.dy, second.dy);
+    expect(second.dx, greaterThan(first.dx));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('earnings: large text on a narrow screen, no overflow error', (tester) async {
+    await tester.pumpWidget(_host(
+      OwnerEarningsView(
+        filters: const OwnerReportingFilters(),
+        data: earningsWithDelivery(),
+        vehicleOptions: earningsWithDelivery().vehicles,
+        isFetching: false,
+        errorMessage: null,
+        onFiltersChanged: (_) {},
+        onPageChanged: (_) {},
+        onResetFilters: () {},
+        onRetry: () {},
+        onAddVehicle: () {},
+        onSeeTransactions: () {},
+      ),
+      textScale: 1.3,
+      width: 320,
+    ));
+    await tester.drag(find.byType(ListView).first, const Offset(0, -3000));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+  });
 }
 
 void _noop() {}

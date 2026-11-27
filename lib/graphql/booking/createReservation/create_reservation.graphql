@@ -21,11 +21,11 @@ mutation createReservation(
     $days: Int
     $startTime: Float
     $endTime: Float
-    $licenseNumber: String!
-    $firstName: String!
+    $licenseNumber: String
+    $firstName: String
     $middleName: String
-    $lastName: String!
-    $dateOfBirth: String!
+    $lastName: String
+    $dateOfBirth: String
     $countryCode: String,
     $isDeliveryIncluded: Boolean,
     $paymentCurrency: String,

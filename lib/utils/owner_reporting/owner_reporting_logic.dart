@@ -316,3 +316,44 @@ String? reservationStateKey(String? state) {
       return null;
   }
 }
+
+/// One slice of the "Revenue breakdown": a text key of the reporting texts
+/// (`orp_breakdown_*`) or, for a custom option, the label sent by the server.
+typedef OwnerBreakdownLine = ({String? textKey, String? label, double amount});
+
+/// Lines of the "Revenue breakdown": Car rental + one line per option
+/// (`optionLines`, delivery included) [+ other]; their sum is the booking
+/// volume sent by the server. The "Total amount of options" card shows
+/// `summary.optionsAmount` as is: since GOZY-API 22c1a2a it already includes
+/// the delivery (50 000 + 10 000 + 3 000 + 5 000 = 68 000 FCFA).
+/// Without `optionLines` (older server), options and delivery stay on two
+/// aggregated lines. A line equal to 0 is hidden, except the rental line.
+List<OwnerBreakdownLine> breakdownLines(OwnerComponents? breakdown, {List<OwnerOptionLine> optionLines = const []}) {
+  if (breakdown == null) return const [];
+  final lines = optionLines.where((l) => (l.amount ?? 0) != 0).toList();
+  return [
+    (textKey: 'orp_breakdown_rental', label: null, amount: breakdown.rental ?? 0),
+    if (lines.isNotEmpty)
+      for (final line in lines) optionLineSlice(line)
+    else ...[
+      if ((breakdown.options ?? 0) != 0) (textKey: 'orp_breakdown_options', label: null, amount: breakdown.options!),
+      if ((breakdown.delivery ?? 0) != 0) (textKey: 'orp_breakdown_delivery', label: null, amount: breakdown.delivery!),
+    ],
+    if ((breakdown.other ?? 0) != 0) (textKey: 'orp_breakdown_other', label: null, amount: breakdown.other!),
+  ];
+}
+
+/// Name of an option line: delivery and chauffeur have their own text, a
+/// custom option shows the label typed by the owner, anything else "Options".
+OwnerBreakdownLine optionLineSlice(OwnerOptionLine line) {
+  final amount = line.amount ?? 0;
+  switch (line.code) {
+    case 'delivery':
+      return (textKey: 'orp_breakdown_delivery', label: null, amount: amount);
+    case 'chauffeur':
+      return (textKey: 'orp_breakdown_chauffeur', label: null, amount: amount);
+  }
+  final label = line.label?.trim();
+  if (label != null && label.isNotEmpty) return (textKey: null, label: label, amount: amount);
+  return (textKey: 'orp_breakdown_options', label: null, amount: amount);
+}

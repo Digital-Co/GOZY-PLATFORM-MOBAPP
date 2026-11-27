@@ -2,6 +2,8 @@
 // ignore_for_file: type=lint
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:gozy/graphql/inspection/__generated__/dispute_fragment.ast.gql.dart'
+    as _i5;
 import 'package:gozy/graphql/inspection/__generated__/inspection_fragment.ast.gql.dart'
     as _i3;
 import 'package:gozy/graphql/inspection/__generated__/inspection_photo_fragment.ast.gql.dart'
@@ -41,6 +43,27 @@ const contestInspection = _i1.OperationDefinitionNode(
       defaultValue: _i1.DefaultValueNode(value: null),
       directives: [],
     ),
+    _i1.VariableDefinitionNode(
+      variable: _i1.VariableNode(name: _i1.NameNode(value: 'reasonCode')),
+      type: _i1.NamedTypeNode(
+        name: _i1.NameNode(value: 'String'),
+        isNonNull: false,
+      ),
+      defaultValue: _i1.DefaultValueNode(value: null),
+      directives: [],
+    ),
+    _i1.VariableDefinitionNode(
+      variable: _i1.VariableNode(name: _i1.NameNode(value: 'photoIds')),
+      type: _i1.ListTypeNode(
+        type: _i1.NamedTypeNode(
+          name: _i1.NameNode(value: 'Int'),
+          isNonNull: true,
+        ),
+        isNonNull: false,
+      ),
+      defaultValue: _i1.DefaultValueNode(value: null),
+      directives: [],
+    ),
   ],
   directives: [],
   selectionSet: _i1.SelectionSetNode(selections: [
@@ -60,6 +83,14 @@ const contestInspection = _i1.OperationDefinitionNode(
           name: _i1.NameNode(value: 'comment'),
           value: _i1.VariableNode(name: _i1.NameNode(value: 'comment')),
         ),
+        _i1.ArgumentNode(
+          name: _i1.NameNode(value: 'reasonCode'),
+          value: _i1.VariableNode(name: _i1.NameNode(value: 'reasonCode')),
+        ),
+        _i1.ArgumentNode(
+          name: _i1.NameNode(value: 'photoIds'),
+          value: _i1.VariableNode(name: _i1.NameNode(value: 'photoIds')),
+        ),
       ],
       directives: [],
       selectionSet: _i1.SelectionSetNode(selections: [
@@ -76,4 +107,5 @@ const document = _i1.DocumentNode(definitions: [
   _i2.inspectionResultFragment,
   _i3.inspectionFragment,
   _i4.inspectionPhotoFragment,
+  _i5.disputeFragment,
 ]);

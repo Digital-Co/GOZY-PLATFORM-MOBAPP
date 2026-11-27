@@ -28,12 +28,17 @@ class KycController extends BaseController {
         () => KycScreenModel(fetch: () => api.getMyKyc(value), workflow: workflow),
       );
 
-  /// An owner has the two lists; anyone else only the renter one.
-  bool get showTabs => appPreference.isOwner == true;
+  /// Opened from a booking: the renter list only.
+  bool renterOnly = false;
 
-  /// Called each time the screen opens: starts on the list of the current role.
-  void open() {
-    final first = showTabs ? 'owner' : 'renter';
+  /// An owner has the two lists; anyone else only the renter one.
+  bool get showTabs => !renterOnly && appPreference.isOwner == true;
+
+  /// Called each time the screen opens: starts on [initial] (`renter` / `owner`) or the list of the current role.
+  void open({String? initial, bool renterOnly = false}) {
+    this.renterOnly = renterOnly;
+    final asked = renterOnly ? 'renter' : initial;
+    final first = (asked == 'renter' || (asked == 'owner' && showTabs)) ? asked! : (showTabs ? 'owner' : 'renter');
     audience.value = first;
     modelFor(first).load();
   }

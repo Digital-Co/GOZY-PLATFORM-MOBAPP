@@ -47,6 +47,10 @@ import '../home_item_detail/home_item_detail_controller.dart';
 import '../profile/edit_profile/edit_profile_controller.dart';
 import '../profile/reviews/app_review_navigator.dart';
 import '../profile/reviews/app_reviews_controller.dart';
+import '../inspection/inspection_entry.dart';
+import '../../../utils/push/push_target.dart';
+import '../booking/kyc_step/booking_flow.dart';
+import '../guest/my_trips/trip_detail/trip_detail_screen.dart';
 
 class Splash extends StatefulWidget {
   StatefulWrapperState state = StatefulWrapperState();
@@ -269,6 +273,14 @@ class StatefulWrapperState extends State<Splash> with TickerProviderStateMixin i
                 ? uri.queryParameters
                 : {'isFromDocument': true});
       } else if (uri.path.contains('/cars/')) {
+        // "Reprendre ma réservation" (KYC validated by the admin: push resumePath or e-mail link):
+        // same vehicle, days, times and options (lot H, H5). Falls back to the plain car page.
+        if (uri.queryParameters.containsKey('startdate') &&
+            (appPreference.accessToken ?? '').isNotEmpty &&
+            await resumePendingBooking(splashController,
+                resumePath: uri.hasQuery ? '${uri.path}?${uri.query}' : uri.path)) {
+          return;
+        }
         await Future.delayed(const Duration(milliseconds: 200));
         print("hello1");
         if (Get.currentRoute == '/') splashController.resetFerryClient(isCacheClear: false);
@@ -592,8 +604,10 @@ class StatefulWrapperState extends State<Splash> with TickerProviderStateMixin i
       }
       debugPrint('notificationResponse!.id: ${notificationResponse?.id}');
 
-      if (payloadMap['listingStatus'] != null &&
-          (payloadMap['listingStatus'] == 'declined' || payloadMap['listingStatus'] == 'approved')) {
+      final PushTarget target = pushTargetOf(payloadMap, userId: appPreference.userID);
+      debugPrint('moveToFCMPage target: $target');
+
+      if (target.kind == PushKind.listing) {
         if (appPreference.userID == payloadMap['userId']) {
           if (Get.previousRoute == '/Login') Get.close(1);
           if (Get.currentRoute == '/StepFinalScreen') {
@@ -608,7 +622,9 @@ class StatefulWrapperState extends State<Splash> with TickerProviderStateMixin i
         } else {
           controller.showToast(error_msg_oops_something_went_wrong_pls_try_again.tr);
         }
-      } else if (payloadMap['screenType'] != null && payloadMap['screenType'] == 'trips') {
+      } else if (target.opensReservationScreen) {
+        _openReservationPush(target);
+      } else if (target.kind == PushKind.trips) {
         debugPrint(
             'moveToFCMPage: $payloadMap ---- ${payloadMap['screenType'] != null && payloadMap['screenType'] == 'trips'}');
         isPastReservationSection = payloadMap['actionType'] == "cancelReservation" ? true : null;
@@ -638,7 +654,7 @@ class StatefulWrapperState extends State<Splash> with TickerProviderStateMixin i
             navigateScreen(SplashScreen.guestHome, {'selectedTab': 2, "isPast": isPastReservationSection});
           }
         }
-      } else if (payloadMap['screenType'] != null && payloadMap['screenType'] == 'message') {
+      } else if (target.kind == PushKind.message) {
         debugPrint("get.currentroute:ioschec message ${Get.currentRoute} --- $payloadMap");
         if (payloadMap['userType'] != null && payloadMap['userType'] == 'owner' && !appPreference.isOwner!) {
           appPreference.isOwner = true;
@@ -667,7 +683,10 @@ class StatefulWrapperState extends State<Splash> with TickerProviderStateMixin i
             }
           }
         }
-      } else if (payloadMap['screenType'] == 'documentVerification') {
+      } else if (target.kind == PushKind.resumeBooking) {
+        // "Reprendre ma réservation" (KYC validated by the admin): same site path as the e-mail link, opened like a deep link.
+        handleDeepLink(Uri.parse(target.resumePath!));
+      } else if (target.kind == PushKind.documents) {
         isTerminateMessage.value = true;
         navigateScreen(SplashScreen.editProfile, {'isFromDocument': true});
       } else {
@@ -698,6 +717,49 @@ class StatefulWrapperState extends State<Splash> with TickerProviderStateMixin i
     } else {
       navigateScreen(SplashScreen.login, {'isRefresh': isRefresh});
     }
+  }
+
+  /// Inspection, dispute and reminder pushes (lot H, H3): the reservation list
+  /// of the recipient's role (switching the role like the legacy reservation
+  /// pushes), the reservation detail, then the screen of the push on top of it.
+  Future<void> _openReservationPush(PushTarget target) async {
+    final bool? wantsOwner = target.role == null ? null : target.role == PushRole.owner;
+    final bool switchRole = wantsOwner != null && wantsOwner != (appPreference.isOwner ?? false);
+    if (switchRole) {
+      appPreference.isOwner = wantsOwner;
+      navigateScreen(SplashScreen.userRoleChanger, {'selectedTab': 2});
+    } else if (Get.currentRoute == '/guestHomePage' && Get.isRegistered<HomeController>()) {
+      final HomeController controllerHome = Get.find();
+      controllerHome.change(rxVariable: controllerHome.rxSelectedTab, value: 2);
+    } else {
+      navigateScreen(SplashScreen.guestHome, {'selectedTab': 2});
+    }
+    await _waitForHome(leftHomeFirst: switchRole);
+    final int id = target.reservationId!;
+    // The reservation detail (lot H, H6) under the screen of the push, so "back" lands on the reservation.
+    final String detailTab = target.kind == PushKind.dispute ? 'dispute' : 'inspections';
+    unawaited(openTripDetail(id, tab: detailTab));
+    await Future.delayed(const Duration(milliseconds: 350));
+    switch (target.kind) {
+      case PushKind.inspectionStep:
+        await openInspectionStep(id, target.inspectionType ?? pushInspectionCheckin);
+      case PushKind.dispute:
+        await openReservationDispute(id);
+      default:
+        break; // the detail is already on its "États des lieux" tab
+    }
+  }
+
+  /// Waits (at most ~8 s) for the home page, after the role change screen when [leftHomeFirst].
+  Future<void> _waitForHome({required bool leftHomeFirst}) async {
+    bool left = !leftHomeFirst;
+    for (int i = 0; i < 55; i++) {
+      final bool onHome = Get.currentRoute == '/guestHomePage';
+      if (!onHome) left = true;
+      if (onHome && left) break;
+      await Future.delayed(const Duration(milliseconds: 150));
+    }
+    await Future.delayed(const Duration(milliseconds: 350));
   }
 
   Map<String, dynamic> _payloadToMap(dynamic payload) {

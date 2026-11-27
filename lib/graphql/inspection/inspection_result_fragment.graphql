@@ -1,4 +1,5 @@
 # import 'package:gozy/graphql/inspection/inspection_fragment.graphql'
+# import 'package:gozy/graphql/inspection/dispute_fragment.graphql'
 
 fragment inspectionResultFragment on InspectionResult {
   status
@@ -11,6 +12,10 @@ fragment inspectionResultFragment on InspectionResult {
   inspectionEnabled
   photoMin
   photoMax
+  damagePhotoMin
+  dispute {
+    ...disputeFragment
+  }
   viewerReview {
     id
     rating

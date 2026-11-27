@@ -9,22 +9,6 @@ import 'package:gozy/graphql/__generated__/serializers.gql.dart' as _i1;
 
 part 'schema.schema.gql.g.dart';
 
-class GPawaPayOperation extends EnumClass {
-  const GPawaPayOperation._(String name) : super(name);
-
-  static const GPawaPayOperation DEPOSIT = _$gPawaPayOperationDEPOSIT;
-
-  static const GPawaPayOperation PAYOUT = _$gPawaPayOperationPAYOUT;
-
-  static Serializer<GPawaPayOperation> get serializer =>
-      _$gPawaPayOperationSerializer;
-
-  static BuiltSet<GPawaPayOperation> get values => _$gPawaPayOperationValues;
-
-  static GPawaPayOperation valueOf(String name) =>
-      _$gPawaPayOperationValueOf(name);
-}
-
 abstract class GReservationOptionInput
     implements Built<GReservationOptionInput, GReservationOptionInputBuilder> {
   GReservationOptionInput._();
@@ -50,31 +34,20 @@ abstract class GReservationOptionInput
       );
 }
 
-abstract class GInspectionChecklistAnswerInput
-    implements
-        Built<GInspectionChecklistAnswerInput,
-            GInspectionChecklistAnswerInputBuilder> {
-  GInspectionChecklistAnswerInput._();
+class GPawaPayOperation extends EnumClass {
+  const GPawaPayOperation._(String name) : super(name);
 
-  factory GInspectionChecklistAnswerInput(
-          [void Function(GInspectionChecklistAnswerInputBuilder b) updates]) =
-      _$GInspectionChecklistAnswerInput;
+  static const GPawaPayOperation DEPOSIT = _$gPawaPayOperationDEPOSIT;
 
-  String get key;
-  bool get present;
-  static Serializer<GInspectionChecklistAnswerInput> get serializer =>
-      _$gInspectionChecklistAnswerInputSerializer;
+  static const GPawaPayOperation PAYOUT = _$gPawaPayOperationPAYOUT;
 
-  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
-        GInspectionChecklistAnswerInput.serializer,
-        this,
-      ) as Map<String, dynamic>);
+  static Serializer<GPawaPayOperation> get serializer =>
+      _$gPawaPayOperationSerializer;
 
-  static GInspectionChecklistAnswerInput? fromJson(Map<String, dynamic> json) =>
-      _i1.serializers.deserializeWith(
-        GInspectionChecklistAnswerInput.serializer,
-        json,
-      );
+  static BuiltSet<GPawaPayOperation> get values => _$gPawaPayOperationValues;
+
+  static GPawaPayOperation valueOf(String name) =>
+      _$gPawaPayOperationValueOf(name);
 }
 
 abstract class GInspectionInput
@@ -108,6 +81,33 @@ abstract class GInspectionInput
       );
 }
 
+abstract class GInspectionChecklistAnswerInput
+    implements
+        Built<GInspectionChecklistAnswerInput,
+            GInspectionChecklistAnswerInputBuilder> {
+  GInspectionChecklistAnswerInput._();
+
+  factory GInspectionChecklistAnswerInput(
+          [void Function(GInspectionChecklistAnswerInputBuilder b) updates]) =
+      _$GInspectionChecklistAnswerInput;
+
+  String get key;
+  bool get present;
+  static Serializer<GInspectionChecklistAnswerInput> get serializer =>
+      _$gInspectionChecklistAnswerInputSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GInspectionChecklistAnswerInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GInspectionChecklistAnswerInput? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GInspectionChecklistAnswerInput.serializer,
+        json,
+      );
+}
+
 abstract class GCheckoutInput
     implements Built<GCheckoutInput, GCheckoutInputBuilder> {
   GCheckoutInput._();
@@ -125,6 +125,7 @@ abstract class GCheckoutInput
   String? get damageDescription;
   BuiltList<int>? get photoIds;
   int? get expectedVersion;
+  double? get claimAmount;
   static Serializer<GCheckoutInput> get serializer =>
       _$gCheckoutInputSerializer;
 

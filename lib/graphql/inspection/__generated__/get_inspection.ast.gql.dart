@@ -2,6 +2,8 @@
 // ignore_for_file: type=lint
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:gozy/graphql/inspection/__generated__/dispute_fragment.ast.gql.dart'
+    as _i5;
 import 'package:gozy/graphql/inspection/__generated__/inspection_fragment.ast.gql.dart'
     as _i3;
 import 'package:gozy/graphql/inspection/__generated__/inspection_photo_fragment.ast.gql.dart'
@@ -63,4 +65,5 @@ const document = _i1.DocumentNode(definitions: [
   _i2.inspectionResultFragment,
   _i3.inspectionFragment,
   _i4.inspectionPhotoFragment,
+  _i5.disputeFragment,
 ]);

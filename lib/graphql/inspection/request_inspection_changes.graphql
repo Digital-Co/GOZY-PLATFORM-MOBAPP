@@ -1,0 +1,8 @@
+# import 'package:gozy/graphql/inspection/inspection_result_fragment.graphql'
+
+# Owner asks the renter to change the departure inspection (comment optional).
+mutation requestInspectionChanges($reservationId: Int!, $type: String!, $version: Int!, $comment: String) {
+  requestInspectionChanges(reservationId: $reservationId, type: $type, version: $version, comment: $comment) {
+    ...inspectionResultFragment
+  }
+}

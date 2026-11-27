@@ -31,12 +31,18 @@ import 'package:gozy/widgets/bottom_sheet/bottom_sheet_refresh_controller.dart';
 import 'package:gozy/widgets/bottom_sheet/cancel_trip/cancel_trip_bottom_sheet.dart';
 import 'package:gozy/widgets/common/custom_container/custom_counter_container.dart';
 import 'package:gozy/widgets/common_extension_functions.dart';
-import '../../../../graphql/Reservations/__generated__/getAllReservations.data.gql.dart';
-import '../../../../graphql/Reservations/__generated__/getAllReservations.req.gql.dart';
+// contactSupport and ReservationStatus requests live in the getAllReservations document.
+import '../../../../graphql/Reservations/__generated__/getAllReservations.req.gql.dart'
+    show GcontactSupportReq, GReservationStatusReq;
+import '../../../../graphql/Reservations/__generated__/get_reservation_tab.data.gql.dart';
+import '../../../../graphql/Reservations/__generated__/get_reservation_tab.req.gql.dart';
 import '../../../../graphql/__generated__/reservation_fragment.data.gql.dart';
 import '../../../../graphql/__generated__/reservation_fragment.req.gql.dart';
 import '../../../../widgets/bottom_sheet/customer_receipt/customer_receipt_bottom_sheet.dart';
 import 'my_trip_list_navigator.dart';
+import 'trip_list_rules.dart';
+import 'trip_texts_h6.dart';
+import 'trip_detail/trip_detail_screen.dart';
 
 class MyTripListController extends BaseController {
   MyTripListNavigator myTripListNavigator = MyTripListNavigator();
@@ -57,15 +63,21 @@ class MyTripListController extends BaseController {
   late TabController tabController;
   List<TabBarItemModel> tabBaritems = [];
   
-  void updateTabIndex(int index) {
+  /// Legacy entry (push notifications in splash.dart): 0 = former "Upcoming" -> "Toutes", 1 = former "Previous"
+  /// -> "Terminées". New callers use [selectTripTab].
+  void updateTabIndex(int index) => selectTripTab(index == 1 ? 'completed' : 'all');
+
+  /// Selects the tab [key] (all, upcoming, in_progress, completed, dispute, cancelled) of the open list.
+  void selectTripTab(String key) {
+    final index = tripListTabs.indexOf(key);
+    if (index < 0) return;
     try {
-      if (tabController != null) {
-        tabController.index = index;
-      }
+      tabController.index = index;
     } catch (e) {
       debugPrint("TabController not yet initialized: $e");
     }
   }
+
   int reservationId = 1;
   int idForClaimDamage = 1;
   String? bookingUserId;
@@ -119,36 +131,47 @@ class MyTripListController extends BaseController {
     super.onReady();
   }
 
+  /// Counters of the six tabs, sent by the server (`tabCounts`): never recomputed in the app.
+  final RxMap<String, int> tripTabCounts = <String, int>{}.obs;
+
+  /// Tab key (all, upcoming, ...) of a tab index.
+  String tripTabKeyAt(int index) =>
+      index >= 0 && index < tripListTabs.length ? tripListTabs[index] : 'all';
+
   Future<void> getMyTrips() async {
     if (currencyRates == null) {
       await getCurrencyRates();
     }
     int currentTabindex = tabController.index;
     TabBarItemModel currentTabItem = tabBaritems[currentTabindex];
-    final params = GgetAllReservationReq((b) => b
-      ..vars.dateFilter = currentTabindex == 1 ? 'previous' : 'upcoming'
+    final params = GgetReservationTabReq((b) => b
+      ..vars.tab = tripTabKeyAt(currentTabindex)
+      ..vars.pageSize = tripListPageSize
       ..vars.userType = appPreference.isOwner! ? 'owner' : 'renter'
       ..vars.currentPage = currentTabItem.listCurrentpage.value
       ..vars.build());
     FerryLoggerClient.makeRequest(params, this, getMyTrips,
             isViewLoader: false, isToGet400Message: true)
         ?.then((res) {
-      GgetAllReservationData allReservationData =
-          res.data as GgetAllReservationData;
-      List<dynamic>? ListData = currentTabItem.tabBarListData;
-      ListData.addAll(
-          allReservationData.getAllReservation?.result?.toList() ?? []);
+      final data = res.data as GgetReservationTabData;
+      final page = data.getAllReservation;
+      if (page?.tabCounts != null) {
+        tripTabCounts.assignAll(tripTabCountsFrom(page!.tabCounts));
+      }
+      List<dynamic> listData = currentTabItem.tabBarListData;
+      listData.addAll(page?.result?.toList() ?? []);
 
       tabBaritems[currentTabindex] = currentTabItem.copyWith(
-          totalCount: allReservationData.getAllReservation?.count ?? 0,
+          totalCount: page?.count ?? 0,
           isTabLoading: false,
-          tabBarListData: ListData);
+          tabBarListData: listData);
 
       if (currentTabindex == tabController.index) {
         isLoading.value = false;
       } else {
         isLoading.refresh();
       }
+      update();
     });
   }
 
@@ -388,14 +411,10 @@ class MyTripListController extends BaseController {
     Map<String, dynamic> itenaryitem = {};
     itenaryitem['icon'] = Assets.drawableTripsMenuItenary
         .toSVG(colour: appColors.black, size: 16);
-    itenaryitem['text'] = label_trip_menu_view_itenary.tr;
+    itenaryitem['text'] = tripText('trip_menu_see_detail');
     itenaryitem['ontap'] = () {
-      myTripListNavigator
-          .navigateScreen(MyTripListScreen.reservationDetail, param: {
-        'itemInfo': reservationItem?.listData,
-        'reservationId': reservationItem?.id,
-        'page': 'triplist'
-      });
+      openTripDetail(reservationItem?.id ?? 0, item: reservationItem)
+          .then((_) => getMyListData());
     };
     itenaryitem['order'] = 2;
 
@@ -527,68 +546,34 @@ class MyTripListController extends BaseController {
     };
     cancelitem['order'] = 8;
 
+    // Entries of the ⋮ menu, as the Web lists (ReservationItem.menuEntries): the rules follow the reservation
+    // state, never the selected tab.
     final String status = reservationstatus.toLowerCase();
     final bool isOwner = appPreference.isOwner ?? false;
-    final int index = tabController.index;
-    final bool canCancel = reservationItem?.isCancelEnabled ?? true;
+    final summary = TripSummary.of(reservationItem);
 
-// 2. Use a Switch Expression for high-performance mapping
     reservationmenulist.clear();
-
-    switch ((index, isOwner, status)) {
-      // Guest - Active
-      case (0, false, var s) when s != 'pending':
-        reservationmenulist
-            .addAll([viewLocationItem, itenaryitem, receiptitem]);
-        if (canCancel) reservationmenulist.add(cancelitem);
-
-      // Guest - Pending
-      case (0, false, 'pending'):
-        reservationmenulist.addAll([viewLocationItem, receiptitem]);
-
-      // Guest - History
-      case (1, false, _):
-        reservationmenulist.addAll([receiptitem]);
-
-      // Owner - Pending
-      case (0, true, 'pending'):
-        reservationmenulist.addAll([approveitem, declineitem]);
-
-      // Owner - Active
-      case (0, true, _):
-        reservationmenulist.addAll([receiptitem]);
-        if (canCancel) reservationmenulist.add(cancelitem);
-
-      // Owner - History
-      case (1, true, var s):
-        reservationmenulist.add(receiptitem);
-
-        bool claimVisibility = false;
-
-        // Step 1: Check time-based visibility (matches Android logic)
-        (bool, bool) isAddClaim = _handleOwnerClaims(s, reservationItem);
-        if (isAddClaim.$1 && isAddClaim.$2) {
-          claimVisibility = true;
-        }
-
-        // Step 2: fullyRefunded always hides the claim item
-        final claimStatus = reservationItem.claimStatus;
-        if (claimStatus == "fullyRefunded") {
-          claimVisibility = false;
-        }
-
-        // Step 3: requested or approved always shows the claim item
-        if (claimStatus == "requested" || claimStatus == "approved") {
-          claimVisibility = true;
-        }
-
-        if (claimVisibility && !isClaimMenuAdded) {
-          isClaimMenuAdded = true;
-          reservationmenulist.add(claimDamageItem);
-        }
-
-      default:
-        break;
+    reservationmenulist.add(itenaryitem);
+    if (!isOwner && (status == 'approved' || status == 'completed')) {
+      reservationmenulist.add(viewLocationItem);
+    }
+    final double payoutToHost = double.tryParse(
+            '${_read(() => reservationItem?.cancellationDetails?.payoutToHost) ?? 0}') ??
+        0;
+    if (!isOwner ||
+        ['pending', 'approved', 'completed'].contains(status) ||
+        (status == 'cancelled' && payoutToHost > 0)) {
+      reservationmenulist.add(receiptitem);
+    }
+    if (isOwner && status == 'pending') {
+      reservationmenulist.addAll([approveitem, declineitem]);
+    }
+    // I4: hidden once the rental is closed or during a dispute (the server refuses it anyway).
+    if (canCancelTrip(summary)) reservationmenulist.add(cancelitem);
+    // Security deposit claim of the owner: Web rule kept unchanged (deposit, cancelled / completed).
+    if (isOwner && ownerDepositClaimTextKey(reservationItem) != null && !isClaimMenuAdded) {
+      isClaimMenuAdded = true;
+      reservationmenulist.add(claimDamageItem);
     }
     reservationmenulist.add(messageitem);
     reservationmenulist
@@ -596,32 +581,12 @@ class MyTripListController extends BaseController {
     return reservationmenulist;
   }
 
-  (bool, bool) _handleOwnerClaims(String status, dynamic reservationItem) {
-    dynamic timestamp;
-
-    if (status == 'completed') {
-      // Android: if reservationState == "completed" -> use checkOut
-      timestamp = reservationItem.checkOut;
-    } else if (status == 'cancelled') {
-      // Android: if reservationState == "cancelled" -> claimStatus == "pending" && cancellationStatus == true
-      final isPendingClaim = (reservationItem.claimStatus ?? '') == 'pending';
-      final isCancellationStatus = reservationItem.cancellationStatus ?? false;
-      if (isPendingClaim && isCancellationStatus) {
-        timestamp = reservationItem.cancellationDetails?.createdAt;
-      }
+  static dynamic _read(dynamic Function() getter) {
+    try {
+      return getter();
+    } catch (_) {
+      return null;
     }
-
-    if (timestamp != null) {
-      final date =
-          DateTime.fromMillisecondsSinceEpoch(int.parse(timestamp.toString()));
-      final isWithin24Hours = DateTime.now().difference(date).inHours < 24;
-      final hasDeposit = (double.tryParse(
-                  reservationItem.securityDeposit?.toString() ?? '0') ??
-              0) !=
-          0;
-      return (isWithin24Hours, hasDeposit);
-    }
-    return (false, false);
   }
 
   void updateReservationStatusFragment(
@@ -709,20 +674,7 @@ class MyTripListController extends BaseController {
     FerryLoggerClient.makeRequest(params, this, cancelTrip,
             isBottomSheetOpen: true)
         ?.then((res) {
-      dynamic selecteditem;
-      if (tabBaritems.isNotEmpty) {
-        List<dynamic> currentlistdata = tabBaritems[0].tabBarListData;
-        for (var item in currentlistdata) {
-          if (item.id == selectedReservationItem.id &&
-              item.listId == selectedReservationItem.listId) {
-            selecteditem = item;
-          }
-        }
-      }
-
-      if (selecteditem != null) {
-        _updateCurrentPastTrips(selectedTripItem: selecteditem);
-      }
+      _updateCurrentPastTrips();
       HomeController homeController = Get.find();
       homeController.isLoading.value = false;
       updateReservationStatusFragment(
@@ -811,19 +763,16 @@ class MyTripListController extends BaseController {
     }
   }
 
-  void _updateCurrentPastTrips({dynamic selectedTripItem}) {
-    if (tabBaritems.isNotEmpty) {
-      List<dynamic> currentlistdata = tabBaritems[0].tabBarListData;
-      List<dynamic> previouslistdata = tabBaritems[1].tabBarListData;
-      currentlistdata.remove(selectedTripItem ?? selectedReservationItem);
-      tabBaritems[0] = tabBaritems[0].copyWith(tabBarListData: currentlistdata);
-
-      if (previouslistdata.isNotEmpty) {
-        previouslistdata.insert(0, selectedTripItem ?? selectedReservationItem);
-        tabBaritems[1] =
-            tabBaritems[1].copyWith(tabBarListData: [], isTabLoading: true);
-      }
+  /// A reservation changed tab (cancelled, declined...): the other tabs are reloaded when opened and the current
+  /// one now, so the rows and the server counters stay in step.
+  void _updateCurrentPastTrips() {
+    if (tabBaritems.isEmpty) return;
+    for (var i = 0; i < tabBaritems.length; i++) {
+      if (i == tabController.index) continue;
+      tabBaritems[i] = tabBaritems[i].copyWith(tabBarListData: [], isTabLoading: true);
     }
+    isLoading.value = false;
+    getMyListData();
   }
 
   void pickFile([bool? isFromCamera]) async {

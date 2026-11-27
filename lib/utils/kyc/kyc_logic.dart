@@ -72,9 +72,30 @@ KycStateView kycStateView(String? state) {
       return const KycStateView('kyc_status_rejected', 'kyc_state_rejected_text', KycTone.danger);
     case 'incomplete':
       return const KycStateView('kyc_status_to_complete', 'kyc_state_incomplete_text', KycTone.warning);
+    case 'expired':
+      // FINAL-I6: every required document approved but one expired (blocks booking / publication on the server).
+      return const KycStateView('kyc_status_expired', 'kyc_state_expired_text', KycTone.danger);
     default:
       return const KycStateView('kyc_status_unknown', 'kyc_state_unknown_text', KycTone.neutral);
   }
+}
+
+/// The four steps of the verification (Information, Documents, Under review, Validation), like the Web.
+const List<String> kycStepKeys = ['kyc_step_info', 'kyc_step_documents', 'kyc_step_review', 'kyc_step_validated'];
+
+/// Current step (1 to 4) from the server state: validated 4, pending 3, anything else 2 (documents to send).
+int kycStepIndex(String? state) {
+  if (state == 'validated') return 4;
+  if (state == 'pending') return 3;
+  return 2;
+}
+
+/// Hint of the owner page while the procedure is not certified: choose the type first, then submit.
+/// Null once the profile is certified (the server keeps the owner "to complete" until then).
+String? kycOwnerHintKey(KycProfileInfo? profile) {
+  if (profile == null) return 'kyc_owner_choose_type';
+  if (!profile.isCertified) return 'kyc_owner_submit_first';
+  return null;
 }
 
 /// Translation key of the label of a document type (`doc_type_<code>` of the contract).
@@ -297,13 +318,58 @@ String kycExpiryErrorKey(KycExpiryError error) => switch (error) {
       KycExpiryError.past => 'kyc_error_expiry_past',
     };
 
+const String kycLicenceTypeCode = 'driving_licence';
+const String kycIdentityTypeCode = 'national_id';
+
+/// Licence number (lot L): 4 to 30 letters, digits, space, dot, slash or dash (same rule as the Web and the server).
+String? validateKycLicenceNumber(String? value) {
+  final text = (value ?? '').trim().replaceAll(RegExp(r'\s+'), ' ');
+  return RegExp(r'^[A-Za-z0-9][A-Za-z0-9 ./-]{3,29}$').hasMatch(text) ? null : 'kyc_error_licence_number';
+}
+
+/// The number as sent to the server (trimmed, inner spaces collapsed).
+String kycCleanLicenceNumber(String value) => value.trim().replaceAll(RegExp(r'\s+'), ' ');
+
+/// Date of birth (lot L2): a real `YYYY-MM-DD` day, not before 1900, not after [today] (the device day; the server rechecks).
+String? validateKycBirthDate(String? value, {DateTime? today}) {
+  final text = (value ?? '').trim();
+  if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(text)) return 'kyc_error_birth_date';
+  final parts = text.split('-').map(int.parse).toList();
+  final day = DateTime(parts[0], parts[1], parts[2]);
+  if (day.year != parts[0] || day.month != parts[1] || day.day != parts[2] || parts[0] < 1900) return 'kyc_error_birth_date';
+  final now = today ?? DateTime.now();
+  if (day.isAfter(DateTime(now.year, now.month, now.day))) return 'kyc_error_birth_date_future';
+  return null;
+}
+
+/// `YYYY-MM-DD` of a calendar day.
+String kycIsoDay(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
 /// Problems of one document form: text keys, null when fine.
 class KycFormErrors {
-  const KycFormErrors({this.file, this.expiry, this.label});
+  const KycFormErrors({this.file, this.expiry, this.label, this.number, this.birthDate});
   final String? file;
   final String? expiry;
   final String? label;
-  bool get isValid => file == null && expiry == null && label == null;
+  final String? number;
+  final String? birthDate;
+  bool get isValid => file == null && expiry == null && label == null && number == null && birthDate == null;
+
+  KycFormErrors copyWith({
+    String? Function()? file,
+    String? Function()? expiry,
+    String? Function()? label,
+    String? Function()? number,
+    String? Function()? birthDate,
+  }) =>
+      KycFormErrors(
+        file: file == null ? this.file : file(),
+        expiry: expiry == null ? this.expiry : expiry(),
+        label: label == null ? this.label : label(),
+        number: number == null ? this.number : number(),
+        birthDate: birthDate == null ? this.birthDate : birthDate(),
+      );
 }
 
 KycFormErrors validateKycDocumentForm({
@@ -315,6 +381,8 @@ KycFormErrors validateKycDocumentForm({
   String? customLabel,
   DateTime? today,
   bool askLabel = true,
+  String? documentNumber,
+  String? birthDate,
 }) {
   final fileError = validateKycFile(name: fileName, bytes: fileBytes);
   final expiryError = validateKycExpiry(mode: expiryMode, value: expiresAt, today: today);
@@ -324,6 +392,9 @@ KycFormErrors validateKycDocumentForm({
     file: fileError == null ? null : kycFileErrorKey(fileError),
     expiry: expiryError == null ? null : kycExpiryErrorKey(expiryError),
     label: (needsLabel && (labelLength < 2 || labelLength > 100)) ? 'kyc_error_label_required' : null,
+    // The licence always carries its number, the identity document its date of birth (first deposit and replacement).
+    number: typeCode == kycLicenceTypeCode ? validateKycLicenceNumber(documentNumber) : null,
+    birthDate: typeCode == kycIdentityTypeCode ? validateKycBirthDate(birthDate, today: today) : null,
   );
 }
 
@@ -436,12 +507,32 @@ const Map<String, String> kycErrorCodeKeys = {
   'companyNameRequired': 'kyc_error_company_name',
   'kycIncomplete': 'kyc_err_kyc_incomplete',
   'kycNotCertified': 'kyc_error_certify',
+  // lot L / L2: licence number and date of birth
+  'licenseNumberRequired': 'kyc_error_licence_number',
+  'invalidLicenseNumber': 'kyc_error_licence_number',
+  'birthDateRequired': 'kyc_error_birth_date',
+  'invalidBirthDate': 'kyc_error_birth_date',
+  'birthDateInFuture': 'kyc_error_birth_date_future',
+};
+
+/// Blocks of the server at booking / publication time (`createReservation`, publication). Their
+/// `errorMessage` is written by the server in the user's language and is shown AS IS; the key is only the
+/// fallback when the answer carries no message.
+const Map<String, String> kycBlockCodeKeys = {
+  'kycRequiredRenter': 'kyc_block_required_renter',
+  'kycExpiredRenter': 'kyc_block_expired_renter',
+  'kycRequiredOwner': 'kyc_block_required_owner',
+  'kycExpiredOwner': 'kyc_block_expired_owner',
+  'kycLicenseNumberRequired': 'kyc_block_licence_number',
+  'kycBirthDateRequired': 'kyc_block_birth_date',
+  'renterUnderage': 'kyc_block_underage',
+  'kycRequired': 'kyc_block_required_renter',
 };
 
 /// Why an action did not succeed. [textKey] is the text to show; [serverMessage]
 /// is only used when the code is unknown to the app.
 class KycFailure {
-  const KycFailure(this.textKey, {this.serverMessage, this.sessionExpired = false, this.field});
+  const KycFailure(this.textKey, {this.serverMessage, this.sessionExpired = false, this.field, this.preferServerMessage = false});
 
   final String textKey;
   final String? serverMessage;
@@ -449,8 +540,11 @@ class KycFailure {
   /// The user has to log in again (401, `notLoggedIn`).
   final bool sessionExpired;
 
-  /// Form field the problem belongs to (file, expiry, label), when known.
+  /// Form field the problem belongs to (file, expiry, label, number, birthDate), when known.
   final String? field;
+
+  /// The server message is the text to show (KYC blocks: `kycRequired…`, `kycExpired…`, `renterUnderage`).
+  final bool preferServerMessage;
 
   /// Failure of a call that reached the server.
   factory KycFailure.fromCall(KycCall<dynamic> call) {
@@ -462,11 +556,31 @@ class KycFailure {
       case KycCallKind.success:
       case KycCallKind.invalid:
       case KycCallKind.failed:
+        final block = kycBlockCodeKeys[call.errorCode];
+        if (block != null) return KycFailure(block, serverMessage: call.errorMessage, preferServerMessage: true);
         final key = kycErrorCodeKeys[call.errorCode];
-        if (key != null) return KycFailure(key, sessionExpired: call.errorCode == 'loginError');
+        if (key != null) return KycFailure(key, sessionExpired: call.errorCode == 'loginError', field: kycFieldOfKey(key));
         return KycFailure('kyc_error_upload', serverMessage: call.errorMessage);
     }
   }
+}
+
+/// Form field of a text key returned by the server, so the message sits under the right field.
+String? kycFieldOfKey(String key) => switch (key) {
+      'kyc_error_licence_number' => 'number',
+      'kyc_error_birth_date' || 'kyc_error_birth_date_future' => 'birthDate',
+      'kyc_error_expiry_required' || 'kyc_error_expiry_invalid' || 'kyc_error_expiry_past' => 'expiry',
+      'kyc_error_label_required' => 'label',
+      _ => null,
+    };
+
+/// KYC block of a booking or a publication: the server message as is, else the fallback of the code,
+/// else null (not a KYC block). For H5 (booking) and the owner publication.
+({String? key, String? message})? kycBlockOf({String? errorCode, String? errorMessage}) {
+  final key = kycBlockCodeKeys[errorCode];
+  if (key == null) return null;
+  final message = (errorMessage ?? '').trim();
+  return (key: key, message: message.isEmpty ? null : message);
 }
 
 /// Text key of a failed upload from the HTTP status of the documents route (contract §4).
@@ -489,3 +603,6 @@ KycFailure kycUploadFailureFor(int httpStatus) {
       return const KycFailure('kyc_error_upload');
   }
 }
+
+/// Calendar day of a `YYYY-MM-DD` value sent by the server, or null.
+DateTime? parseKycDay(String? value) => parseApiDay(value);

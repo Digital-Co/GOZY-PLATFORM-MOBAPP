@@ -1,0 +1,15 @@
+# Driving licence already uploaded without its number (needsNumber): ask only for the number.
+mutation saveLicenseNumber($documentNumber: String!) {
+  saveLicenseNumber(documentNumber: $documentNumber) {
+    status
+    errorCode
+    errorMessage
+    document {
+      id
+      status
+      effectiveStatus
+      documentNumber
+      needsNumber
+    }
+  }
+}

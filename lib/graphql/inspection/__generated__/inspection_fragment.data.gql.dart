@@ -41,6 +41,12 @@ abstract class GinspectionFragment {
   bool? get canEdit;
   bool? get canValidate;
   bool? get canContest;
+  bool? get canRequestChanges;
+  bool? get canAddEvidence;
+  String? get contentHash;
+  GinspectionFragment_changeRequest? get changeRequest;
+  GinspectionFragment_contest? get contest;
+  BuiltList<GinspectionFragment_validations?>? get validations;
   Map<String, dynamic> toJson();
 }
 
@@ -64,8 +70,39 @@ abstract class GinspectionFragment_photos
   @override
   String? get uploadedBy;
   @override
+  String? get uploadedByRole;
+  @override
   String? get createdAt;
   @override
+  Map<String, dynamic> toJson();
+}
+
+abstract class GinspectionFragment_changeRequest {
+  String get G__typename;
+  String? get comment;
+  String? get byUserId;
+  String? get byName;
+  String? get at;
+  Map<String, dynamic> toJson();
+}
+
+abstract class GinspectionFragment_contest {
+  String get G__typename;
+  String? get comment;
+  String? get byUserId;
+  String? get byName;
+  String? get at;
+  BuiltList<int?>? get photoIds;
+  int? get disputeId;
+  Map<String, dynamic> toJson();
+}
+
+abstract class GinspectionFragment_validations {
+  String get G__typename;
+  String? get userId;
+  String? get name;
+  String? get role;
+  String? get validatedAt;
   Map<String, dynamic> toJson();
 }
 
@@ -141,6 +178,18 @@ abstract class GinspectionFragmentData
   bool? get canValidate;
   @override
   bool? get canContest;
+  @override
+  bool? get canRequestChanges;
+  @override
+  bool? get canAddEvidence;
+  @override
+  String? get contentHash;
+  @override
+  GinspectionFragmentData_changeRequest? get changeRequest;
+  @override
+  GinspectionFragmentData_contest? get contest;
+  @override
+  BuiltList<GinspectionFragmentData_validations?>? get validations;
   static Serializer<GinspectionFragmentData> get serializer =>
       _$ginspectionFragmentDataSerializer;
 
@@ -222,6 +271,8 @@ abstract class GinspectionFragmentData_photos
   @override
   String? get uploadedBy;
   @override
+  String? get uploadedByRole;
+  @override
   String? get createdAt;
   static Serializer<GinspectionFragmentData_photos> get serializer =>
       _$ginspectionFragmentDataPhotosSerializer;
@@ -235,6 +286,137 @@ abstract class GinspectionFragmentData_photos
   static GinspectionFragmentData_photos? fromJson(Map<String, dynamic> json) =>
       _i2.serializers.deserializeWith(
         GinspectionFragmentData_photos.serializer,
+        json,
+      );
+}
+
+abstract class GinspectionFragmentData_changeRequest
+    implements
+        Built<GinspectionFragmentData_changeRequest,
+            GinspectionFragmentData_changeRequestBuilder>,
+        GinspectionFragment_changeRequest {
+  GinspectionFragmentData_changeRequest._();
+
+  factory GinspectionFragmentData_changeRequest(
+      [void Function(GinspectionFragmentData_changeRequestBuilder b)
+          updates]) = _$GinspectionFragmentData_changeRequest;
+
+  static void _initializeBuilder(
+          GinspectionFragmentData_changeRequestBuilder b) =>
+      b..G__typename = 'InspectionChangeRequest';
+
+  @override
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  @override
+  String? get comment;
+  @override
+  String? get byUserId;
+  @override
+  String? get byName;
+  @override
+  String? get at;
+  static Serializer<GinspectionFragmentData_changeRequest> get serializer =>
+      _$ginspectionFragmentDataChangeRequestSerializer;
+
+  @override
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GinspectionFragmentData_changeRequest.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GinspectionFragmentData_changeRequest? fromJson(
+          Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GinspectionFragmentData_changeRequest.serializer,
+        json,
+      );
+}
+
+abstract class GinspectionFragmentData_contest
+    implements
+        Built<GinspectionFragmentData_contest,
+            GinspectionFragmentData_contestBuilder>,
+        GinspectionFragment_contest {
+  GinspectionFragmentData_contest._();
+
+  factory GinspectionFragmentData_contest(
+          [void Function(GinspectionFragmentData_contestBuilder b) updates]) =
+      _$GinspectionFragmentData_contest;
+
+  static void _initializeBuilder(GinspectionFragmentData_contestBuilder b) =>
+      b..G__typename = 'InspectionContest';
+
+  @override
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  @override
+  String? get comment;
+  @override
+  String? get byUserId;
+  @override
+  String? get byName;
+  @override
+  String? get at;
+  @override
+  BuiltList<int?>? get photoIds;
+  @override
+  int? get disputeId;
+  static Serializer<GinspectionFragmentData_contest> get serializer =>
+      _$ginspectionFragmentDataContestSerializer;
+
+  @override
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GinspectionFragmentData_contest.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GinspectionFragmentData_contest? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GinspectionFragmentData_contest.serializer,
+        json,
+      );
+}
+
+abstract class GinspectionFragmentData_validations
+    implements
+        Built<GinspectionFragmentData_validations,
+            GinspectionFragmentData_validationsBuilder>,
+        GinspectionFragment_validations {
+  GinspectionFragmentData_validations._();
+
+  factory GinspectionFragmentData_validations(
+      [void Function(GinspectionFragmentData_validationsBuilder b)
+          updates]) = _$GinspectionFragmentData_validations;
+
+  static void _initializeBuilder(
+          GinspectionFragmentData_validationsBuilder b) =>
+      b..G__typename = 'InspectionValidation';
+
+  @override
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  @override
+  String? get userId;
+  @override
+  String? get name;
+  @override
+  String? get role;
+  @override
+  String? get validatedAt;
+  static Serializer<GinspectionFragmentData_validations> get serializer =>
+      _$ginspectionFragmentDataValidationsSerializer;
+
+  @override
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GinspectionFragmentData_validations.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GinspectionFragmentData_validations? fromJson(
+          Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GinspectionFragmentData_validations.serializer,
         json,
       );
 }

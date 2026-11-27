@@ -46,18 +46,6 @@ class _$GcreateReservationVarsSerializer
       'total',
       serializers.serialize(object.total,
           specifiedType: const FullType(double)),
-      'licenseNumber',
-      serializers.serialize(object.licenseNumber,
-          specifiedType: const FullType(String)),
-      'firstName',
-      serializers.serialize(object.firstName,
-          specifiedType: const FullType(String)),
-      'lastName',
-      serializers.serialize(object.lastName,
-          specifiedType: const FullType(String)),
-      'dateOfBirth',
-      serializers.serialize(object.dateOfBirth,
-          specifiedType: const FullType(String)),
     ];
     Object? value;
     value = object.delivery;
@@ -142,10 +130,38 @@ class _$GcreateReservationVarsSerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(double)));
     }
+    value = object.licenseNumber;
+    if (value != null) {
+      result
+        ..add('licenseNumber')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.firstName;
+    if (value != null) {
+      result
+        ..add('firstName')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
     value = object.middleName;
     if (value != null) {
       result
         ..add('middleName')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.lastName;
+    if (value != null) {
+      result
+        ..add('lastName')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.dateOfBirth;
+    if (value != null) {
+      result
+        ..add('dateOfBirth')
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
@@ -282,11 +298,11 @@ class _$GcreateReservationVarsSerializer
           break;
         case 'licenseNumber':
           result.licenseNumber = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+              specifiedType: const FullType(String)) as String?;
           break;
         case 'firstName':
           result.firstName = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+              specifiedType: const FullType(String)) as String?;
           break;
         case 'middleName':
           result.middleName = serializers.deserialize(value,
@@ -294,11 +310,11 @@ class _$GcreateReservationVarsSerializer
           break;
         case 'lastName':
           result.lastName = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+              specifiedType: const FullType(String)) as String?;
           break;
         case 'dateOfBirth':
           result.dateOfBirth = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
+              specifiedType: const FullType(String)) as String?;
           break;
         case 'countryCode':
           result.countryCode = serializers.deserialize(value,
@@ -371,15 +387,15 @@ class _$GcreateReservationVars extends GcreateReservationVars {
   @override
   final double? endTime;
   @override
-  final String licenseNumber;
+  final String? licenseNumber;
   @override
-  final String firstName;
+  final String? firstName;
   @override
   final String? middleName;
   @override
-  final String lastName;
+  final String? lastName;
   @override
-  final String dateOfBirth;
+  final String? dateOfBirth;
   @override
   final String? countryCode;
   @override
@@ -416,11 +432,11 @@ class _$GcreateReservationVars extends GcreateReservationVars {
       this.days,
       this.startTime,
       this.endTime,
-      required this.licenseNumber,
-      required this.firstName,
+      this.licenseNumber,
+      this.firstName,
       this.middleName,
-      required this.lastName,
-      required this.dateOfBirth,
+      this.lastName,
+      this.dateOfBirth,
       this.countryCode,
       this.isDeliveryIncluded,
       this.paymentCurrency,
@@ -443,14 +459,6 @@ class _$GcreateReservationVars extends GcreateReservationVars {
         currency, r'GcreateReservationVars', 'currency');
     BuiltValueNullFieldError.checkNotNull(
         total, r'GcreateReservationVars', 'total');
-    BuiltValueNullFieldError.checkNotNull(
-        licenseNumber, r'GcreateReservationVars', 'licenseNumber');
-    BuiltValueNullFieldError.checkNotNull(
-        firstName, r'GcreateReservationVars', 'firstName');
-    BuiltValueNullFieldError.checkNotNull(
-        lastName, r'GcreateReservationVars', 'lastName');
-    BuiltValueNullFieldError.checkNotNull(
-        dateOfBirth, r'GcreateReservationVars', 'dateOfBirth');
   }
 
   @override
@@ -790,12 +798,11 @@ class GcreateReservationVarsBuilder
               days: days,
               startTime: startTime,
               endTime: endTime,
-              licenseNumber:
-                  BuiltValueNullFieldError.checkNotNull(licenseNumber, r'GcreateReservationVars', 'licenseNumber'),
-              firstName: BuiltValueNullFieldError.checkNotNull(firstName, r'GcreateReservationVars', 'firstName'),
+              licenseNumber: licenseNumber,
+              firstName: firstName,
               middleName: middleName,
-              lastName: BuiltValueNullFieldError.checkNotNull(lastName, r'GcreateReservationVars', 'lastName'),
-              dateOfBirth: BuiltValueNullFieldError.checkNotNull(dateOfBirth, r'GcreateReservationVars', 'dateOfBirth'),
+              lastName: lastName,
+              dateOfBirth: dateOfBirth,
               countryCode: countryCode,
               isDeliveryIncluded: isDeliveryIncluded,
               paymentCurrency: paymentCurrency,

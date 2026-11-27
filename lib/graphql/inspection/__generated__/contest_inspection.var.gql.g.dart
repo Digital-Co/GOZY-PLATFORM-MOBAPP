@@ -33,7 +33,22 @@ class _$GcontestInspectionVarsSerializer
       serializers.serialize(object.comment,
           specifiedType: const FullType(String)),
     ];
-
+    Object? value;
+    value = object.reasonCode;
+    if (value != null) {
+      result
+        ..add('reasonCode')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.photoIds;
+    if (value != null) {
+      result
+        ..add('photoIds')
+        ..add(serializers.serialize(value,
+            specifiedType:
+                const FullType(BuiltList, const [const FullType(int)])));
+    }
     return result;
   }
 
@@ -61,6 +76,16 @@ class _$GcontestInspectionVarsSerializer
           result.comment = serializers.deserialize(value,
               specifiedType: const FullType(String))! as String;
           break;
+        case 'reasonCode':
+          result.reasonCode = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'photoIds':
+          result.photoIds.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(BuiltList, const [const FullType(int)]))!
+              as BuiltList<Object?>);
+          break;
       }
     }
 
@@ -75,13 +100,21 @@ class _$GcontestInspectionVars extends GcontestInspectionVars {
   final String type;
   @override
   final String comment;
+  @override
+  final String? reasonCode;
+  @override
+  final BuiltList<int>? photoIds;
 
   factory _$GcontestInspectionVars(
           [void Function(GcontestInspectionVarsBuilder)? updates]) =>
       (new GcontestInspectionVarsBuilder()..update(updates))._build();
 
   _$GcontestInspectionVars._(
-      {required this.reservationId, required this.type, required this.comment})
+      {required this.reservationId,
+      required this.type,
+      required this.comment,
+      this.reasonCode,
+      this.photoIds})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(
         reservationId, r'GcontestInspectionVars', 'reservationId');
@@ -106,7 +139,9 @@ class _$GcontestInspectionVars extends GcontestInspectionVars {
     return other is GcontestInspectionVars &&
         reservationId == other.reservationId &&
         type == other.type &&
-        comment == other.comment;
+        comment == other.comment &&
+        reasonCode == other.reasonCode &&
+        photoIds == other.photoIds;
   }
 
   @override
@@ -115,6 +150,8 @@ class _$GcontestInspectionVars extends GcontestInspectionVars {
     _$hash = $jc(_$hash, reservationId.hashCode);
     _$hash = $jc(_$hash, type.hashCode);
     _$hash = $jc(_$hash, comment.hashCode);
+    _$hash = $jc(_$hash, reasonCode.hashCode);
+    _$hash = $jc(_$hash, photoIds.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -124,7 +161,9 @@ class _$GcontestInspectionVars extends GcontestInspectionVars {
     return (newBuiltValueToStringHelper(r'GcontestInspectionVars')
           ..add('reservationId', reservationId)
           ..add('type', type)
-          ..add('comment', comment))
+          ..add('comment', comment)
+          ..add('reasonCode', reasonCode)
+          ..add('photoIds', photoIds))
         .toString();
   }
 }
@@ -146,6 +185,14 @@ class GcontestInspectionVarsBuilder
   String? get comment => _$this._comment;
   set comment(String? comment) => _$this._comment = comment;
 
+  String? _reasonCode;
+  String? get reasonCode => _$this._reasonCode;
+  set reasonCode(String? reasonCode) => _$this._reasonCode = reasonCode;
+
+  ListBuilder<int>? _photoIds;
+  ListBuilder<int> get photoIds => _$this._photoIds ??= new ListBuilder<int>();
+  set photoIds(ListBuilder<int>? photoIds) => _$this._photoIds = photoIds;
+
   GcontestInspectionVarsBuilder();
 
   GcontestInspectionVarsBuilder get _$this {
@@ -154,6 +201,8 @@ class GcontestInspectionVarsBuilder
       _reservationId = $v.reservationId;
       _type = $v.type;
       _comment = $v.comment;
+      _reasonCode = $v.reasonCode;
+      _photoIds = $v.photoIds?.toBuilder();
       _$v = null;
     }
     return this;
@@ -174,14 +223,29 @@ class GcontestInspectionVarsBuilder
   GcontestInspectionVars build() => _build();
 
   _$GcontestInspectionVars _build() {
-    final _$result = _$v ??
-        new _$GcontestInspectionVars._(
-            reservationId: BuiltValueNullFieldError.checkNotNull(
-                reservationId, r'GcontestInspectionVars', 'reservationId'),
-            type: BuiltValueNullFieldError.checkNotNull(
-                type, r'GcontestInspectionVars', 'type'),
-            comment: BuiltValueNullFieldError.checkNotNull(
-                comment, r'GcontestInspectionVars', 'comment'));
+    _$GcontestInspectionVars _$result;
+    try {
+      _$result = _$v ??
+          new _$GcontestInspectionVars._(
+              reservationId: BuiltValueNullFieldError.checkNotNull(
+                  reservationId, r'GcontestInspectionVars', 'reservationId'),
+              type: BuiltValueNullFieldError.checkNotNull(
+                  type, r'GcontestInspectionVars', 'type'),
+              comment: BuiltValueNullFieldError.checkNotNull(
+                  comment, r'GcontestInspectionVars', 'comment'),
+              reasonCode: reasonCode,
+              photoIds: _photoIds?.build());
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'photoIds';
+        _photoIds?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GcontestInspectionVars', _$failedField, e.toString());
+      }
+      rethrow;
+    }
     replace(_$result);
     return _$result;
   }

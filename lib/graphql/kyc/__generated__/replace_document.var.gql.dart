@@ -19,6 +19,8 @@ abstract class GreplaceDocumentVars
   int get documentId;
   String get fileName;
   String? get expiresAt;
+  String? get documentNumber;
+  String? get birthDate;
   static Serializer<GreplaceDocumentVars> get serializer =>
       _$greplaceDocumentVarsSerializer;
 

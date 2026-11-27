@@ -43,8 +43,14 @@ class KycWorkflow {
     required KycPickedFile? file,
     String? expiresAt,
     String? customLabel,
+    String? documentNumber,
+    String? birthDate,
   }) async {
     final replacing = kycIsReplacement(item);
+    final isLicence = item.typeCode == kycLicenceTypeCode;
+    final isIdentity = item.typeCode == kycIdentityTypeCode;
+    // A replacement starts from the date already on file (the holder does not change); the server rechecks it.
+    final birth = (birthDate ?? '').trim().isNotEmpty ? birthDate!.trim() : (isIdentity ? item.document?.birthDate : null);
     final errors = validateKycDocumentForm(
       typeCode: item.typeCode,
       expiryMode: item.expiryMode,
@@ -54,6 +60,8 @@ class KycWorkflow {
       customLabel: customLabel,
       today: _clock(),
       askLabel: !replacing,
+      documentNumber: documentNumber,
+      birthDate: birth,
     );
     if (!errors.isValid || file == null) return KycActionResult.invalidForm(errors);
 
@@ -62,9 +70,17 @@ class KycWorkflow {
 
     // A date that does not apply (expiry mode none) is never sent.
     final date = item.expiryMode == 'none' || (expiresAt ?? '').trim().isEmpty ? null : expiresAt!.trim();
+    final number = isLicence ? kycCleanLicenceNumber(documentNumber ?? '') : null;
+    final birthDay = isIdentity ? birth : null;
     final KycCall<KycDocumentInfo> call;
     if (replacing) {
-      call = await service.replaceDocument(documentId: item.document!.id!, fileName: upload.fileName!, expiresAt: date);
+      call = await service.replaceDocument(
+        documentId: item.document!.id!,
+        fileName: upload.fileName!,
+        expiresAt: date,
+        documentNumber: number,
+        birthDate: birthDay,
+      );
     } else {
       final label = (customLabel ?? '').trim();
       call = await service.submitDocument(
@@ -73,8 +89,28 @@ class KycWorkflow {
         listId: listId,
         expiresAt: date,
         customLabel: label.isEmpty ? null : label,
+        documentNumber: number,
+        birthDate: birthDay,
       );
     }
+    if (!call.isOk) return KycActionResult.failed(KycFailure.fromCall(call));
+    return KycActionResult.ok(document: call.data);
+  }
+
+  /// Identity document already on file without a date of birth (`needsBirthDate`): only the date is sent.
+  Future<KycActionResult> saveBirthDate(String? birthDate) async {
+    final problem = validateKycBirthDate(birthDate, today: _clock());
+    if (problem != null) return KycActionResult.invalidForm(KycFormErrors(birthDate: problem));
+    final call = await service.saveBirthDate(birthDate!.trim());
+    if (!call.isOk) return KycActionResult.failed(KycFailure.fromCall(call));
+    return KycActionResult.ok(document: call.data);
+  }
+
+  /// Licence already on file without its number (`needsNumber`): only the number is sent.
+  Future<KycActionResult> saveLicenseNumber(String? documentNumber) async {
+    final problem = validateKycLicenceNumber(documentNumber);
+    if (problem != null) return KycActionResult.invalidForm(KycFormErrors(number: problem));
+    final call = await service.saveLicenseNumber(kycCleanLicenceNumber(documentNumber!));
     if (!call.isOk) return KycActionResult.failed(KycFailure.fromCall(call));
     return KycActionResult.ok(document: call.data);
   }

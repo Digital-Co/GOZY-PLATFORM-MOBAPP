@@ -281,9 +281,14 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GaddDisputeStatementData.serializer)
       ..add(GaddDisputeStatementData_addDisputeStatement.serializer)
       ..add(GaddDisputeStatementData_addDisputeStatement_dispute.serializer)
+      ..add(
+          GaddDisputeStatementData_addDisputeStatement_dispute_amicableAgreement
+              .serializer)
       ..add(GaddDisputeStatementData_addDisputeStatement_dispute_decisions
           .serializer)
       ..add(GaddDisputeStatementData_addDisputeStatement_dispute_statements
+          .serializer)
+      ..add(GaddDisputeStatementData_addDisputeStatement_dispute_timeline
           .serializer)
       ..add(GaddDisputeStatementReq.serializer)
       ..add(GaddDisputeStatementVars.serializer)
@@ -346,6 +351,24 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GchangePasswordData_changePassword.serializer)
       ..add(GchangePasswordReq.serializer)
       ..add(GchangePasswordVars.serializer)
+      ..add(GconfirmAmicableAgreementData.serializer)
+      ..add(GconfirmAmicableAgreementData_confirmAmicableAgreement.serializer)
+      ..add(GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute
+          .serializer)
+      ..add(
+          GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_amicableAgreement
+              .serializer)
+      ..add(
+          GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_decisions
+              .serializer)
+      ..add(
+          GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_statements
+              .serializer)
+      ..add(
+          GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_timeline
+              .serializer)
+      ..add(GconfirmAmicableAgreementReq.serializer)
+      ..add(GconfirmAmicableAgreementVars.serializer)
       ..add(GconfirmPayPalExecuteData.serializer)
       ..add(GconfirmPayPalExecuteData_confirmPayPalExecute.serializer)
       ..add(GconfirmPayPalExecuteData_confirmPayPalExecute_results.serializer)
@@ -554,11 +577,26 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GcontactSupportVars.serializer)
       ..add(GcontestInspectionData.serializer)
       ..add(GcontestInspectionData_contestInspection.serializer)
+      ..add(GcontestInspectionData_contestInspection_dispute.serializer)
+      ..add(GcontestInspectionData_contestInspection_dispute_amicableAgreement
+          .serializer)
+      ..add(
+          GcontestInspectionData_contestInspection_dispute_decisions.serializer)
+      ..add(GcontestInspectionData_contestInspection_dispute_statements
+          .serializer)
+      ..add(
+          GcontestInspectionData_contestInspection_dispute_timeline.serializer)
       ..add(GcontestInspectionData_contestInspection_inspection.serializer)
+      ..add(GcontestInspectionData_contestInspection_inspection_changeRequest
+          .serializer)
       ..add(GcontestInspectionData_contestInspection_inspection_checklist
+          .serializer)
+      ..add(GcontestInspectionData_contestInspection_inspection_contest
           .serializer)
       ..add(
           GcontestInspectionData_contestInspection_inspection_photos.serializer)
+      ..add(GcontestInspectionData_contestInspection_inspection_validations
+          .serializer)
       ..add(GcontestInspectionData_contestInspection_viewerReview.serializer)
       ..add(GcontestInspectionReq.serializer)
       ..add(GcontestInspectionVars.serializer)
@@ -671,10 +709,19 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GdeleteUserData_deleteUser.serializer)
       ..add(GdeleteUserReq.serializer)
       ..add(GdeleteUserVars.serializer)
+      ..add(GdisputeFragmentData.serializer)
+      ..add(GdisputeFragmentData_amicableAgreement.serializer)
+      ..add(GdisputeFragmentData_decisions.serializer)
+      ..add(GdisputeFragmentData_statements.serializer)
+      ..add(GdisputeFragmentData_timeline.serializer)
+      ..add(GdisputeFragmentReq.serializer)
+      ..add(GdisputeFragmentVars.serializer)
       ..add(GdisputeResultFragmentData.serializer)
       ..add(GdisputeResultFragmentData_dispute.serializer)
+      ..add(GdisputeResultFragmentData_dispute_amicableAgreement.serializer)
       ..add(GdisputeResultFragmentData_dispute_decisions.serializer)
       ..add(GdisputeResultFragmentData_dispute_statements.serializer)
+      ..add(GdisputeResultFragmentData_dispute_timeline.serializer)
       ..add(GdisputeResultFragmentReq.serializer)
       ..add(GdisputeResultFragmentVars.serializer)
       ..add(GgetAllPurchaseServicePlanData.serializer)
@@ -941,8 +988,10 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GgetDisputeData.serializer)
       ..add(GgetDisputeData_getDispute.serializer)
       ..add(GgetDisputeData_getDispute_dispute.serializer)
+      ..add(GgetDisputeData_getDispute_dispute_amicableAgreement.serializer)
       ..add(GgetDisputeData_getDispute_dispute_decisions.serializer)
       ..add(GgetDisputeData_getDispute_dispute_statements.serializer)
+      ..add(GgetDisputeData_getDispute_dispute_timeline.serializer)
       ..add(GgetDisputeReq.serializer)
       ..add(GgetDisputeVars.serializer)
       ..add(GgetExploreListingsData.serializer)
@@ -1030,10 +1079,27 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GgetInspectionComparisonVars.serializer)
       ..add(GgetInspectionData.serializer)
       ..add(GgetInspectionData_getInspection.serializer)
+      ..add(GgetInspectionData_getInspection_dispute.serializer)
+      ..add(
+          GgetInspectionData_getInspection_dispute_amicableAgreement.serializer)
+      ..add(GgetInspectionData_getInspection_dispute_decisions.serializer)
+      ..add(GgetInspectionData_getInspection_dispute_statements.serializer)
+      ..add(GgetInspectionData_getInspection_dispute_timeline.serializer)
       ..add(GgetInspectionData_getInspection_inspection.serializer)
+      ..add(
+          GgetInspectionData_getInspection_inspection_changeRequest.serializer)
       ..add(GgetInspectionData_getInspection_inspection_checklist.serializer)
+      ..add(GgetInspectionData_getInspection_inspection_contest.serializer)
       ..add(GgetInspectionData_getInspection_inspection_photos.serializer)
+      ..add(GgetInspectionData_getInspection_inspection_validations.serializer)
       ..add(GgetInspectionData_getInspection_viewerReview.serializer)
+      ..add(GgetInspectionHistoryData.serializer)
+      ..add(GgetInspectionHistoryData_getInspectionHistory.serializer)
+      ..add(GgetInspectionHistoryData_getInspectionHistory_results.serializer)
+      ..add(GgetInspectionHistoryData_getInspectionHistory_results_changes
+          .serializer)
+      ..add(GgetInspectionHistoryReq.serializer)
+      ..add(GgetInspectionHistoryVars.serializer)
       ..add(GgetInspectionReq.serializer)
       ..add(GgetInspectionVars.serializer)
       ..add(GgetLayoutSettingsData.serializer)
@@ -1206,6 +1272,7 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GgetOwnerEarningsData.serializer)
       ..add(GgetOwnerEarningsData_getOwnerEarnings.serializer)
       ..add(GgetOwnerEarningsData_getOwnerEarnings_breakdown.serializer)
+      ..add(GgetOwnerEarningsData_getOwnerEarnings_optionLines.serializer)
       ..add(GgetOwnerEarningsData_getOwnerEarnings_period.serializer)
       ..add(GgetOwnerEarningsData_getOwnerEarnings_revenue.serializer)
       ..add(GgetOwnerEarningsData_getOwnerEarnings_rows.serializer)
@@ -1407,6 +1474,100 @@ Serializers _$serializers = (new Serializers().toBuilder()
           .serializer)
       ..add(GgetReservationData_getReservation_results_threadData.serializer)
       ..add(GgetReservationReq.serializer)
+      ..add(GgetReservationTabData.serializer)
+      ..add(GgetReservationTabData_getAllReservation.serializer)
+      ..add(GgetReservationTabData_getAllReservation_result.serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_cancellation
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_cancellationDetails
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_completedTotal
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_futureTransactionTotal
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_guestData.serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_guestData_userData
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_guestData_userVerification
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_hostData.serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_hostData_userData
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_hostData_userVerification
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_hostTransaction
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_inspectionSteps
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_inspectionSteps_checkin
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_inspectionSteps_checkout
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData.serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_carFeatures
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_carFeatures_dynamicItemName
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_carRules
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_carRules_dynamicItemName
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicCarType
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicListDescription
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicListTitle
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicListingDescription
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicListingTitle
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicModel
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_dynamicOdometer
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_dynamicYear
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_dynamicmake
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_listPhotos
+          .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_listingData
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_listingData_cancellation
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_listData_user
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_user_profile
+              .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_listData_user_verification
+              .serializer)
+      ..add(GgetReservationTabData_getAllReservation_result_reservationOptions
+          .serializer)
+      ..add(
+          GgetReservationTabData_getAllReservation_result_threadData.serializer)
+      ..add(GgetReservationTabData_getAllReservation_summaryCounts.serializer)
+      ..add(GgetReservationTabData_getAllReservation_tabCounts.serializer)
+      ..add(GgetReservationTabReq.serializer)
+      ..add(GgetReservationTabVars.serializer)
       ..add(GgetReservationVars.serializer)
       ..add(GgetReviewsListData.serializer)
       ..add(GgetReviewsListData_getReviews.serializer)
@@ -1728,17 +1889,28 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GinitiatePawaPayDepositReq.serializer)
       ..add(GinitiatePawaPayDepositVars.serializer)
       ..add(GinspectionFragmentData.serializer)
+      ..add(GinspectionFragmentData_changeRequest.serializer)
       ..add(GinspectionFragmentData_checklist.serializer)
+      ..add(GinspectionFragmentData_contest.serializer)
       ..add(GinspectionFragmentData_photos.serializer)
+      ..add(GinspectionFragmentData_validations.serializer)
       ..add(GinspectionFragmentReq.serializer)
       ..add(GinspectionFragmentVars.serializer)
       ..add(GinspectionPhotoFragmentData.serializer)
       ..add(GinspectionPhotoFragmentReq.serializer)
       ..add(GinspectionPhotoFragmentVars.serializer)
       ..add(GinspectionResultFragmentData.serializer)
+      ..add(GinspectionResultFragmentData_dispute.serializer)
+      ..add(GinspectionResultFragmentData_dispute_amicableAgreement.serializer)
+      ..add(GinspectionResultFragmentData_dispute_decisions.serializer)
+      ..add(GinspectionResultFragmentData_dispute_statements.serializer)
+      ..add(GinspectionResultFragmentData_dispute_timeline.serializer)
       ..add(GinspectionResultFragmentData_inspection.serializer)
+      ..add(GinspectionResultFragmentData_inspection_changeRequest.serializer)
       ..add(GinspectionResultFragmentData_inspection_checklist.serializer)
+      ..add(GinspectionResultFragmentData_inspection_contest.serializer)
       ..add(GinspectionResultFragmentData_inspection_photos.serializer)
+      ..add(GinspectionResultFragmentData_inspection_validations.serializer)
       ..add(GinspectionResultFragmentData_viewerReview.serializer)
       ..add(GinspectionResultFragmentReq.serializer)
       ..add(GinspectionResultFragmentVars.serializer)
@@ -1788,11 +1960,17 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GmanagePublishStatusData_managePublishStatus.serializer)
       ..add(GmanagePublishStatusReq.serializer)
       ..add(GmanagePublishStatusVars.serializer)
+      ..add(GnotifyKycPendingBookingData.serializer)
+      ..add(GnotifyKycPendingBookingData_notifyKycPendingBooking.serializer)
+      ..add(GnotifyKycPendingBookingReq.serializer)
+      ..add(GnotifyKycPendingBookingVars.serializer)
       ..add(GopenDisputeData.serializer)
       ..add(GopenDisputeData_openDispute.serializer)
       ..add(GopenDisputeData_openDispute_dispute.serializer)
+      ..add(GopenDisputeData_openDispute_dispute_amicableAgreement.serializer)
       ..add(GopenDisputeData_openDispute_dispute_decisions.serializer)
       ..add(GopenDisputeData_openDispute_dispute_statements.serializer)
+      ..add(GopenDisputeData_openDispute_dispute_timeline.serializer)
       ..add(GopenDisputeReq.serializer)
       ..add(GopenDisputeVars.serializer)
       ..add(GownerEarningsComponentsFragmentData.serializer)
@@ -1816,6 +1994,24 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GpriceSettingsData_getSearchSettings_results.serializer)
       ..add(GpriceSettingsReq.serializer)
       ..add(GpriceSettingsVars.serializer)
+      ..add(GproposeAmicableAgreementData.serializer)
+      ..add(GproposeAmicableAgreementData_proposeAmicableAgreement.serializer)
+      ..add(GproposeAmicableAgreementData_proposeAmicableAgreement_dispute
+          .serializer)
+      ..add(
+          GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_amicableAgreement
+              .serializer)
+      ..add(
+          GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_decisions
+              .serializer)
+      ..add(
+          GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_statements
+              .serializer)
+      ..add(
+          GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_timeline
+              .serializer)
+      ..add(GproposeAmicableAgreementReq.serializer)
+      ..add(GproposeAmicableAgreementVars.serializer)
       ..add(GreadMessageData.serializer)
       ..add(GreadMessageData_readMessage.serializer)
       ..add(GreadMessageReq.serializer)
@@ -1825,6 +2021,62 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GreplaceDocumentData_replaceDocument_document.serializer)
       ..add(GreplaceDocumentReq.serializer)
       ..add(GreplaceDocumentVars.serializer)
+      ..add(GrequestDisputeInterventionData.serializer)
+      ..add(
+          GrequestDisputeInterventionData_requestDisputeIntervention.serializer)
+      ..add(GrequestDisputeInterventionData_requestDisputeIntervention_dispute
+          .serializer)
+      ..add(
+          GrequestDisputeInterventionData_requestDisputeIntervention_dispute_amicableAgreement
+              .serializer)
+      ..add(
+          GrequestDisputeInterventionData_requestDisputeIntervention_dispute_decisions
+              .serializer)
+      ..add(
+          GrequestDisputeInterventionData_requestDisputeIntervention_dispute_statements
+              .serializer)
+      ..add(
+          GrequestDisputeInterventionData_requestDisputeIntervention_dispute_timeline
+              .serializer)
+      ..add(GrequestDisputeInterventionReq.serializer)
+      ..add(GrequestDisputeInterventionVars.serializer)
+      ..add(GrequestInspectionChangesData.serializer)
+      ..add(GrequestInspectionChangesData_requestInspectionChanges.serializer)
+      ..add(GrequestInspectionChangesData_requestInspectionChanges_dispute
+          .serializer)
+      ..add(
+          GrequestInspectionChangesData_requestInspectionChanges_dispute_amicableAgreement
+              .serializer)
+      ..add(
+          GrequestInspectionChangesData_requestInspectionChanges_dispute_decisions
+              .serializer)
+      ..add(
+          GrequestInspectionChangesData_requestInspectionChanges_dispute_statements
+              .serializer)
+      ..add(
+          GrequestInspectionChangesData_requestInspectionChanges_dispute_timeline
+              .serializer)
+      ..add(GrequestInspectionChangesData_requestInspectionChanges_inspection
+          .serializer)
+      ..add(
+          GrequestInspectionChangesData_requestInspectionChanges_inspection_changeRequest
+              .serializer)
+      ..add(
+          GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist
+              .serializer)
+      ..add(
+          GrequestInspectionChangesData_requestInspectionChanges_inspection_contest
+              .serializer)
+      ..add(
+          GrequestInspectionChangesData_requestInspectionChanges_inspection_photos
+              .serializer)
+      ..add(
+          GrequestInspectionChangesData_requestInspectionChanges_inspection_validations
+              .serializer)
+      ..add(GrequestInspectionChangesData_requestInspectionChanges_viewerReview
+          .serializer)
+      ..add(GrequestInspectionChangesReq.serializer)
+      ..add(GrequestInspectionChangesVars.serializer)
       ..add(GreservationFragmentData.serializer)
       ..add(GreservationFragmentData_cancellation.serializer)
       ..add(GreservationFragmentData_cancellationDetails.serializer)
@@ -1957,12 +2209,34 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GreviewsFragmentData_userData_userVerification.serializer)
       ..add(GreviewsFragmentReq.serializer)
       ..add(GreviewsFragmentVars.serializer)
+      ..add(GsaveBirthDateData.serializer)
+      ..add(GsaveBirthDateData_saveBirthDate.serializer)
+      ..add(GsaveBirthDateData_saveBirthDate_document.serializer)
+      ..add(GsaveBirthDateReq.serializer)
+      ..add(GsaveBirthDateVars.serializer)
       ..add(GsaveInspectionDraftData.serializer)
       ..add(GsaveInspectionDraftData_saveInspectionDraft.serializer)
+      ..add(GsaveInspectionDraftData_saveInspectionDraft_dispute.serializer)
+      ..add(
+          GsaveInspectionDraftData_saveInspectionDraft_dispute_amicableAgreement
+              .serializer)
+      ..add(GsaveInspectionDraftData_saveInspectionDraft_dispute_decisions
+          .serializer)
+      ..add(GsaveInspectionDraftData_saveInspectionDraft_dispute_statements
+          .serializer)
+      ..add(GsaveInspectionDraftData_saveInspectionDraft_dispute_timeline
+          .serializer)
       ..add(GsaveInspectionDraftData_saveInspectionDraft_inspection.serializer)
+      ..add(
+          GsaveInspectionDraftData_saveInspectionDraft_inspection_changeRequest
+              .serializer)
       ..add(GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist
           .serializer)
+      ..add(GsaveInspectionDraftData_saveInspectionDraft_inspection_contest
+          .serializer)
       ..add(GsaveInspectionDraftData_saveInspectionDraft_inspection_photos
+          .serializer)
+      ..add(GsaveInspectionDraftData_saveInspectionDraft_inspection_validations
           .serializer)
       ..add(
           GsaveInspectionDraftData_saveInspectionDraft_viewerReview.serializer)
@@ -1973,6 +2247,11 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GsaveKycProfileData_saveKycProfile_profile.serializer)
       ..add(GsaveKycProfileReq.serializer)
       ..add(GsaveKycProfileVars.serializer)
+      ..add(GsaveLicenseNumberData.serializer)
+      ..add(GsaveLicenseNumberData_saveLicenseNumber.serializer)
+      ..add(GsaveLicenseNumberData_saveLicenseNumber_document.serializer)
+      ..add(GsaveLicenseNumberReq.serializer)
+      ..add(GsaveLicenseNumberVars.serializer)
       ..add(GsaveListingOptionData.serializer)
       ..add(GsaveListingOptionData_saveListingOption.serializer)
       ..add(GsaveListingOptionData_saveListingOption_results.serializer)
@@ -2037,9 +2316,20 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GshowUserProfileVars.serializer)
       ..add(GsubmitCheckoutData.serializer)
       ..add(GsubmitCheckoutData_submitCheckout.serializer)
+      ..add(GsubmitCheckoutData_submitCheckout_dispute.serializer)
+      ..add(GsubmitCheckoutData_submitCheckout_dispute_amicableAgreement
+          .serializer)
+      ..add(GsubmitCheckoutData_submitCheckout_dispute_decisions.serializer)
+      ..add(GsubmitCheckoutData_submitCheckout_dispute_statements.serializer)
+      ..add(GsubmitCheckoutData_submitCheckout_dispute_timeline.serializer)
       ..add(GsubmitCheckoutData_submitCheckout_inspection.serializer)
+      ..add(GsubmitCheckoutData_submitCheckout_inspection_changeRequest
+          .serializer)
       ..add(GsubmitCheckoutData_submitCheckout_inspection_checklist.serializer)
+      ..add(GsubmitCheckoutData_submitCheckout_inspection_contest.serializer)
       ..add(GsubmitCheckoutData_submitCheckout_inspection_photos.serializer)
+      ..add(
+          GsubmitCheckoutData_submitCheckout_inspection_validations.serializer)
       ..add(GsubmitCheckoutData_submitCheckout_viewerReview.serializer)
       ..add(GsubmitCheckoutReq.serializer)
       ..add(GsubmitCheckoutVars.serializer)
@@ -2112,10 +2402,25 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GuserVerifiedInfoFragmentVars.serializer)
       ..add(GvalidateInspectionData.serializer)
       ..add(GvalidateInspectionData_validateInspection.serializer)
+      ..add(GvalidateInspectionData_validateInspection_dispute.serializer)
+      ..add(GvalidateInspectionData_validateInspection_dispute_amicableAgreement
+          .serializer)
+      ..add(GvalidateInspectionData_validateInspection_dispute_decisions
+          .serializer)
+      ..add(GvalidateInspectionData_validateInspection_dispute_statements
+          .serializer)
+      ..add(GvalidateInspectionData_validateInspection_dispute_timeline
+          .serializer)
       ..add(GvalidateInspectionData_validateInspection_inspection.serializer)
+      ..add(GvalidateInspectionData_validateInspection_inspection_changeRequest
+          .serializer)
       ..add(GvalidateInspectionData_validateInspection_inspection_checklist
           .serializer)
+      ..add(GvalidateInspectionData_validateInspection_inspection_contest
+          .serializer)
       ..add(GvalidateInspectionData_validateInspection_inspection_photos
+          .serializer)
+      ..add(GvalidateInspectionData_validateInspection_inspection_validations
           .serializer)
       ..add(GvalidateInspectionData_validateInspection_viewerReview.serializer)
       ..add(GvalidateInspectionReq.serializer)
@@ -2230,6 +2535,9 @@ Serializers _$serializers = (new Serializers().toBuilder()
           const FullType(BuiltList,
               const [const FullType(GInspectionChecklistAnswerInput)]),
           () => new ListBuilder<GInspectionChecklistAnswerInput>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType(int)]),
+          () => new ListBuilder<int>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType(int)]),
           () => new ListBuilder<int>())
@@ -2391,20 +2699,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
-                GaddDisputeStatementData_addDisputeStatement_dispute_statements)
-          ]),
-          () => new ListBuilder<
-              GaddDisputeStatementData_addDisputeStatement_dispute_statements?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GaddDisputeStatementData_addDisputeStatement_dispute_decisions)
-          ]),
-          () => new ListBuilder<
-              GaddDisputeStatementData_addDisputeStatement_dispute_decisions?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
                 GallThreadsFragmentData_listData_dynamicListingTitle)
           ]),
           () => new ListBuilder<
@@ -2540,6 +2834,13 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
+                GcontestInspectionData_contestInspection_inspection_validations)
+          ]),
+          () => new ListBuilder<
+              GcontestInspectionData_contestInspection_inspection_validations?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
                 GcreateReservationData_createReservation_results_listData_dynamicListingTitle)
           ]),
           () => new ListBuilder<
@@ -2596,20 +2897,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
           ]),
           () => new ListBuilder<
               GdeleteListingOptionData_deleteListingOption_results?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GdisputeResultFragmentData_dispute_statements)
-          ]),
-          () =>
-              new ListBuilder<GdisputeResultFragmentData_dispute_statements?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GdisputeResultFragmentData_dispute_decisions)
-          ]),
-          () =>
-              new ListBuilder<GdisputeResultFragmentData_dispute_decisions?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -2806,20 +3093,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
-                GgetDisputeData_getDispute_dispute_statements)
-          ]),
-          () =>
-              new ListBuilder<GgetDisputeData_getDispute_dispute_statements?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GgetDisputeData_getDispute_dispute_decisions)
-          ]),
-          () =>
-              new ListBuilder<GgetDisputeData_getDispute_dispute_decisions?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
                 GgetExploreListingsData_getMostViewedListing_results)
           ]),
           () => new ListBuilder<
@@ -2929,6 +3202,27 @@ Serializers _$serializers = (new Serializers().toBuilder()
           ]),
           () => new ListBuilder<
               GgetInspectionData_getInspection_inspection_photos?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetInspectionData_getInspection_inspection_validations)
+          ]),
+          () => new ListBuilder<
+              GgetInspectionData_getInspection_inspection_validations?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetInspectionHistoryData_getInspectionHistory_results)
+          ]),
+          () => new ListBuilder<
+              GgetInspectionHistoryData_getInspectionHistory_results?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetInspectionHistoryData_getInspectionHistory_results_changes)
+          ]),
+          () => new ListBuilder<
+              GgetInspectionHistoryData_getInspectionHistory_results_changes?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3110,10 +3404,10 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
-                GgetOwnerEarningsData_getOwnerEarnings_series_points)
+                GgetOwnerEarningsData_getOwnerEarnings_optionLines)
           ]),
           () => new ListBuilder<
-              GgetOwnerEarningsData_getOwnerEarnings_series_points?>())
+              GgetOwnerEarningsData_getOwnerEarnings_optionLines?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3126,6 +3420,13 @@ Serializers _$serializers = (new Serializers().toBuilder()
             const FullType.nullable(GgetOwnerEarningsData_getOwnerEarnings_rows)
           ]),
           () => new ListBuilder<GgetOwnerEarningsData_getOwnerEarnings_rows?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetOwnerEarningsData_getOwnerEarnings_series_points)
+          ]),
+          () => new ListBuilder<
+              GgetOwnerEarningsData_getOwnerEarnings_series_points?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3236,6 +3537,58 @@ Serializers _$serializers = (new Serializers().toBuilder()
           ]),
           () => new ListBuilder<
               GgetReservationData_getReservation_results_reservationOptions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_listData_dynamicListingTitle)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_listData_dynamicListingTitle?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_listData_dynamicListingDescription)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_listData_dynamicListingDescription?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_listData_carRules)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_listData_carRules?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_listData_carFeatures)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_listData_carFeatures?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_listData_listPhotos)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_listData_listPhotos?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetReservationTabData_getAllReservation_result_reservationOptions)
+          ]),
+          () => new ListBuilder<
+              GgetReservationTabData_getAllReservation_result_reservationOptions?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType.nullable(String)]),
           () => new ListBuilder<String?>())
@@ -3450,6 +3803,11 @@ Serializers _$serializers = (new Serializers().toBuilder()
           () => new ListBuilder<GinspectionFragmentData_photos?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
+            const FullType.nullable(GinspectionFragmentData_validations)
+          ]),
+          () => new ListBuilder<GinspectionFragmentData_validations?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
             const FullType.nullable(
                 GinspectionResultFragmentData_inspection_checklist)
           ]),
@@ -3462,6 +3820,13 @@ Serializers _$serializers = (new Serializers().toBuilder()
           ]),
           () => new ListBuilder<
               GinspectionResultFragmentData_inspection_photos?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GinspectionResultFragmentData_inspection_validations)
+          ]),
+          () => new ListBuilder<
+              GinspectionResultFragmentData_inspection_validations?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3483,23 +3848,30 @@ Serializers _$serializers = (new Serializers().toBuilder()
               GlistingSettingsTypesFragmentData_listSettings?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
-            const FullType.nullable(
-                GopenDisputeData_openDispute_dispute_statements)
-          ]),
-          () => new ListBuilder<
-              GopenDisputeData_openDispute_dispute_statements?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GopenDisputeData_openDispute_dispute_decisions)
-          ]),
-          () => new ListBuilder<
-              GopenDisputeData_openDispute_dispute_decisions?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
             const FullType.nullable(GownerReportingSeriesFragmentData_points)
           ]),
           () => new ListBuilder<GownerReportingSeriesFragmentData_points?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist)
+          ]),
+          () => new ListBuilder<
+              GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GrequestInspectionChangesData_requestInspectionChanges_inspection_photos)
+          ]),
+          () => new ListBuilder<
+              GrequestInspectionChangesData_requestInspectionChanges_inspection_photos?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GrequestInspectionChangesData_requestInspectionChanges_inspection_validations)
+          ]),
+          () => new ListBuilder<
+              GrequestInspectionChangesData_requestInspectionChanges_inspection_validations?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3603,6 +3975,13 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
+                GsaveInspectionDraftData_saveInspectionDraft_inspection_validations)
+          ]),
+          () => new ListBuilder<
+              GsaveInspectionDraftData_saveInspectionDraft_inspection_validations?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
                 GsaveListingOptionData_saveListingOption_results)
           ]),
           () => new ListBuilder<
@@ -3637,6 +4016,13 @@ Serializers _$serializers = (new Serializers().toBuilder()
               GsubmitCheckoutData_submitCheckout_inspection_photos?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
+            const FullType.nullable(
+                GsubmitCheckoutData_submitCheckout_inspection_validations)
+          ]),
+          () => new ListBuilder<
+              GsubmitCheckoutData_submitCheckout_inspection_validations?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
             const FullType.nullable(GuserReviewsData_userReviews_results)
           ]),
           () => new ListBuilder<GuserReviewsData_userReviews_results?>())
@@ -3654,6 +4040,13 @@ Serializers _$serializers = (new Serializers().toBuilder()
           ]),
           () => new ListBuilder<
               GvalidateInspectionData_validateInspection_inspection_photos?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GvalidateInspectionData_validateInspection_inspection_validations)
+          ]),
+          () => new ListBuilder<
+              GvalidateInspectionData_validateInspection_inspection_validations?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3796,6 +4189,455 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType.nullable(String)]),
           () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GaddDisputeStatementData_addDisputeStatement_dispute_timeline)
+          ]),
+          () => new ListBuilder<
+              GaddDisputeStatementData_addDisputeStatement_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GaddDisputeStatementData_addDisputeStatement_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GaddDisputeStatementData_addDisputeStatement_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GaddDisputeStatementData_addDisputeStatement_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GaddDisputeStatementData_addDisputeStatement_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_timeline)
+          ]),
+          () => new ListBuilder<
+              GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GconfirmAmicableAgreementData_confirmAmicableAgreement_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GcontestInspectionData_contestInspection_dispute_timeline)
+          ]),
+          () => new ListBuilder<
+              GcontestInspectionData_contestInspection_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GcontestInspectionData_contestInspection_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GcontestInspectionData_contestInspection_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GcontestInspectionData_contestInspection_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GcontestInspectionData_contestInspection_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType.nullable(GdisputeFragmentData_timeline)]),
+          () => new ListBuilder<GdisputeFragmentData_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType.nullable(GdisputeFragmentData_statements)]),
+          () => new ListBuilder<GdisputeFragmentData_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList,
+              const [const FullType.nullable(GdisputeFragmentData_decisions)]),
+          () => new ListBuilder<GdisputeFragmentData_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(GdisputeResultFragmentData_dispute_timeline)
+          ]),
+          () => new ListBuilder<GdisputeResultFragmentData_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GdisputeResultFragmentData_dispute_statements)
+          ]),
+          () =>
+              new ListBuilder<GdisputeResultFragmentData_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GdisputeResultFragmentData_dispute_decisions)
+          ]),
+          () =>
+              new ListBuilder<GdisputeResultFragmentData_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(GgetDisputeData_getDispute_dispute_timeline)
+          ]),
+          () => new ListBuilder<GgetDisputeData_getDispute_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetDisputeData_getDispute_dispute_statements)
+          ]),
+          () =>
+              new ListBuilder<GgetDisputeData_getDispute_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetDisputeData_getDispute_dispute_decisions)
+          ]),
+          () =>
+              new ListBuilder<GgetDisputeData_getDispute_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetInspectionData_getInspection_dispute_timeline)
+          ]),
+          () => new ListBuilder<
+              GgetInspectionData_getInspection_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetInspectionData_getInspection_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GgetInspectionData_getInspection_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetInspectionData_getInspection_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GgetInspectionData_getInspection_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GinspectionResultFragmentData_dispute_timeline)
+          ]),
+          () => new ListBuilder<
+              GinspectionResultFragmentData_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GinspectionResultFragmentData_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GinspectionResultFragmentData_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GinspectionResultFragmentData_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GinspectionResultFragmentData_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GopenDisputeData_openDispute_dispute_timeline)
+          ]),
+          () =>
+              new ListBuilder<GopenDisputeData_openDispute_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GopenDisputeData_openDispute_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GopenDisputeData_openDispute_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GopenDisputeData_openDispute_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GopenDisputeData_openDispute_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_timeline)
+          ]),
+          () => new ListBuilder<
+              GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GrequestDisputeInterventionData_requestDisputeIntervention_dispute_timeline)
+          ]),
+          () => new ListBuilder<
+              GrequestDisputeInterventionData_requestDisputeIntervention_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GrequestDisputeInterventionData_requestDisputeIntervention_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GrequestDisputeInterventionData_requestDisputeIntervention_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GrequestDisputeInterventionData_requestDisputeIntervention_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GrequestDisputeInterventionData_requestDisputeIntervention_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GrequestInspectionChangesData_requestInspectionChanges_dispute_timeline)
+          ]),
+          () => new ListBuilder<
+              GrequestInspectionChangesData_requestInspectionChanges_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GrequestInspectionChangesData_requestInspectionChanges_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GrequestInspectionChangesData_requestInspectionChanges_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GrequestInspectionChangesData_requestInspectionChanges_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GrequestInspectionChangesData_requestInspectionChanges_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GsaveInspectionDraftData_saveInspectionDraft_dispute_timeline)
+          ]),
+          () => new ListBuilder<
+              GsaveInspectionDraftData_saveInspectionDraft_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GsaveInspectionDraftData_saveInspectionDraft_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GsaveInspectionDraftData_saveInspectionDraft_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GsaveInspectionDraftData_saveInspectionDraft_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GsaveInspectionDraftData_saveInspectionDraft_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GsubmitCheckoutData_submitCheckout_dispute_timeline)
+          ]),
+          () => new ListBuilder<
+              GsubmitCheckoutData_submitCheckout_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GsubmitCheckoutData_submitCheckout_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GsubmitCheckoutData_submitCheckout_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GsubmitCheckoutData_submitCheckout_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GsubmitCheckoutData_submitCheckout_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(String)]),
+          () => new ListBuilder<String?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GvalidateInspectionData_validateInspection_dispute_timeline)
+          ]),
+          () => new ListBuilder<
+              GvalidateInspectionData_validateInspection_dispute_timeline?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GvalidateInspectionData_validateInspection_dispute_statements)
+          ]),
+          () => new ListBuilder<
+              GvalidateInspectionData_validateInspection_dispute_statements?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GvalidateInspectionData_validateInspection_dispute_decisions)
+          ]),
+          () => new ListBuilder<
+              GvalidateInspectionData_validateInspection_dispute_decisions?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [const FullType.nullable(int)]),
+          () => new ListBuilder<int?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType.nullable(int)]),
           () => new ListBuilder<int?>())

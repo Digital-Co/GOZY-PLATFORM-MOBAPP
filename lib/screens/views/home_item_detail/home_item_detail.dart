@@ -15,7 +15,6 @@ import 'package:gozy/resources/app_font.dart';
 import 'package:gozy/resources/app_lang.dart';
 import 'package:gozy/screens/binding/booking_binding.dart';
 import 'package:gozy/screens/views/base_controller.dart';
-import 'package:gozy/screens/views/booking/about_license_trip/about_license.dart';
 import 'package:gozy/screens/views/booking/about_license_trip/about_trip.dart';
 import 'package:gozy/screens/views/booking/confirm_pay/confirm_pay_page.dart';
 import 'package:gozy/screens/views/booking/generate_with_ai/generate_with_ai.dart';
@@ -850,8 +849,6 @@ class HomeItemDetailState extends CustomStatefulWidgetState<HomeItemDetailView>
         Get.lazyPut<HomeItemDetailController>(() => HomeItemDetailController(), fenix: true);
         Get.to(() => HomeItemDetailView(), arguments: param, routeName: '/itemdetail${photoUploadSizeInMb--}')
             ?.then((value) {});
-      case HomeItemDetailScreen.aboutLicencePage:
-        Get.to(AboutLicense(), binding: BookingBinding());
       case HomeItemDetailScreen.aboutTrip:
         Get.to(AboutTrip(), binding: BookingBinding());
 

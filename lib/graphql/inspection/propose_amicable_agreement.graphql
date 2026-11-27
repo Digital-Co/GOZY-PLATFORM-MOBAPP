@@ -1,0 +1,7 @@
+# import 'package:gozy/graphql/inspection/dispute_result_fragment.graphql'
+
+mutation proposeAmicableAgreement($disputeId: Int!, $version: Int) {
+  proposeAmicableAgreement(disputeId: $disputeId, version: $version) {
+    ...disputeResultFragment
+  }
+}
