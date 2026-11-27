@@ -526,22 +526,11 @@ abstract class GsaveInspectionDraftData_saveInspectionDraft_inspection
   @override
   String? get authorRole;
   @override
-  String? get generalState;
-  @override
-  int? get mileage;
-  @override
-  String? get fuelLevel;
-  @override
-  bool? get keysConfirmed;
-  @override
   bool? get hasDamage;
   @override
   String? get damageDescription;
   @override
   String? get comment;
-  @override
-  BuiltList<GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist?>?
-      get checklist;
   @override
   String? get hostValidatedAt;
   @override
@@ -600,53 +589,6 @@ abstract class GsaveInspectionDraftData_saveInspectionDraft_inspection
         GsaveInspectionDraftData_saveInspectionDraft_inspection.serializer,
         json,
       );
-}
-
-abstract class GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist
-    implements
-        Built<GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist,
-            GsaveInspectionDraftData_saveInspectionDraft_inspection_checklistBuilder>,
-        _i2.GinspectionResultFragment_inspection_checklist,
-        _i4.GinspectionFragment_checklist {
-  GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist._();
-
-  factory GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist(
-          [void Function(
-                  GsaveInspectionDraftData_saveInspectionDraft_inspection_checklistBuilder
-                      b)
-              updates]) =
-      _$GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist;
-
-  static void _initializeBuilder(
-          GsaveInspectionDraftData_saveInspectionDraft_inspection_checklistBuilder
-              b) =>
-      b..G__typename = 'InspectionChecklistAnswer';
-
-  @override
-  @BuiltValueField(wireName: '__typename')
-  String get G__typename;
-  @override
-  String? get key;
-  @override
-  bool? get present;
-  static Serializer<
-          GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist>
-      get serializer =>
-          _$gsaveInspectionDraftDataSaveInspectionDraftInspectionChecklistSerializer;
-
-  @override
-  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
-        GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist
-            .serializer,
-        this,
-      ) as Map<String, dynamic>);
-
-  static GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist?
-      fromJson(Map<String, dynamic> json) => _i1.serializers.deserializeWith(
-            GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist
-                .serializer,
-            json,
-          );
 }
 
 abstract class GsaveInspectionDraftData_saveInspectionDraft_inspection_photos

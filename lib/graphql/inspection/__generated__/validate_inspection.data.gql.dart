@@ -520,22 +520,11 @@ abstract class GvalidateInspectionData_validateInspection_inspection
   @override
   String? get authorRole;
   @override
-  String? get generalState;
-  @override
-  int? get mileage;
-  @override
-  String? get fuelLevel;
-  @override
-  bool? get keysConfirmed;
-  @override
   bool? get hasDamage;
   @override
   String? get damageDescription;
   @override
   String? get comment;
-  @override
-  BuiltList<GvalidateInspectionData_validateInspection_inspection_checklist?>?
-      get checklist;
   @override
   String? get hostValidatedAt;
   @override
@@ -593,53 +582,6 @@ abstract class GvalidateInspectionData_validateInspection_inspection
         GvalidateInspectionData_validateInspection_inspection.serializer,
         json,
       );
-}
-
-abstract class GvalidateInspectionData_validateInspection_inspection_checklist
-    implements
-        Built<GvalidateInspectionData_validateInspection_inspection_checklist,
-            GvalidateInspectionData_validateInspection_inspection_checklistBuilder>,
-        _i2.GinspectionResultFragment_inspection_checklist,
-        _i4.GinspectionFragment_checklist {
-  GvalidateInspectionData_validateInspection_inspection_checklist._();
-
-  factory GvalidateInspectionData_validateInspection_inspection_checklist(
-          [void Function(
-                  GvalidateInspectionData_validateInspection_inspection_checklistBuilder
-                      b)
-              updates]) =
-      _$GvalidateInspectionData_validateInspection_inspection_checklist;
-
-  static void _initializeBuilder(
-          GvalidateInspectionData_validateInspection_inspection_checklistBuilder
-              b) =>
-      b..G__typename = 'InspectionChecklistAnswer';
-
-  @override
-  @BuiltValueField(wireName: '__typename')
-  String get G__typename;
-  @override
-  String? get key;
-  @override
-  bool? get present;
-  static Serializer<
-          GvalidateInspectionData_validateInspection_inspection_checklist>
-      get serializer =>
-          _$gvalidateInspectionDataValidateInspectionInspectionChecklistSerializer;
-
-  @override
-  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
-        GvalidateInspectionData_validateInspection_inspection_checklist
-            .serializer,
-        this,
-      ) as Map<String, dynamic>);
-
-  static GvalidateInspectionData_validateInspection_inspection_checklist?
-      fromJson(Map<String, dynamic> json) => _i1.serializers.deserializeWith(
-            GvalidateInspectionData_validateInspection_inspection_checklist
-                .serializer,
-            json,
-          );
 }
 
 abstract class GvalidateInspectionData_validateInspection_inspection_photos
