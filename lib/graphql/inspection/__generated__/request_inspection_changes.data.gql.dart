@@ -551,23 +551,11 @@ abstract class GrequestInspectionChangesData_requestInspectionChanges_inspection
   @override
   String? get authorRole;
   @override
-  String? get generalState;
-  @override
-  int? get mileage;
-  @override
-  String? get fuelLevel;
-  @override
-  bool? get keysConfirmed;
-  @override
   bool? get hasDamage;
   @override
   String? get damageDescription;
   @override
   String? get comment;
-  @override
-  BuiltList<
-          GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist?>?
-      get checklist;
   @override
   String? get hostValidatedAt;
   @override
@@ -627,54 +615,6 @@ abstract class GrequestInspectionChangesData_requestInspectionChanges_inspection
   static GrequestInspectionChangesData_requestInspectionChanges_inspection?
       fromJson(Map<String, dynamic> json) => _i1.serializers.deserializeWith(
             GrequestInspectionChangesData_requestInspectionChanges_inspection
-                .serializer,
-            json,
-          );
-}
-
-abstract class GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist
-    implements
-        Built<
-            GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist,
-            GrequestInspectionChangesData_requestInspectionChanges_inspection_checklistBuilder>,
-        _i2.GinspectionResultFragment_inspection_checklist,
-        _i4.GinspectionFragment_checklist {
-  GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist._();
-
-  factory GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist(
-          [void Function(
-                  GrequestInspectionChangesData_requestInspectionChanges_inspection_checklistBuilder
-                      b)
-              updates]) =
-      _$GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist;
-
-  static void _initializeBuilder(
-          GrequestInspectionChangesData_requestInspectionChanges_inspection_checklistBuilder
-              b) =>
-      b..G__typename = 'InspectionChecklistAnswer';
-
-  @override
-  @BuiltValueField(wireName: '__typename')
-  String get G__typename;
-  @override
-  String? get key;
-  @override
-  bool? get present;
-  static Serializer<
-          GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist>
-      get serializer =>
-          _$grequestInspectionChangesDataRequestInspectionChangesInspectionChecklistSerializer;
-
-  @override
-  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
-        GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist
-            .serializer,
-        this,
-      ) as Map<String, dynamic>);
-
-  static GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist?
-      fromJson(Map<String, dynamic> json) => _i1.serializers.deserializeWith(
-            GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist
                 .serializer,
             json,
           );

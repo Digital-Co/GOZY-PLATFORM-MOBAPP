@@ -589,8 +589,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GcontestInspectionData_contestInspection_inspection.serializer)
       ..add(GcontestInspectionData_contestInspection_inspection_changeRequest
           .serializer)
-      ..add(GcontestInspectionData_contestInspection_inspection_checklist
-          .serializer)
       ..add(GcontestInspectionData_contestInspection_inspection_contest
           .serializer)
       ..add(
@@ -965,11 +963,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
               .serializer)
       ..add(GgetBillingCalculationReq.serializer)
       ..add(GgetBillingCalculationVars.serializer)
-      ..add(GgetChecklistData.serializer)
-      ..add(GgetChecklistData_getChecklist.serializer)
-      ..add(GgetChecklistData_getChecklist_results.serializer)
-      ..add(GgetChecklistReq.serializer)
-      ..add(GgetChecklistVars.serializer)
       ..add(GgetCountriesData.serializer)
       ..add(GgetCountriesData_getCountries.serializer)
       ..add(GgetCountriesData_getCountries_results.serializer)
@@ -1071,12 +1064,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GgetImageBannerData_getImageBanner_result.serializer)
       ..add(GgetImageBannerReq.serializer)
       ..add(GgetImageBannerVars.serializer)
-      ..add(GgetInspectionComparisonData.serializer)
-      ..add(GgetInspectionComparisonData_getInspectionComparison.serializer)
-      ..add(GgetInspectionComparisonData_getInspectionComparison_alerts
-          .serializer)
-      ..add(GgetInspectionComparisonReq.serializer)
-      ..add(GgetInspectionComparisonVars.serializer)
       ..add(GgetInspectionData.serializer)
       ..add(GgetInspectionData_getInspection.serializer)
       ..add(GgetInspectionData_getInspection_dispute.serializer)
@@ -1088,7 +1075,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GgetInspectionData_getInspection_inspection.serializer)
       ..add(
           GgetInspectionData_getInspection_inspection_changeRequest.serializer)
-      ..add(GgetInspectionData_getInspection_inspection_checklist.serializer)
       ..add(GgetInspectionData_getInspection_inspection_contest.serializer)
       ..add(GgetInspectionData_getInspection_inspection_photos.serializer)
       ..add(GgetInspectionData_getInspection_inspection_validations.serializer)
@@ -1890,7 +1876,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GinitiatePawaPayDepositVars.serializer)
       ..add(GinspectionFragmentData.serializer)
       ..add(GinspectionFragmentData_changeRequest.serializer)
-      ..add(GinspectionFragmentData_checklist.serializer)
       ..add(GinspectionFragmentData_contest.serializer)
       ..add(GinspectionFragmentData_photos.serializer)
       ..add(GinspectionFragmentData_validations.serializer)
@@ -1907,7 +1892,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GinspectionResultFragmentData_dispute_timeline.serializer)
       ..add(GinspectionResultFragmentData_inspection.serializer)
       ..add(GinspectionResultFragmentData_inspection_changeRequest.serializer)
-      ..add(GinspectionResultFragmentData_inspection_checklist.serializer)
       ..add(GinspectionResultFragmentData_inspection_contest.serializer)
       ..add(GinspectionResultFragmentData_inspection_photos.serializer)
       ..add(GinspectionResultFragmentData_inspection_validations.serializer)
@@ -1964,15 +1948,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GnotifyKycPendingBookingData_notifyKycPendingBooking.serializer)
       ..add(GnotifyKycPendingBookingReq.serializer)
       ..add(GnotifyKycPendingBookingVars.serializer)
-      ..add(GopenDisputeData.serializer)
-      ..add(GopenDisputeData_openDispute.serializer)
-      ..add(GopenDisputeData_openDispute_dispute.serializer)
-      ..add(GopenDisputeData_openDispute_dispute_amicableAgreement.serializer)
-      ..add(GopenDisputeData_openDispute_dispute_decisions.serializer)
-      ..add(GopenDisputeData_openDispute_dispute_statements.serializer)
-      ..add(GopenDisputeData_openDispute_dispute_timeline.serializer)
-      ..add(GopenDisputeReq.serializer)
-      ..add(GopenDisputeVars.serializer)
       ..add(GownerEarningsComponentsFragmentData.serializer)
       ..add(GownerEarningsComponentsFragmentReq.serializer)
       ..add(GownerEarningsComponentsFragmentVars.serializer)
@@ -2060,9 +2035,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
           .serializer)
       ..add(
           GrequestInspectionChangesData_requestInspectionChanges_inspection_changeRequest
-              .serializer)
-      ..add(
-          GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist
               .serializer)
       ..add(
           GrequestInspectionChangesData_requestInspectionChanges_inspection_contest
@@ -2230,8 +2202,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(
           GsaveInspectionDraftData_saveInspectionDraft_inspection_changeRequest
               .serializer)
-      ..add(GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist
-          .serializer)
       ..add(GsaveInspectionDraftData_saveInspectionDraft_inspection_contest
           .serializer)
       ..add(GsaveInspectionDraftData_saveInspectionDraft_inspection_photos
@@ -2325,7 +2295,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GsubmitCheckoutData_submitCheckout_inspection.serializer)
       ..add(GsubmitCheckoutData_submitCheckout_inspection_changeRequest
           .serializer)
-      ..add(GsubmitCheckoutData_submitCheckout_inspection_checklist.serializer)
       ..add(GsubmitCheckoutData_submitCheckout_inspection_contest.serializer)
       ..add(GsubmitCheckoutData_submitCheckout_inspection_photos.serializer)
       ..add(
@@ -2413,8 +2382,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
           .serializer)
       ..add(GvalidateInspectionData_validateInspection_inspection.serializer)
       ..add(GvalidateInspectionData_validateInspection_inspection_changeRequest
-          .serializer)
-      ..add(GvalidateInspectionData_validateInspection_inspection_checklist
           .serializer)
       ..add(GvalidateInspectionData_validateInspection_inspection_contest
           .serializer)
@@ -2820,13 +2787,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
-                GcontestInspectionData_contestInspection_inspection_checklist)
-          ]),
-          () => new ListBuilder<
-              GcontestInspectionData_contestInspection_inspection_checklist?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
                 GcontestInspectionData_contestInspection_inspection_photos)
           ]),
           () => new ListBuilder<
@@ -3075,11 +3035,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
               GgetBillingCalculationData_getBillingCalculation_result_specialPricing?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
-            const FullType.nullable(GgetChecklistData_getChecklist_results)
-          ]),
-          () => new ListBuilder<GgetChecklistData_getChecklist_results?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
             const FullType.nullable(GgetCountriesData_getCountries_results)
           ]),
           () => new ListBuilder<GgetCountriesData_getCountries_results?>())
@@ -3181,20 +3136,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
           ]),
           () => new ListBuilder<
               GgetExploreListingsData_getRecommend_results_listPhotos?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GgetInspectionComparisonData_getInspectionComparison_alerts)
-          ]),
-          () => new ListBuilder<
-              GgetInspectionComparisonData_getInspectionComparison_alerts?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GgetInspectionData_getInspection_inspection_checklist)
-          ]),
-          () => new ListBuilder<
-              GgetInspectionData_getInspection_inspection_checklist?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3793,11 +3734,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
           () => new ListBuilder<
               GgetWishListGroupData_getWishListGroup_results_wishLists_listData_listPhotos?>())
       ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(GinspectionFragmentData_checklist)
-          ]),
-          () => new ListBuilder<GinspectionFragmentData_checklist?>())
-      ..addBuilderFactory(
           const FullType(BuiltList,
               const [const FullType.nullable(GinspectionFragmentData_photos)]),
           () => new ListBuilder<GinspectionFragmentData_photos?>())
@@ -3806,13 +3742,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
             const FullType.nullable(GinspectionFragmentData_validations)
           ]),
           () => new ListBuilder<GinspectionFragmentData_validations?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GinspectionResultFragmentData_inspection_checklist)
-          ]),
-          () => new ListBuilder<
-              GinspectionResultFragmentData_inspection_checklist?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3851,13 +3780,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
             const FullType.nullable(GownerReportingSeriesFragmentData_points)
           ]),
           () => new ListBuilder<GownerReportingSeriesFragmentData_points?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist)
-          ]),
-          () => new ListBuilder<
-              GrequestInspectionChangesData_requestInspectionChanges_inspection_checklist?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -3961,13 +3883,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
-                GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist)
-          ]),
-          () => new ListBuilder<
-              GsaveInspectionDraftData_saveInspectionDraft_inspection_checklist?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
                 GsaveInspectionDraftData_saveInspectionDraft_inspection_photos)
           ]),
           () => new ListBuilder<
@@ -4003,13 +3918,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
-                GsubmitCheckoutData_submitCheckout_inspection_checklist)
-          ]),
-          () => new ListBuilder<
-              GsubmitCheckoutData_submitCheckout_inspection_checklist?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
                 GsubmitCheckoutData_submitCheckout_inspection_photos)
           ]),
           () => new ListBuilder<
@@ -4026,13 +3934,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
             const FullType.nullable(GuserReviewsData_userReviews_results)
           ]),
           () => new ListBuilder<GuserReviewsData_userReviews_results?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GvalidateInspectionData_validateInspection_inspection_checklist)
-          ]),
-          () => new ListBuilder<
-              GvalidateInspectionData_validateInspection_inspection_checklist?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
@@ -4374,30 +4275,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(
-                GopenDisputeData_openDispute_dispute_timeline)
-          ]),
-          () =>
-              new ListBuilder<GopenDisputeData_openDispute_dispute_timeline?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GopenDisputeData_openDispute_dispute_statements)
-          ]),
-          () => new ListBuilder<
-              GopenDisputeData_openDispute_dispute_statements?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
-                GopenDisputeData_openDispute_dispute_decisions)
-          ]),
-          () => new ListBuilder<
-              GopenDisputeData_openDispute_dispute_decisions?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType.nullable(String)]),
-          () => new ListBuilder<String?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [
-            const FullType.nullable(
                 GproposeAmicableAgreementData_proposeAmicableAgreement_dispute_timeline)
           ]),
           () => new ListBuilder<
@@ -4536,12 +4413,6 @@ Serializers _$serializers = (new Serializers().toBuilder()
           ]),
           () => new ListBuilder<
               GvalidateInspectionData_validateInspection_dispute_decisions?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType.nullable(int)]),
-          () => new ListBuilder<int?>())
-      ..addBuilderFactory(
-          const FullType(BuiltList, const [const FullType.nullable(int)]),
-          () => new ListBuilder<int?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [const FullType.nullable(int)]),
           () => new ListBuilder<int?>())

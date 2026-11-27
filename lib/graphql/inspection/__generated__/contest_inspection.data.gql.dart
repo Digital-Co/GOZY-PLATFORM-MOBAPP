@@ -513,22 +513,11 @@ abstract class GcontestInspectionData_contestInspection_inspection
   @override
   String? get authorRole;
   @override
-  String? get generalState;
-  @override
-  int? get mileage;
-  @override
-  String? get fuelLevel;
-  @override
-  bool? get keysConfirmed;
-  @override
   bool? get hasDamage;
   @override
   String? get damageDescription;
   @override
   String? get comment;
-  @override
-  BuiltList<GcontestInspectionData_contestInspection_inspection_checklist?>?
-      get checklist;
   @override
   String? get hostValidatedAt;
   @override
@@ -586,53 +575,6 @@ abstract class GcontestInspectionData_contestInspection_inspection
         GcontestInspectionData_contestInspection_inspection.serializer,
         json,
       );
-}
-
-abstract class GcontestInspectionData_contestInspection_inspection_checklist
-    implements
-        Built<GcontestInspectionData_contestInspection_inspection_checklist,
-            GcontestInspectionData_contestInspection_inspection_checklistBuilder>,
-        _i2.GinspectionResultFragment_inspection_checklist,
-        _i4.GinspectionFragment_checklist {
-  GcontestInspectionData_contestInspection_inspection_checklist._();
-
-  factory GcontestInspectionData_contestInspection_inspection_checklist(
-          [void Function(
-                  GcontestInspectionData_contestInspection_inspection_checklistBuilder
-                      b)
-              updates]) =
-      _$GcontestInspectionData_contestInspection_inspection_checklist;
-
-  static void _initializeBuilder(
-          GcontestInspectionData_contestInspection_inspection_checklistBuilder
-              b) =>
-      b..G__typename = 'InspectionChecklistAnswer';
-
-  @override
-  @BuiltValueField(wireName: '__typename')
-  String get G__typename;
-  @override
-  String? get key;
-  @override
-  bool? get present;
-  static Serializer<
-          GcontestInspectionData_contestInspection_inspection_checklist>
-      get serializer =>
-          _$gcontestInspectionDataContestInspectionInspectionChecklistSerializer;
-
-  @override
-  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
-        GcontestInspectionData_contestInspection_inspection_checklist
-            .serializer,
-        this,
-      ) as Map<String, dynamic>);
-
-  static GcontestInspectionData_contestInspection_inspection_checklist?
-      fromJson(Map<String, dynamic> json) => _i1.serializers.deserializeWith(
-            GcontestInspectionData_contestInspection_inspection_checklist
-                .serializer,
-            json,
-          );
 }
 
 abstract class GcontestInspectionData_contestInspection_inspection_photos

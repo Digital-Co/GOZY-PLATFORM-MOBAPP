@@ -30,9 +30,6 @@ Serializer<GinspectionResultFragmentData_viewerReview>
 Serializer<GinspectionResultFragmentData_inspection>
     _$ginspectionResultFragmentDataInspectionSerializer =
     new _$GinspectionResultFragmentData_inspectionSerializer();
-Serializer<GinspectionResultFragmentData_inspection_checklist>
-    _$ginspectionResultFragmentDataInspectionChecklistSerializer =
-    new _$GinspectionResultFragmentData_inspection_checklistSerializer();
 Serializer<GinspectionResultFragmentData_inspection_photos>
     _$ginspectionResultFragmentDataInspectionPhotosSerializer =
     new _$GinspectionResultFragmentData_inspection_photosSerializer();
@@ -1329,33 +1326,6 @@ class _$GinspectionResultFragmentData_inspectionSerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
-    value = object.generalState;
-    if (value != null) {
-      result
-        ..add('generalState')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
-    }
-    value = object.mileage;
-    if (value != null) {
-      result
-        ..add('mileage')
-        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
-    }
-    value = object.fuelLevel;
-    if (value != null) {
-      result
-        ..add('fuelLevel')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
-    }
-    value = object.keysConfirmed;
-    if (value != null) {
-      result
-        ..add('keysConfirmed')
-        ..add(
-            serializers.serialize(value, specifiedType: const FullType(bool)));
-    }
     value = object.hasDamage;
     if (value != null) {
       result
@@ -1376,16 +1346,6 @@ class _$GinspectionResultFragmentData_inspectionSerializer
         ..add('comment')
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
-    }
-    value = object.checklist;
-    if (value != null) {
-      result
-        ..add('checklist')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(BuiltList, const [
-              const FullType.nullable(
-                  GinspectionResultFragmentData_inspection_checklist)
-            ])));
     }
     value = object.hostValidatedAt;
     if (value != null) {
@@ -1575,22 +1535,6 @@ class _$GinspectionResultFragmentData_inspectionSerializer
           result.authorRole = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
-        case 'generalState':
-          result.generalState = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
-          break;
-        case 'mileage':
-          result.mileage = serializers.deserialize(value,
-              specifiedType: const FullType(int)) as int?;
-          break;
-        case 'fuelLevel':
-          result.fuelLevel = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
-          break;
-        case 'keysConfirmed':
-          result.keysConfirmed = serializers.deserialize(value,
-              specifiedType: const FullType(bool)) as bool?;
-          break;
         case 'hasDamage':
           result.hasDamage = serializers.deserialize(value,
               specifiedType: const FullType(bool)) as bool?;
@@ -1602,13 +1546,6 @@ class _$GinspectionResultFragmentData_inspectionSerializer
         case 'comment':
           result.comment = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
-          break;
-        case 'checklist':
-          result.checklist.replace(serializers.deserialize(value,
-              specifiedType: const FullType(BuiltList, const [
-                const FullType.nullable(
-                    GinspectionResultFragmentData_inspection_checklist)
-              ]))! as BuiltList<Object?>);
           break;
         case 'hostValidatedAt':
           result.hostValidatedAt = serializers.deserialize(value,
@@ -1695,77 +1632,6 @@ class _$GinspectionResultFragmentData_inspectionSerializer
                 const FullType.nullable(
                     GinspectionResultFragmentData_inspection_validations)
               ]))! as BuiltList<Object?>);
-          break;
-      }
-    }
-
-    return result.build();
-  }
-}
-
-class _$GinspectionResultFragmentData_inspection_checklistSerializer
-    implements
-        StructuredSerializer<
-            GinspectionResultFragmentData_inspection_checklist> {
-  @override
-  final Iterable<Type> types = const [
-    GinspectionResultFragmentData_inspection_checklist,
-    _$GinspectionResultFragmentData_inspection_checklist
-  ];
-  @override
-  final String wireName = 'GinspectionResultFragmentData_inspection_checklist';
-
-  @override
-  Iterable<Object?> serialize(Serializers serializers,
-      GinspectionResultFragmentData_inspection_checklist object,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result = <Object?>[
-      '__typename',
-      serializers.serialize(object.G__typename,
-          specifiedType: const FullType(String)),
-    ];
-    Object? value;
-    value = object.key;
-    if (value != null) {
-      result
-        ..add('key')
-        ..add(serializers.serialize(value,
-            specifiedType: const FullType(String)));
-    }
-    value = object.present;
-    if (value != null) {
-      result
-        ..add('present')
-        ..add(
-            serializers.serialize(value, specifiedType: const FullType(bool)));
-    }
-    return result;
-  }
-
-  @override
-  GinspectionResultFragmentData_inspection_checklist deserialize(
-      Serializers serializers, Iterable<Object?> serialized,
-      {FullType specifiedType = FullType.unspecified}) {
-    final result =
-        new GinspectionResultFragmentData_inspection_checklistBuilder();
-
-    final iterator = serialized.iterator;
-    while (iterator.moveNext()) {
-      final key = iterator.current! as String;
-      iterator.moveNext();
-      final Object? value = iterator.current;
-      switch (key) {
-        case '__typename':
-          result.G__typename = serializers.deserialize(value,
-              specifiedType: const FullType(String))! as String;
-          break;
-        case 'key':
-          result.key = serializers.deserialize(value,
-              specifiedType: const FullType(String)) as String?;
-          break;
-        case 'present':
-          result.present = serializers.deserialize(value,
-              specifiedType: const FullType(bool)) as bool?;
           break;
       }
     }
@@ -3992,22 +3858,11 @@ class _$GinspectionResultFragmentData_inspection
   @override
   final String? authorRole;
   @override
-  final String? generalState;
-  @override
-  final int? mileage;
-  @override
-  final String? fuelLevel;
-  @override
-  final bool? keysConfirmed;
-  @override
   final bool? hasDamage;
   @override
   final String? damageDescription;
   @override
   final String? comment;
-  @override
-  final BuiltList<GinspectionResultFragmentData_inspection_checklist?>?
-      checklist;
   @override
   final String? hostValidatedAt;
   @override
@@ -4063,14 +3918,9 @@ class _$GinspectionResultFragmentData_inspection
       this.version,
       this.authorId,
       this.authorRole,
-      this.generalState,
-      this.mileage,
-      this.fuelLevel,
-      this.keysConfirmed,
       this.hasDamage,
       this.damageDescription,
       this.comment,
-      this.checklist,
       this.hostValidatedAt,
       this.guestValidatedAt,
       this.contestedAt,
@@ -4117,14 +3967,9 @@ class _$GinspectionResultFragmentData_inspection
         version == other.version &&
         authorId == other.authorId &&
         authorRole == other.authorRole &&
-        generalState == other.generalState &&
-        mileage == other.mileage &&
-        fuelLevel == other.fuelLevel &&
-        keysConfirmed == other.keysConfirmed &&
         hasDamage == other.hasDamage &&
         damageDescription == other.damageDescription &&
         comment == other.comment &&
-        checklist == other.checklist &&
         hostValidatedAt == other.hostValidatedAt &&
         guestValidatedAt == other.guestValidatedAt &&
         contestedAt == other.contestedAt &&
@@ -4157,14 +4002,9 @@ class _$GinspectionResultFragmentData_inspection
     _$hash = $jc(_$hash, version.hashCode);
     _$hash = $jc(_$hash, authorId.hashCode);
     _$hash = $jc(_$hash, authorRole.hashCode);
-    _$hash = $jc(_$hash, generalState.hashCode);
-    _$hash = $jc(_$hash, mileage.hashCode);
-    _$hash = $jc(_$hash, fuelLevel.hashCode);
-    _$hash = $jc(_$hash, keysConfirmed.hashCode);
     _$hash = $jc(_$hash, hasDamage.hashCode);
     _$hash = $jc(_$hash, damageDescription.hashCode);
     _$hash = $jc(_$hash, comment.hashCode);
-    _$hash = $jc(_$hash, checklist.hashCode);
     _$hash = $jc(_$hash, hostValidatedAt.hashCode);
     _$hash = $jc(_$hash, guestValidatedAt.hashCode);
     _$hash = $jc(_$hash, contestedAt.hashCode);
@@ -4200,14 +4040,9 @@ class _$GinspectionResultFragmentData_inspection
           ..add('version', version)
           ..add('authorId', authorId)
           ..add('authorRole', authorRole)
-          ..add('generalState', generalState)
-          ..add('mileage', mileage)
-          ..add('fuelLevel', fuelLevel)
-          ..add('keysConfirmed', keysConfirmed)
           ..add('hasDamage', hasDamage)
           ..add('damageDescription', damageDescription)
           ..add('comment', comment)
-          ..add('checklist', checklist)
           ..add('hostValidatedAt', hostValidatedAt)
           ..add('guestValidatedAt', guestValidatedAt)
           ..add('contestedAt', contestedAt)
@@ -4270,23 +4105,6 @@ class GinspectionResultFragmentData_inspectionBuilder
   String? get authorRole => _$this._authorRole;
   set authorRole(String? authorRole) => _$this._authorRole = authorRole;
 
-  String? _generalState;
-  String? get generalState => _$this._generalState;
-  set generalState(String? generalState) => _$this._generalState = generalState;
-
-  int? _mileage;
-  int? get mileage => _$this._mileage;
-  set mileage(int? mileage) => _$this._mileage = mileage;
-
-  String? _fuelLevel;
-  String? get fuelLevel => _$this._fuelLevel;
-  set fuelLevel(String? fuelLevel) => _$this._fuelLevel = fuelLevel;
-
-  bool? _keysConfirmed;
-  bool? get keysConfirmed => _$this._keysConfirmed;
-  set keysConfirmed(bool? keysConfirmed) =>
-      _$this._keysConfirmed = keysConfirmed;
-
   bool? _hasDamage;
   bool? get hasDamage => _$this._hasDamage;
   set hasDamage(bool? hasDamage) => _$this._hasDamage = hasDamage;
@@ -4299,15 +4117,6 @@ class GinspectionResultFragmentData_inspectionBuilder
   String? _comment;
   String? get comment => _$this._comment;
   set comment(String? comment) => _$this._comment = comment;
-
-  ListBuilder<GinspectionResultFragmentData_inspection_checklist?>? _checklist;
-  ListBuilder<GinspectionResultFragmentData_inspection_checklist?>
-      get checklist => _$this._checklist ??= new ListBuilder<
-          GinspectionResultFragmentData_inspection_checklist?>();
-  set checklist(
-          ListBuilder<GinspectionResultFragmentData_inspection_checklist?>?
-              checklist) =>
-      _$this._checklist = checklist;
 
   String? _hostValidatedAt;
   String? get hostValidatedAt => _$this._hostValidatedAt;
@@ -4424,14 +4233,9 @@ class GinspectionResultFragmentData_inspectionBuilder
       _version = $v.version;
       _authorId = $v.authorId;
       _authorRole = $v.authorRole;
-      _generalState = $v.generalState;
-      _mileage = $v.mileage;
-      _fuelLevel = $v.fuelLevel;
-      _keysConfirmed = $v.keysConfirmed;
       _hasDamage = $v.hasDamage;
       _damageDescription = $v.damageDescription;
       _comment = $v.comment;
-      _checklist = $v.checklist?.toBuilder();
       _hostValidatedAt = $v.hostValidatedAt;
       _guestValidatedAt = $v.guestValidatedAt;
       _contestedAt = $v.contestedAt;
@@ -4485,14 +4289,9 @@ class GinspectionResultFragmentData_inspectionBuilder
               version: version,
               authorId: authorId,
               authorRole: authorRole,
-              generalState: generalState,
-              mileage: mileage,
-              fuelLevel: fuelLevel,
-              keysConfirmed: keysConfirmed,
               hasDamage: hasDamage,
               damageDescription: damageDescription,
               comment: comment,
-              checklist: _checklist?.build(),
               hostValidatedAt: hostValidatedAt,
               guestValidatedAt: guestValidatedAt,
               contestedAt: contestedAt,
@@ -4515,9 +4314,6 @@ class GinspectionResultFragmentData_inspectionBuilder
     } catch (_) {
       late String _$failedField;
       try {
-        _$failedField = 'checklist';
-        _checklist?.build();
-
         _$failedField = 'photos';
         _photos?.build();
 
@@ -4535,135 +4331,6 @@ class GinspectionResultFragmentData_inspectionBuilder
       }
       rethrow;
     }
-    replace(_$result);
-    return _$result;
-  }
-}
-
-class _$GinspectionResultFragmentData_inspection_checklist
-    extends GinspectionResultFragmentData_inspection_checklist {
-  @override
-  final String G__typename;
-  @override
-  final String? key;
-  @override
-  final bool? present;
-
-  factory _$GinspectionResultFragmentData_inspection_checklist(
-          [void Function(
-                  GinspectionResultFragmentData_inspection_checklistBuilder)?
-              updates]) =>
-      (new GinspectionResultFragmentData_inspection_checklistBuilder()
-            ..update(updates))
-          ._build();
-
-  _$GinspectionResultFragmentData_inspection_checklist._(
-      {required this.G__typename, this.key, this.present})
-      : super._() {
-    BuiltValueNullFieldError.checkNotNull(G__typename,
-        r'GinspectionResultFragmentData_inspection_checklist', 'G__typename');
-  }
-
-  @override
-  GinspectionResultFragmentData_inspection_checklist rebuild(
-          void Function(
-                  GinspectionResultFragmentData_inspection_checklistBuilder)
-              updates) =>
-      (toBuilder()..update(updates)).build();
-
-  @override
-  GinspectionResultFragmentData_inspection_checklistBuilder toBuilder() =>
-      new GinspectionResultFragmentData_inspection_checklistBuilder()
-        ..replace(this);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(other, this)) return true;
-    return other is GinspectionResultFragmentData_inspection_checklist &&
-        G__typename == other.G__typename &&
-        key == other.key &&
-        present == other.present;
-  }
-
-  @override
-  int get hashCode {
-    var _$hash = 0;
-    _$hash = $jc(_$hash, G__typename.hashCode);
-    _$hash = $jc(_$hash, key.hashCode);
-    _$hash = $jc(_$hash, present.hashCode);
-    _$hash = $jf(_$hash);
-    return _$hash;
-  }
-
-  @override
-  String toString() {
-    return (newBuiltValueToStringHelper(
-            r'GinspectionResultFragmentData_inspection_checklist')
-          ..add('G__typename', G__typename)
-          ..add('key', key)
-          ..add('present', present))
-        .toString();
-  }
-}
-
-class GinspectionResultFragmentData_inspection_checklistBuilder
-    implements
-        Builder<GinspectionResultFragmentData_inspection_checklist,
-            GinspectionResultFragmentData_inspection_checklistBuilder> {
-  _$GinspectionResultFragmentData_inspection_checklist? _$v;
-
-  String? _G__typename;
-  String? get G__typename => _$this._G__typename;
-  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
-
-  String? _key;
-  String? get key => _$this._key;
-  set key(String? key) => _$this._key = key;
-
-  bool? _present;
-  bool? get present => _$this._present;
-  set present(bool? present) => _$this._present = present;
-
-  GinspectionResultFragmentData_inspection_checklistBuilder() {
-    GinspectionResultFragmentData_inspection_checklist._initializeBuilder(this);
-  }
-
-  GinspectionResultFragmentData_inspection_checklistBuilder get _$this {
-    final $v = _$v;
-    if ($v != null) {
-      _G__typename = $v.G__typename;
-      _key = $v.key;
-      _present = $v.present;
-      _$v = null;
-    }
-    return this;
-  }
-
-  @override
-  void replace(GinspectionResultFragmentData_inspection_checklist other) {
-    ArgumentError.checkNotNull(other, 'other');
-    _$v = other as _$GinspectionResultFragmentData_inspection_checklist;
-  }
-
-  @override
-  void update(
-      void Function(GinspectionResultFragmentData_inspection_checklistBuilder)?
-          updates) {
-    if (updates != null) updates(this);
-  }
-
-  @override
-  GinspectionResultFragmentData_inspection_checklist build() => _build();
-
-  _$GinspectionResultFragmentData_inspection_checklist _build() {
-    final _$result = _$v ??
-        new _$GinspectionResultFragmentData_inspection_checklist._(
-            G__typename: BuiltValueNullFieldError.checkNotNull(
-                G__typename,
-                r'GinspectionResultFragmentData_inspection_checklist',
-                'G__typename'),
-            key: key,
-            present: present);
     replace(_$result);
     return _$result;
   }
