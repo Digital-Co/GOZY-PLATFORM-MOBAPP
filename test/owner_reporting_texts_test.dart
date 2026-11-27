@@ -36,7 +36,7 @@ void main() {
         .allMatches(File('lib/resources/app_lang.dart').readAsStringSync())
         .map((m) => m.group(1)!)
         .toSet();
-    expect(constants, ownerReportingTextEn.keys.toSet().difference(ownerReportingLotHKeys));
+    expect(constants, ownerReportingTextEn.keys.toSet());
     expect(lang.orp_retry, 'orp_retry');
   });
 

@@ -51,7 +51,8 @@ void main() {
         .allMatches(File('lib/resources/app_lang.dart').readAsStringSync())
         .map((m) => m.group(1)!)
         .toSet();
-    expect(constants, kycTextEn.keys.toSet());
+    // Lot H8 added the constants of the H4 keys (kyc_*) next to the former ones.
+    expect(constants, {...kycTextEn.keys, ...kycTextEnH4.keys.where((k) => k.startsWith('kyc_'))});
     expect(lang.kyc_title, 'kyc_title');
   });
 

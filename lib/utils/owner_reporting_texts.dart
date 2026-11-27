@@ -398,6 +398,6 @@ const Map<String, String> ownerReportingTextFr = {
   'orp_vs_yesterday': 'vs hier',
 };
 
-/// Keys added by lot H (Docs/flutter-i18n-h7.json). They have no constant in
-/// app_lang.dart yet: the screens use the key string with the fallback above.
+/// Keys added by lot H: they are listed in Docs/flutter-i18n-h7.json (not in
+/// Docs/flutter-i18n-owner-reporting.json); their constants are in app_lang.dart.
 const Set<String> ownerReportingLotHKeys = {'orp_kpi_options_hint', 'orp_breakdown_chauffeur'};
