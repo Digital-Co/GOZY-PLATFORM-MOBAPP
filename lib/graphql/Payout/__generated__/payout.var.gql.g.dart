@@ -26,6 +26,15 @@ Serializer<GinitiatePawaPayDepositVars>
 Serializer<GgetPawaPayDepositStatusVars>
     _$ggetPawaPayDepositStatusVarsSerializer =
     new _$GgetPawaPayDepositStatusVarsSerializer();
+Serializer<GinitiateEbillingMoovDepositVars>
+    _$ginitiateEbillingMoovDepositVarsSerializer =
+    new _$GinitiateEbillingMoovDepositVarsSerializer();
+Serializer<GgetEbillingPaymentStatusVars>
+    _$ggetEbillingPaymentStatusVarsSerializer =
+    new _$GgetEbillingPaymentStatusVarsSerializer();
+Serializer<GgetEbillingCardPageUrlVars>
+    _$ggetEbillingCardPageUrlVarsSerializer =
+    new _$GgetEbillingCardPageUrlVarsSerializer();
 Serializer<GaddPawaPayPayoutAccountVars>
     _$gaddPawaPayPayoutAccountVarsSerializer =
     new _$GaddPawaPayPayoutAccountVarsSerializer();
@@ -179,6 +188,13 @@ class _$GgetPaymentMethodsVarsSerializer
             specifiedType:
                 const FullType(BuiltList, const [const FullType(int)])));
     }
+    value = object.supportsEbilling;
+    if (value != null) {
+      result
+        ..add('supportsEbilling')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
     return result;
   }
 
@@ -203,6 +219,10 @@ class _$GgetPaymentMethodsVarsSerializer
                   specifiedType:
                       const FullType(BuiltList, const [const FullType(int)]))!
               as BuiltList<Object?>);
+          break;
+        case 'supportsEbilling':
+          result.supportsEbilling = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
           break;
       }
     }
@@ -449,7 +469,14 @@ class _$GgetPawaPayOptionsVarsSerializer
       serializers.serialize(object.operation,
           specifiedType: const FullType(_i2.GPawaPayOperation)),
     ];
-
+    Object? value;
+    value = object.supportsEbilling;
+    if (value != null) {
+      result
+        ..add('supportsEbilling')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
     return result;
   }
 
@@ -469,6 +496,10 @@ class _$GgetPawaPayOptionsVarsSerializer
           result.operation = serializers.deserialize(value,
                   specifiedType: const FullType(_i2.GPawaPayOperation))!
               as _i2.GPawaPayOperation;
+          break;
+        case 'supportsEbilling':
+          result.supportsEbilling = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
           break;
       }
     }
@@ -579,6 +610,151 @@ class _$GgetPawaPayDepositStatusVarsSerializer
       Serializers serializers, Iterable<Object?> serialized,
       {FullType specifiedType = FullType.unspecified}) {
     final result = new GgetPawaPayDepositStatusVarsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'reservationId':
+          result.reservationId = serializers.deserialize(value,
+              specifiedType: const FullType(int))! as int;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GinitiateEbillingMoovDepositVarsSerializer
+    implements StructuredSerializer<GinitiateEbillingMoovDepositVars> {
+  @override
+  final Iterable<Type> types = const [
+    GinitiateEbillingMoovDepositVars,
+    _$GinitiateEbillingMoovDepositVars
+  ];
+  @override
+  final String wireName = 'GinitiateEbillingMoovDepositVars';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GinitiateEbillingMoovDepositVars object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'reservationId',
+      serializers.serialize(object.reservationId,
+          specifiedType: const FullType(int)),
+      'phoneNumber',
+      serializers.serialize(object.phoneNumber,
+          specifiedType: const FullType(String)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GinitiateEbillingMoovDepositVars deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GinitiateEbillingMoovDepositVarsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'reservationId':
+          result.reservationId = serializers.deserialize(value,
+              specifiedType: const FullType(int))! as int;
+          break;
+        case 'phoneNumber':
+          result.phoneNumber = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetEbillingPaymentStatusVarsSerializer
+    implements StructuredSerializer<GgetEbillingPaymentStatusVars> {
+  @override
+  final Iterable<Type> types = const [
+    GgetEbillingPaymentStatusVars,
+    _$GgetEbillingPaymentStatusVars
+  ];
+  @override
+  final String wireName = 'GgetEbillingPaymentStatusVars';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GgetEbillingPaymentStatusVars object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'reservationId',
+      serializers.serialize(object.reservationId,
+          specifiedType: const FullType(int)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GgetEbillingPaymentStatusVars deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GgetEbillingPaymentStatusVarsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'reservationId':
+          result.reservationId = serializers.deserialize(value,
+              specifiedType: const FullType(int))! as int;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetEbillingCardPageUrlVarsSerializer
+    implements StructuredSerializer<GgetEbillingCardPageUrlVars> {
+  @override
+  final Iterable<Type> types = const [
+    GgetEbillingCardPageUrlVars,
+    _$GgetEbillingCardPageUrlVars
+  ];
+  @override
+  final String wireName = 'GgetEbillingCardPageUrlVars';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GgetEbillingCardPageUrlVars object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'reservationId',
+      serializers.serialize(object.reservationId,
+          specifiedType: const FullType(int)),
+    ];
+
+    return result;
+  }
+
+  @override
+  GgetEbillingCardPageUrlVars deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GgetEbillingCardPageUrlVarsBuilder();
 
     final iterator = serialized.iterator;
     while (iterator.moveNext()) {
@@ -913,12 +1089,15 @@ class _$GgetPaymentMethodsVars extends GgetPaymentMethodsVars {
   final String? operation;
   @override
   final BuiltList<int>? supportedPaymentTypes;
+  @override
+  final bool? supportsEbilling;
 
   factory _$GgetPaymentMethodsVars(
           [void Function(GgetPaymentMethodsVarsBuilder)? updates]) =>
       (new GgetPaymentMethodsVarsBuilder()..update(updates))._build();
 
-  _$GgetPaymentMethodsVars._({this.operation, this.supportedPaymentTypes})
+  _$GgetPaymentMethodsVars._(
+      {this.operation, this.supportedPaymentTypes, this.supportsEbilling})
       : super._();
 
   @override
@@ -935,7 +1114,8 @@ class _$GgetPaymentMethodsVars extends GgetPaymentMethodsVars {
     if (identical(other, this)) return true;
     return other is GgetPaymentMethodsVars &&
         operation == other.operation &&
-        supportedPaymentTypes == other.supportedPaymentTypes;
+        supportedPaymentTypes == other.supportedPaymentTypes &&
+        supportsEbilling == other.supportsEbilling;
   }
 
   @override
@@ -943,6 +1123,7 @@ class _$GgetPaymentMethodsVars extends GgetPaymentMethodsVars {
     var _$hash = 0;
     _$hash = $jc(_$hash, operation.hashCode);
     _$hash = $jc(_$hash, supportedPaymentTypes.hashCode);
+    _$hash = $jc(_$hash, supportsEbilling.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -951,7 +1132,8 @@ class _$GgetPaymentMethodsVars extends GgetPaymentMethodsVars {
   String toString() {
     return (newBuiltValueToStringHelper(r'GgetPaymentMethodsVars')
           ..add('operation', operation)
-          ..add('supportedPaymentTypes', supportedPaymentTypes))
+          ..add('supportedPaymentTypes', supportedPaymentTypes)
+          ..add('supportsEbilling', supportsEbilling))
         .toString();
   }
 }
@@ -970,6 +1152,11 @@ class GgetPaymentMethodsVarsBuilder
   set supportedPaymentTypes(ListBuilder<int>? supportedPaymentTypes) =>
       _$this._supportedPaymentTypes = supportedPaymentTypes;
 
+  bool? _supportsEbilling;
+  bool? get supportsEbilling => _$this._supportsEbilling;
+  set supportsEbilling(bool? supportsEbilling) =>
+      _$this._supportsEbilling = supportsEbilling;
+
   GgetPaymentMethodsVarsBuilder();
 
   GgetPaymentMethodsVarsBuilder get _$this {
@@ -977,6 +1164,7 @@ class GgetPaymentMethodsVarsBuilder
     if ($v != null) {
       _operation = $v.operation;
       _supportedPaymentTypes = $v.supportedPaymentTypes?.toBuilder();
+      _supportsEbilling = $v.supportsEbilling;
       _$v = null;
     }
     return this;
@@ -1002,7 +1190,8 @@ class GgetPaymentMethodsVarsBuilder
       _$result = _$v ??
           new _$GgetPaymentMethodsVars._(
               operation: operation,
-              supportedPaymentTypes: _supportedPaymentTypes?.build());
+              supportedPaymentTypes: _supportedPaymentTypes?.build(),
+              supportsEbilling: supportsEbilling);
     } catch (_) {
       late String _$failedField;
       try {
@@ -1396,12 +1585,15 @@ class GverifyPayoutVarsBuilder
 class _$GgetPawaPayOptionsVars extends GgetPawaPayOptionsVars {
   @override
   final _i2.GPawaPayOperation operation;
+  @override
+  final bool? supportsEbilling;
 
   factory _$GgetPawaPayOptionsVars(
           [void Function(GgetPawaPayOptionsVarsBuilder)? updates]) =>
       (new GgetPawaPayOptionsVarsBuilder()..update(updates))._build();
 
-  _$GgetPawaPayOptionsVars._({required this.operation}) : super._() {
+  _$GgetPawaPayOptionsVars._({required this.operation, this.supportsEbilling})
+      : super._() {
     BuiltValueNullFieldError.checkNotNull(
         operation, r'GgetPawaPayOptionsVars', 'operation');
   }
@@ -1418,13 +1610,16 @@ class _$GgetPawaPayOptionsVars extends GgetPawaPayOptionsVars {
   @override
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
-    return other is GgetPawaPayOptionsVars && operation == other.operation;
+    return other is GgetPawaPayOptionsVars &&
+        operation == other.operation &&
+        supportsEbilling == other.supportsEbilling;
   }
 
   @override
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, operation.hashCode);
+    _$hash = $jc(_$hash, supportsEbilling.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -1432,7 +1627,8 @@ class _$GgetPawaPayOptionsVars extends GgetPawaPayOptionsVars {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'GgetPawaPayOptionsVars')
-          ..add('operation', operation))
+          ..add('operation', operation)
+          ..add('supportsEbilling', supportsEbilling))
         .toString();
   }
 }
@@ -1446,12 +1642,18 @@ class GgetPawaPayOptionsVarsBuilder
   set operation(_i2.GPawaPayOperation? operation) =>
       _$this._operation = operation;
 
+  bool? _supportsEbilling;
+  bool? get supportsEbilling => _$this._supportsEbilling;
+  set supportsEbilling(bool? supportsEbilling) =>
+      _$this._supportsEbilling = supportsEbilling;
+
   GgetPawaPayOptionsVarsBuilder();
 
   GgetPawaPayOptionsVarsBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
       _operation = $v.operation;
+      _supportsEbilling = $v.supportsEbilling;
       _$v = null;
     }
     return this;
@@ -1475,7 +1677,8 @@ class GgetPawaPayOptionsVarsBuilder
     final _$result = _$v ??
         new _$GgetPawaPayOptionsVars._(
             operation: BuiltValueNullFieldError.checkNotNull(
-                operation, r'GgetPawaPayOptionsVars', 'operation'));
+                operation, r'GgetPawaPayOptionsVars', 'operation'),
+            supportsEbilling: supportsEbilling);
     replace(_$result);
     return _$result;
   }
@@ -1720,6 +1923,296 @@ class GgetPawaPayDepositStatusVarsBuilder
         new _$GgetPawaPayDepositStatusVars._(
             reservationId: BuiltValueNullFieldError.checkNotNull(reservationId,
                 r'GgetPawaPayDepositStatusVars', 'reservationId'));
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GinitiateEbillingMoovDepositVars
+    extends GinitiateEbillingMoovDepositVars {
+  @override
+  final int reservationId;
+  @override
+  final String phoneNumber;
+
+  factory _$GinitiateEbillingMoovDepositVars(
+          [void Function(GinitiateEbillingMoovDepositVarsBuilder)? updates]) =>
+      (new GinitiateEbillingMoovDepositVarsBuilder()..update(updates))._build();
+
+  _$GinitiateEbillingMoovDepositVars._(
+      {required this.reservationId, required this.phoneNumber})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        reservationId, r'GinitiateEbillingMoovDepositVars', 'reservationId');
+    BuiltValueNullFieldError.checkNotNull(
+        phoneNumber, r'GinitiateEbillingMoovDepositVars', 'phoneNumber');
+  }
+
+  @override
+  GinitiateEbillingMoovDepositVars rebuild(
+          void Function(GinitiateEbillingMoovDepositVarsBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GinitiateEbillingMoovDepositVarsBuilder toBuilder() =>
+      new GinitiateEbillingMoovDepositVarsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GinitiateEbillingMoovDepositVars &&
+        reservationId == other.reservationId &&
+        phoneNumber == other.phoneNumber;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, reservationId.hashCode);
+    _$hash = $jc(_$hash, phoneNumber.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GinitiateEbillingMoovDepositVars')
+          ..add('reservationId', reservationId)
+          ..add('phoneNumber', phoneNumber))
+        .toString();
+  }
+}
+
+class GinitiateEbillingMoovDepositVarsBuilder
+    implements
+        Builder<GinitiateEbillingMoovDepositVars,
+            GinitiateEbillingMoovDepositVarsBuilder> {
+  _$GinitiateEbillingMoovDepositVars? _$v;
+
+  int? _reservationId;
+  int? get reservationId => _$this._reservationId;
+  set reservationId(int? reservationId) =>
+      _$this._reservationId = reservationId;
+
+  String? _phoneNumber;
+  String? get phoneNumber => _$this._phoneNumber;
+  set phoneNumber(String? phoneNumber) => _$this._phoneNumber = phoneNumber;
+
+  GinitiateEbillingMoovDepositVarsBuilder();
+
+  GinitiateEbillingMoovDepositVarsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _reservationId = $v.reservationId;
+      _phoneNumber = $v.phoneNumber;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GinitiateEbillingMoovDepositVars other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GinitiateEbillingMoovDepositVars;
+  }
+
+  @override
+  void update(void Function(GinitiateEbillingMoovDepositVarsBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GinitiateEbillingMoovDepositVars build() => _build();
+
+  _$GinitiateEbillingMoovDepositVars _build() {
+    final _$result = _$v ??
+        new _$GinitiateEbillingMoovDepositVars._(
+            reservationId: BuiltValueNullFieldError.checkNotNull(reservationId,
+                r'GinitiateEbillingMoovDepositVars', 'reservationId'),
+            phoneNumber: BuiltValueNullFieldError.checkNotNull(phoneNumber,
+                r'GinitiateEbillingMoovDepositVars', 'phoneNumber'));
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetEbillingPaymentStatusVars extends GgetEbillingPaymentStatusVars {
+  @override
+  final int reservationId;
+
+  factory _$GgetEbillingPaymentStatusVars(
+          [void Function(GgetEbillingPaymentStatusVarsBuilder)? updates]) =>
+      (new GgetEbillingPaymentStatusVarsBuilder()..update(updates))._build();
+
+  _$GgetEbillingPaymentStatusVars._({required this.reservationId}) : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        reservationId, r'GgetEbillingPaymentStatusVars', 'reservationId');
+  }
+
+  @override
+  GgetEbillingPaymentStatusVars rebuild(
+          void Function(GgetEbillingPaymentStatusVarsBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetEbillingPaymentStatusVarsBuilder toBuilder() =>
+      new GgetEbillingPaymentStatusVarsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetEbillingPaymentStatusVars &&
+        reservationId == other.reservationId;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, reservationId.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GgetEbillingPaymentStatusVars')
+          ..add('reservationId', reservationId))
+        .toString();
+  }
+}
+
+class GgetEbillingPaymentStatusVarsBuilder
+    implements
+        Builder<GgetEbillingPaymentStatusVars,
+            GgetEbillingPaymentStatusVarsBuilder> {
+  _$GgetEbillingPaymentStatusVars? _$v;
+
+  int? _reservationId;
+  int? get reservationId => _$this._reservationId;
+  set reservationId(int? reservationId) =>
+      _$this._reservationId = reservationId;
+
+  GgetEbillingPaymentStatusVarsBuilder();
+
+  GgetEbillingPaymentStatusVarsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _reservationId = $v.reservationId;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetEbillingPaymentStatusVars other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetEbillingPaymentStatusVars;
+  }
+
+  @override
+  void update(void Function(GgetEbillingPaymentStatusVarsBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetEbillingPaymentStatusVars build() => _build();
+
+  _$GgetEbillingPaymentStatusVars _build() {
+    final _$result = _$v ??
+        new _$GgetEbillingPaymentStatusVars._(
+            reservationId: BuiltValueNullFieldError.checkNotNull(reservationId,
+                r'GgetEbillingPaymentStatusVars', 'reservationId'));
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetEbillingCardPageUrlVars extends GgetEbillingCardPageUrlVars {
+  @override
+  final int reservationId;
+
+  factory _$GgetEbillingCardPageUrlVars(
+          [void Function(GgetEbillingCardPageUrlVarsBuilder)? updates]) =>
+      (new GgetEbillingCardPageUrlVarsBuilder()..update(updates))._build();
+
+  _$GgetEbillingCardPageUrlVars._({required this.reservationId}) : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        reservationId, r'GgetEbillingCardPageUrlVars', 'reservationId');
+  }
+
+  @override
+  GgetEbillingCardPageUrlVars rebuild(
+          void Function(GgetEbillingCardPageUrlVarsBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetEbillingCardPageUrlVarsBuilder toBuilder() =>
+      new GgetEbillingCardPageUrlVarsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetEbillingCardPageUrlVars &&
+        reservationId == other.reservationId;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, reservationId.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GgetEbillingCardPageUrlVars')
+          ..add('reservationId', reservationId))
+        .toString();
+  }
+}
+
+class GgetEbillingCardPageUrlVarsBuilder
+    implements
+        Builder<GgetEbillingCardPageUrlVars,
+            GgetEbillingCardPageUrlVarsBuilder> {
+  _$GgetEbillingCardPageUrlVars? _$v;
+
+  int? _reservationId;
+  int? get reservationId => _$this._reservationId;
+  set reservationId(int? reservationId) =>
+      _$this._reservationId = reservationId;
+
+  GgetEbillingCardPageUrlVarsBuilder();
+
+  GgetEbillingCardPageUrlVarsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _reservationId = $v.reservationId;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetEbillingCardPageUrlVars other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetEbillingCardPageUrlVars;
+  }
+
+  @override
+  void update(void Function(GgetEbillingCardPageUrlVarsBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetEbillingCardPageUrlVars build() => _build();
+
+  _$GgetEbillingCardPageUrlVars _build() {
+    final _$result = _$v ??
+        new _$GgetEbillingCardPageUrlVars._(
+            reservationId: BuiltValueNullFieldError.checkNotNull(reservationId,
+                r'GgetEbillingCardPageUrlVars', 'reservationId'));
     replace(_$result);
     return _$result;
   }

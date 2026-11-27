@@ -27,13 +27,18 @@ class PayFromWebState extends PaymentTypePageState {
 
   @override
   void initState() {
-    webpagecontroller.rxSelectedPaymentType.value = super.controller.rxSelectedPaymentType.value;
+    webpagecontroller.rxSelectedPaymentType.value =
+        super.controller.rxSelectedPaymentType.value;
     webpagecontroller.message = super.controller.message;
     webpagecontroller.itemInfo = super.controller.itemInfo;
-    webpagecontroller.billingCalcuationData.value = super.controller.billingCalcuationData.value;
-    webpagecontroller.createReservationData = super.controller.createReservationData;
+    webpagecontroller.billingCalcuationData.value =
+        super.controller.billingCalcuationData.value;
+    webpagecontroller.createReservationData =
+        super.controller.createReservationData;
     webpagecontroller.reservationId = super.controller.reservationId;
-    webpagecontroller.change(rxVariable: webpagecontroller.webviewprogress, value: 0);
+    webpagecontroller.paymentTypeController = super.controller;
+    webpagecontroller.change(
+        rxVariable: webpagecontroller.webviewprogress, value: 0);
     super.initState();
   }
 
@@ -42,7 +47,8 @@ class PayFromWebState extends PaymentTypePageState {
     return CustomScaffold(
         controller: webpagecontroller,
         isShowAppBar: true,
-        backIconWidget: getBackIconWidget(themeType: overALLThemeType, onTap: _goBack),
+        backIconWidget:
+            getBackIconWidget(themeType: overALLThemeType, onTap: _goBack),
         customAppBarFunction: _goBack,
         body: [
           showBodyContent(context),
@@ -50,7 +56,8 @@ class PayFromWebState extends PaymentTypePageState {
             init: webpagecontroller,
             id: webpagecontroller.webviewprogress.id,
             builder: (context) => (webpagecontroller.webviewprogress.value == 0)
-                ? dotCenter120HeightLoader!.toResizeWidget(height: deviceHeight, color: Colors.white)
+                ? dotCenter120HeightLoader!
+                    .toResizeWidget(height: deviceHeight, color: Colors.white)
                 : 0.toHeight(),
           ),
         ].toStack());
@@ -70,10 +77,12 @@ class PayFromWebState extends PaymentTypePageState {
       onWebViewCreated: (controller) {
         webviewController = controller;
       },
-      onPageStarted: (src) => debugPrint('A new page has started loading: $src\n'),
+      onPageStarted: (src) =>
+          debugPrint('A new page has started loading: $src\n'),
       onPageFinished: (src) {
         Future.delayed(Duration(milliseconds: 250)).then((value) {
-          webpagecontroller.change(rxVariable: webpagecontroller.webviewprogress, value: 1);
+          webpagecontroller.change(
+              rxVariable: webpagecontroller.webviewprogress, value: 1);
         });
         debugPrint('The page has finished loading: $src\n');
       },
@@ -86,7 +95,8 @@ class PayFromWebState extends PaymentTypePageState {
             !uri.host.contains('paypal.com') &&
             uri.path.contains('success') &&
             (uri.queryParameters['token'] ?? '').isNotEmpty;
-        debugPrint('[PayPal] navigation url=$url returnFromPayPal=$isReturnFromPayPal');
+        debugPrint(
+            '[PayPal] navigation url=$url returnFromPayPal=$isReturnFromPayPal');
         if (isReturnFromPayPal) {
           Map<String, String> parameters = uri.queryParameters;
           webpagecontroller.paypalPaymentId = parameters['token'];
@@ -95,19 +105,59 @@ class PayFromWebState extends PaymentTypePageState {
           webpagecontroller.paymentTypeController = savedController;
 
           // Ignore repeated navigation events for an order that is already being confirmed.
-          if (webpagecontroller.paypalPaymentId == webpagecontroller.lastRequestedPaymentId) {
-            debugPrint('[PayPal] duplicate return ignored token=${webpagecontroller.paypalPaymentId}');
+          if (webpagecontroller.paypalPaymentId ==
+              webpagecontroller.lastRequestedPaymentId) {
+            debugPrint(
+                '[PayPal] duplicate return ignored token=${webpagecontroller.paypalPaymentId}');
             return NavigationDecision.navigate;
           }
-          webpagecontroller.lastRequestedPaymentId = webpagecontroller.paypalPaymentId;
+          webpagecontroller.lastRequestedPaymentId =
+              webpagecontroller.paypalPaymentId;
 
           Get.back();
 
           Future.delayed(const Duration(milliseconds: 500), () {
             webpagecontroller.paymentTypeController?.isLoading.value = true;
-            webpagecontroller.checkNetwork(webpagecontroller.confirmPaypalPayment);
+            webpagecontroller
+                .checkNetwork(webpagecontroller.confirmPaypalPayment);
           });
-        } else if (uri != null && !uri.host.contains('paypal.com') && uri.path.contains('cancel')) {
+        } else if (uri != null &&
+            webpagecontroller.paymentTypeController?.ebillingSuccessUrl !=
+                null &&
+            uri.host ==
+                Uri.tryParse(webpagecontroller
+                        .paymentTypeController!.ebillingSuccessUrl!)
+                    ?.host &&
+            uri.path ==
+                Uri.tryParse(webpagecontroller
+                        .paymentTypeController!.ebillingSuccessUrl!)
+                    ?.path) {
+          Get.back();
+          Future.delayed(const Duration(milliseconds: 250), () {
+            webpagecontroller.paymentTypeController
+                ?.confirmEbillingCardReturn();
+          });
+          return NavigationDecision.prevent;
+        } else if (uri != null &&
+            webpagecontroller.paymentTypeController?.ebillingFailedUrl !=
+                null &&
+            uri.host ==
+                Uri.tryParse(webpagecontroller
+                        .paymentTypeController!.ebillingFailedUrl!)
+                    ?.host &&
+            uri.path ==
+                Uri.tryParse(webpagecontroller
+                        .paymentTypeController!.ebillingFailedUrl!)
+                    ?.path) {
+          Get.back();
+          Future.delayed(const Duration(milliseconds: 250), () {
+            webpagecontroller.paymentTypeController
+                ?.confirmEbillingCardReturn();
+          });
+          return NavigationDecision.prevent;
+        } else if (uri != null &&
+            !uri.host.contains('paypal.com') &&
+            uri.path.contains('cancel')) {
           debugPrint('[PayPal] payment cancelled by user url=$url');
           Get.back();
           webviewController.clearCache();
