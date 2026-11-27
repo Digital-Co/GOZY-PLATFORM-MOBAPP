@@ -1318,6 +1318,32 @@ import 'package:gozy/graphql/manageListings/__generated__/manageListings.var.gql
         GUpdateSpecialPriceVars,
         GgetListingSpecialPriceVars,
         GlistBlockedDatesVars;
+import 'package:gozy/graphql/ownerCatalog/__generated__/owner_catalog.data.gql.dart'
+    show
+        GgetOwnerCatalogData,
+        GgetOwnerCatalogData_getOwnerCatalog,
+        GgetOwnerCatalogData_getOwnerCatalog_results,
+        GgetOwnerCatalogData_getOwnerCatalog_results_carFeatures,
+        GgetOwnerCatalogData_getOwnerCatalog_results_carFeatures_dynamicItemName,
+        GgetOwnerCatalogData_getOwnerCatalog_results_carRules,
+        GgetOwnerCatalogData_getOwnerCatalog_results_carRules_dynamicItemName,
+        GgetOwnerCatalogData_getOwnerCatalog_results_dynamicCarType,
+        GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListDescription,
+        GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListTitle,
+        GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListingDescription,
+        GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListingTitle,
+        GgetOwnerCatalogData_getOwnerCatalog_results_dynamicModel,
+        GgetOwnerCatalogData_getOwnerCatalog_results_dynamicOdometer,
+        GgetOwnerCatalogData_getOwnerCatalog_results_dynamicYear,
+        GgetOwnerCatalogData_getOwnerCatalog_results_dynamicmake,
+        GgetOwnerCatalogData_getOwnerCatalog_results_listPhotos,
+        GgetOwnerCatalogData_getOwnerCatalog_results_listingData,
+        GgetOwnerCatalogData_showUserProfile,
+        GgetOwnerCatalogData_showUserProfile_results;
+import 'package:gozy/graphql/ownerCatalog/__generated__/owner_catalog.req.gql.dart'
+    show GgetOwnerCatalogReq;
+import 'package:gozy/graphql/ownerCatalog/__generated__/owner_catalog.var.gql.dart'
+    show GgetOwnerCatalogVars;
 import 'package:gozy/graphql/ownerReporting/__generated__/get_owner_dashboard.data.gql.dart'
     show
         GgetOwnerDashboardData,
@@ -2741,6 +2767,28 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GgetMyKycData_getMyKyc_state,
   GgetMyKycReq,
   GgetMyKycVars,
+  GgetOwnerCatalogData,
+  GgetOwnerCatalogData_getOwnerCatalog,
+  GgetOwnerCatalogData_getOwnerCatalog_results,
+  GgetOwnerCatalogData_getOwnerCatalog_results_carFeatures,
+  GgetOwnerCatalogData_getOwnerCatalog_results_carFeatures_dynamicItemName,
+  GgetOwnerCatalogData_getOwnerCatalog_results_carRules,
+  GgetOwnerCatalogData_getOwnerCatalog_results_carRules_dynamicItemName,
+  GgetOwnerCatalogData_getOwnerCatalog_results_dynamicCarType,
+  GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListDescription,
+  GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListTitle,
+  GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListingDescription,
+  GgetOwnerCatalogData_getOwnerCatalog_results_dynamicListingTitle,
+  GgetOwnerCatalogData_getOwnerCatalog_results_dynamicModel,
+  GgetOwnerCatalogData_getOwnerCatalog_results_dynamicOdometer,
+  GgetOwnerCatalogData_getOwnerCatalog_results_dynamicYear,
+  GgetOwnerCatalogData_getOwnerCatalog_results_dynamicmake,
+  GgetOwnerCatalogData_getOwnerCatalog_results_listPhotos,
+  GgetOwnerCatalogData_getOwnerCatalog_results_listingData,
+  GgetOwnerCatalogData_showUserProfile,
+  GgetOwnerCatalogData_showUserProfile_results,
+  GgetOwnerCatalogReq,
+  GgetOwnerCatalogVars,
   GgetOwnerDashboardData,
   GgetOwnerDashboardData_getOwnerDashboard,
   GgetOwnerDashboardData_getOwnerDashboard_indicators,

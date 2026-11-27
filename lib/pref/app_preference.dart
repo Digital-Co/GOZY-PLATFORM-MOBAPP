@@ -75,6 +75,12 @@ class AppPreference  {
     pref.write("lastName", lastName);
   }
 
+  /// Public profile id of the logged-in user (shared catalog link /catalogue/:profileId).
+  int? get profileId => pref.read("profileId");
+  set profileId(int? profileId) {
+    pref.write("profileId", profileId);
+  }
+
   bool? get isOwner => pref.read("isOwner") ?? false;
   set isOwner(bool? isOwner) {
     pref.write("isOwner", isOwner);

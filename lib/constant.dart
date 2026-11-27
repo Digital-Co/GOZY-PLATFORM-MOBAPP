@@ -56,6 +56,7 @@ const String imgBanner = "$UPLOAD_URL/images/banner/";
 const String imgAmenities = "$UPLOAD_URL/images/amenities/";
 
 const String shareUrl = "$UPLOAD_URL/cars/";
+const String catalogShareUrl = "$UPLOAD_URL/catalogue/";
 
 const  uploadPhoto = "$UPLOAD_URL/uploadPhoto";
 const  uploadListPhoto = "$UPLOAD_URL/uploadListPhoto";

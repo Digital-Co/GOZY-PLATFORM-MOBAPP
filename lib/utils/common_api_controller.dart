@@ -405,6 +405,7 @@ extension CommonApiController on BaseController {
 
     appPreference
       ..userID = result?.userAccount?.result?.userId
+      ..profileId = result?.userAccount?.result?.profileId
       ..firstName = result?.userAccount?.result?.firstName
       ..lastName = result?.userAccount?.result?.lastName
       ..description = result?.userAccount?.result?.info

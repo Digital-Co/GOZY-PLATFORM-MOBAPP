@@ -20,6 +20,8 @@ class SplashController extends BaseController {
   int? deeplinkListId;
   RxBool isLogoIconVisible = false.obs;
   bool pendingDeeplinkItemDetail = false;
+  /// Owner catalog (/catalogue/:profileId) to open once the home screen is shown.
+  int? pendingDeeplinkCatalogId;
   AnimationController? animcontroller;
 
   Future<void> confirmEmailVerification({required String email, required String confirmCode}) async {

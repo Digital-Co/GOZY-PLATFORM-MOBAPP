@@ -1,3 +1,5 @@
+import 'package:gozy/screens/views/owner/owner_catalog/owner_catalog_page.dart';
+import 'package:gozy/utils/owner_catalog_texts.dart';
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
@@ -61,6 +63,7 @@ class ProfileController extends BaseController {
       if (appPreference.isOwner!) {
         orderedSubMenuListItems['payout'] = subMenuListItems['payout'] ?? {};
         orderedSubMenuListItems['owner_dashboard'] = subMenuListItems['owner_dashboard'] ?? {};
+        orderedSubMenuListItems['owner_catalog'] = subMenuListItems['owner_catalog'] ?? {};
         orderedSubMenuListItems['owner_earnings'] = subMenuListItems['owner_earnings'] ?? {};
         orderedSubMenuListItems['transaction_history'] = subMenuListItems['transaction_history'] ?? {};
       }
@@ -92,6 +95,7 @@ class ProfileController extends BaseController {
       if (appPreference.isOwner!) {
         orderedSubMenuListItems['payout'] = subMenuListItems['payout'] ?? {};
         orderedSubMenuListItems['owner_dashboard'] = subMenuListItems['owner_dashboard'] ?? {};
+        orderedSubMenuListItems['owner_catalog'] = subMenuListItems['owner_catalog'] ?? {};
         orderedSubMenuListItems['owner_earnings'] = subMenuListItems['owner_earnings'] ?? {};
         orderedSubMenuListItems['transaction_history'] = subMenuListItems['transaction_history'] ?? {};
       }
@@ -292,6 +296,13 @@ class ProfileController extends BaseController {
         profileNavigator?.navigateScreen(ProfileScreen.ownerDashboard);
       }
     };
+    subMenuListItems['owner_catalog'] = {
+      "icon": iconsData['owner_catalog'] ?? iconsData['owner_dashboard'] ?? '',
+      "name": catalogText('catalog_menu'),
+      "onTap": () {
+        openOwnerCatalog(profileId: appPreference.profileId, own: true);
+      }
+    };
     subMenuListItems['owner_earnings'] = {
       "icon": iconsData['owner_earnings'] ?? '',
       "name": orpText('orp_earnings_title'),
@@ -354,6 +365,7 @@ const List<String> ownerAccountMenuKeys = [
   'service_plan',
   'service_plan_history',
   'owner_dashboard',
+  'owner_catalog',
   'owner_earnings',
   'transaction_history',
   'payout',
