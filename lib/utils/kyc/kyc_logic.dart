@@ -257,7 +257,7 @@ const List<String> kycAllowedExtensions = ['jpg', 'jpeg', 'png', 'pdf'];
 /// Pictures a phone can produce; HEIC and HEIF are converted to JPEG before the upload.
 const List<String> kycPickableExtensions = ['jpg', 'jpeg', 'png', 'pdf', 'heic', 'heif'];
 
-enum KycFileError { missing, type, empty, tooLarge }
+enum KycFileError { missing, type, empty, tooLarge, unreadable }
 
 String kycExtension(String? name) {
   final clean = (name ?? '').split(RegExp(r'[\\/]')).last;
@@ -291,6 +291,7 @@ String kycFileErrorKey(KycFileError error) => switch (error) {
       KycFileError.type => 'kyc_error_file_type',
       KycFileError.empty => 'kyc_error_file_empty',
       KycFileError.tooLarge => 'kyc_error_file_size',
+      KycFileError.unreadable => 'kyc_error_file_unreadable',
     };
 
 enum KycExpiryError { required, invalid, past }

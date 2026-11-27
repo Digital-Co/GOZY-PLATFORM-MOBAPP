@@ -321,8 +321,12 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
               debugPrint("totalWithoutSecurityFee: ${item?.totalWithoutSecurityFee} --- ${item?.guestServiceFee}");
               String renteramount = '';
               if (!isshimmerloading) {
+                // D14: the card shows what the renter paid (rental, fees and deposit). The former
+                // expression `a ?? 0 + b ?? 0` only kept the rental (operator precedence).
+                final paid = item?.totalWithGuestServiceFee ??
+                    ((item?.totalWithoutSecurityFee ?? 0) + (item?.guestServiceFee ?? 0) + (item?.securityDeposit ?? 0));
                 renteramount =
-                    double.parse((item?.totalWithoutSecurityFee ?? 0 + item?.guestServiceFee ?? 0).toString())
+                    double.parse(paid.toString())
                         .currencyConverted(convertedCurrency: item?.currency ?? defaultCurrency)
                         .toString();
               }

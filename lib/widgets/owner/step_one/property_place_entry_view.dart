@@ -282,39 +282,42 @@ return Obx(() {
       "address":address,
       "platformSecretKey": securityKey
     };
-    var response = await http.post(Uri.parse(autoCompleteUrl), headers: headers, body: convert.jsonEncode(input));
-    json = convert.jsonDecode(response.body);
-    debugPrint("autoCompleteUrl: $autoCompleteUrl");
+    try {
+      var response = await http.post(Uri.parse(autoCompleteUrl), headers: headers, body: convert.jsonEncode(input));
+      json = convert.jsonDecode(response.body);
+      debugPrint("autoCompleteUrl: $autoCompleteUrl");
 
-    if(json["status"] == 200) {
-      controller.isLoading.value = false;
-      if (json["response"]['status'] == 'OK') {
-        debugPrint("prediction list: ${json["response"]['results']}");
-        controller.addressLatLng = LatLng(json["response"]['results'][0]['geometry']['location']['lat'], json["response"]['results'][0]['geometry']['location']['lng']);
-        if(isNewPostalCode) {
-          Map<String, dynamic> map = appPreference.bookingPostalCodeAddresses;
-          map[countrypostal] = json;
-          appPreference.bookingPostalCodeAddresses = map;
+      if (json is Map && json["status"] == 200 && json["response"] is Map) {
+        final status = json["response"]['status'];
+        if (status == 'OK') {
+          debugPrint("prediction list: ${json["response"]['results']}");
+          controller.addressLatLng = LatLng(json["response"]['results'][0]['geometry']['location']['lat'], json["response"]['results'][0]['geometry']['location']['lng']);
+          if (isNewPostalCode) {
+            Map<String, dynamic> map = appPreference.bookingPostalCodeAddresses;
+            map[countrypostal] = json;
+            appPreference.bookingPostalCodeAddresses = map;
+          }
+          return 'success';
         }
-        return 'success';
-      }
-      else if (json["response"]['status'] == 'ZERO_RESULTS') {
-        if(isNewPostalCode) {
-          Map<String, dynamic> map = appPreference.bookingPostalCodeAddresses;
-          map[countrypostal] = json;
-          appPreference.bookingPostalCodeAddresses = map;
+        if (status == 'ZERO_RESULTS') {
+          if (isNewPostalCode) {
+            Map<String, dynamic> map = appPreference.bookingPostalCodeAddresses;
+            map[countrypostal] = json;
+            appPreference.bookingPostalCodeAddresses = map;
+          }
+          return 'error';
         }
-        return 'error';
-      }else if(json["response"]['status'] == 'OVER_QUERY_LIMIT'){
-        debugPrint("prediction list: ${json["response"]['error_message']}");
-       return json["response"]['error_message'];
-      }else{
-        return json["response"]['error_message'];
+        // D10: REQUEST_DENIED, OVER_QUERY_LIMIT... : the raw message of Google is logged, the user gets a clear message.
+        debugPrint("geocode refused: $status ${json["response"]['error_message']}");
+      } else {
+        debugPrint("geocode failed: ${json is Map ? json["errorMessage"] : response.statusCode}");
       }
-    } else{
+    } catch (e) {
+      debugPrint("geocode error: $e");
+    } finally {
       controller.isLoading.value = false;
-      return json.containsKey("errorMessage") ? json["errorMessage"] : '';
     }
+    return error_msg_address_lookup_failed.tr;
   }
 
   bool getFocusStatus() {
