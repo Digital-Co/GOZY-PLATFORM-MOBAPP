@@ -126,7 +126,11 @@ void main() {
         ),
       ));
       expect(tester.takeException(), isNull);
-      expect(find.text('Ajouter 3 jours'), findsOneWidget);
+      // The compact nudge shows « + 3 » next to the sentence; « Ajouter 3 jours » is its accessibility label.
+      final semantics = tester.ensureSemantics();
+      expect(find.bySemanticsLabel(RegExp('Ajouter 3 jours')), findsOneWidget);
+      semantics.dispose();
+      expect(find.text('Ajoutez 3 jours, profitez de −15 %.'), findsOneWidget);
     }
   });
 }

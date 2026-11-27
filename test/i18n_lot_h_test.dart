@@ -4,8 +4,10 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Lot H8: every key delivered by the blocks in `Docs/flutter-i18n-*.json`
-/// has its constant in app_lang.dart and a text in the 74 language files of
-/// the app (`GOZY-WEB/mobile_languages/flutter_app/<language>.json`).
+/// has its constant in app_lang.dart and a text in the English and French
+/// language files of the app (`GOZY-WEB/mobile_languages/flutter_app/{en,fr}.json`).
+/// As for the previous lots, the other languages get no new key: the app shows
+/// the French or English fallback texts of the code.
 /// Docs and GOZY-WEB live outside this repository: the tests are skipped
 /// when they are not found (CI, other machine).
 
@@ -60,10 +62,9 @@ void main() {
     }
   }, skip: docs == null ? 'Docs folder not found' : null);
 
-  test('the 74 language files contain every key of Docs/flutter-i18n-*.json', () {
+  test('the English and French language files contain every key of Docs/flutter-i18n-*.json', () {
     final dir = Directory('${web!.path}/mobile_languages/flutter_app');
-    final files = dir.listSync().whereType<File>().where((f) => f.path.endsWith('.json')).toList();
-    expect(files.length, 74);
+    final files = [File('${dir.path}/en.json'), File('${dir.path}/fr.json')];
     for (final file in files) {
       final language = file.uri.pathSegments.last.replaceAll('.json', '');
       final texts = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
@@ -73,9 +74,7 @@ void main() {
         final text = texts[entry.key] as String;
         expect(_params(text), _params(entry.value['en']!), reason: '$language: parameters of ${entry.key}');
         expect(_checkWording.hasMatch(text), isFalse, reason: '$language: "check-in/check-out" in ${entry.key}');
-        if (language == 'en' || language == 'fr') {
-          expect(text, entry.value[language], reason: '$language: ${entry.key} differs from the Docs file');
-        }
+        expect(text, entry.value[language], reason: '$language: ${entry.key} differs from the Docs file');
       }
     }
   }, skip: docs == null || web == null ? 'Docs or GOZY-WEB folder not found' : null);
