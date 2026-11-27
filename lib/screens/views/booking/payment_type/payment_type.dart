@@ -181,9 +181,7 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
                     size: AppDimen.textSize_14,
                     fontWeight: AppFont.regular,
                   ),
-                ]
-                    .toColumn()
-                    .toPad(horizontal: AppDimen.startMargin, top: 10),
+                ].toColumn().toPad(horizontal: AppDimen.startMargin, top: 10),
               ] else ...[
                 !isBorderNeeded
                     ? filterDivider.toPad(
@@ -242,20 +240,34 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
   double get _fieldRadius =>
       (overALLAppLayoutModel?.borderRadius ?? 12).toDouble();
 
-  List<GgetPaymentMethodsData_getPaymentMethods_results> _enabledMethods() =>
-      (controller.paymentlist ?? [])
-          .where((item) => item != null && (item.isEnable ?? true))
-          .cast<GgetPaymentMethodsData_getPaymentMethods_results>()
-          .toList();
+  List<GgetPaymentMethodsData_getPaymentMethods_results> _enabledMethods() {
+    final methods = (controller.paymentlist ?? [])
+        .where((item) =>
+            item != null &&
+            isVisibleMobilePaymentMethod(
+                id: item.id,
+                paymentType: item.paymentType,
+                enabled: item.isEnable))
+        .cast<GgetPaymentMethodsData_getPaymentMethods_results>()
+        .toList();
+    int rank(GgetPaymentMethodsData_getPaymentMethods_results method) =>
+        switch (method.id) { 3 => 0, 1 => 1, 4 => 2, _ => 3 };
+    methods.sort((a, b) => rank(a).compareTo(rank(b)));
+    return methods;
+  }
 
   Widget _methodCard(GgetPaymentMethodsData_getPaymentMethods_results method,
       {required bool isSelected, required VoidCallback onTap}) {
     return PaymentMethodCard(
-      title: method.paymentType == 2
-          ? (method.paymentName ?? label_card_card_by_stripe.tr)
-          : (method.paymentName ?? method.name ?? ''),
+      title: method.id == 4
+          ? ebilling_card.tr
+          : method.id == 3
+              ? ebilling_mobile_money.tr
+              : method.paymentType == 2
+                  ? (method.paymentName ?? label_card_card_by_stripe.tr)
+                  : (method.paymentName ?? method.name ?? ''),
       subtitle: method.paymentSubtitle,
-      fallbackIcon: _paymentIcon(method.paymentType),
+      fallbackIcon: _paymentIcon(method.id, method.paymentType),
       imageUrl: method.imageUrl,
       borderRadius: _fieldRadius,
       isSelected: isSelected,
@@ -269,9 +281,8 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
     return [
       for (final method in methods) ...[
         _methodCard(method,
-            isSelected:
-                method.paymentType == controller.rxSelectedPaymentType.value,
-            onTap: () => controller.openPaymentDetails(method.paymentType ?? 1)),
+            isSelected: method.id == controller.rxSelectedPaymentType.value,
+            onTap: () => controller.openPaymentDetails(method.id ?? 1)),
         12.toHeight(),
       ],
     ].toColumn(crossAxisAlignment: CrossAxisAlignment.stretch);
@@ -281,7 +292,7 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
   Widget _selectedMethodSection(
       List<GgetPaymentMethodsData_getPaymentMethods_results> methods) {
     final selected = methods.firstWhereOrNull(
-        (item) => item.paymentType == controller.rxSelectedPaymentType.value);
+        (item) => item.id == controller.rxSelectedPaymentType.value);
     if (selected == null) return const SizedBox.shrink();
     final panel = _selectedMethodPanel(selected);
     return [
@@ -304,9 +315,11 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
 
   Widget? _selectedMethodPanel(
       GgetPaymentMethodsData_getPaymentMethods_results method) {
-    final content = switch (mobilePaymentGatewayForType(method.paymentType)) {
+    final content = switch (mobilePaymentGatewayForMethod(
+        id: method.id, paymentType: method.paymentType)) {
       MobilePaymentGateway.paypal => _paypalCurrencyField(),
       MobilePaymentGateway.pawaPay => _pawaPayFields(),
+      MobilePaymentGateway.ebillingCard => null,
       _ => null,
     };
     if (content == null) return null;
@@ -394,13 +407,17 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
     ].toColumn(crossAxisAlignment: CrossAxisAlignment.start);
   }
 
-  String _paymentIcon(int? paymentType) {
-    switch (mobilePaymentGatewayForType(paymentType)) {
+  String _paymentIcon(int? id, int? paymentType) {
+    switch (mobilePaymentGatewayForMethod(id: id, paymentType: paymentType)) {
       case MobilePaymentGateway.paypal:
         return Assets.drawablePaypal;
       case MobilePaymentGateway.stripe:
         return Assets.drawableStripe;
       case MobilePaymentGateway.pawaPay:
+        return 'res/drawable/pawapay.svg';
+      case MobilePaymentGateway.ebillingCard:
+        return Assets.payWithCardIconsCard;
+      case MobilePaymentGateway.ebillingMoov:
         return 'res/drawable/pawapay.svg';
       case null:
         return '';
@@ -412,17 +429,16 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
   Widget _pawaPayPendingView() {
     final provider = controller.pawaPayProviderName;
     final phone = controller.pawaPayFullPhone;
+    final polling = controller.isPawaPayPolling || controller.isEbillingPolling;
+    final manualCheck = controller.canManuallyCheckEbilling ||
+        controller.canManuallyCheckPawaPay;
     return [
       30.toHeight(),
-      Icon(
-          controller.isPawaPayPolling
-              ? Icons.phonelink_ring_rounded
-              : Icons.hourglass_top_rounded,
-          size: 64,
-          color: appColors.secondaryColor),
+      Icon(polling ? Icons.phonelink_ring_rounded : Icons.hourglass_top_rounded,
+          size: 64, color: appColors.secondaryColor),
       20.toHeight(),
       CustomText(
-        text: controller.isPawaPayPolling
+        text: polling
             ? pawapay_ussd_confirmation_title.tr
             : pawapay_payment_pending_title.tr,
         size: AppDimen.textSize_18,
@@ -446,7 +462,7 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
           textAlign: TextAlign.center,
         ),
       ],
-      if (controller.isPawaPayPolling) ...[
+      if (polling) ...[
         24.toHeight(),
         SizedBox(
           width: 28,
@@ -461,12 +477,14 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
           textAlign: TextAlign.center,
         ),
       ],
-      if (controller.canManuallyCheckPawaPay) ...[
+      if (manualCheck) ...[
         20.toHeight(),
         TextButton.icon(
           onPressed: controller.isPawaPayManualCheckLoading
               ? null
-              : controller.resumePawaPayPayment,
+              : controller.ebillingPendingMessage != null
+                  ? controller.resumeEbillingPayment
+                  : controller.resumePawaPayPayment,
           icon: controller.isPawaPayManualCheckLoading
               ? SizedBox(
                   width: 16,
@@ -499,6 +517,10 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
     final providers = selectedCurrency?.providers
             ?.whereType<
                 GgetPawaPayOptionsData_getPawaPayOptions_countries_currencies_providers>()
+            .where((item) => !isUnavailableGabonMoov(
+                country: selectedCountry?.country,
+                provider: item.provider,
+                displayName: item.displayName))
             .toList() ??
         [];
     final fieldStyle = TextStyle(
@@ -726,8 +748,8 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
       filterDivider,
       CustomPriceBreakdownText(
         label: label_total.tr.toUpperLowerCase(),
-        amount:
-            (receiptItem.total ?? 0.0).currencyConverted(convertedCurrency: receiptItem.currency ?? defaultCurrency),
+        amount: (receiptItem.total ?? 0.0).currencyConverted(
+            convertedCurrency: receiptItem.currency ?? defaultCurrency),
         isTotal: true,
         amountFontSize: fontsize,
       ).toPad(horizontal: (isPaddedContent ?? false) ? 10 : 0),
@@ -798,10 +820,10 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
 
           for (GgetPaymentMethodsData_getPaymentMethods_results? payment
               in controller.paymentlist!) {
-            final gateway = mobilePaymentGatewayForType(payment?.paymentType);
+            final gateway = mobilePaymentGatewayForMethod(
+                id: payment?.id, paymentType: payment?.paymentType);
             if (gateway == MobilePaymentGateway.paypal) {
-              if (controller.rxSelectedPaymentType.value ==
-                  payment?.paymentType &&
+              if (controller.rxSelectedPaymentType.value == payment?.id &&
                   (controller.selectedpaymentCurrency == null ||
                       !const ['EUR', 'USD']
                           .contains(controller.selectedPaymentCurrencyCode))) {
@@ -810,7 +832,7 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
                 );
                 break;
               } else if (controller.rxSelectedPaymentType.value ==
-                  payment?.paymentType) {
+                  payment?.id) {
                 if (isPaymentFrom == "servicePlan") {
                   controller.isLoading.value = true;
                   controller.checkNetwork(() {
@@ -833,8 +855,7 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
                 break;
               }
             } else if (gateway == MobilePaymentGateway.stripe) {
-              if (controller.rxSelectedPaymentType.value ==
-                  payment?.paymentType) {
+              if (controller.rxSelectedPaymentType.value == payment?.id) {
                 if (!isFromBooking) {
                   servicePlanList = Get.arguments["itemInfo"];
                 }
@@ -842,12 +863,20 @@ class PaymentTypePageState extends CustomStatefulWidgetState<PaymentTypePage>
                 break;
               }
             } else if (gateway == MobilePaymentGateway.pawaPay &&
-                controller.rxSelectedPaymentType.value == 3 &&
+                controller.rxSelectedPaymentType.value == payment?.id &&
                 isFromBooking) {
-              controller.payWithPawaPay();
+              if (controller.pawaPayProvider == ebillingMoovProvider) {
+                controller.payWithEbillingMoov();
+              } else {
+                controller.payWithPawaPay();
+              }
               break;
-            } else if (controller.rxSelectedPaymentType.value ==
-                payment?.paymentType) {
+            } else if (gateway == MobilePaymentGateway.ebillingCard &&
+                controller.rxSelectedPaymentType.value == payment?.id &&
+                isFromBooking) {
+              controller.createEbillingCardPage();
+              break;
+            } else if (controller.rxSelectedPaymentType.value == payment?.id) {
               controller.showSnackBar(paymentUnavailableMessage);
               break;
             }

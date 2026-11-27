@@ -91,6 +91,7 @@ abstract class GgetPaymentMethodsVars
 
   String? get operation;
   BuiltList<int>? get supportedPaymentTypes;
+  bool? get supportsEbilling;
   static Serializer<GgetPaymentMethodsVars> get serializer =>
       _$ggetPaymentMethodsVarsSerializer;
 
@@ -177,6 +178,7 @@ abstract class GgetPawaPayOptionsVars
       _$GgetPawaPayOptionsVars;
 
   _i2.GPawaPayOperation get operation;
+  bool? get supportsEbilling;
   static Serializer<GgetPawaPayOptionsVars> get serializer =>
       _$ggetPawaPayOptionsVarsSerializer;
 
@@ -243,6 +245,85 @@ abstract class GgetPawaPayDepositStatusVars
   static GgetPawaPayDepositStatusVars? fromJson(Map<String, dynamic> json) =>
       _i1.serializers.deserializeWith(
         GgetPawaPayDepositStatusVars.serializer,
+        json,
+      );
+}
+
+abstract class GinitiateEbillingMoovDepositVars
+    implements
+        Built<GinitiateEbillingMoovDepositVars,
+            GinitiateEbillingMoovDepositVarsBuilder> {
+  GinitiateEbillingMoovDepositVars._();
+
+  factory GinitiateEbillingMoovDepositVars(
+          [void Function(GinitiateEbillingMoovDepositVarsBuilder b) updates]) =
+      _$GinitiateEbillingMoovDepositVars;
+
+  int get reservationId;
+  String get phoneNumber;
+  static Serializer<GinitiateEbillingMoovDepositVars> get serializer =>
+      _$ginitiateEbillingMoovDepositVarsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GinitiateEbillingMoovDepositVars.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GinitiateEbillingMoovDepositVars? fromJson(
+          Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GinitiateEbillingMoovDepositVars.serializer,
+        json,
+      );
+}
+
+abstract class GgetEbillingPaymentStatusVars
+    implements
+        Built<GgetEbillingPaymentStatusVars,
+            GgetEbillingPaymentStatusVarsBuilder> {
+  GgetEbillingPaymentStatusVars._();
+
+  factory GgetEbillingPaymentStatusVars(
+          [void Function(GgetEbillingPaymentStatusVarsBuilder b) updates]) =
+      _$GgetEbillingPaymentStatusVars;
+
+  int get reservationId;
+  static Serializer<GgetEbillingPaymentStatusVars> get serializer =>
+      _$ggetEbillingPaymentStatusVarsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetEbillingPaymentStatusVars.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetEbillingPaymentStatusVars? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetEbillingPaymentStatusVars.serializer,
+        json,
+      );
+}
+
+abstract class GgetEbillingCardPageUrlVars
+    implements
+        Built<GgetEbillingCardPageUrlVars, GgetEbillingCardPageUrlVarsBuilder> {
+  GgetEbillingCardPageUrlVars._();
+
+  factory GgetEbillingCardPageUrlVars(
+          [void Function(GgetEbillingCardPageUrlVarsBuilder b) updates]) =
+      _$GgetEbillingCardPageUrlVars;
+
+  int get reservationId;
+  static Serializer<GgetEbillingCardPageUrlVars> get serializer =>
+      _$ggetEbillingCardPageUrlVarsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetEbillingCardPageUrlVars.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetEbillingCardPageUrlVars? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetEbillingCardPageUrlVars.serializer,
         json,
       );
 }

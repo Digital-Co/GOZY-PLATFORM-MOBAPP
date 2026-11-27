@@ -46,8 +46,8 @@ mutation setDefaultPayout($id: Int!, $type: String!) {
 }
 
 
-query getPaymentMethods($operation: String, $supportedPaymentTypes: [Int!]){
-  getPaymentMethods(operation: $operation, supportedPaymentTypes: $supportedPaymentTypes) {
+query getPaymentMethods($operation: String, $supportedPaymentTypes: [Int!], $supportsEbilling: Boolean){
+  getPaymentMethods(operation: $operation, supportedPaymentTypes: $supportedPaymentTypes, supportsEbilling: $supportsEbilling) {
     results {
       id
       name
@@ -128,8 +128,8 @@ mutation verifyPayout(
     }
 }
 
-query getPawaPayOptions($operation: PawaPayOperation!) {
-  getPawaPayOptions(operation: $operation) {
+query getPawaPayOptions($operation: PawaPayOperation!, $supportsEbilling: Boolean) {
+  getPawaPayOptions(operation: $operation, supportsEbilling: $supportsEbilling) {
     status
     errorMessage
     recommendedCountry
@@ -168,6 +168,33 @@ query getPawaPayDepositStatus($reservationId: Int!) {
       paymentState
       reservationState
     }
+  }
+}
+
+mutation initiateEbillingMoovDeposit($reservationId: Int!, $phoneNumber: String!) {
+  initiateEbillingMoovDeposit(reservationId: $reservationId, phoneNumber: $phoneNumber) {
+    status
+    errorMessage
+    ussdPushId
+    paymentStatus
+  }
+}
+
+query getEbillingPaymentStatus($reservationId: Int!) {
+  getEbillingPaymentStatus(reservationId: $reservationId) {
+    status
+    errorMessage
+    paymentStatus
+  }
+}
+
+mutation getEbillingCardPageUrl($reservationId: Int!) {
+  getEbillingCardPageUrl(reservationId: $reservationId) {
+    status
+    errorMessage
+    url
+    successUrl
+    failedUrl
   }
 }
 

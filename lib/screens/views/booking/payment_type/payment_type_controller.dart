@@ -46,6 +46,7 @@ class PaymentTypeController extends BaseController {
   String? selectedpaymentCurrency;
   String? paymentIntentId;
   bool isPaymentPending = false;
+
   /// Options chosen by the renter (`[{optionId, userInput}]`). Prices are not
   /// sent: the server prices them again.
   List<GReservationOptionInput> bookingOptions = const [];
@@ -69,6 +70,11 @@ class PaymentTypeController extends BaseController {
   String? pawaPayCurrency;
   String? pawaPayProvider;
   String? pawaPayPendingMessage;
+  String? ebillingPendingMessage;
+  bool isEbillingPolling = false;
+  bool canManuallyCheckEbilling = false;
+  int? ebillingRetryReservationId;
+  String? ebillingSuccessUrl, ebillingFailedUrl;
   bool isPawaPayPolling = false;
   bool canManuallyCheckPawaPay = false;
   bool isPawaPayManualCheckLoading = false;
@@ -77,7 +83,8 @@ class PaymentTypeController extends BaseController {
   /// 0 = choose a payment method, 1 = details of the chosen method.
   int paymentStep = 0;
 
-  bool get hasPawaPayPending => pawaPayPendingMessage != null;
+  bool get hasPawaPayPending =>
+      pawaPayPendingMessage != null || ebillingPendingMessage != null;
 
   List<GgetPaymentMethodsData_getPaymentMethods_results?>? paymentlist;
   String? paymentMethodId, redirectUrl;
@@ -90,17 +97,37 @@ class PaymentTypeController extends BaseController {
   void getpaymentTypes() {
     getPaymentTypeList(
             supportedPaymentTypes:
-                isPaymentFrom == "servicePlan" ? const [1, 2] : const [1, 2, 3])
+                isPaymentFrom == "servicePlan" ? const [1, 2] : const [1, 2, 3],
+            supportsEbilling: isPaymentFrom != 'servicePlan')
         .then((paymentListData) {
       final methods = paymentListData.getPaymentMethods;
       debugPrint('getPaymentMethods -> status=${methods?.status} '
           'error=${methods?.errorMessage} results=${methods?.results?.map((e) => '#${e?.id} ${e?.name} type=${e?.paymentType} enabled=${e?.isEnable}').toList()}');
       paymentlist = paymentListData.getPaymentMethods?.results?.where((item) {
-        final gateway = mobilePaymentGatewayForType(item?.paymentType);
-        return gateway != null &&
+        final gateway = mobilePaymentGatewayForMethod(
+            id: item?.id, paymentType: item?.paymentType);
+        return isVisibleMobilePaymentMethod(
+                id: item?.id,
+                paymentType: item?.paymentType,
+                enabled: item?.isEnable) &&
+            gateway != null &&
             (isPaymentFrom != 'servicePlan' || gateway.supportsServicePlans);
       }).toList();
-      if (paymentlist?.any((item) => item?.paymentType == 3) == true &&
+      // Method 4 (eBilling) also enables Mobile Money in Gabon, even when
+      // PawaPay method 3 is disabled. Keep a UI-only method-3 row for that choice.
+      if (isPaymentFrom != 'servicePlan' &&
+          paymentlist?.any((item) => item?.id == 4) == true &&
+          paymentlist?.any((item) => item?.id == 3) != true) {
+        final card = paymentlist!.firstWhere((item) => item?.id == 4)!;
+        paymentlist!.insert(
+            0,
+            card.rebuild((b) => b
+              ..id = 3
+              ..paymentType = 3
+              ..paymentName = ebilling_mobile_money.tr
+              ..name = ebilling_mobile_money.tr));
+      }
+      if (paymentlist?.any((item) => item?.id == 3 || item?.id == 4) == true &&
           isPaymentFrom != "servicePlan") {
         loadPawaPayOptions();
       }
@@ -115,7 +142,7 @@ class PaymentTypeController extends BaseController {
       selectedpaymentCurrency =
           "${getCurrencySymbol(currency: paypalCurrency)} $paypalCurrency";
       if (hasPawaPayPending &&
-          paymentlist?.any((item) => item?.paymentType == 3) == true) {
+          paymentlist?.any((item) => item?.id == 3 || item?.id == 4) == true) {
         selectPaymentType(3);
         paymentStep = 1;
       }
@@ -186,7 +213,8 @@ class PaymentTypeController extends BaseController {
     try {
       listOfCurrencies?.clear();
       for (final currency in const ['EUR', 'USD']) {
-        listOfCurrencies?.add("${getCurrencySymbol(currency: currency)} $currency");
+        listOfCurrencies
+            ?.add("${getCurrencySymbol(currency: currency)} $currency");
       }
     } catch (e) {
       debugPrint('ensureCurrenciesLoaded failed: $e');
@@ -200,7 +228,8 @@ class PaymentTypeController extends BaseController {
     final completer = Completer<void>();
     final params = GgetPawaPayOptionsReq((b) => b
       ..fetchPolicy = FetchPolicy.NetworkOnly
-      ..vars.operation = GPawaPayOperation.DEPOSIT);
+      ..vars.operation = GPawaPayOperation.DEPOSIT
+      ..vars.supportsEbilling = true);
     FerryLoggerClient.makeRequest(params, this, loadPawaPayOptions,
             isToGet400Message: true)
         ?.then((response) {
@@ -269,9 +298,24 @@ class PaymentTypeController extends BaseController {
           .whereType<GgetPawaPayOptionsData_getPawaPayOptions_countries>()
           .where((item) => item.country == value)
           .firstOrNull;
-      pawaPayCurrency = country?.currencies?.firstOrNull?.currency;
-      pawaPayProvider =
-          country?.currencies?.firstOrNull?.providers?.firstOrNull?.provider;
+      final validCurrency = country?.currencies
+          ?.whereType<
+              GgetPawaPayOptionsData_getPawaPayOptions_countries_currencies>()
+          .where((currency) =>
+              currency.providers?.any((provider) => !isUnavailableGabonMoov(
+                  country: value,
+                  provider: provider?.provider,
+                  displayName: provider?.displayName)) ??
+              false)
+          .firstOrNull;
+      pawaPayCurrency = validCurrency?.currency;
+      pawaPayProvider = validCurrency?.providers
+          ?.where((provider) => !isUnavailableGabonMoov(
+              country: value,
+              provider: provider?.provider,
+              displayName: provider?.displayName))
+          .firstOrNull
+          ?.provider;
       pawaPayPhoneController.clear();
     }
 
@@ -296,7 +340,13 @@ class PaymentTypeController extends BaseController {
               GgetPawaPayOptionsData_getPawaPayOptions_countries_currencies>()
           .where((item) => item.currency == value)
           .firstOrNull;
-      pawaPayProvider = currency?.providers?.firstOrNull?.provider;
+      pawaPayProvider = currency?.providers
+          ?.where((provider) => !isUnavailableGabonMoov(
+              country: pawaPayCountry,
+              provider: provider?.provider,
+              displayName: provider?.displayName))
+          .firstOrNull
+          ?.provider;
     });
   }
 
@@ -322,13 +372,182 @@ class PaymentTypeController extends BaseController {
     final params =
         GgetPawaPayDepositStatusReq((b) => b.vars..reservationId = id);
     FerryLoggerClient.makeRequest(params, this, () => _getPawaPayStatus(id),
-            isToGet400Message: true,
-            isViewLoader: false,
-            isStartLoader: false)
+            isToGet400Message: true, isViewLoader: false, isStartLoader: false)
         ?.then((response) {
       completer.complete(response.data as GgetPawaPayDepositStatusData);
     });
     return completer.future.timeout(const Duration(seconds: 35));
+  }
+
+  Future<void> payWithEbillingMoov() async {
+    if (isPaymentPending || isLoading.value) return;
+    if (!usesEbillingMoov(country: pawaPayCountry, provider: pawaPayProvider) ||
+        localPawaPayNumber(pawaPayPrefix, pawaPayPhoneController.text)
+            .isEmpty) {
+      showSnackBar(pawapay_required_fields.tr);
+      return;
+    }
+    isPaymentPending = true;
+    isLoading.value = true;
+    try {
+      var id = ebillingRetryReservationId ?? reservationId;
+      if (id == null) {
+        final created = await createReservation();
+        id = created.createReservation?.reservationId;
+        if (created.createReservation?.status != 200 || id == null) {
+          throw Exception(created.createReservation?.errorMessage ??
+              ebilling_payment_failed.tr);
+        }
+      }
+      reservationId = id;
+      ebillingRetryReservationId = id;
+      final req = GinitiateEbillingMoovDepositReq((b) => b.vars
+        ..reservationId = id!
+        ..phoneNumber =
+            buildPawaPayMsisdn(pawaPayPrefix, pawaPayPhoneController.text));
+      final response = await FerryLoggerClient.makeRequest(
+              req, this, payWithEbillingMoov,
+              isToGet400Message: true,
+              isViewLoader: false,
+              isStartLoader: false)
+          ?.timeout(const Duration(seconds: 65));
+      final result = (response?.data as GinitiateEbillingMoovDepositData?)
+          ?.initiateEbillingMoovDeposit;
+      if (result?.status != 200)
+        throw Exception(result?.errorMessage ?? ebilling_payment_failed.tr);
+      ebillingPendingMessage = ebilling_payment_pending.tr;
+      isEbillingPolling = true;
+      isLoading.value = false;
+      _notifyPawaPayUi();
+      final deadline = DateTime.now().add(const Duration(seconds: 60));
+      for (var attempt = 0; attempt < 12; attempt++) {
+        if (attempt > 0) await Future.delayed(const Duration(seconds: 5));
+        final remaining = deadline.difference(DateTime.now()).inSeconds;
+        if (remaining <= 0) break;
+        final status = await _getEbillingStatus(id)
+            .timeout(Duration(seconds: remaining < 8 ? remaining : 8));
+        final value = status.getEbillingPaymentStatus?.paymentStatus;
+        if (isEbillingStatusComplete(value)) {
+          _clearEbillingPending();
+          navigateReservationDetail(purchaseId: id);
+          return;
+        }
+        if (isEbillingStatusFailed(value)) {
+          ebillingPendingMessage = null;
+          isEbillingPolling = false;
+          throw Exception(ebilling_payment_failed.tr);
+        }
+      }
+      isEbillingPolling = false;
+      canManuallyCheckEbilling = true;
+      ebillingPendingMessage = ebilling_payment_pending.tr;
+    } catch (error) {
+      isEbillingPolling = false;
+      canManuallyCheckEbilling = ebillingRetryReservationId != null;
+      showSnackBar(error.toString().replaceFirst('Exception: ', ''));
+    } finally {
+      isPaymentPending = false;
+      isLoading.value = false;
+      _notifyPawaPayUi();
+    }
+  }
+
+  Future<GgetEbillingPaymentStatusData> _getEbillingStatus(int id) async {
+    final req = GgetEbillingPaymentStatusReq((b) => b.vars..reservationId = id);
+    final response = await FerryLoggerClient.makeRequest(
+            req, this, () => _getEbillingStatus(id),
+            isViewLoader: false, isStartLoader: false)
+        ?.timeout(const Duration(seconds: 8));
+    if (response?.data is GgetEbillingPaymentStatusData)
+      return response!.data as GgetEbillingPaymentStatusData;
+    throw StateError('Unable to read eBilling payment status');
+  }
+
+  Future<void> resumeEbillingPayment() async {
+    final id = ebillingRetryReservationId ?? reservationId;
+    if (id == null || isPawaPayManualCheckLoading) return;
+    isPawaPayManualCheckLoading = true;
+    _notifyPawaPayUi();
+    try {
+      final status = await _getEbillingStatus(id);
+      final value = status.getEbillingPaymentStatus?.paymentStatus;
+      if (isEbillingStatusComplete(value)) {
+        _clearEbillingPending();
+        navigateReservationDetail(purchaseId: id);
+      } else if (isEbillingStatusFailed(value)) {
+        ebillingPendingMessage = null;
+        canManuallyCheckEbilling = false;
+        showSnackBar(ebilling_payment_failed.tr);
+      } else {
+        showSnackBar(ebilling_payment_pending.tr);
+      }
+    } finally {
+      isPawaPayManualCheckLoading = false;
+      _notifyPawaPayUi();
+    }
+  }
+
+  Future<void> confirmEbillingCardReturn() async {
+    final id = reservationId;
+    if (id == null) return;
+    isLoading.value = true;
+    try {
+      final status = await _getEbillingStatus(id);
+      switch (status.getEbillingPaymentStatus?.paymentStatus) {
+        case 'COMPLETED':
+          navigateReservationDetail(purchaseId: id);
+          return;
+        case 'FAILED':
+          showSnackBar(ebilling_payment_failed.tr);
+          return;
+        default:
+          showSnackBar(ebilling_payment_pending.tr);
+          return;
+      }
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  void _clearEbillingPending() {
+    ebillingPendingMessage = null;
+    isEbillingPolling = false;
+    canManuallyCheckEbilling = false;
+    ebillingRetryReservationId = null;
+  }
+
+  Future<void> createEbillingCardPage() async {
+    if (isLoading.value) return;
+    isLoading.value = true;
+    try {
+      final created = await createReservation();
+      final id = created.createReservation?.reservationId;
+      if (created.createReservation?.status != 200 || id == null) {
+        throw Exception(created.createReservation?.errorMessage ??
+            ebilling_payment_failed.tr);
+      }
+      final req = GgetEbillingCardPageUrlReq((b) => b.vars..reservationId = id);
+      final response = await FerryLoggerClient.makeRequest(
+              req, this, createEbillingCardPage,
+              isToGet400Message: true,
+              isViewLoader: false,
+              isStartLoader: false)
+          ?.timeout(const Duration(seconds: 30));
+      final page = (response?.data as GgetEbillingCardPageUrlData?)
+          ?.getEbillingCardPageUrl;
+      if (page?.status != 200 || (page?.url ?? '').isEmpty) {
+        throw Exception(page?.errorMessage ?? ebilling_payment_failed.tr);
+      }
+      reservationId = id;
+      redirectUrl = page!.url;
+      ebillingSuccessUrl = page.successUrl;
+      ebillingFailedUrl = page.failedUrl;
+      bookingnavigator.navigateScreen(BookingScreen.PayFromWeb, Get.arguments);
+    } catch (error) {
+      showSnackBar(error.toString().replaceFirst('Exception: ', ''));
+    } finally {
+      isLoading.value = false;
+    }
   }
 
   Future<void> payWithPawaPay() async {
@@ -398,7 +617,8 @@ class PaymentTypeController extends BaseController {
     } catch (error) {
       isPaymentPending = false;
       isPawaPayPolling = false;
-      if (depositAccepted && appPreference.pendingPawaPayReservationId != null) {
+      if (depositAccepted &&
+          appPreference.pendingPawaPayReservationId != null) {
         canManuallyCheckPawaPay = true;
         pawaPayPendingMessage = pawapay_payment_pending.tr;
       }
@@ -633,7 +853,10 @@ class PaymentTypeController extends BaseController {
         ..vars.listId = itemInfo?.id
         ..vars.total = billingdata?.total
         ..vars.message = message
-        ..vars.paymentType = rxSelectedPaymentType.value ?? 1
+        ..vars.paymentType =
+            usesEbillingMoov(country: pawaPayCountry, provider: pawaPayProvider)
+                ? ebillingMethodId
+                : rxSelectedPaymentType.value
         ..vars.averagePrice = billingdata?.averagePrice
         ..vars.days = billingdata?.days
         ..vars.paymentCurrency =
@@ -691,8 +914,10 @@ class PaymentTypeController extends BaseController {
   /// accepted by the server no longer needs to be kept for a later resume.
   void _afterReservationAnswer(int? status, String? errorMessage) {
     if (status == 403) {
-      kycServerMessage.value = (errorMessage ?? '').trim().isEmpty ? null : errorMessage!.trim();
-      if (kycServerMessage.value == null) kycModel.value ??= const BookingKycModel();
+      kycServerMessage.value =
+          (errorMessage ?? '').trim().isEmpty ? null : errorMessage!.trim();
+      if (kycServerMessage.value == null)
+        kycModel.value ??= const BookingKycModel();
       unawaited(loadKycBanner());
     } else if (status == 200) {
       PendingBookingKeeper(PreferencePendingBookingStore()).clear();

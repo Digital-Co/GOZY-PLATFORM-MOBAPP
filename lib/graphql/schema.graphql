@@ -48,7 +48,7 @@ type Query {
   showListPhotos(listId: Int): ListPhotosCommon
   getPayouts: PayoutWholeType
   ManageListings(requestType: String, currentPage: Int): WholeManageListingsType
-  getPaymentMethods(operation: String = "checkout", supportedPaymentTypes: [Int!]): GetPaymentType
+  getPaymentMethods(operation: String = "checkout", supportedPaymentTypes: [Int!], supportsEbilling: Boolean): GetPaymentType
   getListBlockedDates(listId: Int!): AllListing
   getListingSpecialPrice(listId: Int!): ListBlockedDatesResponseType
   getActiveSocialLogins: socialLoginsType
@@ -81,8 +81,9 @@ type Query {
   getUserPurchasePlans(userType: String!): PurchaseServicePlanCommonType
   getAllPurchaseServicePlan(currentPage: Int, searchKey: String, userType: String): PurchaseServicePlanCommonType
   getPurchaseServicePlan(id: Int!): PurchaseServicePlanCommonType
-  getPawaPayOptions(operation: PawaPayOperation!): PawaPayOptions
+  getPawaPayOptions(operation: PawaPayOperation!, supportsEbilling: Boolean): PawaPayOptions
   getPawaPayDepositStatus(reservationId: Int!): PawaPayDeposit
+  getEbillingPaymentStatus(reservationId: Int!): EbillingPayment
 }
 
 type CommonType {
@@ -2295,6 +2296,21 @@ type PawaPayOptions {
   countries: [PawaPayCountry]
 }
 
+type EbillingPayment {
+  status: Int
+  errorMessage: String
+  ussdPushId: String
+  paymentStatus: String
+}
+
+type EbillingCardPage {
+  status: Int
+  errorMessage: String
+  url: String
+  successUrl: String
+  failedUrl: String
+}
+
 type PawaPayCountry {
   country: String
   displayName: String
@@ -2327,6 +2343,8 @@ type PawaPayDeposit {
 }
 
 type Mutation {
+  initiateEbillingMoovDeposit(reservationId: Int!, phoneNumber: String!): EbillingPayment
+  getEbillingCardPageUrl(reservationId: Int!): EbillingCardPage
   createUser(firstName: String, lastName: String, email: String!, password: String!, dateOfBirth: String, deviceType: String!, deviceDetail: String, deviceId: String!, registerType: String): UserCommon
   userLogout(deviceType: String!, deviceId: String!): UserType
   userUpdate(userId: String!, fieldName: String!, fieldValue: String, deviceType: String!, deviceId: String!): UserType

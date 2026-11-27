@@ -73,6 +73,24 @@ Serializer<GgetPawaPayDepositStatusData_getPawaPayDepositStatus>
 Serializer<GgetPawaPayDepositStatusData_getPawaPayDepositStatus_reservation>
     _$ggetPawaPayDepositStatusDataGetPawaPayDepositStatusReservationSerializer =
     new _$GgetPawaPayDepositStatusData_getPawaPayDepositStatus_reservationSerializer();
+Serializer<GinitiateEbillingMoovDepositData>
+    _$ginitiateEbillingMoovDepositDataSerializer =
+    new _$GinitiateEbillingMoovDepositDataSerializer();
+Serializer<GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit>
+    _$ginitiateEbillingMoovDepositDataInitiateEbillingMoovDepositSerializer =
+    new _$GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositSerializer();
+Serializer<GgetEbillingPaymentStatusData>
+    _$ggetEbillingPaymentStatusDataSerializer =
+    new _$GgetEbillingPaymentStatusDataSerializer();
+Serializer<GgetEbillingPaymentStatusData_getEbillingPaymentStatus>
+    _$ggetEbillingPaymentStatusDataGetEbillingPaymentStatusSerializer =
+    new _$GgetEbillingPaymentStatusData_getEbillingPaymentStatusSerializer();
+Serializer<GgetEbillingCardPageUrlData>
+    _$ggetEbillingCardPageUrlDataSerializer =
+    new _$GgetEbillingCardPageUrlDataSerializer();
+Serializer<GgetEbillingCardPageUrlData_getEbillingCardPageUrl>
+    _$ggetEbillingCardPageUrlDataGetEbillingCardPageUrlSerializer =
+    new _$GgetEbillingCardPageUrlData_getEbillingCardPageUrlSerializer();
 Serializer<GaddPawaPayPayoutAccountData>
     _$gaddPawaPayPayoutAccountDataSerializer =
     new _$GaddPawaPayPayoutAccountDataSerializer();
@@ -2232,6 +2250,465 @@ class _$GgetPawaPayDepositStatusData_getPawaPayDepositStatus_reservationSerializ
           break;
         case 'reservationState':
           result.reservationState = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GinitiateEbillingMoovDepositDataSerializer
+    implements StructuredSerializer<GinitiateEbillingMoovDepositData> {
+  @override
+  final Iterable<Type> types = const [
+    GinitiateEbillingMoovDepositData,
+    _$GinitiateEbillingMoovDepositData
+  ];
+  @override
+  final String wireName = 'GinitiateEbillingMoovDepositData';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GinitiateEbillingMoovDepositData object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.initiateEbillingMoovDeposit;
+    if (value != null) {
+      result
+        ..add('initiateEbillingMoovDeposit')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit)));
+    }
+    return result;
+  }
+
+  @override
+  GinitiateEbillingMoovDepositData deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GinitiateEbillingMoovDepositDataBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'initiateEbillingMoovDeposit':
+          result.initiateEbillingMoovDeposit.replace(serializers.deserialize(
+                  value,
+                  specifiedType: const FullType(
+                      GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit))!
+              as GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositSerializer
+    implements
+        StructuredSerializer<
+            GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit> {
+  @override
+  final Iterable<Type> types = const [
+    GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit,
+    _$GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit
+  ];
+  @override
+  final String wireName =
+      'GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.status;
+    if (value != null) {
+      result
+        ..add('status')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
+    value = object.errorMessage;
+    if (value != null) {
+      result
+        ..add('errorMessage')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.ussdPushId;
+    if (value != null) {
+      result
+        ..add('ussdPushId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.paymentStatus;
+    if (value != null) {
+      result
+        ..add('paymentStatus')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    return result;
+  }
+
+  @override
+  GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        new GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'status':
+          result.status = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
+        case 'errorMessage':
+          result.errorMessage = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'ussdPushId':
+          result.ussdPushId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'paymentStatus':
+          result.paymentStatus = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetEbillingPaymentStatusDataSerializer
+    implements StructuredSerializer<GgetEbillingPaymentStatusData> {
+  @override
+  final Iterable<Type> types = const [
+    GgetEbillingPaymentStatusData,
+    _$GgetEbillingPaymentStatusData
+  ];
+  @override
+  final String wireName = 'GgetEbillingPaymentStatusData';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GgetEbillingPaymentStatusData object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.getEbillingPaymentStatus;
+    if (value != null) {
+      result
+        ..add('getEbillingPaymentStatus')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                GgetEbillingPaymentStatusData_getEbillingPaymentStatus)));
+    }
+    return result;
+  }
+
+  @override
+  GgetEbillingPaymentStatusData deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GgetEbillingPaymentStatusDataBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'getEbillingPaymentStatus':
+          result.getEbillingPaymentStatus.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GgetEbillingPaymentStatusData_getEbillingPaymentStatus))!
+              as GgetEbillingPaymentStatusData_getEbillingPaymentStatus);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetEbillingPaymentStatusData_getEbillingPaymentStatusSerializer
+    implements
+        StructuredSerializer<
+            GgetEbillingPaymentStatusData_getEbillingPaymentStatus> {
+  @override
+  final Iterable<Type> types = const [
+    GgetEbillingPaymentStatusData_getEbillingPaymentStatus,
+    _$GgetEbillingPaymentStatusData_getEbillingPaymentStatus
+  ];
+  @override
+  final String wireName =
+      'GgetEbillingPaymentStatusData_getEbillingPaymentStatus';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GgetEbillingPaymentStatusData_getEbillingPaymentStatus object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.status;
+    if (value != null) {
+      result
+        ..add('status')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
+    value = object.errorMessage;
+    if (value != null) {
+      result
+        ..add('errorMessage')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.paymentStatus;
+    if (value != null) {
+      result
+        ..add('paymentStatus')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    return result;
+  }
+
+  @override
+  GgetEbillingPaymentStatusData_getEbillingPaymentStatus deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        new GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'status':
+          result.status = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
+        case 'errorMessage':
+          result.errorMessage = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'paymentStatus':
+          result.paymentStatus = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetEbillingCardPageUrlDataSerializer
+    implements StructuredSerializer<GgetEbillingCardPageUrlData> {
+  @override
+  final Iterable<Type> types = const [
+    GgetEbillingCardPageUrlData,
+    _$GgetEbillingCardPageUrlData
+  ];
+  @override
+  final String wireName = 'GgetEbillingCardPageUrlData';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GgetEbillingCardPageUrlData object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.getEbillingCardPageUrl;
+    if (value != null) {
+      result
+        ..add('getEbillingCardPageUrl')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                GgetEbillingCardPageUrlData_getEbillingCardPageUrl)));
+    }
+    return result;
+  }
+
+  @override
+  GgetEbillingCardPageUrlData deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GgetEbillingCardPageUrlDataBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'getEbillingCardPageUrl':
+          result.getEbillingCardPageUrl.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GgetEbillingCardPageUrlData_getEbillingCardPageUrl))!
+              as GgetEbillingCardPageUrlData_getEbillingCardPageUrl);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetEbillingCardPageUrlData_getEbillingCardPageUrlSerializer
+    implements
+        StructuredSerializer<
+            GgetEbillingCardPageUrlData_getEbillingCardPageUrl> {
+  @override
+  final Iterable<Type> types = const [
+    GgetEbillingCardPageUrlData_getEbillingCardPageUrl,
+    _$GgetEbillingCardPageUrlData_getEbillingCardPageUrl
+  ];
+  @override
+  final String wireName = 'GgetEbillingCardPageUrlData_getEbillingCardPageUrl';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GgetEbillingCardPageUrlData_getEbillingCardPageUrl object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.status;
+    if (value != null) {
+      result
+        ..add('status')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
+    value = object.errorMessage;
+    if (value != null) {
+      result
+        ..add('errorMessage')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.url;
+    if (value != null) {
+      result
+        ..add('url')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.successUrl;
+    if (value != null) {
+      result
+        ..add('successUrl')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.failedUrl;
+    if (value != null) {
+      result
+        ..add('failedUrl')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    return result;
+  }
+
+  @override
+  GgetEbillingCardPageUrlData_getEbillingCardPageUrl deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        new GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'status':
+          result.status = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
+        case 'errorMessage':
+          result.errorMessage = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'url':
+          result.url = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'successUrl':
+          result.successUrl = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'failedUrl':
+          result.failedUrl = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
       }
@@ -6331,6 +6808,865 @@ class GgetPawaPayDepositStatusData_getPawaPayDepositStatus_reservationBuilder
             id: id,
             paymentState: paymentState,
             reservationState: reservationState);
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GinitiateEbillingMoovDepositData
+    extends GinitiateEbillingMoovDepositData {
+  @override
+  final String G__typename;
+  @override
+  final GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit?
+      initiateEbillingMoovDeposit;
+
+  factory _$GinitiateEbillingMoovDepositData(
+          [void Function(GinitiateEbillingMoovDepositDataBuilder)? updates]) =>
+      (new GinitiateEbillingMoovDepositDataBuilder()..update(updates))._build();
+
+  _$GinitiateEbillingMoovDepositData._(
+      {required this.G__typename, this.initiateEbillingMoovDeposit})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename, r'GinitiateEbillingMoovDepositData', 'G__typename');
+  }
+
+  @override
+  GinitiateEbillingMoovDepositData rebuild(
+          void Function(GinitiateEbillingMoovDepositDataBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GinitiateEbillingMoovDepositDataBuilder toBuilder() =>
+      new GinitiateEbillingMoovDepositDataBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GinitiateEbillingMoovDepositData &&
+        G__typename == other.G__typename &&
+        initiateEbillingMoovDeposit == other.initiateEbillingMoovDeposit;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, initiateEbillingMoovDeposit.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GinitiateEbillingMoovDepositData')
+          ..add('G__typename', G__typename)
+          ..add('initiateEbillingMoovDeposit', initiateEbillingMoovDeposit))
+        .toString();
+  }
+}
+
+class GinitiateEbillingMoovDepositDataBuilder
+    implements
+        Builder<GinitiateEbillingMoovDepositData,
+            GinitiateEbillingMoovDepositDataBuilder> {
+  _$GinitiateEbillingMoovDepositData? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder?
+      _initiateEbillingMoovDeposit;
+  GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder
+      get initiateEbillingMoovDeposit => _$this._initiateEbillingMoovDeposit ??=
+          new GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder();
+  set initiateEbillingMoovDeposit(
+          GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder?
+              initiateEbillingMoovDeposit) =>
+      _$this._initiateEbillingMoovDeposit = initiateEbillingMoovDeposit;
+
+  GinitiateEbillingMoovDepositDataBuilder() {
+    GinitiateEbillingMoovDepositData._initializeBuilder(this);
+  }
+
+  GinitiateEbillingMoovDepositDataBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _initiateEbillingMoovDeposit =
+          $v.initiateEbillingMoovDeposit?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GinitiateEbillingMoovDepositData other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GinitiateEbillingMoovDepositData;
+  }
+
+  @override
+  void update(void Function(GinitiateEbillingMoovDepositDataBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GinitiateEbillingMoovDepositData build() => _build();
+
+  _$GinitiateEbillingMoovDepositData _build() {
+    _$GinitiateEbillingMoovDepositData _$result;
+    try {
+      _$result = _$v ??
+          new _$GinitiateEbillingMoovDepositData._(
+              G__typename: BuiltValueNullFieldError.checkNotNull(G__typename,
+                  r'GinitiateEbillingMoovDepositData', 'G__typename'),
+              initiateEbillingMoovDeposit:
+                  _initiateEbillingMoovDeposit?.build());
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'initiateEbillingMoovDeposit';
+        _initiateEbillingMoovDeposit?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GinitiateEbillingMoovDepositData', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit
+    extends GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit {
+  @override
+  final String G__typename;
+  @override
+  final int? status;
+  @override
+  final String? errorMessage;
+  @override
+  final String? ussdPushId;
+  @override
+  final String? paymentStatus;
+
+  factory _$GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit(
+          [void Function(
+                  GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder)?
+              updates]) =>
+      (new GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit._(
+      {required this.G__typename,
+      this.status,
+      this.errorMessage,
+      this.ussdPushId,
+      this.paymentStatus})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename,
+        r'GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit',
+        'G__typename');
+  }
+
+  @override
+  GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit rebuild(
+          void Function(
+                  GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder
+      toBuilder() =>
+          new GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder()
+            ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other
+            is GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit &&
+        G__typename == other.G__typename &&
+        status == other.status &&
+        errorMessage == other.errorMessage &&
+        ussdPushId == other.ussdPushId &&
+        paymentStatus == other.paymentStatus;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, status.hashCode);
+    _$hash = $jc(_$hash, errorMessage.hashCode);
+    _$hash = $jc(_$hash, ussdPushId.hashCode);
+    _$hash = $jc(_$hash, paymentStatus.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit')
+          ..add('G__typename', G__typename)
+          ..add('status', status)
+          ..add('errorMessage', errorMessage)
+          ..add('ussdPushId', ussdPushId)
+          ..add('paymentStatus', paymentStatus))
+        .toString();
+  }
+}
+
+class GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder
+    implements
+        Builder<GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit,
+            GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder> {
+  _$GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  int? _status;
+  int? get status => _$this._status;
+  set status(int? status) => _$this._status = status;
+
+  String? _errorMessage;
+  String? get errorMessage => _$this._errorMessage;
+  set errorMessage(String? errorMessage) => _$this._errorMessage = errorMessage;
+
+  String? _ussdPushId;
+  String? get ussdPushId => _$this._ussdPushId;
+  set ussdPushId(String? ussdPushId) => _$this._ussdPushId = ussdPushId;
+
+  String? _paymentStatus;
+  String? get paymentStatus => _$this._paymentStatus;
+  set paymentStatus(String? paymentStatus) =>
+      _$this._paymentStatus = paymentStatus;
+
+  GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder() {
+    GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit
+        ._initializeBuilder(this);
+  }
+
+  GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder
+      get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _status = $v.status;
+      _errorMessage = $v.errorMessage;
+      _ussdPushId = $v.ussdPushId;
+      _paymentStatus = $v.paymentStatus;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(
+      GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v =
+        other as _$GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit;
+  }
+
+  @override
+  void update(
+      void Function(
+              GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit build() =>
+      _build();
+
+  _$GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit _build() {
+    final _$result = _$v ??
+        new _$GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename,
+                r'GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit',
+                'G__typename'),
+            status: status,
+            errorMessage: errorMessage,
+            ussdPushId: ussdPushId,
+            paymentStatus: paymentStatus);
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetEbillingPaymentStatusData extends GgetEbillingPaymentStatusData {
+  @override
+  final String G__typename;
+  @override
+  final GgetEbillingPaymentStatusData_getEbillingPaymentStatus?
+      getEbillingPaymentStatus;
+
+  factory _$GgetEbillingPaymentStatusData(
+          [void Function(GgetEbillingPaymentStatusDataBuilder)? updates]) =>
+      (new GgetEbillingPaymentStatusDataBuilder()..update(updates))._build();
+
+  _$GgetEbillingPaymentStatusData._(
+      {required this.G__typename, this.getEbillingPaymentStatus})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename, r'GgetEbillingPaymentStatusData', 'G__typename');
+  }
+
+  @override
+  GgetEbillingPaymentStatusData rebuild(
+          void Function(GgetEbillingPaymentStatusDataBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetEbillingPaymentStatusDataBuilder toBuilder() =>
+      new GgetEbillingPaymentStatusDataBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetEbillingPaymentStatusData &&
+        G__typename == other.G__typename &&
+        getEbillingPaymentStatus == other.getEbillingPaymentStatus;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, getEbillingPaymentStatus.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GgetEbillingPaymentStatusData')
+          ..add('G__typename', G__typename)
+          ..add('getEbillingPaymentStatus', getEbillingPaymentStatus))
+        .toString();
+  }
+}
+
+class GgetEbillingPaymentStatusDataBuilder
+    implements
+        Builder<GgetEbillingPaymentStatusData,
+            GgetEbillingPaymentStatusDataBuilder> {
+  _$GgetEbillingPaymentStatusData? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder?
+      _getEbillingPaymentStatus;
+  GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder
+      get getEbillingPaymentStatus => _$this._getEbillingPaymentStatus ??=
+          new GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder();
+  set getEbillingPaymentStatus(
+          GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder?
+              getEbillingPaymentStatus) =>
+      _$this._getEbillingPaymentStatus = getEbillingPaymentStatus;
+
+  GgetEbillingPaymentStatusDataBuilder() {
+    GgetEbillingPaymentStatusData._initializeBuilder(this);
+  }
+
+  GgetEbillingPaymentStatusDataBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _getEbillingPaymentStatus = $v.getEbillingPaymentStatus?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetEbillingPaymentStatusData other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetEbillingPaymentStatusData;
+  }
+
+  @override
+  void update(void Function(GgetEbillingPaymentStatusDataBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetEbillingPaymentStatusData build() => _build();
+
+  _$GgetEbillingPaymentStatusData _build() {
+    _$GgetEbillingPaymentStatusData _$result;
+    try {
+      _$result = _$v ??
+          new _$GgetEbillingPaymentStatusData._(
+              G__typename: BuiltValueNullFieldError.checkNotNull(
+                  G__typename, r'GgetEbillingPaymentStatusData', 'G__typename'),
+              getEbillingPaymentStatus: _getEbillingPaymentStatus?.build());
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'getEbillingPaymentStatus';
+        _getEbillingPaymentStatus?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GgetEbillingPaymentStatusData', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetEbillingPaymentStatusData_getEbillingPaymentStatus
+    extends GgetEbillingPaymentStatusData_getEbillingPaymentStatus {
+  @override
+  final String G__typename;
+  @override
+  final int? status;
+  @override
+  final String? errorMessage;
+  @override
+  final String? paymentStatus;
+
+  factory _$GgetEbillingPaymentStatusData_getEbillingPaymentStatus(
+          [void Function(
+                  GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder)?
+              updates]) =>
+      (new GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GgetEbillingPaymentStatusData_getEbillingPaymentStatus._(
+      {required this.G__typename,
+      this.status,
+      this.errorMessage,
+      this.paymentStatus})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename,
+        r'GgetEbillingPaymentStatusData_getEbillingPaymentStatus',
+        'G__typename');
+  }
+
+  @override
+  GgetEbillingPaymentStatusData_getEbillingPaymentStatus rebuild(
+          void Function(
+                  GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder toBuilder() =>
+      new GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder()
+        ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetEbillingPaymentStatusData_getEbillingPaymentStatus &&
+        G__typename == other.G__typename &&
+        status == other.status &&
+        errorMessage == other.errorMessage &&
+        paymentStatus == other.paymentStatus;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, status.hashCode);
+    _$hash = $jc(_$hash, errorMessage.hashCode);
+    _$hash = $jc(_$hash, paymentStatus.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GgetEbillingPaymentStatusData_getEbillingPaymentStatus')
+          ..add('G__typename', G__typename)
+          ..add('status', status)
+          ..add('errorMessage', errorMessage)
+          ..add('paymentStatus', paymentStatus))
+        .toString();
+  }
+}
+
+class GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder
+    implements
+        Builder<GgetEbillingPaymentStatusData_getEbillingPaymentStatus,
+            GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder> {
+  _$GgetEbillingPaymentStatusData_getEbillingPaymentStatus? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  int? _status;
+  int? get status => _$this._status;
+  set status(int? status) => _$this._status = status;
+
+  String? _errorMessage;
+  String? get errorMessage => _$this._errorMessage;
+  set errorMessage(String? errorMessage) => _$this._errorMessage = errorMessage;
+
+  String? _paymentStatus;
+  String? get paymentStatus => _$this._paymentStatus;
+  set paymentStatus(String? paymentStatus) =>
+      _$this._paymentStatus = paymentStatus;
+
+  GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder() {
+    GgetEbillingPaymentStatusData_getEbillingPaymentStatus._initializeBuilder(
+        this);
+  }
+
+  GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _status = $v.status;
+      _errorMessage = $v.errorMessage;
+      _paymentStatus = $v.paymentStatus;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetEbillingPaymentStatusData_getEbillingPaymentStatus other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetEbillingPaymentStatusData_getEbillingPaymentStatus;
+  }
+
+  @override
+  void update(
+      void Function(
+              GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetEbillingPaymentStatusData_getEbillingPaymentStatus build() => _build();
+
+  _$GgetEbillingPaymentStatusData_getEbillingPaymentStatus _build() {
+    final _$result = _$v ??
+        new _$GgetEbillingPaymentStatusData_getEbillingPaymentStatus._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename,
+                r'GgetEbillingPaymentStatusData_getEbillingPaymentStatus',
+                'G__typename'),
+            status: status,
+            errorMessage: errorMessage,
+            paymentStatus: paymentStatus);
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetEbillingCardPageUrlData extends GgetEbillingCardPageUrlData {
+  @override
+  final String G__typename;
+  @override
+  final GgetEbillingCardPageUrlData_getEbillingCardPageUrl?
+      getEbillingCardPageUrl;
+
+  factory _$GgetEbillingCardPageUrlData(
+          [void Function(GgetEbillingCardPageUrlDataBuilder)? updates]) =>
+      (new GgetEbillingCardPageUrlDataBuilder()..update(updates))._build();
+
+  _$GgetEbillingCardPageUrlData._(
+      {required this.G__typename, this.getEbillingCardPageUrl})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename, r'GgetEbillingCardPageUrlData', 'G__typename');
+  }
+
+  @override
+  GgetEbillingCardPageUrlData rebuild(
+          void Function(GgetEbillingCardPageUrlDataBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetEbillingCardPageUrlDataBuilder toBuilder() =>
+      new GgetEbillingCardPageUrlDataBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetEbillingCardPageUrlData &&
+        G__typename == other.G__typename &&
+        getEbillingCardPageUrl == other.getEbillingCardPageUrl;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, getEbillingCardPageUrl.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GgetEbillingCardPageUrlData')
+          ..add('G__typename', G__typename)
+          ..add('getEbillingCardPageUrl', getEbillingCardPageUrl))
+        .toString();
+  }
+}
+
+class GgetEbillingCardPageUrlDataBuilder
+    implements
+        Builder<GgetEbillingCardPageUrlData,
+            GgetEbillingCardPageUrlDataBuilder> {
+  _$GgetEbillingCardPageUrlData? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder?
+      _getEbillingCardPageUrl;
+  GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder
+      get getEbillingCardPageUrl => _$this._getEbillingCardPageUrl ??=
+          new GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder();
+  set getEbillingCardPageUrl(
+          GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder?
+              getEbillingCardPageUrl) =>
+      _$this._getEbillingCardPageUrl = getEbillingCardPageUrl;
+
+  GgetEbillingCardPageUrlDataBuilder() {
+    GgetEbillingCardPageUrlData._initializeBuilder(this);
+  }
+
+  GgetEbillingCardPageUrlDataBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _getEbillingCardPageUrl = $v.getEbillingCardPageUrl?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetEbillingCardPageUrlData other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetEbillingCardPageUrlData;
+  }
+
+  @override
+  void update(void Function(GgetEbillingCardPageUrlDataBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetEbillingCardPageUrlData build() => _build();
+
+  _$GgetEbillingCardPageUrlData _build() {
+    _$GgetEbillingCardPageUrlData _$result;
+    try {
+      _$result = _$v ??
+          new _$GgetEbillingCardPageUrlData._(
+              G__typename: BuiltValueNullFieldError.checkNotNull(
+                  G__typename, r'GgetEbillingCardPageUrlData', 'G__typename'),
+              getEbillingCardPageUrl: _getEbillingCardPageUrl?.build());
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'getEbillingCardPageUrl';
+        _getEbillingCardPageUrl?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GgetEbillingCardPageUrlData', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetEbillingCardPageUrlData_getEbillingCardPageUrl
+    extends GgetEbillingCardPageUrlData_getEbillingCardPageUrl {
+  @override
+  final String G__typename;
+  @override
+  final int? status;
+  @override
+  final String? errorMessage;
+  @override
+  final String? url;
+  @override
+  final String? successUrl;
+  @override
+  final String? failedUrl;
+
+  factory _$GgetEbillingCardPageUrlData_getEbillingCardPageUrl(
+          [void Function(
+                  GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder)?
+              updates]) =>
+      (new GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GgetEbillingCardPageUrlData_getEbillingCardPageUrl._(
+      {required this.G__typename,
+      this.status,
+      this.errorMessage,
+      this.url,
+      this.successUrl,
+      this.failedUrl})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(G__typename,
+        r'GgetEbillingCardPageUrlData_getEbillingCardPageUrl', 'G__typename');
+  }
+
+  @override
+  GgetEbillingCardPageUrlData_getEbillingCardPageUrl rebuild(
+          void Function(
+                  GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder toBuilder() =>
+      new GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder()
+        ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetEbillingCardPageUrlData_getEbillingCardPageUrl &&
+        G__typename == other.G__typename &&
+        status == other.status &&
+        errorMessage == other.errorMessage &&
+        url == other.url &&
+        successUrl == other.successUrl &&
+        failedUrl == other.failedUrl;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, status.hashCode);
+    _$hash = $jc(_$hash, errorMessage.hashCode);
+    _$hash = $jc(_$hash, url.hashCode);
+    _$hash = $jc(_$hash, successUrl.hashCode);
+    _$hash = $jc(_$hash, failedUrl.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GgetEbillingCardPageUrlData_getEbillingCardPageUrl')
+          ..add('G__typename', G__typename)
+          ..add('status', status)
+          ..add('errorMessage', errorMessage)
+          ..add('url', url)
+          ..add('successUrl', successUrl)
+          ..add('failedUrl', failedUrl))
+        .toString();
+  }
+}
+
+class GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder
+    implements
+        Builder<GgetEbillingCardPageUrlData_getEbillingCardPageUrl,
+            GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder> {
+  _$GgetEbillingCardPageUrlData_getEbillingCardPageUrl? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  int? _status;
+  int? get status => _$this._status;
+  set status(int? status) => _$this._status = status;
+
+  String? _errorMessage;
+  String? get errorMessage => _$this._errorMessage;
+  set errorMessage(String? errorMessage) => _$this._errorMessage = errorMessage;
+
+  String? _url;
+  String? get url => _$this._url;
+  set url(String? url) => _$this._url = url;
+
+  String? _successUrl;
+  String? get successUrl => _$this._successUrl;
+  set successUrl(String? successUrl) => _$this._successUrl = successUrl;
+
+  String? _failedUrl;
+  String? get failedUrl => _$this._failedUrl;
+  set failedUrl(String? failedUrl) => _$this._failedUrl = failedUrl;
+
+  GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder() {
+    GgetEbillingCardPageUrlData_getEbillingCardPageUrl._initializeBuilder(this);
+  }
+
+  GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _status = $v.status;
+      _errorMessage = $v.errorMessage;
+      _url = $v.url;
+      _successUrl = $v.successUrl;
+      _failedUrl = $v.failedUrl;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetEbillingCardPageUrlData_getEbillingCardPageUrl other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetEbillingCardPageUrlData_getEbillingCardPageUrl;
+  }
+
+  @override
+  void update(
+      void Function(GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetEbillingCardPageUrlData_getEbillingCardPageUrl build() => _build();
+
+  _$GgetEbillingCardPageUrlData_getEbillingCardPageUrl _build() {
+    final _$result = _$v ??
+        new _$GgetEbillingCardPageUrlData_getEbillingCardPageUrl._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename,
+                r'GgetEbillingCardPageUrlData_getEbillingCardPageUrl',
+                'G__typename'),
+            status: status,
+            errorMessage: errorMessage,
+            url: url,
+            successUrl: successUrl,
+            failedUrl: failedUrl);
     replace(_$result);
     return _$result;
   }

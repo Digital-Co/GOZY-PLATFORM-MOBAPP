@@ -36,11 +36,16 @@ GgetAllReportTypeData? createReportUserData;
 GgetImageBannerData? homeBannerData;
 
 extension CommonApiController on BaseController {
-  Future<GgetCurrenciesListData> getCurrencyList({bool isAutoCloseLoader = true, bool isStartLoader = true}) {
-    Completer<GgetCurrenciesListData> currencyListCompleter = Completer<GgetCurrenciesListData>();
+  Future<GgetCurrenciesListData> getCurrencyList(
+      {bool isAutoCloseLoader = true, bool isStartLoader = true}) {
+    Completer<GgetCurrenciesListData> currencyListCompleter =
+        Completer<GgetCurrenciesListData>();
     final params = GgetCurrenciesListReq((b) => b..vars.build());
-    FerryLoggerClient.makeRequest(params, this, getCurrencyList, isAutoCloseLoader: isAutoCloseLoader, isStartLoader: isStartLoader)?.then((res) {
-      GgetCurrenciesListData currencyListData = res.data as GgetCurrenciesListData;
+    FerryLoggerClient.makeRequest(params, this, getCurrencyList,
+            isAutoCloseLoader: isAutoCloseLoader, isStartLoader: isStartLoader)
+        ?.then((res) {
+      GgetCurrenciesListData currencyListData =
+          res.data as GgetCurrenciesListData;
       if (isAutoCloseLoader) {
         isLoading.value = false;
       }
@@ -49,14 +54,26 @@ extension CommonApiController on BaseController {
     return currencyListCompleter.future;
   }
 
-  Future<GgetPaymentMethodsData> getPaymentTypeList({String operation = 'checkout', List<int> supportedPaymentTypes = const [1, 2, 3]}) {
-    Completer<GgetPaymentMethodsData> paymentsListCompleter = Completer<GgetPaymentMethodsData>();
+  Future<GgetPaymentMethodsData> getPaymentTypeList(
+      {String operation = 'checkout',
+      List<int> supportedPaymentTypes = const [1, 2, 3],
+      bool supportsEbilling = false}) {
+    Completer<GgetPaymentMethodsData> paymentsListCompleter =
+        Completer<GgetPaymentMethodsData>();
     final params = GgetPaymentMethodsReq((b) => b
       ..fetchPolicy = FetchPolicy.NetworkOnly
       ..vars.operation = operation
+      ..vars.supportsEbilling = supportsEbilling
       ..vars.supportedPaymentTypes.replace(supportedPaymentTypes));
-    FerryLoggerClient.makeRequest(params, this, () => getPaymentTypeList(operation: operation, supportedPaymentTypes: supportedPaymentTypes))?.then((res) {
-      GgetPaymentMethodsData paymentListData = res.data as GgetPaymentMethodsData;
+    FerryLoggerClient.makeRequest(
+        params,
+        this,
+        () => getPaymentTypeList(
+            operation: operation,
+            supportedPaymentTypes: supportedPaymentTypes,
+            supportsEbilling: supportsEbilling))?.then((res) {
+      GgetPaymentMethodsData paymentListData =
+          res.data as GgetPaymentMethodsData;
       isLoading.value = false;
       paymentsListCompleter.complete(paymentListData);
     });
@@ -64,9 +81,11 @@ extension CommonApiController on BaseController {
   }
 
   Future<GgetAllReportTypeData> getReportTypes() {
-    Completer<GgetAllReportTypeData> reportTypesCompleter = Completer<GgetAllReportTypeData>();
+    Completer<GgetAllReportTypeData> reportTypesCompleter =
+        Completer<GgetAllReportTypeData>();
     final getAllReportTypesReq = GgetAllReportTypeReq((b) => b..vars.build());
-    FerryLoggerClient.makeRequest(getAllReportTypesReq, this, getReportTypes)?.then((res) {
+    FerryLoggerClient.makeRequest(getAllReportTypesReq, this, getReportTypes)
+        ?.then((res) {
       createReportUserData = res.data as GgetAllReportTypeData;
       reportTypesCompleter.complete(createReportUserData);
     });
@@ -87,8 +106,10 @@ extension CommonApiController on BaseController {
       getSecureSiteSettings,
       isViewLoader: isShowLoader,
     )?.then((res) async {
-      GgetSecureSiteSettingsData secureSiteSettingsData = res.data as GgetSecureSiteSettingsData;
-      secureSiteSettingsData.getSecureSiteSettings?.results?.forEach((sitesetting) {
+      GgetSecureSiteSettingsData secureSiteSettingsData =
+          res.data as GgetSecureSiteSettingsData;
+      secureSiteSettingsData.getSecureSiteSettings?.results
+          ?.forEach((sitesetting) {
         print("names>>>>>>>>${sitesetting?.name}");
         switch (sitesetting?.name) {
           case 'showBrand':
@@ -132,16 +153,18 @@ extension CommonApiController on BaseController {
 
           case 'isServicePlanEnabled':
             isServicePlanEnabled = sitesetting?.value == "true";
-
         }
       });
-      GgetSecureSiteSettingsData_getSecureSiteSettings_mobileLanguage? mobilelang =
+      GgetSecureSiteSettingsData_getSecureSiteSettings_mobileLanguage?
+          mobilelang =
           secureSiteSettingsData.getSecureSiteSettings?.mobileLanguage?[0];
       LocalizationService.languageModelList.clear();
       bool isChangeLang = false;
-      secureSiteSettingsData.getSecureSiteSettings?.mobileLanguage?.forEach((element) {
+      secureSiteSettingsData.getSecureSiteSettings?.mobileLanguage
+          ?.forEach((element) {
         print("Elements${element?.isEnable ?? false}");
-        if((appPreference.preferredLanguage == element?.languageCode) && !(element?.isEnable ?? false)) {
+        if ((appPreference.preferredLanguage == element?.languageCode) &&
+            !(element?.isEnable ?? false)) {
           isChangeLang = true;
         }
         if (element?.isEnable ?? false) {
@@ -150,9 +173,11 @@ extension CommonApiController on BaseController {
               itemName: element?.language,
               itemReference: element?.jsonFile);
           debugPrint("stepItemModel: $element");
-          allLanguages.addIf(true, element?.languageCode ?? '', element?.language ?? "");
+          allLanguages.addIf(
+              true, element?.languageCode ?? '', element?.language ?? "");
           LocalizationService.languageModelList.add(stepItemModel);
-          App().localizationService.languageList[element!.languageCode ?? Constants.defaultLanguage] =
+          App().localizationService.languageList[
+                  element!.languageCode ?? Constants.defaultLanguage] =
               element.language ?? defaultLanguageName;
         }
       });
@@ -163,20 +188,27 @@ extension CommonApiController on BaseController {
         }
         appPreference.preferredLanguage ??= defaultLanguage;
         appPreference.defaultLanguages ??= defaultLanguage;
-        await LocalizationService.readJson(language: appPreference.preferredLanguage ?? defaultLanguage, isUpdate: true);
+        await LocalizationService.readJson(
+            language: appPreference.preferredLanguage ?? defaultLanguage,
+            isUpdate: true);
         changeLanguage();
       } else {
-        if(isChangeLang) {
+        if (isChangeLang) {
           appPreference.preferredLanguage = mobilelang?.languageCode;
         }
-        await LocalizationService.readJson(language: appPreference.preferredLanguage ?? defaultLanguage, isUpdate: true);
+        await LocalizationService.readJson(
+            language: appPreference.preferredLanguage ?? defaultLanguage,
+            isUpdate: true);
         changeLanguage();
         saveUserLanguage();
       }
       if (secureSiteSettingsData.getSecureSiteSettings != null &&
           secureSiteSettingsData.getSecureSiteSettings?.travelReasons != null) {
-
-        reasonForBooking = secureSiteSettingsData.getSecureSiteSettings!.travelReasons!.asMap().entries.map((entry) {
+        reasonForBooking = secureSiteSettingsData
+            .getSecureSiteSettings!.travelReasons!
+            .asMap()
+            .entries
+            .map((entry) {
           final index = entry.key;
           final e = entry.value;
           return ReasonGuestsModel(
@@ -195,9 +227,13 @@ extension CommonApiController on BaseController {
       }
 
       if (secureSiteSettingsData.getSecureSiteSettings != null &&
-          secureSiteSettingsData.getSecureSiteSettings?.targetedGuests != null) {
-
-        targetGuest = secureSiteSettingsData.getSecureSiteSettings!.targetedGuests!.asMap().entries.map((entry) {
+          secureSiteSettingsData.getSecureSiteSettings?.targetedGuests !=
+              null) {
+        targetGuest = secureSiteSettingsData
+            .getSecureSiteSettings!.targetedGuests!
+            .asMap()
+            .entries
+            .map((entry) {
           final index = entry.key;
           final e = entry.value;
           return ReasonGuestsModel(
@@ -223,7 +259,8 @@ extension CommonApiController on BaseController {
   }
 
   void saveUserLanguage() {
-    String languageCode = appPreference.preferredLanguage ?? Constants.defaultLanguage;
+    String languageCode =
+        appPreference.preferredLanguage ?? Constants.defaultLanguage;
     appPreference.preferredLanguage = languageCode;
     final params = GuserUpdateReq((b) => b
       ..vars.userId = appPreference.userID
@@ -232,7 +269,9 @@ extension CommonApiController on BaseController {
       ..vars.deviceType = Platform.isAndroid ? 'android' : 'ios'
       ..vars.deviceId = appPreference.deviceID
       ..vars.build());
-    FerryLoggerClient.makeRequest(params, this, saveUserLanguage, isViewErrorMessage: false)?.then((res) async {
+    FerryLoggerClient.makeRequest(params, this, saveUserLanguage,
+            isViewErrorMessage: false)
+        ?.then((res) async {
       isLoading.value = false;
       if (Get.isBottomSheetOpen ?? false) {
         onBack();
@@ -246,9 +285,12 @@ extension CommonApiController on BaseController {
   }
 
   Future<GgetCurrencyData> getCurrencyRates() {
-    Completer<GgetCurrencyData> currencyrateCompleter = Completer<GgetCurrencyData>();
+    Completer<GgetCurrencyData> currencyrateCompleter =
+        Completer<GgetCurrencyData>();
     final params = GgetCurrencyReq((b) => b..vars.build());
-    FerryLoggerClient.makeRequest(params, this, getCurrencyRates, isViewLoader: isShowLoader)?.then((res) {
+    FerryLoggerClient.makeRequest(params, this, getCurrencyRates,
+            isViewLoader: isShowLoader)
+        ?.then((res) {
       GgetCurrencyData currencyData = res.data as GgetCurrencyData;
       debugPrint("currencyRates: $currencyData");
       defaultCurrency = currencyData.Currency?.result?.base ?? defaultCurrency;
@@ -264,9 +306,12 @@ extension CommonApiController on BaseController {
   }
 
   Future<GgetCountriesData> getCountries() {
-    Completer<GgetCountriesData> currencyrateCompleter = Completer<GgetCountriesData>();
+    Completer<GgetCountriesData> currencyrateCompleter =
+        Completer<GgetCountriesData>();
     final params = GgetCountriesReq((b) => b..vars.build());
-    FerryLoggerClient.makeRequest(params, this, getCountries, isViewLoader: isShowLoader)?.then((res) {
+    FerryLoggerClient.makeRequest(params, this, getCountries,
+            isViewLoader: isShowLoader)
+        ?.then((res) {
       countriesData = res.data as GgetCountriesData;
       currencyrateCompleter.complete(countriesData);
     });
@@ -274,9 +319,11 @@ extension CommonApiController on BaseController {
   }
 
   Future<GgetImageBannerData> getHomePageBannerData() {
-    Completer<GgetImageBannerData> currencyrateCompleter = Completer<GgetImageBannerData>();
+    Completer<GgetImageBannerData> currencyrateCompleter =
+        Completer<GgetImageBannerData>();
     final params = GgetImageBannerReq((b) => b..vars.build());
-    FerryLoggerClient.makeRequest(params, this, getHomePageBannerData, isViewLoader: isShowLoader)
+    FerryLoggerClient.makeRequest(params, this, getHomePageBannerData,
+            isViewLoader: isShowLoader)
         ?.then((res) async {
       homeBannerData = res.data as GgetImageBannerData;
       if (Constants.appLayoutMap.isEmpty) getLayoutSettings();
@@ -300,14 +347,16 @@ extension CommonApiController on BaseController {
 
       if (res?.data == null) return;
 
-      final GgetLayoutSettingsData layoutSettingsData = res!.data as GgetLayoutSettingsData;
+      final GgetLayoutSettingsData layoutSettingsData =
+          res!.data as GgetLayoutSettingsData;
 
       for (final layout in AppLayout.values) {
         layoutSettingsData.getLayoutSettings?.result?.theme?.forEach((element) {
           updateAppLayout(layout: layout, element: element);
         });
 
-        layoutSettingsData.getLayoutSettings?.result?.explore?.forEach((element) {
+        layoutSettingsData.getLayoutSettings?.result?.explore
+            ?.forEach((element) {
           updateAppLayout(layout: layout, element: element);
         });
       }
@@ -322,25 +371,37 @@ extension CommonApiController on BaseController {
   Future<GuserAccountData> getuserProfileData() {
     final point = StackTrace.current.toString().split('\n')[1];
     print('getuserProfileData --- test9 $point');
-    Completer<GuserAccountData> userprofileCompleter = Completer<GuserAccountData>();
+    Completer<GuserAccountData> userprofileCompleter =
+        Completer<GuserAccountData>();
     final params = GuserAccountReq((b) => b..vars.build());
     FerryLoggerClient.makeRequest(params, this, getuserProfileData,
-            isViewLoader: isShowLoader, isViewErrorMessage: false, isAutoCloseLoader: false)
+            isViewLoader: isShowLoader,
+            isViewErrorMessage: false,
+            isAutoCloseLoader: false)
         ?.then((res) async {
       GuserAccountData userprofiledata = res.data as GuserAccountData;
-      ownerServicePlanAIFeatureStatus = userprofiledata.userAccount?.result?.ownerServicePlanAIFeatureStatus ?? false;
-      renterServicePlanAIFeatureStatus = userprofiledata.userAccount?.result?.renterServicePlanAIFeatureStatus ?? false;
+      ownerServicePlanAIFeatureStatus = userprofiledata
+              .userAccount?.result?.ownerServicePlanAIFeatureStatus ??
+          false;
+      renterServicePlanAIFeatureStatus = userprofiledata
+              .userAccount?.result?.renterServicePlanAIFeatureStatus ??
+          false;
       userprofileCompleter.complete(userprofiledata);
     });
     return userprofileCompleter.future;
   }
 
-  Future<void> saveUserdataFromApiToLocalStorage(GuserAccountData? result) async {
+  Future<void> saveUserdataFromApiToLocalStorage(
+      GuserAccountData? result) async {
     Map<String, dynamic> map = {};
-    map['isPhoneVerified'] = (result?.userAccount?.result?.verification?.isPhoneVerified) ?? false;
-    map['isEmailConfirmed'] = (result?.userAccount?.result?.verification?.isEmailConfirmed) ?? false;
-    map['isGoogleConnected'] = (result?.userAccount?.result?.verification?.isGoogleConnected) ?? false;
-    map['isIdVerification'] = (result?.userAccount?.result?.verification?.isIdVerification) ?? false;
+    map['isPhoneVerified'] =
+        (result?.userAccount?.result?.verification?.isPhoneVerified) ?? false;
+    map['isEmailConfirmed'] =
+        (result?.userAccount?.result?.verification?.isEmailConfirmed) ?? false;
+    map['isGoogleConnected'] =
+        (result?.userAccount?.result?.verification?.isGoogleConnected) ?? false;
+    map['isIdVerification'] =
+        (result?.userAccount?.result?.verification?.isIdVerification) ?? false;
 
     appPreference
       ..userID = result?.userAccount?.result?.userId
@@ -359,34 +420,44 @@ extension CommonApiController on BaseController {
       ..isUserVerified = map;
   }
 
-  void getUnreadCount({ isViewLoader= true}) {
+  void getUnreadCount({isViewLoader = true}) {
     final params = GgetUnReadCountReq((b) => b..vars.build());
-    FerryLoggerClient.makeRequest(params, this, getUnreadCount, isStartLoader: false, isViewLoader: isViewLoader)?.then((res) async {
+    FerryLoggerClient.makeRequest(params, this, getUnreadCount,
+            isStartLoader: false, isViewLoader: isViewLoader)
+        ?.then((res) async {
       GgetUnReadCountData unReadCountData = res.data as GgetUnReadCountData;
 
       if (Get.currentRoute == '/ViewMessagePage' ||
-          (Get.currentRoute == '/guestHomePage' && isSocketConnected.value == 4)) {
+          (Get.currentRoute == '/guestHomePage' &&
+              isSocketConnected.value == 4)) {
         final results = unReadCountData.getUnReadCount?.results;
         final bool isOwner = appPreference.isOwner ?? false;
 
         final bool hostChanged = rxhostUnreadCount.value != results?.ownerCount;
-        final bool guestChanged = rxguestUnreadCount.value != results?.renterCount;
+        final bool guestChanged =
+            rxguestUnreadCount.value != results?.renterCount;
 
-        isSocketConnected.value = switch ((isOwner, hostChanged, guestChanged)) {
-          (true, true, _) || (false, _, true) => (isSocketConnected.value == 4) ? 5 : 2,
+        isSocketConnected.value =
+            switch ((isOwner, hostChanged, guestChanged)) {
+          (true, true, _) ||
+          (false, _, true) =>
+            (isSocketConnected.value == 4) ? 5 : 2,
           (_, false, false) => 1,
           _ => 1,
         };
 
         isLoading.value = false;
       }
-      debugPrint("isSocketConnected.value : api ${isSocketConnected.value} --- ${Get.currentRoute}");
-
-      change(rxVariable: rxhostUnreadCount, value: unReadCountData.getUnReadCount?.results?.ownerCount ?? 0);
+      debugPrint(
+          "isSocketConnected.value : api ${isSocketConnected.value} --- ${Get.currentRoute}");
 
       change(
-          rxVariable: rxguestUnreadCount, value: unReadCountData.getUnReadCount?.results?.renterCount ?? 0);
+          rxVariable: rxhostUnreadCount,
+          value: unReadCountData.getUnReadCount?.results?.ownerCount ?? 0);
 
+      change(
+          rxVariable: rxguestUnreadCount,
+          value: unReadCountData.getUnReadCount?.results?.renterCount ?? 0);
     });
   }
 

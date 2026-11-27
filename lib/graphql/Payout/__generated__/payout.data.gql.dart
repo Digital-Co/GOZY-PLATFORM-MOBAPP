@@ -888,6 +888,220 @@ abstract class GgetPawaPayDepositStatusData_getPawaPayDepositStatus_reservation
           );
 }
 
+abstract class GinitiateEbillingMoovDepositData
+    implements
+        Built<GinitiateEbillingMoovDepositData,
+            GinitiateEbillingMoovDepositDataBuilder> {
+  GinitiateEbillingMoovDepositData._();
+
+  factory GinitiateEbillingMoovDepositData(
+          [void Function(GinitiateEbillingMoovDepositDataBuilder b) updates]) =
+      _$GinitiateEbillingMoovDepositData;
+
+  static void _initializeBuilder(GinitiateEbillingMoovDepositDataBuilder b) =>
+      b..G__typename = 'Mutation';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit?
+      get initiateEbillingMoovDeposit;
+  static Serializer<GinitiateEbillingMoovDepositData> get serializer =>
+      _$ginitiateEbillingMoovDepositDataSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GinitiateEbillingMoovDepositData.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GinitiateEbillingMoovDepositData? fromJson(
+          Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GinitiateEbillingMoovDepositData.serializer,
+        json,
+      );
+}
+
+abstract class GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit
+    implements
+        Built<GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit,
+            GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder> {
+  GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit._();
+
+  factory GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit(
+          [void Function(
+                  GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder
+                      b)
+              updates]) =
+      _$GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit;
+
+  static void _initializeBuilder(
+          GinitiateEbillingMoovDepositData_initiateEbillingMoovDepositBuilder
+              b) =>
+      b..G__typename = 'EbillingPayment';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  int? get status;
+  String? get errorMessage;
+  String? get ussdPushId;
+  String? get paymentStatus;
+  static Serializer<
+          GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit>
+      get serializer =>
+          _$ginitiateEbillingMoovDepositDataInitiateEbillingMoovDepositSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit? fromJson(
+          Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit.serializer,
+        json,
+      );
+}
+
+abstract class GgetEbillingPaymentStatusData
+    implements
+        Built<GgetEbillingPaymentStatusData,
+            GgetEbillingPaymentStatusDataBuilder> {
+  GgetEbillingPaymentStatusData._();
+
+  factory GgetEbillingPaymentStatusData(
+          [void Function(GgetEbillingPaymentStatusDataBuilder b) updates]) =
+      _$GgetEbillingPaymentStatusData;
+
+  static void _initializeBuilder(GgetEbillingPaymentStatusDataBuilder b) =>
+      b..G__typename = 'Query';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  GgetEbillingPaymentStatusData_getEbillingPaymentStatus?
+      get getEbillingPaymentStatus;
+  static Serializer<GgetEbillingPaymentStatusData> get serializer =>
+      _$ggetEbillingPaymentStatusDataSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetEbillingPaymentStatusData.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetEbillingPaymentStatusData? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetEbillingPaymentStatusData.serializer,
+        json,
+      );
+}
+
+abstract class GgetEbillingPaymentStatusData_getEbillingPaymentStatus
+    implements
+        Built<GgetEbillingPaymentStatusData_getEbillingPaymentStatus,
+            GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder> {
+  GgetEbillingPaymentStatusData_getEbillingPaymentStatus._();
+
+  factory GgetEbillingPaymentStatusData_getEbillingPaymentStatus(
+      [void Function(
+              GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder b)
+          updates]) = _$GgetEbillingPaymentStatusData_getEbillingPaymentStatus;
+
+  static void _initializeBuilder(
+          GgetEbillingPaymentStatusData_getEbillingPaymentStatusBuilder b) =>
+      b..G__typename = 'EbillingPayment';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  int? get status;
+  String? get errorMessage;
+  String? get paymentStatus;
+  static Serializer<GgetEbillingPaymentStatusData_getEbillingPaymentStatus>
+      get serializer =>
+          _$ggetEbillingPaymentStatusDataGetEbillingPaymentStatusSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetEbillingPaymentStatusData_getEbillingPaymentStatus.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetEbillingPaymentStatusData_getEbillingPaymentStatus? fromJson(
+          Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetEbillingPaymentStatusData_getEbillingPaymentStatus.serializer,
+        json,
+      );
+}
+
+abstract class GgetEbillingCardPageUrlData
+    implements
+        Built<GgetEbillingCardPageUrlData, GgetEbillingCardPageUrlDataBuilder> {
+  GgetEbillingCardPageUrlData._();
+
+  factory GgetEbillingCardPageUrlData(
+          [void Function(GgetEbillingCardPageUrlDataBuilder b) updates]) =
+      _$GgetEbillingCardPageUrlData;
+
+  static void _initializeBuilder(GgetEbillingCardPageUrlDataBuilder b) =>
+      b..G__typename = 'Mutation';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  GgetEbillingCardPageUrlData_getEbillingCardPageUrl?
+      get getEbillingCardPageUrl;
+  static Serializer<GgetEbillingCardPageUrlData> get serializer =>
+      _$ggetEbillingCardPageUrlDataSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetEbillingCardPageUrlData.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetEbillingCardPageUrlData? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetEbillingCardPageUrlData.serializer,
+        json,
+      );
+}
+
+abstract class GgetEbillingCardPageUrlData_getEbillingCardPageUrl
+    implements
+        Built<GgetEbillingCardPageUrlData_getEbillingCardPageUrl,
+            GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder> {
+  GgetEbillingCardPageUrlData_getEbillingCardPageUrl._();
+
+  factory GgetEbillingCardPageUrlData_getEbillingCardPageUrl(
+      [void Function(
+              GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder b)
+          updates]) = _$GgetEbillingCardPageUrlData_getEbillingCardPageUrl;
+
+  static void _initializeBuilder(
+          GgetEbillingCardPageUrlData_getEbillingCardPageUrlBuilder b) =>
+      b..G__typename = 'EbillingCardPage';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  int? get status;
+  String? get errorMessage;
+  String? get url;
+  String? get successUrl;
+  String? get failedUrl;
+  static Serializer<GgetEbillingCardPageUrlData_getEbillingCardPageUrl>
+      get serializer =>
+          _$ggetEbillingCardPageUrlDataGetEbillingCardPageUrlSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetEbillingCardPageUrlData_getEbillingCardPageUrl.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetEbillingCardPageUrlData_getEbillingCardPageUrl? fromJson(
+          Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetEbillingCardPageUrlData_getEbillingCardPageUrl.serializer,
+        json,
+      );
+}
+
 abstract class GaddPawaPayPayoutAccountData
     implements
         Built<GaddPawaPayPayoutAccountData,

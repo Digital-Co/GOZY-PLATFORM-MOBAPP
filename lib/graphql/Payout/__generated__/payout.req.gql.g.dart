@@ -25,6 +25,14 @@ Serializer<GinitiatePawaPayDepositReq> _$ginitiatePawaPayDepositReqSerializer =
 Serializer<GgetPawaPayDepositStatusReq>
     _$ggetPawaPayDepositStatusReqSerializer =
     new _$GgetPawaPayDepositStatusReqSerializer();
+Serializer<GinitiateEbillingMoovDepositReq>
+    _$ginitiateEbillingMoovDepositReqSerializer =
+    new _$GinitiateEbillingMoovDepositReqSerializer();
+Serializer<GgetEbillingPaymentStatusReq>
+    _$ggetEbillingPaymentStatusReqSerializer =
+    new _$GgetEbillingPaymentStatusReqSerializer();
+Serializer<GgetEbillingCardPageUrlReq> _$ggetEbillingCardPageUrlReqSerializer =
+    new _$GgetEbillingCardPageUrlReqSerializer();
 Serializer<GaddPawaPayPayoutAccountReq>
     _$gaddPawaPayPayoutAccountReqSerializer =
     new _$GaddPawaPayPayoutAccountReqSerializer();
@@ -1086,6 +1094,379 @@ class _$GgetPawaPayDepositStatusReqSerializer
                   specifiedType:
                       const FullType(_i2.GgetPawaPayDepositStatusData))!
               as _i2.GgetPawaPayDepositStatusData);
+          break;
+        case 'updateCacheHandlerKey':
+          result.updateCacheHandlerKey = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'updateCacheHandlerContext':
+          result.updateCacheHandlerContext = serializers.deserialize(value,
+              specifiedType: const FullType(Map, const [
+                const FullType(String),
+                const FullType(dynamic)
+              ])) as Map<String, dynamic>?;
+          break;
+        case 'fetchPolicy':
+          result.fetchPolicy = serializers.deserialize(value,
+                  specifiedType: const FullType(_i1.FetchPolicy))
+              as _i1.FetchPolicy?;
+          break;
+        case 'executeOnListen':
+          result.executeOnListen = serializers.deserialize(value,
+              specifiedType: const FullType(bool))! as bool;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GinitiateEbillingMoovDepositReqSerializer
+    implements StructuredSerializer<GinitiateEbillingMoovDepositReq> {
+  @override
+  final Iterable<Type> types = const [
+    GinitiateEbillingMoovDepositReq,
+    _$GinitiateEbillingMoovDepositReq
+  ];
+  @override
+  final String wireName = 'GinitiateEbillingMoovDepositReq';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GinitiateEbillingMoovDepositReq object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'vars',
+      serializers.serialize(object.vars,
+          specifiedType: const FullType(_i3.GinitiateEbillingMoovDepositVars)),
+      'operation',
+      serializers.serialize(object.operation,
+          specifiedType: const FullType(_i4.Operation)),
+      'executeOnListen',
+      serializers.serialize(object.executeOnListen,
+          specifiedType: const FullType(bool)),
+    ];
+    Object? value;
+    value = object.requestId;
+    if (value != null) {
+      result
+        ..add('requestId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.optimisticResponse;
+    if (value != null) {
+      result
+        ..add('optimisticResponse')
+        ..add(serializers.serialize(value,
+            specifiedType:
+                const FullType(_i2.GinitiateEbillingMoovDepositData)));
+    }
+    value = object.updateCacheHandlerKey;
+    if (value != null) {
+      result
+        ..add('updateCacheHandlerKey')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.updateCacheHandlerContext;
+    if (value != null) {
+      result
+        ..add('updateCacheHandlerContext')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                Map, const [const FullType(String), const FullType(dynamic)])));
+    }
+    value = object.fetchPolicy;
+    if (value != null) {
+      result
+        ..add('fetchPolicy')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i1.FetchPolicy)));
+    }
+    return result;
+  }
+
+  @override
+  GinitiateEbillingMoovDepositReq deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GinitiateEbillingMoovDepositReqBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'vars':
+          result.vars.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(_i3.GinitiateEbillingMoovDepositVars))!
+              as _i3.GinitiateEbillingMoovDepositVars);
+          break;
+        case 'operation':
+          result.operation = serializers.deserialize(value,
+              specifiedType: const FullType(_i4.Operation))! as _i4.Operation;
+          break;
+        case 'requestId':
+          result.requestId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'optimisticResponse':
+          result.optimisticResponse.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(_i2.GinitiateEbillingMoovDepositData))!
+              as _i2.GinitiateEbillingMoovDepositData);
+          break;
+        case 'updateCacheHandlerKey':
+          result.updateCacheHandlerKey = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'updateCacheHandlerContext':
+          result.updateCacheHandlerContext = serializers.deserialize(value,
+              specifiedType: const FullType(Map, const [
+                const FullType(String),
+                const FullType(dynamic)
+              ])) as Map<String, dynamic>?;
+          break;
+        case 'fetchPolicy':
+          result.fetchPolicy = serializers.deserialize(value,
+                  specifiedType: const FullType(_i1.FetchPolicy))
+              as _i1.FetchPolicy?;
+          break;
+        case 'executeOnListen':
+          result.executeOnListen = serializers.deserialize(value,
+              specifiedType: const FullType(bool))! as bool;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetEbillingPaymentStatusReqSerializer
+    implements StructuredSerializer<GgetEbillingPaymentStatusReq> {
+  @override
+  final Iterable<Type> types = const [
+    GgetEbillingPaymentStatusReq,
+    _$GgetEbillingPaymentStatusReq
+  ];
+  @override
+  final String wireName = 'GgetEbillingPaymentStatusReq';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GgetEbillingPaymentStatusReq object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'vars',
+      serializers.serialize(object.vars,
+          specifiedType: const FullType(_i3.GgetEbillingPaymentStatusVars)),
+      'operation',
+      serializers.serialize(object.operation,
+          specifiedType: const FullType(_i4.Operation)),
+      'executeOnListen',
+      serializers.serialize(object.executeOnListen,
+          specifiedType: const FullType(bool)),
+    ];
+    Object? value;
+    value = object.requestId;
+    if (value != null) {
+      result
+        ..add('requestId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.optimisticResponse;
+    if (value != null) {
+      result
+        ..add('optimisticResponse')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GgetEbillingPaymentStatusData)));
+    }
+    value = object.updateCacheHandlerKey;
+    if (value != null) {
+      result
+        ..add('updateCacheHandlerKey')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.updateCacheHandlerContext;
+    if (value != null) {
+      result
+        ..add('updateCacheHandlerContext')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                Map, const [const FullType(String), const FullType(dynamic)])));
+    }
+    value = object.fetchPolicy;
+    if (value != null) {
+      result
+        ..add('fetchPolicy')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i1.FetchPolicy)));
+    }
+    return result;
+  }
+
+  @override
+  GgetEbillingPaymentStatusReq deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GgetEbillingPaymentStatusReqBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'vars':
+          result.vars.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(_i3.GgetEbillingPaymentStatusVars))!
+              as _i3.GgetEbillingPaymentStatusVars);
+          break;
+        case 'operation':
+          result.operation = serializers.deserialize(value,
+              specifiedType: const FullType(_i4.Operation))! as _i4.Operation;
+          break;
+        case 'requestId':
+          result.requestId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'optimisticResponse':
+          result.optimisticResponse.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(_i2.GgetEbillingPaymentStatusData))!
+              as _i2.GgetEbillingPaymentStatusData);
+          break;
+        case 'updateCacheHandlerKey':
+          result.updateCacheHandlerKey = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'updateCacheHandlerContext':
+          result.updateCacheHandlerContext = serializers.deserialize(value,
+              specifiedType: const FullType(Map, const [
+                const FullType(String),
+                const FullType(dynamic)
+              ])) as Map<String, dynamic>?;
+          break;
+        case 'fetchPolicy':
+          result.fetchPolicy = serializers.deserialize(value,
+                  specifiedType: const FullType(_i1.FetchPolicy))
+              as _i1.FetchPolicy?;
+          break;
+        case 'executeOnListen':
+          result.executeOnListen = serializers.deserialize(value,
+              specifiedType: const FullType(bool))! as bool;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetEbillingCardPageUrlReqSerializer
+    implements StructuredSerializer<GgetEbillingCardPageUrlReq> {
+  @override
+  final Iterable<Type> types = const [
+    GgetEbillingCardPageUrlReq,
+    _$GgetEbillingCardPageUrlReq
+  ];
+  @override
+  final String wireName = 'GgetEbillingCardPageUrlReq';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GgetEbillingCardPageUrlReq object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'vars',
+      serializers.serialize(object.vars,
+          specifiedType: const FullType(_i3.GgetEbillingCardPageUrlVars)),
+      'operation',
+      serializers.serialize(object.operation,
+          specifiedType: const FullType(_i4.Operation)),
+      'executeOnListen',
+      serializers.serialize(object.executeOnListen,
+          specifiedType: const FullType(bool)),
+    ];
+    Object? value;
+    value = object.requestId;
+    if (value != null) {
+      result
+        ..add('requestId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.optimisticResponse;
+    if (value != null) {
+      result
+        ..add('optimisticResponse')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GgetEbillingCardPageUrlData)));
+    }
+    value = object.updateCacheHandlerKey;
+    if (value != null) {
+      result
+        ..add('updateCacheHandlerKey')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.updateCacheHandlerContext;
+    if (value != null) {
+      result
+        ..add('updateCacheHandlerContext')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                Map, const [const FullType(String), const FullType(dynamic)])));
+    }
+    value = object.fetchPolicy;
+    if (value != null) {
+      result
+        ..add('fetchPolicy')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i1.FetchPolicy)));
+    }
+    return result;
+  }
+
+  @override
+  GgetEbillingCardPageUrlReq deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GgetEbillingCardPageUrlReqBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'vars':
+          result.vars.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(_i3.GgetEbillingCardPageUrlVars))!
+              as _i3.GgetEbillingCardPageUrlVars);
+          break;
+        case 'operation':
+          result.operation = serializers.deserialize(value,
+              specifiedType: const FullType(_i4.Operation))! as _i4.Operation;
+          break;
+        case 'requestId':
+          result.requestId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'optimisticResponse':
+          result.optimisticResponse.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(_i2.GgetEbillingCardPageUrlData))!
+              as _i2.GgetEbillingCardPageUrlData);
           break;
         case 'updateCacheHandlerKey':
           result.updateCacheHandlerKey = serializers.deserialize(value,
@@ -3389,6 +3770,754 @@ class GgetPawaPayDepositStatusReqBuilder
       } catch (e) {
         throw new BuiltValueNestedFieldError(
             r'GgetPawaPayDepositStatusReq', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GinitiateEbillingMoovDepositReq
+    extends GinitiateEbillingMoovDepositReq {
+  @override
+  final _i3.GinitiateEbillingMoovDepositVars vars;
+  @override
+  final _i4.Operation operation;
+  @override
+  final String? requestId;
+  @override
+  final _i2.GinitiateEbillingMoovDepositData? Function(
+      _i2.GinitiateEbillingMoovDepositData?,
+      _i2.GinitiateEbillingMoovDepositData?)? updateResult;
+  @override
+  final _i2.GinitiateEbillingMoovDepositData? optimisticResponse;
+  @override
+  final String? updateCacheHandlerKey;
+  @override
+  final Map<String, dynamic>? updateCacheHandlerContext;
+  @override
+  final _i1.FetchPolicy? fetchPolicy;
+  @override
+  final bool executeOnListen;
+  @override
+  final _i4.Context? context;
+
+  factory _$GinitiateEbillingMoovDepositReq(
+          [void Function(GinitiateEbillingMoovDepositReqBuilder)? updates]) =>
+      (new GinitiateEbillingMoovDepositReqBuilder()..update(updates))._build();
+
+  _$GinitiateEbillingMoovDepositReq._(
+      {required this.vars,
+      required this.operation,
+      this.requestId,
+      this.updateResult,
+      this.optimisticResponse,
+      this.updateCacheHandlerKey,
+      this.updateCacheHandlerContext,
+      this.fetchPolicy,
+      required this.executeOnListen,
+      this.context})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        vars, r'GinitiateEbillingMoovDepositReq', 'vars');
+    BuiltValueNullFieldError.checkNotNull(
+        operation, r'GinitiateEbillingMoovDepositReq', 'operation');
+    BuiltValueNullFieldError.checkNotNull(
+        executeOnListen, r'GinitiateEbillingMoovDepositReq', 'executeOnListen');
+  }
+
+  @override
+  GinitiateEbillingMoovDepositReq rebuild(
+          void Function(GinitiateEbillingMoovDepositReqBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GinitiateEbillingMoovDepositReqBuilder toBuilder() =>
+      new GinitiateEbillingMoovDepositReqBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    final dynamic _$dynamicOther = other;
+    return other is GinitiateEbillingMoovDepositReq &&
+        vars == other.vars &&
+        operation == other.operation &&
+        requestId == other.requestId &&
+        updateResult == _$dynamicOther.updateResult &&
+        optimisticResponse == other.optimisticResponse &&
+        updateCacheHandlerKey == other.updateCacheHandlerKey &&
+        updateCacheHandlerContext == other.updateCacheHandlerContext &&
+        fetchPolicy == other.fetchPolicy &&
+        executeOnListen == other.executeOnListen &&
+        context == other.context;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, vars.hashCode);
+    _$hash = $jc(_$hash, operation.hashCode);
+    _$hash = $jc(_$hash, requestId.hashCode);
+    _$hash = $jc(_$hash, updateResult.hashCode);
+    _$hash = $jc(_$hash, optimisticResponse.hashCode);
+    _$hash = $jc(_$hash, updateCacheHandlerKey.hashCode);
+    _$hash = $jc(_$hash, updateCacheHandlerContext.hashCode);
+    _$hash = $jc(_$hash, fetchPolicy.hashCode);
+    _$hash = $jc(_$hash, executeOnListen.hashCode);
+    _$hash = $jc(_$hash, context.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GinitiateEbillingMoovDepositReq')
+          ..add('vars', vars)
+          ..add('operation', operation)
+          ..add('requestId', requestId)
+          ..add('updateResult', updateResult)
+          ..add('optimisticResponse', optimisticResponse)
+          ..add('updateCacheHandlerKey', updateCacheHandlerKey)
+          ..add('updateCacheHandlerContext', updateCacheHandlerContext)
+          ..add('fetchPolicy', fetchPolicy)
+          ..add('executeOnListen', executeOnListen)
+          ..add('context', context))
+        .toString();
+  }
+}
+
+class GinitiateEbillingMoovDepositReqBuilder
+    implements
+        Builder<GinitiateEbillingMoovDepositReq,
+            GinitiateEbillingMoovDepositReqBuilder> {
+  _$GinitiateEbillingMoovDepositReq? _$v;
+
+  _i3.GinitiateEbillingMoovDepositVarsBuilder? _vars;
+  _i3.GinitiateEbillingMoovDepositVarsBuilder get vars =>
+      _$this._vars ??= new _i3.GinitiateEbillingMoovDepositVarsBuilder();
+  set vars(_i3.GinitiateEbillingMoovDepositVarsBuilder? vars) =>
+      _$this._vars = vars;
+
+  _i4.Operation? _operation;
+  _i4.Operation? get operation => _$this._operation;
+  set operation(_i4.Operation? operation) => _$this._operation = operation;
+
+  String? _requestId;
+  String? get requestId => _$this._requestId;
+  set requestId(String? requestId) => _$this._requestId = requestId;
+
+  _i2.GinitiateEbillingMoovDepositData? Function(
+      _i2.GinitiateEbillingMoovDepositData?,
+      _i2.GinitiateEbillingMoovDepositData?)? _updateResult;
+  _i2.GinitiateEbillingMoovDepositData? Function(
+          _i2.GinitiateEbillingMoovDepositData?,
+          _i2.GinitiateEbillingMoovDepositData?)?
+      get updateResult => _$this._updateResult;
+  set updateResult(
+          _i2.GinitiateEbillingMoovDepositData? Function(
+                  _i2.GinitiateEbillingMoovDepositData?,
+                  _i2.GinitiateEbillingMoovDepositData?)?
+              updateResult) =>
+      _$this._updateResult = updateResult;
+
+  _i2.GinitiateEbillingMoovDepositDataBuilder? _optimisticResponse;
+  _i2.GinitiateEbillingMoovDepositDataBuilder get optimisticResponse =>
+      _$this._optimisticResponse ??=
+          new _i2.GinitiateEbillingMoovDepositDataBuilder();
+  set optimisticResponse(
+          _i2.GinitiateEbillingMoovDepositDataBuilder? optimisticResponse) =>
+      _$this._optimisticResponse = optimisticResponse;
+
+  String? _updateCacheHandlerKey;
+  String? get updateCacheHandlerKey => _$this._updateCacheHandlerKey;
+  set updateCacheHandlerKey(String? updateCacheHandlerKey) =>
+      _$this._updateCacheHandlerKey = updateCacheHandlerKey;
+
+  Map<String, dynamic>? _updateCacheHandlerContext;
+  Map<String, dynamic>? get updateCacheHandlerContext =>
+      _$this._updateCacheHandlerContext;
+  set updateCacheHandlerContext(
+          Map<String, dynamic>? updateCacheHandlerContext) =>
+      _$this._updateCacheHandlerContext = updateCacheHandlerContext;
+
+  _i1.FetchPolicy? _fetchPolicy;
+  _i1.FetchPolicy? get fetchPolicy => _$this._fetchPolicy;
+  set fetchPolicy(_i1.FetchPolicy? fetchPolicy) =>
+      _$this._fetchPolicy = fetchPolicy;
+
+  bool? _executeOnListen;
+  bool? get executeOnListen => _$this._executeOnListen;
+  set executeOnListen(bool? executeOnListen) =>
+      _$this._executeOnListen = executeOnListen;
+
+  _i4.Context? _context;
+  _i4.Context? get context => _$this._context;
+  set context(_i4.Context? context) => _$this._context = context;
+
+  GinitiateEbillingMoovDepositReqBuilder() {
+    GinitiateEbillingMoovDepositReq._initializeBuilder(this);
+  }
+
+  GinitiateEbillingMoovDepositReqBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _vars = $v.vars.toBuilder();
+      _operation = $v.operation;
+      _requestId = $v.requestId;
+      _updateResult = $v.updateResult;
+      _optimisticResponse = $v.optimisticResponse?.toBuilder();
+      _updateCacheHandlerKey = $v.updateCacheHandlerKey;
+      _updateCacheHandlerContext = $v.updateCacheHandlerContext;
+      _fetchPolicy = $v.fetchPolicy;
+      _executeOnListen = $v.executeOnListen;
+      _context = $v.context;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GinitiateEbillingMoovDepositReq other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GinitiateEbillingMoovDepositReq;
+  }
+
+  @override
+  void update(void Function(GinitiateEbillingMoovDepositReqBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GinitiateEbillingMoovDepositReq build() => _build();
+
+  _$GinitiateEbillingMoovDepositReq _build() {
+    _$GinitiateEbillingMoovDepositReq _$result;
+    try {
+      _$result = _$v ??
+          new _$GinitiateEbillingMoovDepositReq._(
+              vars: vars.build(),
+              operation: BuiltValueNullFieldError.checkNotNull(
+                  operation, r'GinitiateEbillingMoovDepositReq', 'operation'),
+              requestId: requestId,
+              updateResult: updateResult,
+              optimisticResponse: _optimisticResponse?.build(),
+              updateCacheHandlerKey: updateCacheHandlerKey,
+              updateCacheHandlerContext: updateCacheHandlerContext,
+              fetchPolicy: fetchPolicy,
+              executeOnListen: BuiltValueNullFieldError.checkNotNull(
+                  executeOnListen,
+                  r'GinitiateEbillingMoovDepositReq',
+                  'executeOnListen'),
+              context: context);
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'vars';
+        vars.build();
+
+        _$failedField = 'optimisticResponse';
+        _optimisticResponse?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GinitiateEbillingMoovDepositReq', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetEbillingPaymentStatusReq extends GgetEbillingPaymentStatusReq {
+  @override
+  final _i3.GgetEbillingPaymentStatusVars vars;
+  @override
+  final _i4.Operation operation;
+  @override
+  final String? requestId;
+  @override
+  final _i2.GgetEbillingPaymentStatusData? Function(
+      _i2.GgetEbillingPaymentStatusData?,
+      _i2.GgetEbillingPaymentStatusData?)? updateResult;
+  @override
+  final _i2.GgetEbillingPaymentStatusData? optimisticResponse;
+  @override
+  final String? updateCacheHandlerKey;
+  @override
+  final Map<String, dynamic>? updateCacheHandlerContext;
+  @override
+  final _i1.FetchPolicy? fetchPolicy;
+  @override
+  final bool executeOnListen;
+  @override
+  final _i4.Context? context;
+
+  factory _$GgetEbillingPaymentStatusReq(
+          [void Function(GgetEbillingPaymentStatusReqBuilder)? updates]) =>
+      (new GgetEbillingPaymentStatusReqBuilder()..update(updates))._build();
+
+  _$GgetEbillingPaymentStatusReq._(
+      {required this.vars,
+      required this.operation,
+      this.requestId,
+      this.updateResult,
+      this.optimisticResponse,
+      this.updateCacheHandlerKey,
+      this.updateCacheHandlerContext,
+      this.fetchPolicy,
+      required this.executeOnListen,
+      this.context})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        vars, r'GgetEbillingPaymentStatusReq', 'vars');
+    BuiltValueNullFieldError.checkNotNull(
+        operation, r'GgetEbillingPaymentStatusReq', 'operation');
+    BuiltValueNullFieldError.checkNotNull(
+        executeOnListen, r'GgetEbillingPaymentStatusReq', 'executeOnListen');
+  }
+
+  @override
+  GgetEbillingPaymentStatusReq rebuild(
+          void Function(GgetEbillingPaymentStatusReqBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetEbillingPaymentStatusReqBuilder toBuilder() =>
+      new GgetEbillingPaymentStatusReqBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    final dynamic _$dynamicOther = other;
+    return other is GgetEbillingPaymentStatusReq &&
+        vars == other.vars &&
+        operation == other.operation &&
+        requestId == other.requestId &&
+        updateResult == _$dynamicOther.updateResult &&
+        optimisticResponse == other.optimisticResponse &&
+        updateCacheHandlerKey == other.updateCacheHandlerKey &&
+        updateCacheHandlerContext == other.updateCacheHandlerContext &&
+        fetchPolicy == other.fetchPolicy &&
+        executeOnListen == other.executeOnListen &&
+        context == other.context;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, vars.hashCode);
+    _$hash = $jc(_$hash, operation.hashCode);
+    _$hash = $jc(_$hash, requestId.hashCode);
+    _$hash = $jc(_$hash, updateResult.hashCode);
+    _$hash = $jc(_$hash, optimisticResponse.hashCode);
+    _$hash = $jc(_$hash, updateCacheHandlerKey.hashCode);
+    _$hash = $jc(_$hash, updateCacheHandlerContext.hashCode);
+    _$hash = $jc(_$hash, fetchPolicy.hashCode);
+    _$hash = $jc(_$hash, executeOnListen.hashCode);
+    _$hash = $jc(_$hash, context.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GgetEbillingPaymentStatusReq')
+          ..add('vars', vars)
+          ..add('operation', operation)
+          ..add('requestId', requestId)
+          ..add('updateResult', updateResult)
+          ..add('optimisticResponse', optimisticResponse)
+          ..add('updateCacheHandlerKey', updateCacheHandlerKey)
+          ..add('updateCacheHandlerContext', updateCacheHandlerContext)
+          ..add('fetchPolicy', fetchPolicy)
+          ..add('executeOnListen', executeOnListen)
+          ..add('context', context))
+        .toString();
+  }
+}
+
+class GgetEbillingPaymentStatusReqBuilder
+    implements
+        Builder<GgetEbillingPaymentStatusReq,
+            GgetEbillingPaymentStatusReqBuilder> {
+  _$GgetEbillingPaymentStatusReq? _$v;
+
+  _i3.GgetEbillingPaymentStatusVarsBuilder? _vars;
+  _i3.GgetEbillingPaymentStatusVarsBuilder get vars =>
+      _$this._vars ??= new _i3.GgetEbillingPaymentStatusVarsBuilder();
+  set vars(_i3.GgetEbillingPaymentStatusVarsBuilder? vars) =>
+      _$this._vars = vars;
+
+  _i4.Operation? _operation;
+  _i4.Operation? get operation => _$this._operation;
+  set operation(_i4.Operation? operation) => _$this._operation = operation;
+
+  String? _requestId;
+  String? get requestId => _$this._requestId;
+  set requestId(String? requestId) => _$this._requestId = requestId;
+
+  _i2.GgetEbillingPaymentStatusData? Function(
+      _i2.GgetEbillingPaymentStatusData?,
+      _i2.GgetEbillingPaymentStatusData?)? _updateResult;
+  _i2.GgetEbillingPaymentStatusData? Function(
+          _i2.GgetEbillingPaymentStatusData?,
+          _i2.GgetEbillingPaymentStatusData?)?
+      get updateResult => _$this._updateResult;
+  set updateResult(
+          _i2.GgetEbillingPaymentStatusData? Function(
+                  _i2.GgetEbillingPaymentStatusData?,
+                  _i2.GgetEbillingPaymentStatusData?)?
+              updateResult) =>
+      _$this._updateResult = updateResult;
+
+  _i2.GgetEbillingPaymentStatusDataBuilder? _optimisticResponse;
+  _i2.GgetEbillingPaymentStatusDataBuilder get optimisticResponse =>
+      _$this._optimisticResponse ??=
+          new _i2.GgetEbillingPaymentStatusDataBuilder();
+  set optimisticResponse(
+          _i2.GgetEbillingPaymentStatusDataBuilder? optimisticResponse) =>
+      _$this._optimisticResponse = optimisticResponse;
+
+  String? _updateCacheHandlerKey;
+  String? get updateCacheHandlerKey => _$this._updateCacheHandlerKey;
+  set updateCacheHandlerKey(String? updateCacheHandlerKey) =>
+      _$this._updateCacheHandlerKey = updateCacheHandlerKey;
+
+  Map<String, dynamic>? _updateCacheHandlerContext;
+  Map<String, dynamic>? get updateCacheHandlerContext =>
+      _$this._updateCacheHandlerContext;
+  set updateCacheHandlerContext(
+          Map<String, dynamic>? updateCacheHandlerContext) =>
+      _$this._updateCacheHandlerContext = updateCacheHandlerContext;
+
+  _i1.FetchPolicy? _fetchPolicy;
+  _i1.FetchPolicy? get fetchPolicy => _$this._fetchPolicy;
+  set fetchPolicy(_i1.FetchPolicy? fetchPolicy) =>
+      _$this._fetchPolicy = fetchPolicy;
+
+  bool? _executeOnListen;
+  bool? get executeOnListen => _$this._executeOnListen;
+  set executeOnListen(bool? executeOnListen) =>
+      _$this._executeOnListen = executeOnListen;
+
+  _i4.Context? _context;
+  _i4.Context? get context => _$this._context;
+  set context(_i4.Context? context) => _$this._context = context;
+
+  GgetEbillingPaymentStatusReqBuilder() {
+    GgetEbillingPaymentStatusReq._initializeBuilder(this);
+  }
+
+  GgetEbillingPaymentStatusReqBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _vars = $v.vars.toBuilder();
+      _operation = $v.operation;
+      _requestId = $v.requestId;
+      _updateResult = $v.updateResult;
+      _optimisticResponse = $v.optimisticResponse?.toBuilder();
+      _updateCacheHandlerKey = $v.updateCacheHandlerKey;
+      _updateCacheHandlerContext = $v.updateCacheHandlerContext;
+      _fetchPolicy = $v.fetchPolicy;
+      _executeOnListen = $v.executeOnListen;
+      _context = $v.context;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetEbillingPaymentStatusReq other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetEbillingPaymentStatusReq;
+  }
+
+  @override
+  void update(void Function(GgetEbillingPaymentStatusReqBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetEbillingPaymentStatusReq build() => _build();
+
+  _$GgetEbillingPaymentStatusReq _build() {
+    _$GgetEbillingPaymentStatusReq _$result;
+    try {
+      _$result = _$v ??
+          new _$GgetEbillingPaymentStatusReq._(
+              vars: vars.build(),
+              operation: BuiltValueNullFieldError.checkNotNull(
+                  operation, r'GgetEbillingPaymentStatusReq', 'operation'),
+              requestId: requestId,
+              updateResult: updateResult,
+              optimisticResponse: _optimisticResponse?.build(),
+              updateCacheHandlerKey: updateCacheHandlerKey,
+              updateCacheHandlerContext: updateCacheHandlerContext,
+              fetchPolicy: fetchPolicy,
+              executeOnListen: BuiltValueNullFieldError.checkNotNull(
+                  executeOnListen,
+                  r'GgetEbillingPaymentStatusReq',
+                  'executeOnListen'),
+              context: context);
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'vars';
+        vars.build();
+
+        _$failedField = 'optimisticResponse';
+        _optimisticResponse?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GgetEbillingPaymentStatusReq', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetEbillingCardPageUrlReq extends GgetEbillingCardPageUrlReq {
+  @override
+  final _i3.GgetEbillingCardPageUrlVars vars;
+  @override
+  final _i4.Operation operation;
+  @override
+  final String? requestId;
+  @override
+  final _i2.GgetEbillingCardPageUrlData? Function(
+          _i2.GgetEbillingCardPageUrlData?, _i2.GgetEbillingCardPageUrlData?)?
+      updateResult;
+  @override
+  final _i2.GgetEbillingCardPageUrlData? optimisticResponse;
+  @override
+  final String? updateCacheHandlerKey;
+  @override
+  final Map<String, dynamic>? updateCacheHandlerContext;
+  @override
+  final _i1.FetchPolicy? fetchPolicy;
+  @override
+  final bool executeOnListen;
+  @override
+  final _i4.Context? context;
+
+  factory _$GgetEbillingCardPageUrlReq(
+          [void Function(GgetEbillingCardPageUrlReqBuilder)? updates]) =>
+      (new GgetEbillingCardPageUrlReqBuilder()..update(updates))._build();
+
+  _$GgetEbillingCardPageUrlReq._(
+      {required this.vars,
+      required this.operation,
+      this.requestId,
+      this.updateResult,
+      this.optimisticResponse,
+      this.updateCacheHandlerKey,
+      this.updateCacheHandlerContext,
+      this.fetchPolicy,
+      required this.executeOnListen,
+      this.context})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        vars, r'GgetEbillingCardPageUrlReq', 'vars');
+    BuiltValueNullFieldError.checkNotNull(
+        operation, r'GgetEbillingCardPageUrlReq', 'operation');
+    BuiltValueNullFieldError.checkNotNull(
+        executeOnListen, r'GgetEbillingCardPageUrlReq', 'executeOnListen');
+  }
+
+  @override
+  GgetEbillingCardPageUrlReq rebuild(
+          void Function(GgetEbillingCardPageUrlReqBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetEbillingCardPageUrlReqBuilder toBuilder() =>
+      new GgetEbillingCardPageUrlReqBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    final dynamic _$dynamicOther = other;
+    return other is GgetEbillingCardPageUrlReq &&
+        vars == other.vars &&
+        operation == other.operation &&
+        requestId == other.requestId &&
+        updateResult == _$dynamicOther.updateResult &&
+        optimisticResponse == other.optimisticResponse &&
+        updateCacheHandlerKey == other.updateCacheHandlerKey &&
+        updateCacheHandlerContext == other.updateCacheHandlerContext &&
+        fetchPolicy == other.fetchPolicy &&
+        executeOnListen == other.executeOnListen &&
+        context == other.context;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, vars.hashCode);
+    _$hash = $jc(_$hash, operation.hashCode);
+    _$hash = $jc(_$hash, requestId.hashCode);
+    _$hash = $jc(_$hash, updateResult.hashCode);
+    _$hash = $jc(_$hash, optimisticResponse.hashCode);
+    _$hash = $jc(_$hash, updateCacheHandlerKey.hashCode);
+    _$hash = $jc(_$hash, updateCacheHandlerContext.hashCode);
+    _$hash = $jc(_$hash, fetchPolicy.hashCode);
+    _$hash = $jc(_$hash, executeOnListen.hashCode);
+    _$hash = $jc(_$hash, context.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GgetEbillingCardPageUrlReq')
+          ..add('vars', vars)
+          ..add('operation', operation)
+          ..add('requestId', requestId)
+          ..add('updateResult', updateResult)
+          ..add('optimisticResponse', optimisticResponse)
+          ..add('updateCacheHandlerKey', updateCacheHandlerKey)
+          ..add('updateCacheHandlerContext', updateCacheHandlerContext)
+          ..add('fetchPolicy', fetchPolicy)
+          ..add('executeOnListen', executeOnListen)
+          ..add('context', context))
+        .toString();
+  }
+}
+
+class GgetEbillingCardPageUrlReqBuilder
+    implements
+        Builder<GgetEbillingCardPageUrlReq, GgetEbillingCardPageUrlReqBuilder> {
+  _$GgetEbillingCardPageUrlReq? _$v;
+
+  _i3.GgetEbillingCardPageUrlVarsBuilder? _vars;
+  _i3.GgetEbillingCardPageUrlVarsBuilder get vars =>
+      _$this._vars ??= new _i3.GgetEbillingCardPageUrlVarsBuilder();
+  set vars(_i3.GgetEbillingCardPageUrlVarsBuilder? vars) => _$this._vars = vars;
+
+  _i4.Operation? _operation;
+  _i4.Operation? get operation => _$this._operation;
+  set operation(_i4.Operation? operation) => _$this._operation = operation;
+
+  String? _requestId;
+  String? get requestId => _$this._requestId;
+  set requestId(String? requestId) => _$this._requestId = requestId;
+
+  _i2.GgetEbillingCardPageUrlData? Function(
+          _i2.GgetEbillingCardPageUrlData?, _i2.GgetEbillingCardPageUrlData?)?
+      _updateResult;
+  _i2.GgetEbillingCardPageUrlData? Function(
+          _i2.GgetEbillingCardPageUrlData?, _i2.GgetEbillingCardPageUrlData?)?
+      get updateResult => _$this._updateResult;
+  set updateResult(
+          _i2.GgetEbillingCardPageUrlData? Function(
+                  _i2.GgetEbillingCardPageUrlData?,
+                  _i2.GgetEbillingCardPageUrlData?)?
+              updateResult) =>
+      _$this._updateResult = updateResult;
+
+  _i2.GgetEbillingCardPageUrlDataBuilder? _optimisticResponse;
+  _i2.GgetEbillingCardPageUrlDataBuilder get optimisticResponse =>
+      _$this._optimisticResponse ??=
+          new _i2.GgetEbillingCardPageUrlDataBuilder();
+  set optimisticResponse(
+          _i2.GgetEbillingCardPageUrlDataBuilder? optimisticResponse) =>
+      _$this._optimisticResponse = optimisticResponse;
+
+  String? _updateCacheHandlerKey;
+  String? get updateCacheHandlerKey => _$this._updateCacheHandlerKey;
+  set updateCacheHandlerKey(String? updateCacheHandlerKey) =>
+      _$this._updateCacheHandlerKey = updateCacheHandlerKey;
+
+  Map<String, dynamic>? _updateCacheHandlerContext;
+  Map<String, dynamic>? get updateCacheHandlerContext =>
+      _$this._updateCacheHandlerContext;
+  set updateCacheHandlerContext(
+          Map<String, dynamic>? updateCacheHandlerContext) =>
+      _$this._updateCacheHandlerContext = updateCacheHandlerContext;
+
+  _i1.FetchPolicy? _fetchPolicy;
+  _i1.FetchPolicy? get fetchPolicy => _$this._fetchPolicy;
+  set fetchPolicy(_i1.FetchPolicy? fetchPolicy) =>
+      _$this._fetchPolicy = fetchPolicy;
+
+  bool? _executeOnListen;
+  bool? get executeOnListen => _$this._executeOnListen;
+  set executeOnListen(bool? executeOnListen) =>
+      _$this._executeOnListen = executeOnListen;
+
+  _i4.Context? _context;
+  _i4.Context? get context => _$this._context;
+  set context(_i4.Context? context) => _$this._context = context;
+
+  GgetEbillingCardPageUrlReqBuilder() {
+    GgetEbillingCardPageUrlReq._initializeBuilder(this);
+  }
+
+  GgetEbillingCardPageUrlReqBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _vars = $v.vars.toBuilder();
+      _operation = $v.operation;
+      _requestId = $v.requestId;
+      _updateResult = $v.updateResult;
+      _optimisticResponse = $v.optimisticResponse?.toBuilder();
+      _updateCacheHandlerKey = $v.updateCacheHandlerKey;
+      _updateCacheHandlerContext = $v.updateCacheHandlerContext;
+      _fetchPolicy = $v.fetchPolicy;
+      _executeOnListen = $v.executeOnListen;
+      _context = $v.context;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetEbillingCardPageUrlReq other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetEbillingCardPageUrlReq;
+  }
+
+  @override
+  void update(void Function(GgetEbillingCardPageUrlReqBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetEbillingCardPageUrlReq build() => _build();
+
+  _$GgetEbillingCardPageUrlReq _build() {
+    _$GgetEbillingCardPageUrlReq _$result;
+    try {
+      _$result = _$v ??
+          new _$GgetEbillingCardPageUrlReq._(
+              vars: vars.build(),
+              operation: BuiltValueNullFieldError.checkNotNull(
+                  operation, r'GgetEbillingCardPageUrlReq', 'operation'),
+              requestId: requestId,
+              updateResult: updateResult,
+              optimisticResponse: _optimisticResponse?.build(),
+              updateCacheHandlerKey: updateCacheHandlerKey,
+              updateCacheHandlerContext: updateCacheHandlerContext,
+              fetchPolicy: fetchPolicy,
+              executeOnListen: BuiltValueNullFieldError.checkNotNull(
+                  executeOnListen,
+                  r'GgetEbillingCardPageUrlReq',
+                  'executeOnListen'),
+              context: context);
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'vars';
+        vars.build();
+
+        _$failedField = 'optimisticResponse';
+        _optimisticResponse?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GgetEbillingCardPageUrlReq', _$failedField, e.toString());
       }
       rethrow;
     }

@@ -732,6 +732,254 @@ abstract class GgetPawaPayDepositStatusReq
       );
 }
 
+abstract class GinitiateEbillingMoovDepositReq
+    implements
+        Built<GinitiateEbillingMoovDepositReq,
+            GinitiateEbillingMoovDepositReqBuilder>,
+        _i1.OperationRequest<_i2.GinitiateEbillingMoovDepositData,
+            _i3.GinitiateEbillingMoovDepositVars> {
+  GinitiateEbillingMoovDepositReq._();
+
+  factory GinitiateEbillingMoovDepositReq(
+          [void Function(GinitiateEbillingMoovDepositReqBuilder b) updates]) =
+      _$GinitiateEbillingMoovDepositReq;
+
+  static void _initializeBuilder(GinitiateEbillingMoovDepositReqBuilder b) => b
+    ..operation = _i4.Operation(
+      document: _i5.document,
+      operationName: 'initiateEbillingMoovDeposit',
+    )
+    ..executeOnListen = true;
+
+  @override
+  _i3.GinitiateEbillingMoovDepositVars get vars;
+  @override
+  _i4.Operation get operation;
+  @override
+  _i4.Request get execRequest => _i4.Request(
+        operation: operation,
+        variables: vars.toJson(),
+        context: context ?? const _i4.Context(),
+      );
+
+  @override
+  String? get requestId;
+  @override
+  @BuiltValueField(serialize: false)
+  _i2.GinitiateEbillingMoovDepositData? Function(
+    _i2.GinitiateEbillingMoovDepositData?,
+    _i2.GinitiateEbillingMoovDepositData?,
+  )? get updateResult;
+  @override
+  _i2.GinitiateEbillingMoovDepositData? get optimisticResponse;
+  @override
+  String? get updateCacheHandlerKey;
+  @override
+  Map<String, dynamic>? get updateCacheHandlerContext;
+  @override
+  _i1.FetchPolicy? get fetchPolicy;
+  @override
+  bool get executeOnListen;
+  @override
+  @BuiltValueField(serialize: false)
+  _i4.Context? get context;
+  @override
+  _i2.GinitiateEbillingMoovDepositData? parseData(Map<String, dynamic> json) =>
+      _i2.GinitiateEbillingMoovDepositData.fromJson(json);
+
+  @override
+  Map<String, dynamic> varsToJson() => vars.toJson();
+
+  @override
+  Map<String, dynamic> dataToJson(_i2.GinitiateEbillingMoovDepositData data) =>
+      data.toJson();
+
+  @override
+  _i1.OperationRequest<_i2.GinitiateEbillingMoovDepositData,
+      _i3.GinitiateEbillingMoovDepositVars> transformOperation(
+          _i4.Operation Function(_i4.Operation) transform) =>
+      this.rebuild((b) => b..operation = transform(operation));
+
+  static Serializer<GinitiateEbillingMoovDepositReq> get serializer =>
+      _$ginitiateEbillingMoovDepositReqSerializer;
+
+  Map<String, dynamic> toJson() => (_i6.serializers.serializeWith(
+        GinitiateEbillingMoovDepositReq.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GinitiateEbillingMoovDepositReq? fromJson(Map<String, dynamic> json) =>
+      _i6.serializers.deserializeWith(
+        GinitiateEbillingMoovDepositReq.serializer,
+        json,
+      );
+}
+
+abstract class GgetEbillingPaymentStatusReq
+    implements
+        Built<GgetEbillingPaymentStatusReq,
+            GgetEbillingPaymentStatusReqBuilder>,
+        _i1.OperationRequest<_i2.GgetEbillingPaymentStatusData,
+            _i3.GgetEbillingPaymentStatusVars> {
+  GgetEbillingPaymentStatusReq._();
+
+  factory GgetEbillingPaymentStatusReq(
+          [void Function(GgetEbillingPaymentStatusReqBuilder b) updates]) =
+      _$GgetEbillingPaymentStatusReq;
+
+  static void _initializeBuilder(GgetEbillingPaymentStatusReqBuilder b) => b
+    ..operation = _i4.Operation(
+      document: _i5.document,
+      operationName: 'getEbillingPaymentStatus',
+    )
+    ..executeOnListen = true;
+
+  @override
+  _i3.GgetEbillingPaymentStatusVars get vars;
+  @override
+  _i4.Operation get operation;
+  @override
+  _i4.Request get execRequest => _i4.Request(
+        operation: operation,
+        variables: vars.toJson(),
+        context: context ?? const _i4.Context(),
+      );
+
+  @override
+  String? get requestId;
+  @override
+  @BuiltValueField(serialize: false)
+  _i2.GgetEbillingPaymentStatusData? Function(
+    _i2.GgetEbillingPaymentStatusData?,
+    _i2.GgetEbillingPaymentStatusData?,
+  )? get updateResult;
+  @override
+  _i2.GgetEbillingPaymentStatusData? get optimisticResponse;
+  @override
+  String? get updateCacheHandlerKey;
+  @override
+  Map<String, dynamic>? get updateCacheHandlerContext;
+  @override
+  _i1.FetchPolicy? get fetchPolicy;
+  @override
+  bool get executeOnListen;
+  @override
+  @BuiltValueField(serialize: false)
+  _i4.Context? get context;
+  @override
+  _i2.GgetEbillingPaymentStatusData? parseData(Map<String, dynamic> json) =>
+      _i2.GgetEbillingPaymentStatusData.fromJson(json);
+
+  @override
+  Map<String, dynamic> varsToJson() => vars.toJson();
+
+  @override
+  Map<String, dynamic> dataToJson(_i2.GgetEbillingPaymentStatusData data) =>
+      data.toJson();
+
+  @override
+  _i1.OperationRequest<_i2.GgetEbillingPaymentStatusData,
+      _i3.GgetEbillingPaymentStatusVars> transformOperation(
+          _i4.Operation Function(_i4.Operation) transform) =>
+      this.rebuild((b) => b..operation = transform(operation));
+
+  static Serializer<GgetEbillingPaymentStatusReq> get serializer =>
+      _$ggetEbillingPaymentStatusReqSerializer;
+
+  Map<String, dynamic> toJson() => (_i6.serializers.serializeWith(
+        GgetEbillingPaymentStatusReq.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetEbillingPaymentStatusReq? fromJson(Map<String, dynamic> json) =>
+      _i6.serializers.deserializeWith(
+        GgetEbillingPaymentStatusReq.serializer,
+        json,
+      );
+}
+
+abstract class GgetEbillingCardPageUrlReq
+    implements
+        Built<GgetEbillingCardPageUrlReq, GgetEbillingCardPageUrlReqBuilder>,
+        _i1.OperationRequest<_i2.GgetEbillingCardPageUrlData,
+            _i3.GgetEbillingCardPageUrlVars> {
+  GgetEbillingCardPageUrlReq._();
+
+  factory GgetEbillingCardPageUrlReq(
+          [void Function(GgetEbillingCardPageUrlReqBuilder b) updates]) =
+      _$GgetEbillingCardPageUrlReq;
+
+  static void _initializeBuilder(GgetEbillingCardPageUrlReqBuilder b) => b
+    ..operation = _i4.Operation(
+      document: _i5.document,
+      operationName: 'getEbillingCardPageUrl',
+    )
+    ..executeOnListen = true;
+
+  @override
+  _i3.GgetEbillingCardPageUrlVars get vars;
+  @override
+  _i4.Operation get operation;
+  @override
+  _i4.Request get execRequest => _i4.Request(
+        operation: operation,
+        variables: vars.toJson(),
+        context: context ?? const _i4.Context(),
+      );
+
+  @override
+  String? get requestId;
+  @override
+  @BuiltValueField(serialize: false)
+  _i2.GgetEbillingCardPageUrlData? Function(
+    _i2.GgetEbillingCardPageUrlData?,
+    _i2.GgetEbillingCardPageUrlData?,
+  )? get updateResult;
+  @override
+  _i2.GgetEbillingCardPageUrlData? get optimisticResponse;
+  @override
+  String? get updateCacheHandlerKey;
+  @override
+  Map<String, dynamic>? get updateCacheHandlerContext;
+  @override
+  _i1.FetchPolicy? get fetchPolicy;
+  @override
+  bool get executeOnListen;
+  @override
+  @BuiltValueField(serialize: false)
+  _i4.Context? get context;
+  @override
+  _i2.GgetEbillingCardPageUrlData? parseData(Map<String, dynamic> json) =>
+      _i2.GgetEbillingCardPageUrlData.fromJson(json);
+
+  @override
+  Map<String, dynamic> varsToJson() => vars.toJson();
+
+  @override
+  Map<String, dynamic> dataToJson(_i2.GgetEbillingCardPageUrlData data) =>
+      data.toJson();
+
+  @override
+  _i1.OperationRequest<_i2.GgetEbillingCardPageUrlData,
+      _i3.GgetEbillingCardPageUrlVars> transformOperation(
+          _i4.Operation Function(_i4.Operation) transform) =>
+      this.rebuild((b) => b..operation = transform(operation));
+
+  static Serializer<GgetEbillingCardPageUrlReq> get serializer =>
+      _$ggetEbillingCardPageUrlReqSerializer;
+
+  Map<String, dynamic> toJson() => (_i6.serializers.serializeWith(
+        GgetEbillingCardPageUrlReq.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetEbillingCardPageUrlReq? fromJson(Map<String, dynamic> json) =>
+      _i6.serializers.deserializeWith(
+        GgetEbillingCardPageUrlReq.serializer,
+        json,
+      );
+}
+
 abstract class GaddPawaPayPayoutAccountReq
     implements
         Built<GaddPawaPayPayoutAccountReq, GaddPawaPayPayoutAccountReqBuilder>,
