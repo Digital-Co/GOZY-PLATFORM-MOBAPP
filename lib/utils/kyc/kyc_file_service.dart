@@ -197,16 +197,32 @@ class DeviceKycFilePicker implements KycFilePicker {
   @override
   Future<void> clearTemporary() => fileSystem.clearPickerCache();
 
+  /// A chooser already open: a second call is ignored (two native choosers at once crash the app, D9).
+  static bool _picking = false;
+
   @override
   Future<KycPickedFile?> pick({KycPickSource source = KycPickSource.files}) async {
+    if (_picking) return null;
+    _picking = true;
     final photos = source == KycPickSource.photos;
-    final result = await FilePicker.platform.pickFiles(
-      type: photos ? FileType.image : FileType.custom,
-      allowedExtensions: photos ? null : kycPickableExtensions,
-      allowMultiple: false,
-      // The app converts and checks the picture itself (HEIC, size): no silent recompression.
-      compressionQuality: 0,
-    );
+    FilePickerResult? result;
+    try {
+      result = await FilePicker.platform.pickFiles(
+        type: photos ? FileType.image : FileType.custom,
+        allowedExtensions: photos ? null : kycPickableExtensions,
+        allowMultiple: false,
+        // The app converts and checks the picture itself (HEIC, size): no silent recompression.
+        compressionQuality: 0,
+      );
+    } catch (e) {
+      // D9: "file_picker_error: Failed to process any images/video" (picture not readable by the chooser). The chooser's
+      // cache is emptied so that the next choice starts clean, and the user gets a message instead of an unhandled error.
+      debugPrint('KYC file chooser error: $e');
+      await fileSystem.clearPickerCache();
+      throw const KycFileException(KycFileError.unreadable);
+    } finally {
+      _picking = false;
+    }
     final file = result?.files.single;
     final path = file?.path;
     if (file == null || path == null) return null;

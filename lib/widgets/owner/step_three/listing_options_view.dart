@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:gozy/resources/app_dimen.dart';
+import 'package:gozy/resources/app_lang.dart';
 import 'package:gozy/resources/app_font.dart';
 import 'package:gozy/screens/views/base_controller.dart';
 import 'package:gozy/screens/views/owner/step_three/listing_options_controller.dart';
@@ -528,6 +529,8 @@ class _OptionFormSheetState extends State<_OptionFormSheet> {
   late bool _isActive;
   String? _error;
   bool _saving = false;
+  // D14: the iOS numeric keypad has no "done" key: a "Done" button is shown under the price while it is edited.
+  final FocusNode _priceFocusNode = FocusNode();
 
   bool get _isEdit => widget.option != null;
 
@@ -545,6 +548,9 @@ class _OptionFormSheetState extends State<_OptionFormSheet> {
         ? option!.icon!
         : bookingOptionFallbackIcon;
     _isActive = option?.isActive ?? true;
+    _priceFocusNode.addListener(() {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
@@ -552,6 +558,7 @@ class _OptionFormSheetState extends State<_OptionFormSheet> {
     _label.dispose();
     _description.dispose();
     _price.dispose();
+    _priceFocusNode.dispose();
     super.dispose();
   }
 
@@ -665,6 +672,7 @@ class _OptionFormSheetState extends State<_OptionFormSheet> {
               const SizedBox(height: 10),
               TextField(
                 controller: _price,
+                focusNode: _priceFocusNode,
                 maxLength: 13,
                 keyboardType:
                     const TextInputType.numberWithOptions(decimal: true),
@@ -681,6 +689,14 @@ class _OptionFormSheetState extends State<_OptionFormSheet> {
                     label: boText('bo_field_price'),
                     suffix: widget.currencySymbol),
               ),
+              if (_priceFocusNode.hasFocus)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () => _priceFocusNode.unfocus(),
+                    child: Text(label_done.tr),
+                  ),
+                ),
               Row(
                 children: [
                   Expanded(

@@ -330,6 +330,8 @@ const String label_step_your_listing_is_published =
     "label_step_your_listing_is_published";
 const String error_msg_zipcode_country_not_relevant =
     "error_msg_zipcode_country_not_relevant";
+const String error_msg_address_lookup_failed =
+    "error_msg_address_lookup_failed";
 const String upload_your_place_photos = "upload_your_place_photos";
 const String label_photos = "label_photos";
 const String label_continue = "label_continue";
@@ -2054,6 +2056,7 @@ const String kyc_error_file_required =
     'kyc_error_file_required'; // ignore: constant_identifier_names
 const String kyc_error_file_size =
     'kyc_error_file_size'; // ignore: constant_identifier_names
+const String kyc_error_file_unreadable = 'kyc_error_file_unreadable'; // ignore: constant_identifier_names
 const String kyc_error_file_type =
     'kyc_error_file_type'; // ignore: constant_identifier_names
 const String kyc_error_label_required =
