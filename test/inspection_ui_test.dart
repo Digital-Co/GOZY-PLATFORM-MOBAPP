@@ -115,13 +115,13 @@ void main() {
         expect(inspectionTextEn.containsKey(key), isTrue, reason: 'missing text $key');
       }
       // Every text (former insp_* and lot H edl_*) has its constant in app_lang.dart (lot H8).
-      final constants = RegExp(r"const String (insp_[a-z0-9_]+) = '\1';")
+      final constants = RegExp(r"const String (insp_[a-z0-9_]+) =\s*'\1';")
           .allMatches(File('lib/resources/app_lang.dart').readAsStringSync())
           .map((m) => m.group(1)!)
           .toSet();
       expect(constants, inspectionTextEn.keys.toSet());
       expect(lang.insp_close, 'insp_close');
-      final edlConstants = RegExp(r"const String (edl_[a-z0-9_]+) = '\1';")
+      final edlConstants = RegExp(r"const String (edl_[a-z0-9_]+) =\s*'\1';")
           .allMatches(File('lib/resources/app_lang.dart').readAsStringSync())
           .map((m) => m.group(1)!)
           .toSet();

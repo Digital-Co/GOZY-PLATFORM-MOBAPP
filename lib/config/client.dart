@@ -10,6 +10,7 @@ import 'package:gozy/constant.dart' as Constants;
 import 'package:gozy/constant.dart';
 import 'package:gozy/pref/app_preference.dart';
 import 'package:gozy/screens/views/base_controller.dart';
+import 'package:gozy/screens/views/home/home_navigator.dart';
 
 import '../resources/app_lang.dart';
 import '../widgets/common/custom_dialog/custom_dialog.dart';
@@ -166,8 +167,15 @@ class FerryLoggerClient extends Client {
                             contentText: querystatusmap['errorMessage'],
                             okButtonContent: label_okay.tr,
                             onOkPressed: () {
+                              // On the start screen the session reset drops the
+                              // start-up requests (new GraphQL client): start
+                              // again from the splash, signed out, instead of
+                              // staying on it (stale or deleted account).
+                              final bool onSplash = Get.currentRoute == '/';
                               controller.clearLoginSession(
-                                  isDisableNavigation: isDisableNavigation);
+                                  screen: onSplash ? HomeScreen.splash : null,
+                                  isDisableNavigation:
+                                      isDisableNavigation && !onSplash);
                             });
                         if (isBottomSheetOpen) {
                           controller.change(
@@ -222,6 +230,23 @@ class FerryLoggerClient extends Client {
               debugPrint(
                   "Retrying iOS GraphQL request after local network permission: $operationName");
               retryRequestAfterLocalNetworkPermission();
+            } else if (isRejectedSessionToken(response.linkException) &&
+                (appPreference.accessToken ?? '').isNotEmpty) {
+              // Expired or invalid token (API auth middleware answers
+              // { status: 400, errorMessage } without data): sign out once and
+              // start again signed out instead of hanging on the current screen.
+              debugPrint("linkException (session token rejected): ${response.linkException}");
+              clearRequestState();
+              stopLoading();
+              if (!_sessionResetPending) {
+                _sessionResetPending = true;
+                final bool onSplash = Get.currentRoute == '/';
+                controller.clearLoginSession(
+                    screen: onSplash ? HomeScreen.splash : null,
+                    isDisableNavigation: false);
+                Future.delayed(const Duration(seconds: 5))
+                    .then((_) => _sessionResetPending = false);
+              }
             } else {
               final linkException = response.linkException?.toString();
               debugPrint("linkException: ${response.linkException}");
@@ -246,10 +271,25 @@ class FerryLoggerClient extends Client {
     return ferryCompleter.future;
   }
 
+  static bool _sessionResetPending = false;
+
   static void clearPendingRequestIds({String? reason}) {
     if (pendingRequestIds.isEmpty) return;
     debugPrint(
         'pendingRequestIds cleared ${reason ?? ''} -> $pendingRequestIds');
     pendingRequestIds.clear();
   }
+}
+/// True when the API auth middleware rejected the session token: HTTP 200 with
+/// a top-level `{ status: 400, errorMessage }` body and no `data`
+/// (GOZY-API `libs/middleware.js`, `tokenError`).
+bool isRejectedSessionToken(Object? linkException) {
+  if (linkException is! ServerException) return false;
+  final body = linkException.parsedResponse?.response;
+  if (body == null || body['data'] != null) return false;
+  final status = body['status'];
+  final message = body['errorMessage'];
+  return (status == 400 || status == 401 || status == '400' || status == '401') &&
+      message is String &&
+      message.isNotEmpty;
 }
