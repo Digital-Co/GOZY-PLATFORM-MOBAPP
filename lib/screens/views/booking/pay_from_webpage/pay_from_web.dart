@@ -1,3 +1,4 @@
+import 'package:gozy/utils/payment/ebilling_card_return.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -121,38 +122,18 @@ class PayFromWebState extends PaymentTypePageState {
             webpagecontroller
                 .checkNetwork(webpagecontroller.confirmPaypalPayment);
           });
-        } else if (uri != null &&
-            webpagecontroller.paymentTypeController?.ebillingSuccessUrl !=
-                null &&
-            uri.host ==
-                Uri.tryParse(webpagecontroller
-                        .paymentTypeController!.ebillingSuccessUrl!)
-                    ?.host &&
-            uri.path ==
-                Uri.tryParse(webpagecontroller
-                        .paymentTypeController!.ebillingSuccessUrl!)
-                    ?.path) {
+        } else if (ebillingCardReturnOf(uri,
+                successUrl: webpagecontroller.paymentTypeController?.ebillingSuccessUrl,
+                failedUrl: webpagecontroller.paymentTypeController?.ebillingFailedUrl) !=
+            EbillingCardReturn.none) {
+          // Success and failure share one path (status=success|failed): the server state stays the reference.
+          final kind = ebillingCardReturnOf(uri,
+              successUrl: webpagecontroller.paymentTypeController?.ebillingSuccessUrl,
+              failedUrl: webpagecontroller.paymentTypeController?.ebillingFailedUrl);
           Get.back();
           Future.delayed(const Duration(milliseconds: 250), () {
-            webpagecontroller.paymentTypeController
-                ?.confirmEbillingCardReturn();
-          });
-          return NavigationDecision.prevent;
-        } else if (uri != null &&
-            webpagecontroller.paymentTypeController?.ebillingFailedUrl !=
-                null &&
-            uri.host ==
-                Uri.tryParse(webpagecontroller
-                        .paymentTypeController!.ebillingFailedUrl!)
-                    ?.host &&
-            uri.path ==
-                Uri.tryParse(webpagecontroller
-                        .paymentTypeController!.ebillingFailedUrl!)
-                    ?.path) {
-          Get.back();
-          Future.delayed(const Duration(milliseconds: 250), () {
-            webpagecontroller.paymentTypeController
-                ?.confirmEbillingCardReturn();
+            webpagecontroller.paymentTypeController?.confirmEbillingCardReturn(
+                pageSaysFailed: kind == EbillingCardReturn.failed);
           });
           return NavigationDecision.prevent;
         } else if (uri != null &&
