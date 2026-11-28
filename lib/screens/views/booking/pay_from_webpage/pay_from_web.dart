@@ -130,6 +130,18 @@ class PayFromWebState extends PaymentTypePageState {
           final kind = ebillingCardReturnOf(uri,
               successUrl: webpagecontroller.paymentTypeController?.ebillingSuccessUrl,
               failedUrl: webpagecontroller.paymentTypeController?.ebillingFailedUrl);
+          if (kind == EbillingCardReturn.expired) {
+            // Expired page link: load a fresh one in place, the guest stays on the card page.
+            webpagecontroller.paymentTypeController?.refreshEbillingCardPageUrl().then((fresh) {
+              if (fresh != null) {
+                webviewController?.loadContent(fresh, sourceType: SourceType.url);
+              } else {
+                Get.back();
+                webpagecontroller.paymentTypeController?.showSnackBar(ebilling_payment_failed.tr);
+              }
+            });
+            return NavigationDecision.prevent;
+          }
           Get.back();
           Future.delayed(const Duration(milliseconds: 250), () {
             webpagecontroller.paymentTypeController?.confirmEbillingCardReturn(

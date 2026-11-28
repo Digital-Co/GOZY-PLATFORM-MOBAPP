@@ -9,6 +9,7 @@ void main() {
   test('success and failure are told apart by status, not by the shared path', () {
     expect(of('https://qa.gozyapp.com/payment/card/result?status=success&reservationId=7&lang=fr'), EbillingCardReturn.success);
     expect(of('https://qa.gozyapp.com/payment/card/result?status=failed&reservationId=7&lang=fr&token=x'), EbillingCardReturn.failed);
+    expect(of('https://qa.gozyapp.com/payment/card/result?status=expired&reservationId=7&lang=fr'), EbillingCardReturn.expired);
   });
 
   test('other pages are not a card return', () {
