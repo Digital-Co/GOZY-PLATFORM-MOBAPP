@@ -487,7 +487,9 @@ class PaymentTypeController extends BaseController {
     }
   }
 
-  Future<void> confirmEbillingCardReturn() async {
+  /// [pageSaysFailed]: the card page returned status=failed. The server state wins when it is final (paid / failed);
+  /// while it is still pending, a failure reported by the page is shown as a failure, not as « pending ».
+  Future<void> confirmEbillingCardReturn({bool pageSaysFailed = false}) async {
     final id = reservationId;
     if (id == null) return;
     isLoading.value = true;
@@ -501,7 +503,7 @@ class PaymentTypeController extends BaseController {
           showSnackBar(ebilling_payment_failed.tr);
           return;
         default:
-          showSnackBar(ebilling_payment_pending.tr);
+          showSnackBar(pageSaysFailed ? ebilling_payment_failed.tr : ebilling_payment_pending.tr);
           return;
       }
     } finally {
