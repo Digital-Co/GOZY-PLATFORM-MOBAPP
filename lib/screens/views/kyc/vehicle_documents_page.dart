@@ -31,6 +31,8 @@ class VehicleDocumentsPageState extends CustomStatefulWidgetState<VehicleDocumen
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
+      // The keyboard must not cover the fields (licence number, dates, label): resize and scroll.
+      resizeToAvoidBottomInset: true,
       controller: _host,
       isShowAppBar: true,
       backIconWidget: getBackIconWidget(themeType: overALLThemeType),
