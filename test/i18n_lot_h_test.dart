@@ -50,7 +50,7 @@ void main() {
   final lotH = sources.where((f) => RegExp(r'flutter-i18n-h\d+\.json$').hasMatch(f.path)).toList();
 
   test('every lot H key (Docs/flutter-i18n-h*.json) has its constant in app_lang.dart', () {
-    final constants = RegExp(r"const String (\w+) = '\1';")
+    final constants = RegExp(r"const String (\w+) =\s*'\1';")
         .allMatches(File('lib/resources/app_lang.dart').readAsStringSync())
         .map((m) => m.group(1)!)
         .toSet();

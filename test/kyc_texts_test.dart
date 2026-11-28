@@ -47,7 +47,7 @@ void main() {
   });
 
   test('every text has a constant in app_lang.dart, and every constant a text', () {
-    final constants = RegExp(r"const String (kyc_[a-z0-9_]+) = '\1';")
+    final constants = RegExp(r"const String (kyc_[a-z0-9_]+) =\s*'\1';")
         .allMatches(File('lib/resources/app_lang.dart').readAsStringSync())
         .map((m) => m.group(1)!)
         .toSet();
