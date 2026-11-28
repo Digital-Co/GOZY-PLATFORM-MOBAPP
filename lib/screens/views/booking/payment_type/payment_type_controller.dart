@@ -518,6 +518,31 @@ class PaymentTypeController extends BaseController {
     ebillingRetryReservationId = null;
   }
 
+  /// Fresh card page links already requested for the current payment (expired 15 min token), capped to avoid a loop.
+  int ebillingLinkRefreshes = 0;
+  static const int maxEbillingLinkRefreshes = 3;
+
+  /// New card page link for the reservation being paid (same reservation, new short-lived token); null when unavailable.
+  Future<String?> refreshEbillingCardPageUrl() async {
+    final id = reservationId;
+    if (id == null || ebillingLinkRefreshes >= maxEbillingLinkRefreshes) return null;
+    ebillingLinkRefreshes++;
+    try {
+      final req = GgetEbillingCardPageUrlReq((b) => b.vars..reservationId = id);
+      final response = await FerryLoggerClient.makeRequest(req, this, () {},
+              isToGet400Message: true, isViewLoader: false, isStartLoader: false, isViewErrorMessage: false)
+          ?.timeout(const Duration(seconds: 30));
+      final page = (response?.data as GgetEbillingCardPageUrlData?)?.getEbillingCardPageUrl;
+      if (page?.status != 200 || (page?.url ?? '').isEmpty) return null;
+      redirectUrl = page!.url;
+      ebillingSuccessUrl = page.successUrl;
+      ebillingFailedUrl = page.failedUrl;
+      return page.url;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> createEbillingCardPage() async {
     if (isLoading.value) return;
     isLoading.value = true;
@@ -541,6 +566,7 @@ class PaymentTypeController extends BaseController {
         throw Exception(page?.errorMessage ?? ebilling_payment_failed.tr);
       }
       reservationId = id;
+      ebillingLinkRefreshes = 0;
       redirectUrl = page!.url;
       ebillingSuccessUrl = page.successUrl;
       ebillingFailedUrl = page.failedUrl;
