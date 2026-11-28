@@ -3,17 +3,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:gozy/graphql/__generated__/base_listing_info_fragment.ast.gql.dart'
-    as _i3;
-import 'package:gozy/graphql/__generated__/listing_data_fragment.ast.gql.dart'
-    as _i4;
-import 'package:gozy/graphql/__generated__/listing_fragment.ast.gql.dart'
     as _i2;
-import 'package:gozy/graphql/__generated__/listing_user_fragment.ast.gql.dart'
-    as _i5;
-import 'package:gozy/graphql/__generated__/user_verified_info_fragment.ast.gql.dart'
-    as _i6;
-import 'package:gozy/graphql/listingOptions/__generated__/listing_option_fragment.ast.gql.dart'
-    as _i7;
 import 'package:gql/ast.dart' as _i1;
 
 const getOwnerCatalog = _i1.OperationDefinitionNode(
@@ -135,11 +125,5 @@ const getOwnerCatalog = _i1.OperationDefinitionNode(
 );
 const document = _i1.DocumentNode(definitions: [
   getOwnerCatalog,
-  _i2.viewListingDetailsFragment,
-  _i3.viewListingShortFragment,
-  _i4.listingDataFragment,
-  _i4.cancellationDataFragment,
-  _i5.listingUserFragment,
-  _i6.userVerifiedInfoFragment,
-  _i7.listingOptionFragment,
+  _i2.viewListingShortFragment,
 ]);

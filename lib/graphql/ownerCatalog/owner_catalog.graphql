@@ -1,4 +1,6 @@
-# import 'package:gozy/graphql/listing_fragment.graphql'
+# Import only the file of viewListingShortFragment: importing listing_fragment.graphql also sent
+# viewListingDetailsFragment, unused here, and the server rejected the query.
+# import 'package:gozy/graphql/base_listing_info_fragment.graphql'
 
 # Public catalog of an owner (shared link /catalogue/:profileId): owner card + published listings.
 query getOwnerCatalog($profileId: Int!) {
