@@ -108,7 +108,9 @@ final urlRegExp = RegExp(
 
 String defaultLanguageName = "English";
 String defaultLanguage = "en";
-String defaultThemeMode = "auto";
+// Light by default when no theme was chosen (signed out, or no preference yet);
+// "auto" (follow the phone) and "dark" stay available in the settings.
+String defaultThemeMode = "light";
 String defaultCurrency = "USD";
 WidgetStateProperty<Color?> inkwellOverlayColor = WidgetStateProperty.resolveWith<Color?>(
      (Set<WidgetState> states) {

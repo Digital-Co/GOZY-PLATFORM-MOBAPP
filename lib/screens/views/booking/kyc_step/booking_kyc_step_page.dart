@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:gozy/screens/views/base_controller.dart' show appColors;
 import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_logic.dart';
 import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_service.dart';
 import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_step_view.dart';
@@ -85,11 +86,17 @@ class _BookingKycStepPageState extends State<BookingKycStepPage> {
 
   @override
   Widget build(BuildContext context) {
+    // Page colours of the app theme (dark mode included), not the Material defaults.
     return Scaffold(
+      backgroundColor: appColors.white,
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.transparent,
-        leading: BackButton(onPressed: () => Navigator.of(context).maybePop()),
+        surfaceTintColor: Colors.transparent,
+        foregroundColor: appColors.customTextColor,
+        leading: BackButton(
+            color: appColors.customTextColor,
+            onPressed: () => Navigator.of(context).maybePop()),
       ),
       body: SafeArea(
         child: AnimatedBuilder(

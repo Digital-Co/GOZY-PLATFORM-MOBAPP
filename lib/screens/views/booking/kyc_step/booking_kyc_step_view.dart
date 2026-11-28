@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gozy/resources/app_font.dart';
+import 'package:gozy/screens/views/base_controller.dart' show appColors;
 import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_logic.dart';
 import 'package:gozy/screens/views/booking/kyc_step/booking_kyc_texts.dart';
 import 'package:gozy/widgets/owner_reporting/orp_common.dart';
@@ -167,13 +168,13 @@ class _DocumentRow extends StatelessWidget {
               key: ValueKey('bk-kyc-add-${row.typeCode}'),
               onPressed: () => onAdd(row.typeCode),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
-                foregroundColor: Colors.white,
+                backgroundColor: appColors.primaryColor,
+                foregroundColor: appColors.buttonTextColor,
                 minimumSize: const Size(48, 44),
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              child: Text(bkText('bk_kyc_add'), style: orpStyle(14.5, AppFont.semiBold, color: Colors.white)),
+              child: Text(bkText('bk_kyc_add'), style: orpStyle(14.5, AppFont.semiBold, color: appColors.buttonTextColor)),
             ),
           ),
       ]),
@@ -195,13 +196,14 @@ class _ContinueButton extends StatelessWidget {
         key: const ValueKey('bk-kyc-continue'),
         onPressed: enabled ? onTap : null,
         style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.black,
-          foregroundColor: Colors.white,
-          disabledBackgroundColor: Colors.black.withValues(alpha: 0.25),
-          disabledForegroundColor: Colors.white,
+          // App button colours: dark navy in light mode, blue in dark mode (was black, invisible in dark mode).
+          backgroundColor: appColors.primaryColor,
+          foregroundColor: appColors.buttonTextColor,
+          disabledBackgroundColor: appColors.primaryColor.withValues(alpha: 0.3),
+          disabledForegroundColor: appColors.buttonTextColor.withValues(alpha: 0.8),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
-        child: Text(bkText('bk_kyc_continue'), style: orpStyle(17, AppFont.semiBold, color: Colors.white)),
+        child: Text(bkText('bk_kyc_continue'), style: orpStyle(17, AppFont.semiBold, color: appColors.buttonTextColor)),
       ),
     );
   }

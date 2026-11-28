@@ -22,6 +22,7 @@ class Assets {
   static const String drawableCountDecrement = 'res/drawable/count_decrement.svg';
   static const String drawableCountIncrement = 'res/drawable/count_increment.svg';
   static const String drawableDocumentVerify = 'res/drawable/document_verify.svg';
+  static const String drawableProfileKyc = 'res/drawable/profile_kyc.svg';
   static const String drawableDownArrow = 'res/drawable/down_arrow.svg';
   static const String drawableDrawableInfoTooltip = 'res/drawable/drawable_info_tooltip.svg';
   static const String drawableDrawableTripsEmptyIcon = 'res/drawable/drawable_trips_empty_icon.svg';

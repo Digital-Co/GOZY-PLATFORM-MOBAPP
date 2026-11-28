@@ -26,7 +26,7 @@ HttpLink getLink({bool? isRemoveHeader}) {
       followRedirects: true);
 
   FerryLoggerClient.client = Client(
-      link: link,
+      link: Link.from([appLanguageLink, link]),
       defaultFetchPolicies: {
         OperationType.query: FetchPolicy.NetworkOnly,
         OperationType.mutation: FetchPolicy.NetworkOnly,
@@ -35,6 +35,17 @@ HttpLink getLink({bool? isRemoveHeader}) {
       cache: FerryLoggerClient.ferrycache);
   return link;
 }
+
+/// Language of the app (`x-app-language`), read at each request: the API uses it
+/// for error messages when no user language is known (login, sign-up...).
+String currentAppLanguage() {
+  final code = Get.locale?.languageCode ?? appPreference.preferredLanguage ?? '';
+  return code.isEmpty ? 'en' : code;
+}
+
+final Link appLanguageLink = Link.function((request, [forward]) => forward!(
+    request.updateContextEntry<HttpLinkHeaders>((headers) => HttpLinkHeaders(
+        headers: {...?headers?.headers, 'x-app-language': currentAppLanguage()}))));
 
 class FerryLoggerClient extends Client {
   static Set<String> pendingRequestIds = {};
