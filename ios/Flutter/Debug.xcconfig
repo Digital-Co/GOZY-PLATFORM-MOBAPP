@@ -1,2 +1,7 @@
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
 #include "Generated.xcconfig"
+
+// Xcode with the iOS 27 SDK: Flutter frameworks only ship arm64 slices (the command line needed
+// FLUTTER_XCODE_ARCHS=arm64). Build arm64 only, device and Apple silicon simulator.
+ARCHS = arm64
+EXCLUDED_ARCHS[sdk=iphonesimulator*] = x86_64

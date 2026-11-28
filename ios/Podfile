@@ -38,6 +38,8 @@ post_install do |installer|
     target.build_configurations.each do |config|
       # Xcode 27 rejects pod deployment targets below 15.0
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      # Same architectures as Runner (Flutter.xcframework only has arm64 slices with the iOS 27 SDK)
+      config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'x86_64'
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
         '$(inherited)',
         'PERMISSION_CAMERA=1',
