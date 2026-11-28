@@ -70,6 +70,8 @@ class KycPageState extends CustomStatefulWidgetState<KycPage> {
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
+      // The keyboard must not cover the fields (licence number, dates, label): resize and scroll.
+      resizeToAvoidBottomInset: true,
       controller: controller,
       isShowAppBar: true,
       backIconWidget: getBackIconWidget(themeType: overALLThemeType),
@@ -84,6 +86,7 @@ class KycPageState extends CustomStatefulWidgetState<KycPage> {
             onRefresh: model.load,
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               padding: EdgeInsets.fromLTRB(AppDimen.startMargin, 8, AppDimen.startMargin, 32),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
