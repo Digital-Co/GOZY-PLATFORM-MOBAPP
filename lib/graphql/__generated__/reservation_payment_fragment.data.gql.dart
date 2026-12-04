@@ -781,6 +781,16 @@ abstract class GreservationPaymentFragment_results_hostTransaction
   @override
   String? get currency;
   @override
+  String? get executionMode;
+  @override
+  String? get manualChannel;
+  @override
+  String? get paidAt;
+  @override
+  int? get paymentMethodId;
+  @override
+  String? get paymentMethodName;
+  @override
   Map<String, dynamic> toJson();
 }
 
@@ -2585,6 +2595,16 @@ abstract class GreservationPaymentFragmentData_results_hostTransaction
   double? get amount;
   @override
   String? get currency;
+  @override
+  String? get executionMode;
+  @override
+  String? get manualChannel;
+  @override
+  String? get paidAt;
+  @override
+  int? get paymentMethodId;
+  @override
+  String? get paymentMethodName;
   static Serializer<GreservationPaymentFragmentData_results_hostTransaction>
       get serializer =>
           _$greservationPaymentFragmentDataResultsHostTransactionSerializer;

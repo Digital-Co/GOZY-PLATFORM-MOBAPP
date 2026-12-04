@@ -102,6 +102,7 @@ abstract class GgetPayoutsData_getPayouts_results
   int? get last4Digits;
   bool? get isVerified;
   int? get status;
+  GgetPayoutsData_getPayouts_results_bankDetails? get bankDetails;
   static Serializer<GgetPayoutsData_getPayouts_results> get serializer =>
       _$ggetPayoutsDataGetPayoutsResultsSerializer;
 
@@ -151,6 +152,45 @@ abstract class GgetPayoutsData_getPayouts_results_paymentMethod
           Map<String, dynamic> json) =>
       _i1.serializers.deserializeWith(
         GgetPayoutsData_getPayouts_results_paymentMethod.serializer,
+        json,
+      );
+}
+
+abstract class GgetPayoutsData_getPayouts_results_bankDetails
+    implements
+        Built<GgetPayoutsData_getPayouts_results_bankDetails,
+            GgetPayoutsData_getPayouts_results_bankDetailsBuilder> {
+  GgetPayoutsData_getPayouts_results_bankDetails._();
+
+  factory GgetPayoutsData_getPayouts_results_bankDetails(
+      [void Function(GgetPayoutsData_getPayouts_results_bankDetailsBuilder b)
+          updates]) = _$GgetPayoutsData_getPayouts_results_bankDetails;
+
+  static void _initializeBuilder(
+          GgetPayoutsData_getPayouts_results_bankDetailsBuilder b) =>
+      b..G__typename = 'PayoutBankDetails';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  String? get accountHolderName;
+  String? get bankName;
+  String? get bankCode;
+  String? get branchCode;
+  String? get accountLast4;
+  String? get countryCode;
+  String? get bicSwift;
+  static Serializer<GgetPayoutsData_getPayouts_results_bankDetails>
+      get serializer => _$ggetPayoutsDataGetPayoutsResultsBankDetailsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetPayoutsData_getPayouts_results_bankDetails.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetPayoutsData_getPayouts_results_bankDetails? fromJson(
+          Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetPayoutsData_getPayouts_results_bankDetails.serializer,
         json,
       );
 }
@@ -1212,6 +1252,176 @@ abstract class GaddPawaPayPayoutAccountData_addPawaPayPayoutAccount_result
           Map<String, dynamic> json) =>
       _i1.serializers.deserializeWith(
         GaddPawaPayPayoutAccountData_addPawaPayPayoutAccount_result.serializer,
+        json,
+      );
+}
+
+abstract class GgetPayoutBankCountriesData
+    implements
+        Built<GgetPayoutBankCountriesData, GgetPayoutBankCountriesDataBuilder> {
+  GgetPayoutBankCountriesData._();
+
+  factory GgetPayoutBankCountriesData(
+          [void Function(GgetPayoutBankCountriesDataBuilder b) updates]) =
+      _$GgetPayoutBankCountriesData;
+
+  static void _initializeBuilder(GgetPayoutBankCountriesDataBuilder b) =>
+      b..G__typename = 'Query';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  BuiltList<GgetPayoutBankCountriesData_getPayoutBankCountries?>?
+      get getPayoutBankCountries;
+  static Serializer<GgetPayoutBankCountriesData> get serializer =>
+      _$ggetPayoutBankCountriesDataSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetPayoutBankCountriesData.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetPayoutBankCountriesData? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetPayoutBankCountriesData.serializer,
+        json,
+      );
+}
+
+abstract class GgetPayoutBankCountriesData_getPayoutBankCountries
+    implements
+        Built<GgetPayoutBankCountriesData_getPayoutBankCountries,
+            GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder> {
+  GgetPayoutBankCountriesData_getPayoutBankCountries._();
+
+  factory GgetPayoutBankCountriesData_getPayoutBankCountries(
+      [void Function(
+              GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder b)
+          updates]) = _$GgetPayoutBankCountriesData_getPayoutBankCountries;
+
+  static void _initializeBuilder(
+          GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder b) =>
+      b..G__typename = 'PayoutBankCountry';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  String? get countryCode;
+  String? get countryName;
+  String? get currency;
+  GgetPayoutBankCountriesData_getPayoutBankCountries_rules? get rules;
+  static Serializer<GgetPayoutBankCountriesData_getPayoutBankCountries>
+      get serializer =>
+          _$ggetPayoutBankCountriesDataGetPayoutBankCountriesSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetPayoutBankCountriesData_getPayoutBankCountries.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetPayoutBankCountriesData_getPayoutBankCountries? fromJson(
+          Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetPayoutBankCountriesData_getPayoutBankCountries.serializer,
+        json,
+      );
+}
+
+abstract class GgetPayoutBankCountriesData_getPayoutBankCountries_rules
+    implements
+        Built<GgetPayoutBankCountriesData_getPayoutBankCountries_rules,
+            GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder> {
+  GgetPayoutBankCountriesData_getPayoutBankCountries_rules._();
+
+  factory GgetPayoutBankCountriesData_getPayoutBankCountries_rules(
+      [void Function(
+              GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder b)
+          updates]) = _$GgetPayoutBankCountriesData_getPayoutBankCountries_rules;
+
+  static void _initializeBuilder(
+          GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder b) =>
+      b..G__typename = 'PayoutBankRules';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  int? get bankCodeLength;
+  int? get branchCodeLength;
+  int? get accountNumberLength;
+  int? get ribKeyLength;
+  bool? get ibanRequired;
+  bool? get bicRequired;
+  static Serializer<GgetPayoutBankCountriesData_getPayoutBankCountries_rules>
+      get serializer =>
+          _$ggetPayoutBankCountriesDataGetPayoutBankCountriesRulesSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetPayoutBankCountriesData_getPayoutBankCountries_rules.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetPayoutBankCountriesData_getPayoutBankCountries_rules? fromJson(
+          Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetPayoutBankCountriesData_getPayoutBankCountries_rules.serializer,
+        json,
+      );
+}
+
+abstract class GaddBankPayoutData
+    implements Built<GaddBankPayoutData, GaddBankPayoutDataBuilder> {
+  GaddBankPayoutData._();
+
+  factory GaddBankPayoutData(
+          [void Function(GaddBankPayoutDataBuilder b) updates]) =
+      _$GaddBankPayoutData;
+
+  static void _initializeBuilder(GaddBankPayoutDataBuilder b) =>
+      b..G__typename = 'Mutation';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  GaddBankPayoutData_addPayout? get addPayout;
+  static Serializer<GaddBankPayoutData> get serializer =>
+      _$gaddBankPayoutDataSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GaddBankPayoutData.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GaddBankPayoutData? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GaddBankPayoutData.serializer,
+        json,
+      );
+}
+
+abstract class GaddBankPayoutData_addPayout
+    implements
+        Built<GaddBankPayoutData_addPayout,
+            GaddBankPayoutData_addPayoutBuilder> {
+  GaddBankPayoutData_addPayout._();
+
+  factory GaddBankPayoutData_addPayout(
+          [void Function(GaddBankPayoutData_addPayoutBuilder b) updates]) =
+      _$GaddBankPayoutData_addPayout;
+
+  static void _initializeBuilder(GaddBankPayoutData_addPayoutBuilder b) =>
+      b..G__typename = 'GetPayoutType';
+
+  @BuiltValueField(wireName: '__typename')
+  String get G__typename;
+  int? get status;
+  String? get errorMessage;
+  static Serializer<GaddBankPayoutData_addPayout> get serializer =>
+      _$gaddBankPayoutDataAddPayoutSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GaddBankPayoutData_addPayout.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GaddBankPayoutData_addPayout? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GaddBankPayoutData_addPayout.serializer,
         json,
       );
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ferry/ferry.dart' show FetchPolicy;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -11,6 +12,8 @@ import 'package:gozy/screens/views/home/home_controller.dart';
 import 'package:gozy/screens/views/profile/payout_preference/payout_preference_navigator.dart';
 import 'package:gozy/utils/common_api_controller.dart';
 import 'package:gozy/utils/mobile_payment_gateway.dart';
+import 'package:gozy/utils/payout_bank.dart';
+import 'package:gozy/utils/payout_bank_texts.dart';
 import 'package:gozy/utils/text_editing_controller.dart';
 import 'package:gozy/widgets/common_extension_functions.dart';
 
@@ -22,6 +25,7 @@ import '../../../../widgets/paypal_payment_selection_card.dart';
 import '../profile_controller.dart';
 
 part 'payout_account_details/payout_account_details_mixin.dart';
+part 'payout_bank_details/payout_bank_details_mixin.dart';
 part 'payout_address_details/payout_address_details_mixin.dart';
 part 'payout_country_search/payout_country_search_mixin.dart';
 part 'payout_payment_choose/payout_payment_choose_mixin.dart';
@@ -33,8 +37,12 @@ class PayoutPreferenceController extends ProfileController
         PayoutAddressDetailsMixin,
         PayoutPaymentChooseMixin,
         PayoutPaypalDetailsMixin,
-        PayoutAccountDetailsMixin {
+        PayoutAccountDetailsMixin,
+        PayoutBankDetailsMixin {
   PayoutPreferenceNavigator? payoutPreferenceNavigator;
+
+  @override
+  PayoutPreferenceNavigator? get payoutBankNavigator => payoutPreferenceNavigator;
   RxMap payoutResultMap = {}.obs;
   RxBool isPayoutLoading = false.obs;
   RxBool isNextButtonLoading = false.obs;
@@ -231,6 +239,7 @@ class PayoutPreferenceController extends ProfileController
     });
   }
 
+  @override
   void getPayouts() {
     final params = GgetPayoutsReq((b) => b..vars.build());
     FerryLoggerClient.makeRequest(params, this, getPayouts, isBottomSheetOpen: false)?.then((res) async {

@@ -356,3 +356,61 @@ abstract class GaddPawaPayPayoutAccountVars
         json,
       );
 }
+
+abstract class GgetPayoutBankCountriesVars
+    implements
+        Built<GgetPayoutBankCountriesVars, GgetPayoutBankCountriesVarsBuilder> {
+  GgetPayoutBankCountriesVars._();
+
+  factory GgetPayoutBankCountriesVars(
+          [void Function(GgetPayoutBankCountriesVarsBuilder b) updates]) =
+      _$GgetPayoutBankCountriesVars;
+
+  static Serializer<GgetPayoutBankCountriesVars> get serializer =>
+      _$ggetPayoutBankCountriesVarsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GgetPayoutBankCountriesVars.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetPayoutBankCountriesVars? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GgetPayoutBankCountriesVars.serializer,
+        json,
+      );
+}
+
+abstract class GaddBankPayoutVars
+    implements Built<GaddBankPayoutVars, GaddBankPayoutVarsBuilder> {
+  GaddBankPayoutVars._();
+
+  factory GaddBankPayoutVars(
+          [void Function(GaddBankPayoutVarsBuilder b) updates]) =
+      _$GaddBankPayoutVars;
+
+  String get countryCode;
+  String get currency;
+  String get accountHolderName;
+  String get bankName;
+  String? get bankCode;
+  String? get branchCode;
+  String? get accountNumber;
+  String? get ribKey;
+  String? get iban;
+  String? get bicSwift;
+  String? get bankAddress;
+  static Serializer<GaddBankPayoutVars> get serializer =>
+      _$gaddBankPayoutVarsSerializer;
+
+  Map<String, dynamic> toJson() => (_i1.serializers.serializeWith(
+        GaddBankPayoutVars.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GaddBankPayoutVars? fromJson(Map<String, dynamic> json) =>
+      _i1.serializers.deserializeWith(
+        GaddBankPayoutVars.serializer,
+        json,
+      );
+}

@@ -36,6 +36,10 @@ Serializer<GgetEbillingCardPageUrlReq> _$ggetEbillingCardPageUrlReqSerializer =
 Serializer<GaddPawaPayPayoutAccountReq>
     _$gaddPawaPayPayoutAccountReqSerializer =
     new _$GaddPawaPayPayoutAccountReqSerializer();
+Serializer<GgetPayoutBankCountriesReq> _$ggetPayoutBankCountriesReqSerializer =
+    new _$GgetPayoutBankCountriesReqSerializer();
+Serializer<GaddBankPayoutReq> _$gaddBankPayoutReqSerializer =
+    new _$GaddBankPayoutReqSerializer();
 
 class _$GgetPayoutsReqSerializer
     implements StructuredSerializer<GgetPayoutsReq> {
@@ -1591,6 +1595,248 @@ class _$GaddPawaPayPayoutAccountReqSerializer
                   specifiedType:
                       const FullType(_i2.GaddPawaPayPayoutAccountData))!
               as _i2.GaddPawaPayPayoutAccountData);
+          break;
+        case 'updateCacheHandlerKey':
+          result.updateCacheHandlerKey = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'updateCacheHandlerContext':
+          result.updateCacheHandlerContext = serializers.deserialize(value,
+              specifiedType: const FullType(Map, const [
+                const FullType(String),
+                const FullType(dynamic)
+              ])) as Map<String, dynamic>?;
+          break;
+        case 'fetchPolicy':
+          result.fetchPolicy = serializers.deserialize(value,
+                  specifiedType: const FullType(_i1.FetchPolicy))
+              as _i1.FetchPolicy?;
+          break;
+        case 'executeOnListen':
+          result.executeOnListen = serializers.deserialize(value,
+              specifiedType: const FullType(bool))! as bool;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetPayoutBankCountriesReqSerializer
+    implements StructuredSerializer<GgetPayoutBankCountriesReq> {
+  @override
+  final Iterable<Type> types = const [
+    GgetPayoutBankCountriesReq,
+    _$GgetPayoutBankCountriesReq
+  ];
+  @override
+  final String wireName = 'GgetPayoutBankCountriesReq';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GgetPayoutBankCountriesReq object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'vars',
+      serializers.serialize(object.vars,
+          specifiedType: const FullType(_i3.GgetPayoutBankCountriesVars)),
+      'operation',
+      serializers.serialize(object.operation,
+          specifiedType: const FullType(_i4.Operation)),
+      'executeOnListen',
+      serializers.serialize(object.executeOnListen,
+          specifiedType: const FullType(bool)),
+    ];
+    Object? value;
+    value = object.requestId;
+    if (value != null) {
+      result
+        ..add('requestId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.optimisticResponse;
+    if (value != null) {
+      result
+        ..add('optimisticResponse')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GgetPayoutBankCountriesData)));
+    }
+    value = object.updateCacheHandlerKey;
+    if (value != null) {
+      result
+        ..add('updateCacheHandlerKey')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.updateCacheHandlerContext;
+    if (value != null) {
+      result
+        ..add('updateCacheHandlerContext')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                Map, const [const FullType(String), const FullType(dynamic)])));
+    }
+    value = object.fetchPolicy;
+    if (value != null) {
+      result
+        ..add('fetchPolicy')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i1.FetchPolicy)));
+    }
+    return result;
+  }
+
+  @override
+  GgetPayoutBankCountriesReq deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GgetPayoutBankCountriesReqBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'vars':
+          result.vars.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(_i3.GgetPayoutBankCountriesVars))!
+              as _i3.GgetPayoutBankCountriesVars);
+          break;
+        case 'operation':
+          result.operation = serializers.deserialize(value,
+              specifiedType: const FullType(_i4.Operation))! as _i4.Operation;
+          break;
+        case 'requestId':
+          result.requestId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'optimisticResponse':
+          result.optimisticResponse.replace(serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(_i2.GgetPayoutBankCountriesData))!
+              as _i2.GgetPayoutBankCountriesData);
+          break;
+        case 'updateCacheHandlerKey':
+          result.updateCacheHandlerKey = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'updateCacheHandlerContext':
+          result.updateCacheHandlerContext = serializers.deserialize(value,
+              specifiedType: const FullType(Map, const [
+                const FullType(String),
+                const FullType(dynamic)
+              ])) as Map<String, dynamic>?;
+          break;
+        case 'fetchPolicy':
+          result.fetchPolicy = serializers.deserialize(value,
+                  specifiedType: const FullType(_i1.FetchPolicy))
+              as _i1.FetchPolicy?;
+          break;
+        case 'executeOnListen':
+          result.executeOnListen = serializers.deserialize(value,
+              specifiedType: const FullType(bool))! as bool;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GaddBankPayoutReqSerializer
+    implements StructuredSerializer<GaddBankPayoutReq> {
+  @override
+  final Iterable<Type> types = const [GaddBankPayoutReq, _$GaddBankPayoutReq];
+  @override
+  final String wireName = 'GaddBankPayoutReq';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers, GaddBankPayoutReq object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'vars',
+      serializers.serialize(object.vars,
+          specifiedType: const FullType(_i3.GaddBankPayoutVars)),
+      'operation',
+      serializers.serialize(object.operation,
+          specifiedType: const FullType(_i4.Operation)),
+      'executeOnListen',
+      serializers.serialize(object.executeOnListen,
+          specifiedType: const FullType(bool)),
+    ];
+    Object? value;
+    value = object.requestId;
+    if (value != null) {
+      result
+        ..add('requestId')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.optimisticResponse;
+    if (value != null) {
+      result
+        ..add('optimisticResponse')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i2.GaddBankPayoutData)));
+    }
+    value = object.updateCacheHandlerKey;
+    if (value != null) {
+      result
+        ..add('updateCacheHandlerKey')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.updateCacheHandlerContext;
+    if (value != null) {
+      result
+        ..add('updateCacheHandlerContext')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                Map, const [const FullType(String), const FullType(dynamic)])));
+    }
+    value = object.fetchPolicy;
+    if (value != null) {
+      result
+        ..add('fetchPolicy')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(_i1.FetchPolicy)));
+    }
+    return result;
+  }
+
+  @override
+  GaddBankPayoutReq deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GaddBankPayoutReqBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'vars':
+          result.vars.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(_i3.GaddBankPayoutVars))!
+              as _i3.GaddBankPayoutVars);
+          break;
+        case 'operation':
+          result.operation = serializers.deserialize(value,
+              specifiedType: const FullType(_i4.Operation))! as _i4.Operation;
+          break;
+        case 'requestId':
+          result.requestId = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'optimisticResponse':
+          result.optimisticResponse.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(_i2.GaddBankPayoutData))!
+              as _i2.GaddBankPayoutData);
           break;
         case 'updateCacheHandlerKey':
           result.updateCacheHandlerKey = serializers.deserialize(value,
@@ -4767,6 +5013,490 @@ class GaddPawaPayPayoutAccountReqBuilder
       } catch (e) {
         throw new BuiltValueNestedFieldError(
             r'GaddPawaPayPayoutAccountReq', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetPayoutBankCountriesReq extends GgetPayoutBankCountriesReq {
+  @override
+  final _i3.GgetPayoutBankCountriesVars vars;
+  @override
+  final _i4.Operation operation;
+  @override
+  final String? requestId;
+  @override
+  final _i2.GgetPayoutBankCountriesData? Function(
+          _i2.GgetPayoutBankCountriesData?, _i2.GgetPayoutBankCountriesData?)?
+      updateResult;
+  @override
+  final _i2.GgetPayoutBankCountriesData? optimisticResponse;
+  @override
+  final String? updateCacheHandlerKey;
+  @override
+  final Map<String, dynamic>? updateCacheHandlerContext;
+  @override
+  final _i1.FetchPolicy? fetchPolicy;
+  @override
+  final bool executeOnListen;
+  @override
+  final _i4.Context? context;
+
+  factory _$GgetPayoutBankCountriesReq(
+          [void Function(GgetPayoutBankCountriesReqBuilder)? updates]) =>
+      (new GgetPayoutBankCountriesReqBuilder()..update(updates))._build();
+
+  _$GgetPayoutBankCountriesReq._(
+      {required this.vars,
+      required this.operation,
+      this.requestId,
+      this.updateResult,
+      this.optimisticResponse,
+      this.updateCacheHandlerKey,
+      this.updateCacheHandlerContext,
+      this.fetchPolicy,
+      required this.executeOnListen,
+      this.context})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        vars, r'GgetPayoutBankCountriesReq', 'vars');
+    BuiltValueNullFieldError.checkNotNull(
+        operation, r'GgetPayoutBankCountriesReq', 'operation');
+    BuiltValueNullFieldError.checkNotNull(
+        executeOnListen, r'GgetPayoutBankCountriesReq', 'executeOnListen');
+  }
+
+  @override
+  GgetPayoutBankCountriesReq rebuild(
+          void Function(GgetPayoutBankCountriesReqBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetPayoutBankCountriesReqBuilder toBuilder() =>
+      new GgetPayoutBankCountriesReqBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    final dynamic _$dynamicOther = other;
+    return other is GgetPayoutBankCountriesReq &&
+        vars == other.vars &&
+        operation == other.operation &&
+        requestId == other.requestId &&
+        updateResult == _$dynamicOther.updateResult &&
+        optimisticResponse == other.optimisticResponse &&
+        updateCacheHandlerKey == other.updateCacheHandlerKey &&
+        updateCacheHandlerContext == other.updateCacheHandlerContext &&
+        fetchPolicy == other.fetchPolicy &&
+        executeOnListen == other.executeOnListen &&
+        context == other.context;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, vars.hashCode);
+    _$hash = $jc(_$hash, operation.hashCode);
+    _$hash = $jc(_$hash, requestId.hashCode);
+    _$hash = $jc(_$hash, updateResult.hashCode);
+    _$hash = $jc(_$hash, optimisticResponse.hashCode);
+    _$hash = $jc(_$hash, updateCacheHandlerKey.hashCode);
+    _$hash = $jc(_$hash, updateCacheHandlerContext.hashCode);
+    _$hash = $jc(_$hash, fetchPolicy.hashCode);
+    _$hash = $jc(_$hash, executeOnListen.hashCode);
+    _$hash = $jc(_$hash, context.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GgetPayoutBankCountriesReq')
+          ..add('vars', vars)
+          ..add('operation', operation)
+          ..add('requestId', requestId)
+          ..add('updateResult', updateResult)
+          ..add('optimisticResponse', optimisticResponse)
+          ..add('updateCacheHandlerKey', updateCacheHandlerKey)
+          ..add('updateCacheHandlerContext', updateCacheHandlerContext)
+          ..add('fetchPolicy', fetchPolicy)
+          ..add('executeOnListen', executeOnListen)
+          ..add('context', context))
+        .toString();
+  }
+}
+
+class GgetPayoutBankCountriesReqBuilder
+    implements
+        Builder<GgetPayoutBankCountriesReq, GgetPayoutBankCountriesReqBuilder> {
+  _$GgetPayoutBankCountriesReq? _$v;
+
+  _i3.GgetPayoutBankCountriesVarsBuilder? _vars;
+  _i3.GgetPayoutBankCountriesVarsBuilder get vars =>
+      _$this._vars ??= new _i3.GgetPayoutBankCountriesVarsBuilder();
+  set vars(_i3.GgetPayoutBankCountriesVarsBuilder? vars) => _$this._vars = vars;
+
+  _i4.Operation? _operation;
+  _i4.Operation? get operation => _$this._operation;
+  set operation(_i4.Operation? operation) => _$this._operation = operation;
+
+  String? _requestId;
+  String? get requestId => _$this._requestId;
+  set requestId(String? requestId) => _$this._requestId = requestId;
+
+  _i2.GgetPayoutBankCountriesData? Function(
+          _i2.GgetPayoutBankCountriesData?, _i2.GgetPayoutBankCountriesData?)?
+      _updateResult;
+  _i2.GgetPayoutBankCountriesData? Function(
+          _i2.GgetPayoutBankCountriesData?, _i2.GgetPayoutBankCountriesData?)?
+      get updateResult => _$this._updateResult;
+  set updateResult(
+          _i2.GgetPayoutBankCountriesData? Function(
+                  _i2.GgetPayoutBankCountriesData?,
+                  _i2.GgetPayoutBankCountriesData?)?
+              updateResult) =>
+      _$this._updateResult = updateResult;
+
+  _i2.GgetPayoutBankCountriesDataBuilder? _optimisticResponse;
+  _i2.GgetPayoutBankCountriesDataBuilder get optimisticResponse =>
+      _$this._optimisticResponse ??=
+          new _i2.GgetPayoutBankCountriesDataBuilder();
+  set optimisticResponse(
+          _i2.GgetPayoutBankCountriesDataBuilder? optimisticResponse) =>
+      _$this._optimisticResponse = optimisticResponse;
+
+  String? _updateCacheHandlerKey;
+  String? get updateCacheHandlerKey => _$this._updateCacheHandlerKey;
+  set updateCacheHandlerKey(String? updateCacheHandlerKey) =>
+      _$this._updateCacheHandlerKey = updateCacheHandlerKey;
+
+  Map<String, dynamic>? _updateCacheHandlerContext;
+  Map<String, dynamic>? get updateCacheHandlerContext =>
+      _$this._updateCacheHandlerContext;
+  set updateCacheHandlerContext(
+          Map<String, dynamic>? updateCacheHandlerContext) =>
+      _$this._updateCacheHandlerContext = updateCacheHandlerContext;
+
+  _i1.FetchPolicy? _fetchPolicy;
+  _i1.FetchPolicy? get fetchPolicy => _$this._fetchPolicy;
+  set fetchPolicy(_i1.FetchPolicy? fetchPolicy) =>
+      _$this._fetchPolicy = fetchPolicy;
+
+  bool? _executeOnListen;
+  bool? get executeOnListen => _$this._executeOnListen;
+  set executeOnListen(bool? executeOnListen) =>
+      _$this._executeOnListen = executeOnListen;
+
+  _i4.Context? _context;
+  _i4.Context? get context => _$this._context;
+  set context(_i4.Context? context) => _$this._context = context;
+
+  GgetPayoutBankCountriesReqBuilder() {
+    GgetPayoutBankCountriesReq._initializeBuilder(this);
+  }
+
+  GgetPayoutBankCountriesReqBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _vars = $v.vars.toBuilder();
+      _operation = $v.operation;
+      _requestId = $v.requestId;
+      _updateResult = $v.updateResult;
+      _optimisticResponse = $v.optimisticResponse?.toBuilder();
+      _updateCacheHandlerKey = $v.updateCacheHandlerKey;
+      _updateCacheHandlerContext = $v.updateCacheHandlerContext;
+      _fetchPolicy = $v.fetchPolicy;
+      _executeOnListen = $v.executeOnListen;
+      _context = $v.context;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetPayoutBankCountriesReq other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetPayoutBankCountriesReq;
+  }
+
+  @override
+  void update(void Function(GgetPayoutBankCountriesReqBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetPayoutBankCountriesReq build() => _build();
+
+  _$GgetPayoutBankCountriesReq _build() {
+    _$GgetPayoutBankCountriesReq _$result;
+    try {
+      _$result = _$v ??
+          new _$GgetPayoutBankCountriesReq._(
+              vars: vars.build(),
+              operation: BuiltValueNullFieldError.checkNotNull(
+                  operation, r'GgetPayoutBankCountriesReq', 'operation'),
+              requestId: requestId,
+              updateResult: updateResult,
+              optimisticResponse: _optimisticResponse?.build(),
+              updateCacheHandlerKey: updateCacheHandlerKey,
+              updateCacheHandlerContext: updateCacheHandlerContext,
+              fetchPolicy: fetchPolicy,
+              executeOnListen: BuiltValueNullFieldError.checkNotNull(
+                  executeOnListen,
+                  r'GgetPayoutBankCountriesReq',
+                  'executeOnListen'),
+              context: context);
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'vars';
+        vars.build();
+
+        _$failedField = 'optimisticResponse';
+        _optimisticResponse?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GgetPayoutBankCountriesReq', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GaddBankPayoutReq extends GaddBankPayoutReq {
+  @override
+  final _i3.GaddBankPayoutVars vars;
+  @override
+  final _i4.Operation operation;
+  @override
+  final String? requestId;
+  @override
+  final _i2.GaddBankPayoutData? Function(
+      _i2.GaddBankPayoutData?, _i2.GaddBankPayoutData?)? updateResult;
+  @override
+  final _i2.GaddBankPayoutData? optimisticResponse;
+  @override
+  final String? updateCacheHandlerKey;
+  @override
+  final Map<String, dynamic>? updateCacheHandlerContext;
+  @override
+  final _i1.FetchPolicy? fetchPolicy;
+  @override
+  final bool executeOnListen;
+  @override
+  final _i4.Context? context;
+
+  factory _$GaddBankPayoutReq(
+          [void Function(GaddBankPayoutReqBuilder)? updates]) =>
+      (new GaddBankPayoutReqBuilder()..update(updates))._build();
+
+  _$GaddBankPayoutReq._(
+      {required this.vars,
+      required this.operation,
+      this.requestId,
+      this.updateResult,
+      this.optimisticResponse,
+      this.updateCacheHandlerKey,
+      this.updateCacheHandlerContext,
+      this.fetchPolicy,
+      required this.executeOnListen,
+      this.context})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(vars, r'GaddBankPayoutReq', 'vars');
+    BuiltValueNullFieldError.checkNotNull(
+        operation, r'GaddBankPayoutReq', 'operation');
+    BuiltValueNullFieldError.checkNotNull(
+        executeOnListen, r'GaddBankPayoutReq', 'executeOnListen');
+  }
+
+  @override
+  GaddBankPayoutReq rebuild(void Function(GaddBankPayoutReqBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GaddBankPayoutReqBuilder toBuilder() =>
+      new GaddBankPayoutReqBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    final dynamic _$dynamicOther = other;
+    return other is GaddBankPayoutReq &&
+        vars == other.vars &&
+        operation == other.operation &&
+        requestId == other.requestId &&
+        updateResult == _$dynamicOther.updateResult &&
+        optimisticResponse == other.optimisticResponse &&
+        updateCacheHandlerKey == other.updateCacheHandlerKey &&
+        updateCacheHandlerContext == other.updateCacheHandlerContext &&
+        fetchPolicy == other.fetchPolicy &&
+        executeOnListen == other.executeOnListen &&
+        context == other.context;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, vars.hashCode);
+    _$hash = $jc(_$hash, operation.hashCode);
+    _$hash = $jc(_$hash, requestId.hashCode);
+    _$hash = $jc(_$hash, updateResult.hashCode);
+    _$hash = $jc(_$hash, optimisticResponse.hashCode);
+    _$hash = $jc(_$hash, updateCacheHandlerKey.hashCode);
+    _$hash = $jc(_$hash, updateCacheHandlerContext.hashCode);
+    _$hash = $jc(_$hash, fetchPolicy.hashCode);
+    _$hash = $jc(_$hash, executeOnListen.hashCode);
+    _$hash = $jc(_$hash, context.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GaddBankPayoutReq')
+          ..add('vars', vars)
+          ..add('operation', operation)
+          ..add('requestId', requestId)
+          ..add('updateResult', updateResult)
+          ..add('optimisticResponse', optimisticResponse)
+          ..add('updateCacheHandlerKey', updateCacheHandlerKey)
+          ..add('updateCacheHandlerContext', updateCacheHandlerContext)
+          ..add('fetchPolicy', fetchPolicy)
+          ..add('executeOnListen', executeOnListen)
+          ..add('context', context))
+        .toString();
+  }
+}
+
+class GaddBankPayoutReqBuilder
+    implements Builder<GaddBankPayoutReq, GaddBankPayoutReqBuilder> {
+  _$GaddBankPayoutReq? _$v;
+
+  _i3.GaddBankPayoutVarsBuilder? _vars;
+  _i3.GaddBankPayoutVarsBuilder get vars =>
+      _$this._vars ??= new _i3.GaddBankPayoutVarsBuilder();
+  set vars(_i3.GaddBankPayoutVarsBuilder? vars) => _$this._vars = vars;
+
+  _i4.Operation? _operation;
+  _i4.Operation? get operation => _$this._operation;
+  set operation(_i4.Operation? operation) => _$this._operation = operation;
+
+  String? _requestId;
+  String? get requestId => _$this._requestId;
+  set requestId(String? requestId) => _$this._requestId = requestId;
+
+  _i2.GaddBankPayoutData? Function(
+      _i2.GaddBankPayoutData?, _i2.GaddBankPayoutData?)? _updateResult;
+  _i2.GaddBankPayoutData? Function(
+          _i2.GaddBankPayoutData?, _i2.GaddBankPayoutData?)?
+      get updateResult => _$this._updateResult;
+  set updateResult(
+          _i2.GaddBankPayoutData? Function(
+                  _i2.GaddBankPayoutData?, _i2.GaddBankPayoutData?)?
+              updateResult) =>
+      _$this._updateResult = updateResult;
+
+  _i2.GaddBankPayoutDataBuilder? _optimisticResponse;
+  _i2.GaddBankPayoutDataBuilder get optimisticResponse =>
+      _$this._optimisticResponse ??= new _i2.GaddBankPayoutDataBuilder();
+  set optimisticResponse(_i2.GaddBankPayoutDataBuilder? optimisticResponse) =>
+      _$this._optimisticResponse = optimisticResponse;
+
+  String? _updateCacheHandlerKey;
+  String? get updateCacheHandlerKey => _$this._updateCacheHandlerKey;
+  set updateCacheHandlerKey(String? updateCacheHandlerKey) =>
+      _$this._updateCacheHandlerKey = updateCacheHandlerKey;
+
+  Map<String, dynamic>? _updateCacheHandlerContext;
+  Map<String, dynamic>? get updateCacheHandlerContext =>
+      _$this._updateCacheHandlerContext;
+  set updateCacheHandlerContext(
+          Map<String, dynamic>? updateCacheHandlerContext) =>
+      _$this._updateCacheHandlerContext = updateCacheHandlerContext;
+
+  _i1.FetchPolicy? _fetchPolicy;
+  _i1.FetchPolicy? get fetchPolicy => _$this._fetchPolicy;
+  set fetchPolicy(_i1.FetchPolicy? fetchPolicy) =>
+      _$this._fetchPolicy = fetchPolicy;
+
+  bool? _executeOnListen;
+  bool? get executeOnListen => _$this._executeOnListen;
+  set executeOnListen(bool? executeOnListen) =>
+      _$this._executeOnListen = executeOnListen;
+
+  _i4.Context? _context;
+  _i4.Context? get context => _$this._context;
+  set context(_i4.Context? context) => _$this._context = context;
+
+  GaddBankPayoutReqBuilder() {
+    GaddBankPayoutReq._initializeBuilder(this);
+  }
+
+  GaddBankPayoutReqBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _vars = $v.vars.toBuilder();
+      _operation = $v.operation;
+      _requestId = $v.requestId;
+      _updateResult = $v.updateResult;
+      _optimisticResponse = $v.optimisticResponse?.toBuilder();
+      _updateCacheHandlerKey = $v.updateCacheHandlerKey;
+      _updateCacheHandlerContext = $v.updateCacheHandlerContext;
+      _fetchPolicy = $v.fetchPolicy;
+      _executeOnListen = $v.executeOnListen;
+      _context = $v.context;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GaddBankPayoutReq other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GaddBankPayoutReq;
+  }
+
+  @override
+  void update(void Function(GaddBankPayoutReqBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GaddBankPayoutReq build() => _build();
+
+  _$GaddBankPayoutReq _build() {
+    _$GaddBankPayoutReq _$result;
+    try {
+      _$result = _$v ??
+          new _$GaddBankPayoutReq._(
+              vars: vars.build(),
+              operation: BuiltValueNullFieldError.checkNotNull(
+                  operation, r'GaddBankPayoutReq', 'operation'),
+              requestId: requestId,
+              updateResult: updateResult,
+              optimisticResponse: _optimisticResponse?.build(),
+              updateCacheHandlerKey: updateCacheHandlerKey,
+              updateCacheHandlerContext: updateCacheHandlerContext,
+              fetchPolicy: fetchPolicy,
+              executeOnListen: BuiltValueNullFieldError.checkNotNull(
+                  executeOnListen, r'GaddBankPayoutReq', 'executeOnListen'),
+              context: context);
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'vars';
+        vars.build();
+
+        _$failedField = 'optimisticResponse';
+        _optimisticResponse?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GaddBankPayoutReq', _$failedField, e.toString());
       }
       rethrow;
     }

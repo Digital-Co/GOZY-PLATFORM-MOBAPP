@@ -3101,3 +3101,60 @@ const String own_status_published =
 const String own_status_unpublished =
     'own_status_unpublished'; // ignore: constant_identifier_names
 // ---- end lot H: owner menu H7 ----
+
+// ---- manual payouts, Docs/flutter-i18n-manual-payouts.json ----
+// ignore: constant_identifier_names
+const String payout_bank_transfer = 'payout_bank_transfer';
+// ignore: constant_identifier_names
+const String payout_bank_word = 'payout_bank_word';
+// ignore: constant_identifier_names
+const String payout_bank_form_title = 'payout_bank_form_title';
+// ignore: constant_identifier_names
+const String payout_bank_country = 'payout_bank_country';
+// ignore: constant_identifier_names
+const String payout_bank_currency = 'payout_bank_currency';
+// ignore: constant_identifier_names
+const String payout_bank_holder = 'payout_bank_holder';
+// ignore: constant_identifier_names
+const String payout_bank_name = 'payout_bank_name';
+// ignore: constant_identifier_names
+const String payout_bank_code = 'payout_bank_code';
+// ignore: constant_identifier_names
+const String payout_bank_branch_code = 'payout_bank_branch_code';
+// ignore: constant_identifier_names
+const String payout_bank_account_number = 'payout_bank_account_number';
+// ignore: constant_identifier_names
+const String payout_bank_rib_key = 'payout_bank_rib_key';
+// ignore: constant_identifier_names
+const String payout_bank_iban = 'payout_bank_iban';
+// ignore: constant_identifier_names
+const String payout_bank_bic = 'payout_bank_bic';
+// ignore: constant_identifier_names
+const String payout_bank_address = 'payout_bank_address';
+// ignore: constant_identifier_names
+const String payout_bank_optional = 'payout_bank_optional';
+// ignore: constant_identifier_names
+const String payout_bank_no_country = 'payout_bank_no_country';
+// ignore: constant_identifier_names
+const String payout_bank_failed = 'payout_bank_failed';
+// ignore: constant_identifier_names
+const String payout_bank_err_required = 'payout_bank_err_required';
+// ignore: constant_identifier_names
+const String payout_bank_err_too_long = 'payout_bank_err_too_long';
+// ignore: constant_identifier_names
+const String payout_bank_err_length = 'payout_bank_err_length';
+// ignore: constant_identifier_names
+const String payout_bank_err_rib_key = 'payout_bank_err_rib_key';
+// ignore: constant_identifier_names
+const String payout_bank_err_format = 'payout_bank_err_format';
+// ignore: constant_identifier_names
+const String payout_bank_err_iban = 'payout_bank_err_iban';
+// ignore: constant_identifier_names
+const String payout_bank_err_bic = 'payout_bank_err_bic';
+// ignore: constant_identifier_names
+const String payout_bank_manual_info = 'payout_bank_manual_info';
+// ignore: constant_identifier_names
+const String label_payout_method = 'label_payout_method';
+// ignore: constant_identifier_names
+const String payout_manual_transfer = 'payout_manual_transfer';
+// ---- end manual payouts ----

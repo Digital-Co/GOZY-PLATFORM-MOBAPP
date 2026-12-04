@@ -278,6 +278,10 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GVerifyPhoneNumberData_VerifyPhoneNumber.serializer)
       ..add(GVerifyPhoneNumberReq.serializer)
       ..add(GVerifyPhoneNumberVars.serializer)
+      ..add(GaddBankPayoutData.serializer)
+      ..add(GaddBankPayoutData_addPayout.serializer)
+      ..add(GaddBankPayoutReq.serializer)
+      ..add(GaddBankPayoutVars.serializer)
       ..add(GaddDisputeStatementData.serializer)
       ..add(GaddDisputeStatementData_addDisputeStatement.serializer)
       ..add(GaddDisputeStatementData_addDisputeStatement_dispute.serializer)
@@ -1338,9 +1342,15 @@ Serializers _$serializers = (new Serializers().toBuilder()
       ..add(GgetPaymentMethodsData_getPaymentMethods_results.serializer)
       ..add(GgetPaymentMethodsReq.serializer)
       ..add(GgetPaymentMethodsVars.serializer)
+      ..add(GgetPayoutBankCountriesData.serializer)
+      ..add(GgetPayoutBankCountriesData_getPayoutBankCountries.serializer)
+      ..add(GgetPayoutBankCountriesData_getPayoutBankCountries_rules.serializer)
+      ..add(GgetPayoutBankCountriesReq.serializer)
+      ..add(GgetPayoutBankCountriesVars.serializer)
       ..add(GgetPayoutsData.serializer)
       ..add(GgetPayoutsData_getPayouts.serializer)
       ..add(GgetPayoutsData_getPayouts_results.serializer)
+      ..add(GgetPayoutsData_getPayouts_results_bankDetails.serializer)
       ..add(GgetPayoutsData_getPayouts_results_paymentMethod.serializer)
       ..add(GgetPayoutsReq.serializer)
       ..add(GgetPayoutsVars.serializer)
@@ -3485,6 +3495,13 @@ Serializers _$serializers = (new Serializers().toBuilder()
           ]),
           () => new ListBuilder<
               GgetPaymentMethodsData_getPaymentMethods_results?>())
+      ..addBuilderFactory(
+          const FullType(BuiltList, const [
+            const FullType.nullable(
+                GgetPayoutBankCountriesData_getPayoutBankCountries)
+          ]),
+          () => new ListBuilder<
+              GgetPayoutBankCountriesData_getPayoutBankCountries?>())
       ..addBuilderFactory(
           const FullType(BuiltList, const [
             const FullType.nullable(GgetPayoutsData_getPayouts_results)

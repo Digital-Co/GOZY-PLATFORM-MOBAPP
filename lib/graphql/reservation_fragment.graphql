@@ -36,6 +36,11 @@ fragment reservationFragment on Reservation {
             amount
             currency
             createdAt
+            executionMode
+            manualChannel
+            paidAt
+            paymentMethodId
+            paymentMethodName
         }
         hostData {
             ...userProfileFragment

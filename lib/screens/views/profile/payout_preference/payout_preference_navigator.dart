@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gozy/screens/views/profile/payout_preference/payout_account_details/payout_account_details.dart';
 import 'package:gozy/screens/views/profile/payout_preference/payout_address_details/payout_address_details.dart';
+import 'package:gozy/screens/views/profile/payout_preference/payout_bank_details/payout_bank_details.dart';
 import 'package:gozy/screens/views/profile/payout_preference/payout_country_search/payout_country_search.dart';
 import 'package:gozy/screens/views/profile/payout_preference/payout_payment_choose/payout_payment_choose.dart';
 import 'package:gozy/screens/views/profile/payout_preference/payout_paypal_details/payout_paypal_details.dart';
@@ -16,6 +17,7 @@ enum PayoutPreferenceScreen {
   payoutPaymentChoose,
   payoutPaypalDetails,
   payoutAccountDetails,
+  payoutBankDetails,
   payoutWebView,
   payoutPreference
 }
@@ -34,6 +36,8 @@ class PayoutPreferenceNavigator extends PayoutPreferenceController {
         Get.to(() => PayoutPaypalDetails(), arguments: param);
       case PayoutPreferenceScreen.payoutAccountDetails:
         Get.to(() => PayoutAccountDetails(), arguments: param);
+      case PayoutPreferenceScreen.payoutBankDetails:
+        Get.to(() => const PayoutBankDetails(), arguments: param);
       case PayoutPreferenceScreen.payoutWebView:
         Get.to(PayoutWebView(), arguments: param, transition: Transition.leftToRight);
       case PayoutPreferenceScreen.payoutPreference:

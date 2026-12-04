@@ -1599,6 +1599,16 @@ abstract class GgetReservationData_getReservation_results_hostTransaction
   double? get amount;
   @override
   String? get currency;
+  @override
+  String? get executionMode;
+  @override
+  String? get manualChannel;
+  @override
+  String? get paidAt;
+  @override
+  int? get paymentMethodId;
+  @override
+  String? get paymentMethodName;
   static Serializer<GgetReservationData_getReservation_results_hostTransaction>
       get serializer =>
           _$ggetReservationDataGetReservationResultsHostTransactionSerializer;

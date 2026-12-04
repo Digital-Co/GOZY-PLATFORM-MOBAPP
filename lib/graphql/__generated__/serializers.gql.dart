@@ -1424,6 +1424,8 @@ import 'package:gozy/graphql/ownerReporting/__generated__/owner_reporting_series
     show GownerReportingSeriesFragmentVars;
 import 'package:gozy/graphql/Payout/__generated__/payout.data.gql.dart'
     show
+        GaddBankPayoutData,
+        GaddBankPayoutData_addPayout,
         GaddPawaPayPayoutAccountData,
         GaddPawaPayPayoutAccountData_addPawaPayPayoutAccount,
         GaddPawaPayPayoutAccountData_addPawaPayPayoutAccount_result,
@@ -1446,9 +1448,13 @@ import 'package:gozy/graphql/Payout/__generated__/payout.data.gql.dart'
         GgetPaymentMethodsData,
         GgetPaymentMethodsData_getPaymentMethods,
         GgetPaymentMethodsData_getPaymentMethods_results,
+        GgetPayoutBankCountriesData,
+        GgetPayoutBankCountriesData_getPayoutBankCountries,
+        GgetPayoutBankCountriesData_getPayoutBankCountries_rules,
         GgetPayoutsData,
         GgetPayoutsData_getPayouts,
         GgetPayoutsData_getPayouts_results,
+        GgetPayoutsData_getPayouts_results_bankDetails,
         GgetPayoutsData_getPayouts_results_paymentMethod,
         GinitiateEbillingMoovDepositData,
         GinitiateEbillingMoovDepositData_initiateEbillingMoovDeposit,
@@ -1460,6 +1466,7 @@ import 'package:gozy/graphql/Payout/__generated__/payout.data.gql.dart'
         GverifyPayoutData_verifyPayout;
 import 'package:gozy/graphql/Payout/__generated__/payout.req.gql.dart'
     show
+        GaddBankPayoutReq,
         GaddPawaPayPayoutAccountReq,
         GaddPayoutReq,
         GconfirmPayoutReq,
@@ -1468,6 +1475,7 @@ import 'package:gozy/graphql/Payout/__generated__/payout.req.gql.dart'
         GgetPawaPayDepositStatusReq,
         GgetPawaPayOptionsReq,
         GgetPaymentMethodsReq,
+        GgetPayoutBankCountriesReq,
         GgetPayoutsReq,
         GinitiateEbillingMoovDepositReq,
         GinitiatePawaPayDepositReq,
@@ -1475,6 +1483,7 @@ import 'package:gozy/graphql/Payout/__generated__/payout.req.gql.dart'
         GverifyPayoutReq;
 import 'package:gozy/graphql/Payout/__generated__/payout.var.gql.dart'
     show
+        GaddBankPayoutVars,
         GaddPawaPayPayoutAccountVars,
         GaddPayoutVars,
         GconfirmPayoutVars,
@@ -1483,6 +1492,7 @@ import 'package:gozy/graphql/Payout/__generated__/payout.var.gql.dart'
         GgetPawaPayDepositStatusVars,
         GgetPawaPayOptionsVars,
         GgetPaymentMethodsVars,
+        GgetPayoutBankCountriesVars,
         GgetPayoutsVars,
         GinitiateEbillingMoovDepositVars,
         GinitiatePawaPayDepositVars,
@@ -2219,6 +2229,10 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GVerifyPhoneNumberData_VerifyPhoneNumber,
   GVerifyPhoneNumberReq,
   GVerifyPhoneNumberVars,
+  GaddBankPayoutData,
+  GaddBankPayoutData_addPayout,
+  GaddBankPayoutReq,
+  GaddBankPayoutVars,
   GaddDisputeStatementData,
   GaddDisputeStatementData_addDisputeStatement,
   GaddDisputeStatementData_addDisputeStatement_dispute,
@@ -2844,9 +2858,15 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GgetPaymentMethodsData_getPaymentMethods_results,
   GgetPaymentMethodsReq,
   GgetPaymentMethodsVars,
+  GgetPayoutBankCountriesData,
+  GgetPayoutBankCountriesData_getPayoutBankCountries,
+  GgetPayoutBankCountriesData_getPayoutBankCountries_rules,
+  GgetPayoutBankCountriesReq,
+  GgetPayoutBankCountriesVars,
   GgetPayoutsData,
   GgetPayoutsData_getPayouts,
   GgetPayoutsData_getPayouts_results,
+  GgetPayoutsData_getPayouts_results_bankDetails,
   GgetPayoutsData_getPayouts_results_paymentMethod,
   GgetPayoutsReq,
   GgetPayoutsVars,
