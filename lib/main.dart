@@ -1,3 +1,5 @@
+import 'package:gozy/utils/inspection/inspection_live.dart';
+import 'package:gozy/utils/push/push_target.dart' show isInspectionPushAction;
 import 'dart:async';
 import 'dart:convert';
 
@@ -97,6 +99,11 @@ void listenFirebase() {
           ?.createNotificationChannel(channel);
 
       Map<String, dynamic> map = json.decode(event.data['content']);
+      // A reservation push received while the app is open: the inspection
+      // screens reload (backup of the socket).
+      if (isInspectionPushAction(map['actionType'])) {
+        InspectionLive.notify(int.tryParse('${map['reservationId'] ?? ''}'));
+      }
 
       showNotification(map['title'], map['message'], map);
     }

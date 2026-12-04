@@ -1,3 +1,4 @@
+import 'package:gozy/utils/inspection/inspection_live.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -324,6 +325,26 @@ class App extends StatelessWidget {
       } else {
         HomeController controller = Get.find();
         controller.showSnackBar(data.toString());
+      }
+    });
+  
+    inspectionSocketListener(id);
+  }
+
+  /// Live inspections: `inspectionUpdate-<userId>` is sent to both parties
+  /// after every change; the author's own echo is ignored (the screen that
+  /// acted already shows the result and refreshes what is behind it).
+  void inspectionSocketListener(String id) {
+    if (id.isEmpty) return;
+    BaseController.socketIO.off("inspectionUpdate-$id");
+    BaseController.socketIO.on("inspectionUpdate-$id", (data) {
+      try {
+        final actor = data is Map ? data['actorId']?.toString() : null;
+        if (actor != null && actor == id) return;
+        final raw = data is Map ? data['reservationId'] : null;
+        InspectionLive.notify(raw is int ? raw : int.tryParse('${raw ?? ''}'));
+      } catch (_) {
+        InspectionLive.notify();
       }
     });
   }

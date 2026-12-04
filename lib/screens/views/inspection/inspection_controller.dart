@@ -7,6 +7,7 @@ import 'package:gozy/screens/views/inspection/inspection_api.dart';
 import 'package:gozy/screens/views/inspection/inspection_services.dart';
 import 'package:gozy/screens/views/inspection/inspection_views.dart';
 import 'package:gozy/utils/inspection/inspection_i18n.dart';
+import 'package:gozy/utils/inspection/inspection_live.dart';
 import 'package:gozy/utils/inspection/inspection_models.dart';
 import 'package:gozy/utils/inspection/inspection_photo_service.dart';
 import 'package:gozy/utils/inspection/inspection_rules.dart';
@@ -62,6 +63,7 @@ class InspectionController extends BaseController {
   String? doneNoticeKey;
 
   StreamSubscription<UploadItem>? _photoSub;
+  StreamSubscription<int?>? _liveSub;
 
   InspectionRecord? get record => outcome?.inspection;
   String? get viewerRole => outcome?.viewerRole ?? record?.viewerRole;
@@ -108,11 +110,19 @@ class InspectionController extends BaseController {
       });
       load();
     });
+    // Live refresh when the other party acts, except while this user fills
+    // in the record, contests or waits for an upload or an action.
+    _liveSub = InspectionLive.listen(
+      reservationId: reservationId,
+      reload: () => load(silent: true),
+      paused: () => working.value || contesting || editing || mode == InspectionMode.declare || hasPendingUploads,
+    );
   }
 
   @override
   void onClose() {
     _photoSub?.cancel();
+    _liveSub?.cancel();
     if (services.isReady) services.queue.removeListener(_onQueue);
     super.onClose();
   }

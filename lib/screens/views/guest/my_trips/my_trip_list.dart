@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:gozy/utils/inspection/inspection_live.dart';
 import 'package:gozy/constant.dart';
 import 'package:gozy/generated/assets.dart';
 import 'package:gozy/model/tab_bar_item_model.dart';
@@ -68,9 +70,19 @@ class MyTripsListPageState extends CustomStatefulWidgetState<MyTripsListPage> wi
   bool _btnDisable = false;
   final String _tripsTitle = getTripTitle();
 
+  StreamSubscription<int?>? _liveSub;
+
+  @override
+  void dispose() {
+    _liveSub?.cancel();
+    super.dispose();
+  }
+
   @override
   void initState() {
     isShowLoader = false;
+    // Live inspection statuses of the rows (client feedback of December 2026).
+    _liveSub = InspectionLive.listen(reload: controller.refreshTripsSilently);
     int initialIndex = initialTripTabIndex();
     if (widget.isPast != null || (isPastReservationSection != null && isPastReservationSection!)) {
       initialIndex = initialTripTabIndex(past: true);
