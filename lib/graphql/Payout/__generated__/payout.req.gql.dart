@@ -1061,3 +1061,164 @@ abstract class GaddPawaPayPayoutAccountReq
         json,
       );
 }
+
+abstract class GgetPayoutBankCountriesReq
+    implements
+        Built<GgetPayoutBankCountriesReq, GgetPayoutBankCountriesReqBuilder>,
+        _i1.OperationRequest<_i2.GgetPayoutBankCountriesData,
+            _i3.GgetPayoutBankCountriesVars> {
+  GgetPayoutBankCountriesReq._();
+
+  factory GgetPayoutBankCountriesReq(
+          [void Function(GgetPayoutBankCountriesReqBuilder b) updates]) =
+      _$GgetPayoutBankCountriesReq;
+
+  static void _initializeBuilder(GgetPayoutBankCountriesReqBuilder b) => b
+    ..operation = _i4.Operation(
+      document: _i5.document,
+      operationName: 'getPayoutBankCountries',
+    )
+    ..executeOnListen = true;
+
+  @override
+  _i3.GgetPayoutBankCountriesVars get vars;
+  @override
+  _i4.Operation get operation;
+  @override
+  _i4.Request get execRequest => _i4.Request(
+        operation: operation,
+        variables: vars.toJson(),
+        context: context ?? const _i4.Context(),
+      );
+
+  @override
+  String? get requestId;
+  @override
+  @BuiltValueField(serialize: false)
+  _i2.GgetPayoutBankCountriesData? Function(
+    _i2.GgetPayoutBankCountriesData?,
+    _i2.GgetPayoutBankCountriesData?,
+  )? get updateResult;
+  @override
+  _i2.GgetPayoutBankCountriesData? get optimisticResponse;
+  @override
+  String? get updateCacheHandlerKey;
+  @override
+  Map<String, dynamic>? get updateCacheHandlerContext;
+  @override
+  _i1.FetchPolicy? get fetchPolicy;
+  @override
+  bool get executeOnListen;
+  @override
+  @BuiltValueField(serialize: false)
+  _i4.Context? get context;
+  @override
+  _i2.GgetPayoutBankCountriesData? parseData(Map<String, dynamic> json) =>
+      _i2.GgetPayoutBankCountriesData.fromJson(json);
+
+  @override
+  Map<String, dynamic> varsToJson() => vars.toJson();
+
+  @override
+  Map<String, dynamic> dataToJson(_i2.GgetPayoutBankCountriesData data) =>
+      data.toJson();
+
+  @override
+  _i1.OperationRequest<_i2.GgetPayoutBankCountriesData,
+      _i3.GgetPayoutBankCountriesVars> transformOperation(
+          _i4.Operation Function(_i4.Operation) transform) =>
+      this.rebuild((b) => b..operation = transform(operation));
+
+  static Serializer<GgetPayoutBankCountriesReq> get serializer =>
+      _$ggetPayoutBankCountriesReqSerializer;
+
+  Map<String, dynamic> toJson() => (_i6.serializers.serializeWith(
+        GgetPayoutBankCountriesReq.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GgetPayoutBankCountriesReq? fromJson(Map<String, dynamic> json) =>
+      _i6.serializers.deserializeWith(
+        GgetPayoutBankCountriesReq.serializer,
+        json,
+      );
+}
+
+abstract class GaddBankPayoutReq
+    implements
+        Built<GaddBankPayoutReq, GaddBankPayoutReqBuilder>,
+        _i1.OperationRequest<_i2.GaddBankPayoutData, _i3.GaddBankPayoutVars> {
+  GaddBankPayoutReq._();
+
+  factory GaddBankPayoutReq(
+          [void Function(GaddBankPayoutReqBuilder b) updates]) =
+      _$GaddBankPayoutReq;
+
+  static void _initializeBuilder(GaddBankPayoutReqBuilder b) => b
+    ..operation = _i4.Operation(
+      document: _i5.document,
+      operationName: 'addBankPayout',
+    )
+    ..executeOnListen = true;
+
+  @override
+  _i3.GaddBankPayoutVars get vars;
+  @override
+  _i4.Operation get operation;
+  @override
+  _i4.Request get execRequest => _i4.Request(
+        operation: operation,
+        variables: vars.toJson(),
+        context: context ?? const _i4.Context(),
+      );
+
+  @override
+  String? get requestId;
+  @override
+  @BuiltValueField(serialize: false)
+  _i2.GaddBankPayoutData? Function(
+    _i2.GaddBankPayoutData?,
+    _i2.GaddBankPayoutData?,
+  )? get updateResult;
+  @override
+  _i2.GaddBankPayoutData? get optimisticResponse;
+  @override
+  String? get updateCacheHandlerKey;
+  @override
+  Map<String, dynamic>? get updateCacheHandlerContext;
+  @override
+  _i1.FetchPolicy? get fetchPolicy;
+  @override
+  bool get executeOnListen;
+  @override
+  @BuiltValueField(serialize: false)
+  _i4.Context? get context;
+  @override
+  _i2.GaddBankPayoutData? parseData(Map<String, dynamic> json) =>
+      _i2.GaddBankPayoutData.fromJson(json);
+
+  @override
+  Map<String, dynamic> varsToJson() => vars.toJson();
+
+  @override
+  Map<String, dynamic> dataToJson(_i2.GaddBankPayoutData data) => data.toJson();
+
+  @override
+  _i1.OperationRequest<_i2.GaddBankPayoutData, _i3.GaddBankPayoutVars>
+      transformOperation(_i4.Operation Function(_i4.Operation) transform) =>
+          this.rebuild((b) => b..operation = transform(operation));
+
+  static Serializer<GaddBankPayoutReq> get serializer =>
+      _$gaddBankPayoutReqSerializer;
+
+  Map<String, dynamic> toJson() => (_i6.serializers.serializeWith(
+        GaddBankPayoutReq.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GaddBankPayoutReq? fromJson(Map<String, dynamic> json) =>
+      _i6.serializers.deserializeWith(
+        GaddBankPayoutReq.serializer,
+        json,
+      );
+}

@@ -38,6 +38,11 @@ Serializer<GgetEbillingCardPageUrlVars>
 Serializer<GaddPawaPayPayoutAccountVars>
     _$gaddPawaPayPayoutAccountVarsSerializer =
     new _$GaddPawaPayPayoutAccountVarsSerializer();
+Serializer<GgetPayoutBankCountriesVars>
+    _$ggetPayoutBankCountriesVarsSerializer =
+    new _$GgetPayoutBankCountriesVarsSerializer();
+Serializer<GaddBankPayoutVars> _$gaddBankPayoutVarsSerializer =
+    new _$GaddBankPayoutVarsSerializer();
 
 class _$GgetPayoutsVarsSerializer
     implements StructuredSerializer<GgetPayoutsVars> {
@@ -832,6 +837,172 @@ class _$GaddPawaPayPayoutAccountVarsSerializer
         case 'provider':
           result.provider = serializers.deserialize(value,
               specifiedType: const FullType(String))! as String;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetPayoutBankCountriesVarsSerializer
+    implements StructuredSerializer<GgetPayoutBankCountriesVars> {
+  @override
+  final Iterable<Type> types = const [
+    GgetPayoutBankCountriesVars,
+    _$GgetPayoutBankCountriesVars
+  ];
+  @override
+  final String wireName = 'GgetPayoutBankCountriesVars';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GgetPayoutBankCountriesVars object,
+      {FullType specifiedType = FullType.unspecified}) {
+    return <Object?>[];
+  }
+
+  @override
+  GgetPayoutBankCountriesVars deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    return new GgetPayoutBankCountriesVarsBuilder().build();
+  }
+}
+
+class _$GaddBankPayoutVarsSerializer
+    implements StructuredSerializer<GaddBankPayoutVars> {
+  @override
+  final Iterable<Type> types = const [GaddBankPayoutVars, _$GaddBankPayoutVars];
+  @override
+  final String wireName = 'GaddBankPayoutVars';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GaddBankPayoutVars object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'countryCode',
+      serializers.serialize(object.countryCode,
+          specifiedType: const FullType(String)),
+      'currency',
+      serializers.serialize(object.currency,
+          specifiedType: const FullType(String)),
+      'accountHolderName',
+      serializers.serialize(object.accountHolderName,
+          specifiedType: const FullType(String)),
+      'bankName',
+      serializers.serialize(object.bankName,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.bankCode;
+    if (value != null) {
+      result
+        ..add('bankCode')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.branchCode;
+    if (value != null) {
+      result
+        ..add('branchCode')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.accountNumber;
+    if (value != null) {
+      result
+        ..add('accountNumber')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.ribKey;
+    if (value != null) {
+      result
+        ..add('ribKey')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.iban;
+    if (value != null) {
+      result
+        ..add('iban')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.bicSwift;
+    if (value != null) {
+      result
+        ..add('bicSwift')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.bankAddress;
+    if (value != null) {
+      result
+        ..add('bankAddress')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    return result;
+  }
+
+  @override
+  GaddBankPayoutVars deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GaddBankPayoutVarsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'countryCode':
+          result.countryCode = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'currency':
+          result.currency = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'accountHolderName':
+          result.accountHolderName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'bankName':
+          result.bankName = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'bankCode':
+          result.bankCode = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'branchCode':
+          result.branchCode = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'accountNumber':
+          result.accountNumber = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'ribKey':
+          result.ribKey = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'iban':
+          result.iban = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'bicSwift':
+          result.bicSwift = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'bankAddress':
+          result.bankAddress = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
           break;
       }
     }
@@ -2350,6 +2521,290 @@ class GaddPawaPayPayoutAccountVarsBuilder
                 currency, r'GaddPawaPayPayoutAccountVars', 'currency'),
             provider: BuiltValueNullFieldError.checkNotNull(
                 provider, r'GaddPawaPayPayoutAccountVars', 'provider'));
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetPayoutBankCountriesVars extends GgetPayoutBankCountriesVars {
+  factory _$GgetPayoutBankCountriesVars(
+          [void Function(GgetPayoutBankCountriesVarsBuilder)? updates]) =>
+      (new GgetPayoutBankCountriesVarsBuilder()..update(updates))._build();
+
+  _$GgetPayoutBankCountriesVars._() : super._();
+
+  @override
+  GgetPayoutBankCountriesVars rebuild(
+          void Function(GgetPayoutBankCountriesVarsBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetPayoutBankCountriesVarsBuilder toBuilder() =>
+      new GgetPayoutBankCountriesVarsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetPayoutBankCountriesVars;
+  }
+
+  @override
+  int get hashCode {
+    return 23734284;
+  }
+
+  @override
+  String toString() {
+    return newBuiltValueToStringHelper(r'GgetPayoutBankCountriesVars')
+        .toString();
+  }
+}
+
+class GgetPayoutBankCountriesVarsBuilder
+    implements
+        Builder<GgetPayoutBankCountriesVars,
+            GgetPayoutBankCountriesVarsBuilder> {
+  _$GgetPayoutBankCountriesVars? _$v;
+
+  GgetPayoutBankCountriesVarsBuilder();
+
+  @override
+  void replace(GgetPayoutBankCountriesVars other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetPayoutBankCountriesVars;
+  }
+
+  @override
+  void update(void Function(GgetPayoutBankCountriesVarsBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetPayoutBankCountriesVars build() => _build();
+
+  _$GgetPayoutBankCountriesVars _build() {
+    final _$result = _$v ?? new _$GgetPayoutBankCountriesVars._();
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GaddBankPayoutVars extends GaddBankPayoutVars {
+  @override
+  final String countryCode;
+  @override
+  final String currency;
+  @override
+  final String accountHolderName;
+  @override
+  final String bankName;
+  @override
+  final String? bankCode;
+  @override
+  final String? branchCode;
+  @override
+  final String? accountNumber;
+  @override
+  final String? ribKey;
+  @override
+  final String? iban;
+  @override
+  final String? bicSwift;
+  @override
+  final String? bankAddress;
+
+  factory _$GaddBankPayoutVars(
+          [void Function(GaddBankPayoutVarsBuilder)? updates]) =>
+      (new GaddBankPayoutVarsBuilder()..update(updates))._build();
+
+  _$GaddBankPayoutVars._(
+      {required this.countryCode,
+      required this.currency,
+      required this.accountHolderName,
+      required this.bankName,
+      this.bankCode,
+      this.branchCode,
+      this.accountNumber,
+      this.ribKey,
+      this.iban,
+      this.bicSwift,
+      this.bankAddress})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        countryCode, r'GaddBankPayoutVars', 'countryCode');
+    BuiltValueNullFieldError.checkNotNull(
+        currency, r'GaddBankPayoutVars', 'currency');
+    BuiltValueNullFieldError.checkNotNull(
+        accountHolderName, r'GaddBankPayoutVars', 'accountHolderName');
+    BuiltValueNullFieldError.checkNotNull(
+        bankName, r'GaddBankPayoutVars', 'bankName');
+  }
+
+  @override
+  GaddBankPayoutVars rebuild(
+          void Function(GaddBankPayoutVarsBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GaddBankPayoutVarsBuilder toBuilder() =>
+      new GaddBankPayoutVarsBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GaddBankPayoutVars &&
+        countryCode == other.countryCode &&
+        currency == other.currency &&
+        accountHolderName == other.accountHolderName &&
+        bankName == other.bankName &&
+        bankCode == other.bankCode &&
+        branchCode == other.branchCode &&
+        accountNumber == other.accountNumber &&
+        ribKey == other.ribKey &&
+        iban == other.iban &&
+        bicSwift == other.bicSwift &&
+        bankAddress == other.bankAddress;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, countryCode.hashCode);
+    _$hash = $jc(_$hash, currency.hashCode);
+    _$hash = $jc(_$hash, accountHolderName.hashCode);
+    _$hash = $jc(_$hash, bankName.hashCode);
+    _$hash = $jc(_$hash, bankCode.hashCode);
+    _$hash = $jc(_$hash, branchCode.hashCode);
+    _$hash = $jc(_$hash, accountNumber.hashCode);
+    _$hash = $jc(_$hash, ribKey.hashCode);
+    _$hash = $jc(_$hash, iban.hashCode);
+    _$hash = $jc(_$hash, bicSwift.hashCode);
+    _$hash = $jc(_$hash, bankAddress.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GaddBankPayoutVars')
+          ..add('countryCode', countryCode)
+          ..add('currency', currency)
+          ..add('accountHolderName', accountHolderName)
+          ..add('bankName', bankName)
+          ..add('bankCode', bankCode)
+          ..add('branchCode', branchCode)
+          ..add('accountNumber', accountNumber)
+          ..add('ribKey', ribKey)
+          ..add('iban', iban)
+          ..add('bicSwift', bicSwift)
+          ..add('bankAddress', bankAddress))
+        .toString();
+  }
+}
+
+class GaddBankPayoutVarsBuilder
+    implements Builder<GaddBankPayoutVars, GaddBankPayoutVarsBuilder> {
+  _$GaddBankPayoutVars? _$v;
+
+  String? _countryCode;
+  String? get countryCode => _$this._countryCode;
+  set countryCode(String? countryCode) => _$this._countryCode = countryCode;
+
+  String? _currency;
+  String? get currency => _$this._currency;
+  set currency(String? currency) => _$this._currency = currency;
+
+  String? _accountHolderName;
+  String? get accountHolderName => _$this._accountHolderName;
+  set accountHolderName(String? accountHolderName) =>
+      _$this._accountHolderName = accountHolderName;
+
+  String? _bankName;
+  String? get bankName => _$this._bankName;
+  set bankName(String? bankName) => _$this._bankName = bankName;
+
+  String? _bankCode;
+  String? get bankCode => _$this._bankCode;
+  set bankCode(String? bankCode) => _$this._bankCode = bankCode;
+
+  String? _branchCode;
+  String? get branchCode => _$this._branchCode;
+  set branchCode(String? branchCode) => _$this._branchCode = branchCode;
+
+  String? _accountNumber;
+  String? get accountNumber => _$this._accountNumber;
+  set accountNumber(String? accountNumber) =>
+      _$this._accountNumber = accountNumber;
+
+  String? _ribKey;
+  String? get ribKey => _$this._ribKey;
+  set ribKey(String? ribKey) => _$this._ribKey = ribKey;
+
+  String? _iban;
+  String? get iban => _$this._iban;
+  set iban(String? iban) => _$this._iban = iban;
+
+  String? _bicSwift;
+  String? get bicSwift => _$this._bicSwift;
+  set bicSwift(String? bicSwift) => _$this._bicSwift = bicSwift;
+
+  String? _bankAddress;
+  String? get bankAddress => _$this._bankAddress;
+  set bankAddress(String? bankAddress) => _$this._bankAddress = bankAddress;
+
+  GaddBankPayoutVarsBuilder();
+
+  GaddBankPayoutVarsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _countryCode = $v.countryCode;
+      _currency = $v.currency;
+      _accountHolderName = $v.accountHolderName;
+      _bankName = $v.bankName;
+      _bankCode = $v.bankCode;
+      _branchCode = $v.branchCode;
+      _accountNumber = $v.accountNumber;
+      _ribKey = $v.ribKey;
+      _iban = $v.iban;
+      _bicSwift = $v.bicSwift;
+      _bankAddress = $v.bankAddress;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GaddBankPayoutVars other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GaddBankPayoutVars;
+  }
+
+  @override
+  void update(void Function(GaddBankPayoutVarsBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GaddBankPayoutVars build() => _build();
+
+  _$GaddBankPayoutVars _build() {
+    final _$result = _$v ??
+        new _$GaddBankPayoutVars._(
+            countryCode: BuiltValueNullFieldError.checkNotNull(
+                countryCode, r'GaddBankPayoutVars', 'countryCode'),
+            currency: BuiltValueNullFieldError.checkNotNull(
+                currency, r'GaddBankPayoutVars', 'currency'),
+            accountHolderName: BuiltValueNullFieldError.checkNotNull(
+                accountHolderName, r'GaddBankPayoutVars', 'accountHolderName'),
+            bankName: BuiltValueNullFieldError.checkNotNull(
+                bankName, r'GaddBankPayoutVars', 'bankName'),
+            bankCode: bankCode,
+            branchCode: branchCode,
+            accountNumber: accountNumber,
+            ribKey: ribKey,
+            iban: iban,
+            bicSwift: bicSwift,
+            bankAddress: bankAddress);
     replace(_$result);
     return _$result;
   }

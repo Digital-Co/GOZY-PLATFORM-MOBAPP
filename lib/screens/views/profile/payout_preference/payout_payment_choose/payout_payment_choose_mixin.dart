@@ -12,10 +12,13 @@ mixin PayoutPaymentChooseMixin on ProfileController {
 
 
   Future<void> getPaymentTypes() async {
-    await getPaymentTypeList(operation: 'payout').then((paymentListData) async {
+    // 5 = bank transfer (manual payout): the API returns it only when the app declares it.
+    await getPaymentTypeList(operation: 'payout', supportedPaymentTypes: const [1, 2, 3, bankTransferPaymentType])
+        .then((paymentListData) async {
       paymentlist.clear();
       paymentlist.addAll(paymentListData.getPaymentMethods?.results
-          ?.where((item) => mobilePaymentGatewayForType(item?.paymentType) != null)
+          ?.where((item) =>
+              mobilePaymentGatewayForType(item?.paymentType) != null || item?.paymentType == bankTransferPaymentType)
           .toList() ??
           []);
       selectedpaymentType.value = paymentlist.isEmpty ? 0 : (paymentlist.first?.paymentType ?? 0);

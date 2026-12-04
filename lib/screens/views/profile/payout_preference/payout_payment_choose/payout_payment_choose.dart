@@ -9,6 +9,8 @@ import 'package:gozy/screens/views/profile/payout_preference/payout_preference_c
 import 'package:gozy/graphql/Payout/__generated__/payout.data.gql.dart';
 import 'package:gozy/widgets/common/custom_text/custom_title_text.dart';
 import 'package:gozy/widgets/custom_stateful_widget.dart';
+import 'package:gozy/utils/payout_bank.dart';
+import 'package:gozy/utils/payout_bank_texts.dart';
 import '../../../../../generated/assets.dart';
 import '../../../../../resources/app_layout.dart';
 import '../../../../../widgets/common_extension_functions.dart';
@@ -99,7 +101,7 @@ class PayoutPaymentChooseState
                   }
                 }
               }
-              controller.payoutPreferenceNavigator?.navigateScreen(paymentType == 1 ? PayoutPreferenceScreen.payoutPaypalDetails : PayoutPreferenceScreen.payoutAccountDetails);
+              _openPaymentType(paymentType);
             },
             child: PaypalPaymentSelectionCard(
               themeType: profileLayout!.themeType,
@@ -108,8 +110,12 @@ class PayoutPaymentChooseState
                   ? Assets.drawablePaypal
                   : controller.paymentlist[index]?.paymentType == 2
                       ? Assets.drawableStripe
-                      : 'res/drawable/pawapay.svg',
-              paymentName: controller.paymentlist[index]?.paymentName ?? controller.paymentlist[index]?.name ?? '',
+                      : controller.paymentlist[index]?.paymentType == bankTransferPaymentType
+                          ? bankTransferIcon
+                          : 'res/drawable/pawapay.svg',
+              paymentName: controller.paymentlist[index]?.paymentType == bankTransferPaymentType
+                  ? payoutBankText(payout_bank_transfer)
+                  : controller.paymentlist[index]?.paymentName ?? controller.paymentlist[index]?.name ?? '',
               paymentSubtitle: controller.paymentlist[index]?.paymentSubtitle,
               borderRadius: containerBorderRadius,
               fillColor: fileColor,
@@ -153,7 +159,7 @@ class PayoutPaymentChooseState
                         }
                       }
                     }
-                    controller.payoutPreferenceNavigator?.navigateScreen(paymentType == 1 ? PayoutPreferenceScreen.payoutPaypalDetails : PayoutPreferenceScreen.payoutAccountDetails);
+                    _openPaymentType(paymentType);
                   },
                   "isEnable": true,
                   "fillColor": appColors.black,
@@ -167,6 +173,14 @@ class PayoutPaymentChooseState
         ].toColumn(): CustomTitleText(text: payoutUnavailableMessage);
       })
     ].toColumn().toPad(horizontal: AppDimen.startMargin);
+  }
+
+  void _openPaymentType(int? paymentType) {
+    controller.payoutPreferenceNavigator?.navigateScreen(switch (paymentType) {
+      1 => PayoutPreferenceScreen.payoutPaypalDetails,
+      bankTransferPaymentType => PayoutPreferenceScreen.payoutBankDetails,
+      _ => PayoutPreferenceScreen.payoutAccountDetails,
+    });
   }
 
   void _showPawaPayPayoutDialog() {

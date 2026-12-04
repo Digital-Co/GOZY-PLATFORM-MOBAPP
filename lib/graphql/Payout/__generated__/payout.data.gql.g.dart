@@ -16,6 +16,9 @@ Serializer<GgetPayoutsData_getPayouts_results>
 Serializer<GgetPayoutsData_getPayouts_results_paymentMethod>
     _$ggetPayoutsDataGetPayoutsResultsPaymentMethodSerializer =
     new _$GgetPayoutsData_getPayouts_results_paymentMethodSerializer();
+Serializer<GgetPayoutsData_getPayouts_results_bankDetails>
+    _$ggetPayoutsDataGetPayoutsResultsBankDetailsSerializer =
+    new _$GgetPayoutsData_getPayouts_results_bankDetailsSerializer();
 Serializer<GconfirmPayoutData> _$gconfirmPayoutDataSerializer =
     new _$GconfirmPayoutDataSerializer();
 Serializer<GconfirmPayoutData_confirmPayout>
@@ -100,6 +103,20 @@ Serializer<GaddPawaPayPayoutAccountData_addPawaPayPayoutAccount>
 Serializer<GaddPawaPayPayoutAccountData_addPawaPayPayoutAccount_result>
     _$gaddPawaPayPayoutAccountDataAddPawaPayPayoutAccountResultSerializer =
     new _$GaddPawaPayPayoutAccountData_addPawaPayPayoutAccount_resultSerializer();
+Serializer<GgetPayoutBankCountriesData>
+    _$ggetPayoutBankCountriesDataSerializer =
+    new _$GgetPayoutBankCountriesDataSerializer();
+Serializer<GgetPayoutBankCountriesData_getPayoutBankCountries>
+    _$ggetPayoutBankCountriesDataGetPayoutBankCountriesSerializer =
+    new _$GgetPayoutBankCountriesData_getPayoutBankCountriesSerializer();
+Serializer<GgetPayoutBankCountriesData_getPayoutBankCountries_rules>
+    _$ggetPayoutBankCountriesDataGetPayoutBankCountriesRulesSerializer =
+    new _$GgetPayoutBankCountriesData_getPayoutBankCountries_rulesSerializer();
+Serializer<GaddBankPayoutData> _$gaddBankPayoutDataSerializer =
+    new _$GaddBankPayoutDataSerializer();
+Serializer<GaddBankPayoutData_addPayout>
+    _$gaddBankPayoutDataAddPayoutSerializer =
+    new _$GaddBankPayoutData_addPayoutSerializer();
 
 class _$GgetPayoutsDataSerializer
     implements StructuredSerializer<GgetPayoutsData> {
@@ -373,6 +390,14 @@ class _$GgetPayoutsData_getPayouts_resultsSerializer
         ..add('status')
         ..add(serializers.serialize(value, specifiedType: const FullType(int)));
     }
+    value = object.bankDetails;
+    if (value != null) {
+      result
+        ..add('bankDetails')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                GgetPayoutsData_getPayouts_results_bankDetails)));
+    }
     return result;
   }
 
@@ -461,6 +486,12 @@ class _$GgetPayoutsData_getPayouts_resultsSerializer
         case 'status':
           result.status = serializers.deserialize(value,
               specifiedType: const FullType(int)) as int?;
+          break;
+        case 'bankDetails':
+          result.bankDetails.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GgetPayoutsData_getPayouts_results_bankDetails))!
+              as GgetPayoutsData_getPayouts_results_bankDetails);
           break;
       }
     }
@@ -551,6 +582,130 @@ class _$GgetPayoutsData_getPayouts_results_paymentMethodSerializer
           break;
         case 'paymentSubtitle':
           result.paymentSubtitle = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetPayoutsData_getPayouts_results_bankDetailsSerializer
+    implements
+        StructuredSerializer<GgetPayoutsData_getPayouts_results_bankDetails> {
+  @override
+  final Iterable<Type> types = const [
+    GgetPayoutsData_getPayouts_results_bankDetails,
+    _$GgetPayoutsData_getPayouts_results_bankDetails
+  ];
+  @override
+  final String wireName = 'GgetPayoutsData_getPayouts_results_bankDetails';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GgetPayoutsData_getPayouts_results_bankDetails object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.accountHolderName;
+    if (value != null) {
+      result
+        ..add('accountHolderName')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.bankName;
+    if (value != null) {
+      result
+        ..add('bankName')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.bankCode;
+    if (value != null) {
+      result
+        ..add('bankCode')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.branchCode;
+    if (value != null) {
+      result
+        ..add('branchCode')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.accountLast4;
+    if (value != null) {
+      result
+        ..add('accountLast4')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.countryCode;
+    if (value != null) {
+      result
+        ..add('countryCode')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.bicSwift;
+    if (value != null) {
+      result
+        ..add('bicSwift')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    return result;
+  }
+
+  @override
+  GgetPayoutsData_getPayouts_results_bankDetails deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GgetPayoutsData_getPayouts_results_bankDetailsBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'accountHolderName':
+          result.accountHolderName = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'bankName':
+          result.bankName = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'bankCode':
+          result.bankCode = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'branchCode':
+          result.branchCode = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'accountLast4':
+          result.accountLast4 = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'countryCode':
+          result.countryCode = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'bicSwift':
+          result.bicSwift = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
       }
@@ -2999,6 +3154,399 @@ class _$GaddPawaPayPayoutAccountData_addPawaPayPayoutAccount_resultSerializer
   }
 }
 
+class _$GgetPayoutBankCountriesDataSerializer
+    implements StructuredSerializer<GgetPayoutBankCountriesData> {
+  @override
+  final Iterable<Type> types = const [
+    GgetPayoutBankCountriesData,
+    _$GgetPayoutBankCountriesData
+  ];
+  @override
+  final String wireName = 'GgetPayoutBankCountriesData';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GgetPayoutBankCountriesData object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.getPayoutBankCountries;
+    if (value != null) {
+      result
+        ..add('getPayoutBankCountries')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(BuiltList, const [
+              const FullType.nullable(
+                  GgetPayoutBankCountriesData_getPayoutBankCountries)
+            ])));
+    }
+    return result;
+  }
+
+  @override
+  GgetPayoutBankCountriesData deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GgetPayoutBankCountriesDataBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'getPayoutBankCountries':
+          result.getPayoutBankCountries.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [
+                const FullType.nullable(
+                    GgetPayoutBankCountriesData_getPayoutBankCountries)
+              ]))! as BuiltList<Object?>);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetPayoutBankCountriesData_getPayoutBankCountriesSerializer
+    implements
+        StructuredSerializer<
+            GgetPayoutBankCountriesData_getPayoutBankCountries> {
+  @override
+  final Iterable<Type> types = const [
+    GgetPayoutBankCountriesData_getPayoutBankCountries,
+    _$GgetPayoutBankCountriesData_getPayoutBankCountries
+  ];
+  @override
+  final String wireName = 'GgetPayoutBankCountriesData_getPayoutBankCountries';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GgetPayoutBankCountriesData_getPayoutBankCountries object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.countryCode;
+    if (value != null) {
+      result
+        ..add('countryCode')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.countryName;
+    if (value != null) {
+      result
+        ..add('countryName')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.currency;
+    if (value != null) {
+      result
+        ..add('currency')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.rules;
+    if (value != null) {
+      result
+        ..add('rules')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(
+                GgetPayoutBankCountriesData_getPayoutBankCountries_rules)));
+    }
+    return result;
+  }
+
+  @override
+  GgetPayoutBankCountriesData_getPayoutBankCountries deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        new GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'countryCode':
+          result.countryCode = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'countryName':
+          result.countryName = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'currency':
+          result.currency = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'rules':
+          result.rules.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(
+                      GgetPayoutBankCountriesData_getPayoutBankCountries_rules))!
+              as GgetPayoutBankCountriesData_getPayoutBankCountries_rules);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GgetPayoutBankCountriesData_getPayoutBankCountries_rulesSerializer
+    implements
+        StructuredSerializer<
+            GgetPayoutBankCountriesData_getPayoutBankCountries_rules> {
+  @override
+  final Iterable<Type> types = const [
+    GgetPayoutBankCountriesData_getPayoutBankCountries_rules,
+    _$GgetPayoutBankCountriesData_getPayoutBankCountries_rules
+  ];
+  @override
+  final String wireName =
+      'GgetPayoutBankCountriesData_getPayoutBankCountries_rules';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers,
+      GgetPayoutBankCountriesData_getPayoutBankCountries_rules object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.bankCodeLength;
+    if (value != null) {
+      result
+        ..add('bankCodeLength')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
+    value = object.branchCodeLength;
+    if (value != null) {
+      result
+        ..add('branchCodeLength')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
+    value = object.accountNumberLength;
+    if (value != null) {
+      result
+        ..add('accountNumberLength')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
+    value = object.ribKeyLength;
+    if (value != null) {
+      result
+        ..add('ribKeyLength')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
+    value = object.ibanRequired;
+    if (value != null) {
+      result
+        ..add('ibanRequired')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.bicRequired;
+    if (value != null) {
+      result
+        ..add('bicRequired')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    return result;
+  }
+
+  @override
+  GgetPayoutBankCountriesData_getPayoutBankCountries_rules deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result =
+        new GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'bankCodeLength':
+          result.bankCodeLength = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
+        case 'branchCodeLength':
+          result.branchCodeLength = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
+        case 'accountNumberLength':
+          result.accountNumberLength = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
+        case 'ribKeyLength':
+          result.ribKeyLength = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
+        case 'ibanRequired':
+          result.ibanRequired = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'bicRequired':
+          result.bicRequired = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GaddBankPayoutDataSerializer
+    implements StructuredSerializer<GaddBankPayoutData> {
+  @override
+  final Iterable<Type> types = const [GaddBankPayoutData, _$GaddBankPayoutData];
+  @override
+  final String wireName = 'GaddBankPayoutData';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GaddBankPayoutData object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.addPayout;
+    if (value != null) {
+      result
+        ..add('addPayout')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(GaddBankPayoutData_addPayout)));
+    }
+    return result;
+  }
+
+  @override
+  GaddBankPayoutData deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GaddBankPayoutDataBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'addPayout':
+          result.addPayout.replace(serializers.deserialize(value,
+                  specifiedType: const FullType(GaddBankPayoutData_addPayout))!
+              as GaddBankPayoutData_addPayout);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$GaddBankPayoutData_addPayoutSerializer
+    implements StructuredSerializer<GaddBankPayoutData_addPayout> {
+  @override
+  final Iterable<Type> types = const [
+    GaddBankPayoutData_addPayout,
+    _$GaddBankPayoutData_addPayout
+  ];
+  @override
+  final String wireName = 'GaddBankPayoutData_addPayout';
+
+  @override
+  Iterable<Object?> serialize(
+      Serializers serializers, GaddBankPayoutData_addPayout object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      '__typename',
+      serializers.serialize(object.G__typename,
+          specifiedType: const FullType(String)),
+    ];
+    Object? value;
+    value = object.status;
+    if (value != null) {
+      result
+        ..add('status')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
+    value = object.errorMessage;
+    if (value != null) {
+      result
+        ..add('errorMessage')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    return result;
+  }
+
+  @override
+  GaddBankPayoutData_addPayout deserialize(
+      Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = new GaddBankPayoutData_addPayoutBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case '__typename':
+          result.G__typename = serializers.deserialize(value,
+              specifiedType: const FullType(String))! as String;
+          break;
+        case 'status':
+          result.status = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
+        case 'errorMessage':
+          result.errorMessage = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
 class _$GgetPayoutsData extends GgetPayoutsData {
   @override
   final String G__typename;
@@ -3294,6 +3842,8 @@ class _$GgetPayoutsData_getPayouts_results
   final bool? isVerified;
   @override
   final int? status;
+  @override
+  final GgetPayoutsData_getPayouts_results_bankDetails? bankDetails;
 
   factory _$GgetPayoutsData_getPayouts_results(
           [void Function(GgetPayoutsData_getPayouts_resultsBuilder)?
@@ -3319,7 +3869,8 @@ class _$GgetPayoutsData_getPayouts_results
       this.createdAt,
       this.last4Digits,
       this.isVerified,
-      this.status})
+      this.status,
+      this.bankDetails})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(
         G__typename, r'GgetPayoutsData_getPayouts_results', 'G__typename');
@@ -3355,7 +3906,8 @@ class _$GgetPayoutsData_getPayouts_results
         createdAt == other.createdAt &&
         last4Digits == other.last4Digits &&
         isVerified == other.isVerified &&
-        status == other.status;
+        status == other.status &&
+        bankDetails == other.bankDetails;
   }
 
   @override
@@ -3379,6 +3931,7 @@ class _$GgetPayoutsData_getPayouts_results
     _$hash = $jc(_$hash, last4Digits.hashCode);
     _$hash = $jc(_$hash, isVerified.hashCode);
     _$hash = $jc(_$hash, status.hashCode);
+    _$hash = $jc(_$hash, bankDetails.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -3403,7 +3956,8 @@ class _$GgetPayoutsData_getPayouts_results
           ..add('createdAt', createdAt)
           ..add('last4Digits', last4Digits)
           ..add('isVerified', isVerified)
-          ..add('status', status))
+          ..add('status', status)
+          ..add('bankDetails', bankDetails))
         .toString();
   }
 }
@@ -3491,6 +4045,14 @@ class GgetPayoutsData_getPayouts_resultsBuilder
   int? get status => _$this._status;
   set status(int? status) => _$this._status = status;
 
+  GgetPayoutsData_getPayouts_results_bankDetailsBuilder? _bankDetails;
+  GgetPayoutsData_getPayouts_results_bankDetailsBuilder get bankDetails =>
+      _$this._bankDetails ??=
+          new GgetPayoutsData_getPayouts_results_bankDetailsBuilder();
+  set bankDetails(
+          GgetPayoutsData_getPayouts_results_bankDetailsBuilder? bankDetails) =>
+      _$this._bankDetails = bankDetails;
+
   GgetPayoutsData_getPayouts_resultsBuilder() {
     GgetPayoutsData_getPayouts_results._initializeBuilder(this);
   }
@@ -3516,6 +4078,7 @@ class GgetPayoutsData_getPayouts_resultsBuilder
       _last4Digits = $v.last4Digits;
       _isVerified = $v.isVerified;
       _status = $v.status;
+      _bankDetails = $v.bankDetails?.toBuilder();
       _$v = null;
     }
     return this;
@@ -3559,12 +4122,16 @@ class GgetPayoutsData_getPayouts_resultsBuilder
               createdAt: createdAt,
               last4Digits: last4Digits,
               isVerified: isVerified,
-              status: status);
+              status: status,
+              bankDetails: _bankDetails?.build());
     } catch (_) {
       late String _$failedField;
       try {
         _$failedField = 'paymentMethod';
         _paymentMethod?.build();
+
+        _$failedField = 'bankDetails';
+        _bankDetails?.build();
       } catch (e) {
         throw new BuiltValueNestedFieldError(
             r'GgetPayoutsData_getPayouts_results', _$failedField, e.toString());
@@ -3726,6 +4293,196 @@ class GgetPayoutsData_getPayouts_results_paymentMethodBuilder
             name: name,
             paymentName: paymentName,
             paymentSubtitle: paymentSubtitle);
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetPayoutsData_getPayouts_results_bankDetails
+    extends GgetPayoutsData_getPayouts_results_bankDetails {
+  @override
+  final String G__typename;
+  @override
+  final String? accountHolderName;
+  @override
+  final String? bankName;
+  @override
+  final String? bankCode;
+  @override
+  final String? branchCode;
+  @override
+  final String? accountLast4;
+  @override
+  final String? countryCode;
+  @override
+  final String? bicSwift;
+
+  factory _$GgetPayoutsData_getPayouts_results_bankDetails(
+          [void Function(GgetPayoutsData_getPayouts_results_bankDetailsBuilder)?
+              updates]) =>
+      (new GgetPayoutsData_getPayouts_results_bankDetailsBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GgetPayoutsData_getPayouts_results_bankDetails._(
+      {required this.G__typename,
+      this.accountHolderName,
+      this.bankName,
+      this.bankCode,
+      this.branchCode,
+      this.accountLast4,
+      this.countryCode,
+      this.bicSwift})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(G__typename,
+        r'GgetPayoutsData_getPayouts_results_bankDetails', 'G__typename');
+  }
+
+  @override
+  GgetPayoutsData_getPayouts_results_bankDetails rebuild(
+          void Function(GgetPayoutsData_getPayouts_results_bankDetailsBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetPayoutsData_getPayouts_results_bankDetailsBuilder toBuilder() =>
+      new GgetPayoutsData_getPayouts_results_bankDetailsBuilder()
+        ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetPayoutsData_getPayouts_results_bankDetails &&
+        G__typename == other.G__typename &&
+        accountHolderName == other.accountHolderName &&
+        bankName == other.bankName &&
+        bankCode == other.bankCode &&
+        branchCode == other.branchCode &&
+        accountLast4 == other.accountLast4 &&
+        countryCode == other.countryCode &&
+        bicSwift == other.bicSwift;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, accountHolderName.hashCode);
+    _$hash = $jc(_$hash, bankName.hashCode);
+    _$hash = $jc(_$hash, bankCode.hashCode);
+    _$hash = $jc(_$hash, branchCode.hashCode);
+    _$hash = $jc(_$hash, accountLast4.hashCode);
+    _$hash = $jc(_$hash, countryCode.hashCode);
+    _$hash = $jc(_$hash, bicSwift.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GgetPayoutsData_getPayouts_results_bankDetails')
+          ..add('G__typename', G__typename)
+          ..add('accountHolderName', accountHolderName)
+          ..add('bankName', bankName)
+          ..add('bankCode', bankCode)
+          ..add('branchCode', branchCode)
+          ..add('accountLast4', accountLast4)
+          ..add('countryCode', countryCode)
+          ..add('bicSwift', bicSwift))
+        .toString();
+  }
+}
+
+class GgetPayoutsData_getPayouts_results_bankDetailsBuilder
+    implements
+        Builder<GgetPayoutsData_getPayouts_results_bankDetails,
+            GgetPayoutsData_getPayouts_results_bankDetailsBuilder> {
+  _$GgetPayoutsData_getPayouts_results_bankDetails? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _accountHolderName;
+  String? get accountHolderName => _$this._accountHolderName;
+  set accountHolderName(String? accountHolderName) =>
+      _$this._accountHolderName = accountHolderName;
+
+  String? _bankName;
+  String? get bankName => _$this._bankName;
+  set bankName(String? bankName) => _$this._bankName = bankName;
+
+  String? _bankCode;
+  String? get bankCode => _$this._bankCode;
+  set bankCode(String? bankCode) => _$this._bankCode = bankCode;
+
+  String? _branchCode;
+  String? get branchCode => _$this._branchCode;
+  set branchCode(String? branchCode) => _$this._branchCode = branchCode;
+
+  String? _accountLast4;
+  String? get accountLast4 => _$this._accountLast4;
+  set accountLast4(String? accountLast4) => _$this._accountLast4 = accountLast4;
+
+  String? _countryCode;
+  String? get countryCode => _$this._countryCode;
+  set countryCode(String? countryCode) => _$this._countryCode = countryCode;
+
+  String? _bicSwift;
+  String? get bicSwift => _$this._bicSwift;
+  set bicSwift(String? bicSwift) => _$this._bicSwift = bicSwift;
+
+  GgetPayoutsData_getPayouts_results_bankDetailsBuilder() {
+    GgetPayoutsData_getPayouts_results_bankDetails._initializeBuilder(this);
+  }
+
+  GgetPayoutsData_getPayouts_results_bankDetailsBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _accountHolderName = $v.accountHolderName;
+      _bankName = $v.bankName;
+      _bankCode = $v.bankCode;
+      _branchCode = $v.branchCode;
+      _accountLast4 = $v.accountLast4;
+      _countryCode = $v.countryCode;
+      _bicSwift = $v.bicSwift;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetPayoutsData_getPayouts_results_bankDetails other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetPayoutsData_getPayouts_results_bankDetails;
+  }
+
+  @override
+  void update(
+      void Function(GgetPayoutsData_getPayouts_results_bankDetailsBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetPayoutsData_getPayouts_results_bankDetails build() => _build();
+
+  _$GgetPayoutsData_getPayouts_results_bankDetails _build() {
+    final _$result = _$v ??
+        new _$GgetPayoutsData_getPayouts_results_bankDetails._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename,
+                r'GgetPayoutsData_getPayouts_results_bankDetails',
+                'G__typename'),
+            accountHolderName: accountHolderName,
+            bankName: bankName,
+            bankCode: bankCode,
+            branchCode: branchCode,
+            accountLast4: accountLast4,
+            countryCode: countryCode,
+            bicSwift: bicSwift);
     replace(_$result);
     return _$result;
   }
@@ -8167,6 +8924,726 @@ class GaddPawaPayPayoutAccountData_addPawaPayPayoutAccount_resultBuilder
             currency: currency,
             Gdefault: Gdefault,
             isVerified: isVerified);
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetPayoutBankCountriesData extends GgetPayoutBankCountriesData {
+  @override
+  final String G__typename;
+  @override
+  final BuiltList<GgetPayoutBankCountriesData_getPayoutBankCountries?>?
+      getPayoutBankCountries;
+
+  factory _$GgetPayoutBankCountriesData(
+          [void Function(GgetPayoutBankCountriesDataBuilder)? updates]) =>
+      (new GgetPayoutBankCountriesDataBuilder()..update(updates))._build();
+
+  _$GgetPayoutBankCountriesData._(
+      {required this.G__typename, this.getPayoutBankCountries})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename, r'GgetPayoutBankCountriesData', 'G__typename');
+  }
+
+  @override
+  GgetPayoutBankCountriesData rebuild(
+          void Function(GgetPayoutBankCountriesDataBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetPayoutBankCountriesDataBuilder toBuilder() =>
+      new GgetPayoutBankCountriesDataBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetPayoutBankCountriesData &&
+        G__typename == other.G__typename &&
+        getPayoutBankCountries == other.getPayoutBankCountries;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, getPayoutBankCountries.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GgetPayoutBankCountriesData')
+          ..add('G__typename', G__typename)
+          ..add('getPayoutBankCountries', getPayoutBankCountries))
+        .toString();
+  }
+}
+
+class GgetPayoutBankCountriesDataBuilder
+    implements
+        Builder<GgetPayoutBankCountriesData,
+            GgetPayoutBankCountriesDataBuilder> {
+  _$GgetPayoutBankCountriesData? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  ListBuilder<GgetPayoutBankCountriesData_getPayoutBankCountries?>?
+      _getPayoutBankCountries;
+  ListBuilder<GgetPayoutBankCountriesData_getPayoutBankCountries?>
+      get getPayoutBankCountries =>
+          _$this._getPayoutBankCountries ??= new ListBuilder<
+              GgetPayoutBankCountriesData_getPayoutBankCountries?>();
+  set getPayoutBankCountries(
+          ListBuilder<GgetPayoutBankCountriesData_getPayoutBankCountries?>?
+              getPayoutBankCountries) =>
+      _$this._getPayoutBankCountries = getPayoutBankCountries;
+
+  GgetPayoutBankCountriesDataBuilder() {
+    GgetPayoutBankCountriesData._initializeBuilder(this);
+  }
+
+  GgetPayoutBankCountriesDataBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _getPayoutBankCountries = $v.getPayoutBankCountries?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetPayoutBankCountriesData other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetPayoutBankCountriesData;
+  }
+
+  @override
+  void update(void Function(GgetPayoutBankCountriesDataBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetPayoutBankCountriesData build() => _build();
+
+  _$GgetPayoutBankCountriesData _build() {
+    _$GgetPayoutBankCountriesData _$result;
+    try {
+      _$result = _$v ??
+          new _$GgetPayoutBankCountriesData._(
+              G__typename: BuiltValueNullFieldError.checkNotNull(
+                  G__typename, r'GgetPayoutBankCountriesData', 'G__typename'),
+              getPayoutBankCountries: _getPayoutBankCountries?.build());
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'getPayoutBankCountries';
+        _getPayoutBankCountries?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GgetPayoutBankCountriesData', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetPayoutBankCountriesData_getPayoutBankCountries
+    extends GgetPayoutBankCountriesData_getPayoutBankCountries {
+  @override
+  final String G__typename;
+  @override
+  final String? countryCode;
+  @override
+  final String? countryName;
+  @override
+  final String? currency;
+  @override
+  final GgetPayoutBankCountriesData_getPayoutBankCountries_rules? rules;
+
+  factory _$GgetPayoutBankCountriesData_getPayoutBankCountries(
+          [void Function(
+                  GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder)?
+              updates]) =>
+      (new GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GgetPayoutBankCountriesData_getPayoutBankCountries._(
+      {required this.G__typename,
+      this.countryCode,
+      this.countryName,
+      this.currency,
+      this.rules})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(G__typename,
+        r'GgetPayoutBankCountriesData_getPayoutBankCountries', 'G__typename');
+  }
+
+  @override
+  GgetPayoutBankCountriesData_getPayoutBankCountries rebuild(
+          void Function(
+                  GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder toBuilder() =>
+      new GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder()
+        ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetPayoutBankCountriesData_getPayoutBankCountries &&
+        G__typename == other.G__typename &&
+        countryCode == other.countryCode &&
+        countryName == other.countryName &&
+        currency == other.currency &&
+        rules == other.rules;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, countryCode.hashCode);
+    _$hash = $jc(_$hash, countryName.hashCode);
+    _$hash = $jc(_$hash, currency.hashCode);
+    _$hash = $jc(_$hash, rules.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GgetPayoutBankCountriesData_getPayoutBankCountries')
+          ..add('G__typename', G__typename)
+          ..add('countryCode', countryCode)
+          ..add('countryName', countryName)
+          ..add('currency', currency)
+          ..add('rules', rules))
+        .toString();
+  }
+}
+
+class GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder
+    implements
+        Builder<GgetPayoutBankCountriesData_getPayoutBankCountries,
+            GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder> {
+  _$GgetPayoutBankCountriesData_getPayoutBankCountries? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  String? _countryCode;
+  String? get countryCode => _$this._countryCode;
+  set countryCode(String? countryCode) => _$this._countryCode = countryCode;
+
+  String? _countryName;
+  String? get countryName => _$this._countryName;
+  set countryName(String? countryName) => _$this._countryName = countryName;
+
+  String? _currency;
+  String? get currency => _$this._currency;
+  set currency(String? currency) => _$this._currency = currency;
+
+  GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder? _rules;
+  GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder get rules =>
+      _$this._rules ??=
+          new GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder();
+  set rules(
+          GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder?
+              rules) =>
+      _$this._rules = rules;
+
+  GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder() {
+    GgetPayoutBankCountriesData_getPayoutBankCountries._initializeBuilder(this);
+  }
+
+  GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _countryCode = $v.countryCode;
+      _countryName = $v.countryName;
+      _currency = $v.currency;
+      _rules = $v.rules?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetPayoutBankCountriesData_getPayoutBankCountries other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetPayoutBankCountriesData_getPayoutBankCountries;
+  }
+
+  @override
+  void update(
+      void Function(GgetPayoutBankCountriesData_getPayoutBankCountriesBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetPayoutBankCountriesData_getPayoutBankCountries build() => _build();
+
+  _$GgetPayoutBankCountriesData_getPayoutBankCountries _build() {
+    _$GgetPayoutBankCountriesData_getPayoutBankCountries _$result;
+    try {
+      _$result = _$v ??
+          new _$GgetPayoutBankCountriesData_getPayoutBankCountries._(
+              G__typename: BuiltValueNullFieldError.checkNotNull(
+                  G__typename,
+                  r'GgetPayoutBankCountriesData_getPayoutBankCountries',
+                  'G__typename'),
+              countryCode: countryCode,
+              countryName: countryName,
+              currency: currency,
+              rules: _rules?.build());
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'rules';
+        _rules?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GgetPayoutBankCountriesData_getPayoutBankCountries',
+            _$failedField,
+            e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GgetPayoutBankCountriesData_getPayoutBankCountries_rules
+    extends GgetPayoutBankCountriesData_getPayoutBankCountries_rules {
+  @override
+  final String G__typename;
+  @override
+  final int? bankCodeLength;
+  @override
+  final int? branchCodeLength;
+  @override
+  final int? accountNumberLength;
+  @override
+  final int? ribKeyLength;
+  @override
+  final bool? ibanRequired;
+  @override
+  final bool? bicRequired;
+
+  factory _$GgetPayoutBankCountriesData_getPayoutBankCountries_rules(
+          [void Function(
+                  GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder)?
+              updates]) =>
+      (new GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder()
+            ..update(updates))
+          ._build();
+
+  _$GgetPayoutBankCountriesData_getPayoutBankCountries_rules._(
+      {required this.G__typename,
+      this.bankCodeLength,
+      this.branchCodeLength,
+      this.accountNumberLength,
+      this.ribKeyLength,
+      this.ibanRequired,
+      this.bicRequired})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename,
+        r'GgetPayoutBankCountriesData_getPayoutBankCountries_rules',
+        'G__typename');
+  }
+
+  @override
+  GgetPayoutBankCountriesData_getPayoutBankCountries_rules rebuild(
+          void Function(
+                  GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder)
+              updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder toBuilder() =>
+      new GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder()
+        ..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GgetPayoutBankCountriesData_getPayoutBankCountries_rules &&
+        G__typename == other.G__typename &&
+        bankCodeLength == other.bankCodeLength &&
+        branchCodeLength == other.branchCodeLength &&
+        accountNumberLength == other.accountNumberLength &&
+        ribKeyLength == other.ribKeyLength &&
+        ibanRequired == other.ibanRequired &&
+        bicRequired == other.bicRequired;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, bankCodeLength.hashCode);
+    _$hash = $jc(_$hash, branchCodeLength.hashCode);
+    _$hash = $jc(_$hash, accountNumberLength.hashCode);
+    _$hash = $jc(_$hash, ribKeyLength.hashCode);
+    _$hash = $jc(_$hash, ibanRequired.hashCode);
+    _$hash = $jc(_$hash, bicRequired.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(
+            r'GgetPayoutBankCountriesData_getPayoutBankCountries_rules')
+          ..add('G__typename', G__typename)
+          ..add('bankCodeLength', bankCodeLength)
+          ..add('branchCodeLength', branchCodeLength)
+          ..add('accountNumberLength', accountNumberLength)
+          ..add('ribKeyLength', ribKeyLength)
+          ..add('ibanRequired', ibanRequired)
+          ..add('bicRequired', bicRequired))
+        .toString();
+  }
+}
+
+class GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder
+    implements
+        Builder<GgetPayoutBankCountriesData_getPayoutBankCountries_rules,
+            GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder> {
+  _$GgetPayoutBankCountriesData_getPayoutBankCountries_rules? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  int? _bankCodeLength;
+  int? get bankCodeLength => _$this._bankCodeLength;
+  set bankCodeLength(int? bankCodeLength) =>
+      _$this._bankCodeLength = bankCodeLength;
+
+  int? _branchCodeLength;
+  int? get branchCodeLength => _$this._branchCodeLength;
+  set branchCodeLength(int? branchCodeLength) =>
+      _$this._branchCodeLength = branchCodeLength;
+
+  int? _accountNumberLength;
+  int? get accountNumberLength => _$this._accountNumberLength;
+  set accountNumberLength(int? accountNumberLength) =>
+      _$this._accountNumberLength = accountNumberLength;
+
+  int? _ribKeyLength;
+  int? get ribKeyLength => _$this._ribKeyLength;
+  set ribKeyLength(int? ribKeyLength) => _$this._ribKeyLength = ribKeyLength;
+
+  bool? _ibanRequired;
+  bool? get ibanRequired => _$this._ibanRequired;
+  set ibanRequired(bool? ibanRequired) => _$this._ibanRequired = ibanRequired;
+
+  bool? _bicRequired;
+  bool? get bicRequired => _$this._bicRequired;
+  set bicRequired(bool? bicRequired) => _$this._bicRequired = bicRequired;
+
+  GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder() {
+    GgetPayoutBankCountriesData_getPayoutBankCountries_rules._initializeBuilder(
+        this);
+  }
+
+  GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _bankCodeLength = $v.bankCodeLength;
+      _branchCodeLength = $v.branchCodeLength;
+      _accountNumberLength = $v.accountNumberLength;
+      _ribKeyLength = $v.ribKeyLength;
+      _ibanRequired = $v.ibanRequired;
+      _bicRequired = $v.bicRequired;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GgetPayoutBankCountriesData_getPayoutBankCountries_rules other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GgetPayoutBankCountriesData_getPayoutBankCountries_rules;
+  }
+
+  @override
+  void update(
+      void Function(
+              GgetPayoutBankCountriesData_getPayoutBankCountries_rulesBuilder)?
+          updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GgetPayoutBankCountriesData_getPayoutBankCountries_rules build() => _build();
+
+  _$GgetPayoutBankCountriesData_getPayoutBankCountries_rules _build() {
+    final _$result = _$v ??
+        new _$GgetPayoutBankCountriesData_getPayoutBankCountries_rules._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename,
+                r'GgetPayoutBankCountriesData_getPayoutBankCountries_rules',
+                'G__typename'),
+            bankCodeLength: bankCodeLength,
+            branchCodeLength: branchCodeLength,
+            accountNumberLength: accountNumberLength,
+            ribKeyLength: ribKeyLength,
+            ibanRequired: ibanRequired,
+            bicRequired: bicRequired);
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GaddBankPayoutData extends GaddBankPayoutData {
+  @override
+  final String G__typename;
+  @override
+  final GaddBankPayoutData_addPayout? addPayout;
+
+  factory _$GaddBankPayoutData(
+          [void Function(GaddBankPayoutDataBuilder)? updates]) =>
+      (new GaddBankPayoutDataBuilder()..update(updates))._build();
+
+  _$GaddBankPayoutData._({required this.G__typename, this.addPayout})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename, r'GaddBankPayoutData', 'G__typename');
+  }
+
+  @override
+  GaddBankPayoutData rebuild(
+          void Function(GaddBankPayoutDataBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GaddBankPayoutDataBuilder toBuilder() =>
+      new GaddBankPayoutDataBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GaddBankPayoutData &&
+        G__typename == other.G__typename &&
+        addPayout == other.addPayout;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, addPayout.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GaddBankPayoutData')
+          ..add('G__typename', G__typename)
+          ..add('addPayout', addPayout))
+        .toString();
+  }
+}
+
+class GaddBankPayoutDataBuilder
+    implements Builder<GaddBankPayoutData, GaddBankPayoutDataBuilder> {
+  _$GaddBankPayoutData? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  GaddBankPayoutData_addPayoutBuilder? _addPayout;
+  GaddBankPayoutData_addPayoutBuilder get addPayout =>
+      _$this._addPayout ??= new GaddBankPayoutData_addPayoutBuilder();
+  set addPayout(GaddBankPayoutData_addPayoutBuilder? addPayout) =>
+      _$this._addPayout = addPayout;
+
+  GaddBankPayoutDataBuilder() {
+    GaddBankPayoutData._initializeBuilder(this);
+  }
+
+  GaddBankPayoutDataBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _addPayout = $v.addPayout?.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GaddBankPayoutData other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GaddBankPayoutData;
+  }
+
+  @override
+  void update(void Function(GaddBankPayoutDataBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GaddBankPayoutData build() => _build();
+
+  _$GaddBankPayoutData _build() {
+    _$GaddBankPayoutData _$result;
+    try {
+      _$result = _$v ??
+          new _$GaddBankPayoutData._(
+              G__typename: BuiltValueNullFieldError.checkNotNull(
+                  G__typename, r'GaddBankPayoutData', 'G__typename'),
+              addPayout: _addPayout?.build());
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'addPayout';
+        _addPayout?.build();
+      } catch (e) {
+        throw new BuiltValueNestedFieldError(
+            r'GaddBankPayoutData', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+class _$GaddBankPayoutData_addPayout extends GaddBankPayoutData_addPayout {
+  @override
+  final String G__typename;
+  @override
+  final int? status;
+  @override
+  final String? errorMessage;
+
+  factory _$GaddBankPayoutData_addPayout(
+          [void Function(GaddBankPayoutData_addPayoutBuilder)? updates]) =>
+      (new GaddBankPayoutData_addPayoutBuilder()..update(updates))._build();
+
+  _$GaddBankPayoutData_addPayout._(
+      {required this.G__typename, this.status, this.errorMessage})
+      : super._() {
+    BuiltValueNullFieldError.checkNotNull(
+        G__typename, r'GaddBankPayoutData_addPayout', 'G__typename');
+  }
+
+  @override
+  GaddBankPayoutData_addPayout rebuild(
+          void Function(GaddBankPayoutData_addPayoutBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GaddBankPayoutData_addPayoutBuilder toBuilder() =>
+      new GaddBankPayoutData_addPayoutBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GaddBankPayoutData_addPayout &&
+        G__typename == other.G__typename &&
+        status == other.status &&
+        errorMessage == other.errorMessage;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, G__typename.hashCode);
+    _$hash = $jc(_$hash, status.hashCode);
+    _$hash = $jc(_$hash, errorMessage.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GaddBankPayoutData_addPayout')
+          ..add('G__typename', G__typename)
+          ..add('status', status)
+          ..add('errorMessage', errorMessage))
+        .toString();
+  }
+}
+
+class GaddBankPayoutData_addPayoutBuilder
+    implements
+        Builder<GaddBankPayoutData_addPayout,
+            GaddBankPayoutData_addPayoutBuilder> {
+  _$GaddBankPayoutData_addPayout? _$v;
+
+  String? _G__typename;
+  String? get G__typename => _$this._G__typename;
+  set G__typename(String? G__typename) => _$this._G__typename = G__typename;
+
+  int? _status;
+  int? get status => _$this._status;
+  set status(int? status) => _$this._status = status;
+
+  String? _errorMessage;
+  String? get errorMessage => _$this._errorMessage;
+  set errorMessage(String? errorMessage) => _$this._errorMessage = errorMessage;
+
+  GaddBankPayoutData_addPayoutBuilder() {
+    GaddBankPayoutData_addPayout._initializeBuilder(this);
+  }
+
+  GaddBankPayoutData_addPayoutBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _G__typename = $v.G__typename;
+      _status = $v.status;
+      _errorMessage = $v.errorMessage;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GaddBankPayoutData_addPayout other) {
+    ArgumentError.checkNotNull(other, 'other');
+    _$v = other as _$GaddBankPayoutData_addPayout;
+  }
+
+  @override
+  void update(void Function(GaddBankPayoutData_addPayoutBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GaddBankPayoutData_addPayout build() => _build();
+
+  _$GaddBankPayoutData_addPayout _build() {
+    final _$result = _$v ??
+        new _$GaddBankPayoutData_addPayout._(
+            G__typename: BuiltValueNullFieldError.checkNotNull(
+                G__typename, r'GaddBankPayoutData_addPayout', 'G__typename'),
+            status: status,
+            errorMessage: errorMessage);
     replace(_$result);
     return _$result;
   }

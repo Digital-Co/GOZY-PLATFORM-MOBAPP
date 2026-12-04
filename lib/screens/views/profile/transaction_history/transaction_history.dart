@@ -9,6 +9,8 @@ import 'package:gozy/screens/views/custom_scaffold.dart';
 import 'package:gozy/screens/views/profile/transaction_history/transaction_filter.dart';
 import 'package:gozy/screens/views/profile/transaction_history/transaction_history_controller.dart';
 import 'package:gozy/utils/common_api_controller.dart';
+import 'package:gozy/utils/payout_bank.dart';
+import 'package:gozy/utils/payout_bank_texts.dart';
 import 'package:gozy/widgets/common/custom_container/custom_border_container.dart';
 import 'package:gozy/widgets/common/custom_text/custom_title_text.dart';
 import 'package:gozy/widgets/common/custom_textfield/custom_prefix_textfield.dart';
@@ -362,8 +364,14 @@ class TransactionHistoryState
               if (!isShimmerLoading) {
                 item = propertyList[value];
               }
+              // Payout method of a done payout: "Virement manuel" when the admin paid by hand.
+              String? payoutMethod;
               if (item != null) {
                 if (item?.hostTransaction != null) {
+                  payoutMethod = transactionPayoutMethodLabel(
+                      executionMode: item?.hostTransaction?.executionMode,
+                      paymentMethodName: item?.hostTransaction?.paymentMethodName,
+                      manualLabel: payoutBankText(payout_manual_transfer));
                   date = getDateFormat(
                           dateFormat: dobformat,
                           milliSec: item?.hostTransaction?.createdAt ?? "")
@@ -516,6 +524,15 @@ class TransactionHistoryState
                                     isShimmerView: isShimmerLoading,
                                     reservationId: reservationId,
                                     isDashedDivider: true),
+                              if (tabBarIndex == 0 && !isShimmerLoading && payoutMethod != null)
+                                listedItem(
+                                    title: "${payoutBankText(label_payout_method)}:",
+                                    details: payoutMethod,
+                                    isDes: false,
+                                    isPayout: false,
+                                    isShimmerView: isShimmerLoading,
+                                    reservationId: reservationId,
+                                    isDashedDivider: true),
                               if (tabBarIndex == 1 && !isShimmerLoading)
                                 listedItem(
                                     title: "${label_pay_to.tr}:",
@@ -595,6 +612,14 @@ class TransactionHistoryState
                                 listedItem(
                                     title: "${paid_out.tr}:",
                                     details: paidOut,
+                                    isDes: false,
+                                    isPayout: false,
+                                    isShimmerView: isShimmerLoading,
+                                    reservationId: reservationId),
+                              if (tabBarIndex == 0 && !isShimmerLoading && payoutMethod != null)
+                                listedItem(
+                                    title: "${payoutBankText(label_payout_method)}:",
+                                    details: payoutMethod,
                                     isDes: false,
                                     isPayout: false,
                                     isShimmerView: isShimmerLoading,
@@ -924,9 +949,12 @@ class TransactionHistoryState
       controller.payoutList.forEach((value) {
         StepItemModel stepItemModel = StepItemModel(
           id: value.id ?? 0,
-          itemName: value.last4Digits != null
-              ? "${"*" * 6}${value.last4Digits.toString()}"
-              : value.payEmail.toString(),
+          itemName: value.methodId == bankTransferMethodId
+              ? payoutBankAccountLabel(payoutBankText(payout_bank_word),
+                  payoutLast4(value.bankDetails?.accountLast4, value.last4Digits))
+              : value.last4Digits != null
+                  ? "${"*" * 6}${value.last4Digits.toString()}"
+                  : value.payEmail.toString(),
         );
         payoutList.add(stepItemModel);
       });

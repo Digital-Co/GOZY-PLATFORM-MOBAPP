@@ -24,6 +24,15 @@ query getPayouts{
    last4Digits
     isVerified
     status
+    bankDetails {
+      accountHolderName
+      bankName
+      bankCode
+      branchCode
+      accountLast4
+      countryCode
+      bicSwift
+    }
     }
     status
     errorMessage
@@ -213,4 +222,52 @@ mutation addPawaPayPayoutAccount($phoneNumber: String!, $country: String!, $curr
       isVerified
     }
   }
+}
+
+query getPayoutBankCountries {
+  getPayoutBankCountries {
+    countryCode
+    countryName
+    currency
+    rules {
+      bankCodeLength
+      branchCodeLength
+      accountNumberLength
+      ribKeyLength
+      ibanRequired
+      bicRequired
+    }
+  }
+}
+
+mutation addBankPayout(
+    $countryCode: String!,
+    $currency: String!,
+    $accountHolderName: String!,
+    $bankName: String!,
+    $bankCode: String,
+    $branchCode: String,
+    $accountNumber: String,
+    $ribKey: String,
+    $iban: String,
+    $bicSwift: String,
+    $bankAddress: String
+) {
+    addPayout (
+        methodId: 5
+        countryCode: $countryCode
+        currency: $currency
+        accountHolderName: $accountHolderName
+        bankName: $bankName
+        bankCode: $bankCode
+        branchCode: $branchCode
+        accountNumber: $accountNumber
+        ribKey: $ribKey
+        iban: $iban
+        bicSwift: $bicSwift
+        bankAddress: $bankAddress
+    ) {
+        status
+        errorMessage
+    }
 }

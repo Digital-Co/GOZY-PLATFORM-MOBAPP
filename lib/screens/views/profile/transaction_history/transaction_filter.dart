@@ -9,6 +9,8 @@ import 'package:gozy/widgets/common/custom_text/custom_title_text.dart';
 import 'package:gozy/widgets/common_extension_functions.dart';
 import 'package:gozy/widgets/custom_stateful_widget.dart';
 import 'package:gozy/widgets/custom_text.dart';
+import 'package:gozy/utils/payout_bank.dart';
+import 'package:gozy/utils/payout_bank_texts.dart';
 
 import '../../../../constant.dart';
 import '../../../../resources/app_dimen.dart';
@@ -130,7 +132,10 @@ class _TransactionFilterStatefulWrapperState extends CustomStatefulWidgetState<T
         manageListItem = {
           "id": value?.id ?? 0,
           "itemName": (HeaderText == label_filter_payout_methods.tr)
-              ? (value.last4Digits != null ? "${"*" * 6}${value.last4Digits}" : value.payEmail ?? "")
+              ? (value.methodId == bankTransferMethodId
+                  ? payoutBankAccountLabel(payoutBankText(payout_bank_word),
+                      payoutLast4(value.bankDetails?.accountLast4, value.last4Digits))
+                  : value.last4Digits != null ? "${"*" * 6}${value.last4Digits}" : value.payEmail ?? "")
               : value?.title ?? ""
         };
         filterListingList.add(manageListItem);

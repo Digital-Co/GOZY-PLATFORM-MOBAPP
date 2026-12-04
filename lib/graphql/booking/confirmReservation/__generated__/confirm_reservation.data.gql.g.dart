@@ -4294,6 +4294,40 @@ class _$GconfirmReservationData_confirmReservation_results_hostTransactionSerial
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
+    value = object.executionMode;
+    if (value != null) {
+      result
+        ..add('executionMode')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.manualChannel;
+    if (value != null) {
+      result
+        ..add('manualChannel')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.paidAt;
+    if (value != null) {
+      result
+        ..add('paidAt')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
+    value = object.paymentMethodId;
+    if (value != null) {
+      result
+        ..add('paymentMethodId')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
+    }
+    value = object.paymentMethodName;
+    if (value != null) {
+      result
+        ..add('paymentMethodName')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(String)));
+    }
     return result;
   }
 
@@ -4336,6 +4370,26 @@ class _$GconfirmReservationData_confirmReservation_results_hostTransactionSerial
           break;
         case 'currency':
           result.currency = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'executionMode':
+          result.executionMode = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'manualChannel':
+          result.manualChannel = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'paidAt':
+          result.paidAt = serializers.deserialize(value,
+              specifiedType: const FullType(String)) as String?;
+          break;
+        case 'paymentMethodId':
+          result.paymentMethodId = serializers.deserialize(value,
+              specifiedType: const FullType(int)) as int?;
+          break;
+        case 'paymentMethodName':
+          result.paymentMethodName = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
           break;
       }
@@ -12190,6 +12244,16 @@ class _$GconfirmReservationData_confirmReservation_results_hostTransaction
   final double? amount;
   @override
   final String? currency;
+  @override
+  final String? executionMode;
+  @override
+  final String? manualChannel;
+  @override
+  final String? paidAt;
+  @override
+  final int? paymentMethodId;
+  @override
+  final String? paymentMethodName;
 
   factory _$GconfirmReservationData_confirmReservation_results_hostTransaction(
           [void Function(
@@ -12206,7 +12270,12 @@ class _$GconfirmReservationData_confirmReservation_results_hostTransaction
       this.payoutId,
       this.payoutEmail,
       this.amount,
-      this.currency})
+      this.currency,
+      this.executionMode,
+      this.manualChannel,
+      this.paidAt,
+      this.paymentMethodId,
+      this.paymentMethodName})
       : super._() {
     BuiltValueNullFieldError.checkNotNull(
         G__typename,
@@ -12238,7 +12307,12 @@ class _$GconfirmReservationData_confirmReservation_results_hostTransaction
         payoutId == other.payoutId &&
         payoutEmail == other.payoutEmail &&
         amount == other.amount &&
-        currency == other.currency;
+        currency == other.currency &&
+        executionMode == other.executionMode &&
+        manualChannel == other.manualChannel &&
+        paidAt == other.paidAt &&
+        paymentMethodId == other.paymentMethodId &&
+        paymentMethodName == other.paymentMethodName;
   }
 
   @override
@@ -12251,6 +12325,11 @@ class _$GconfirmReservationData_confirmReservation_results_hostTransaction
     _$hash = $jc(_$hash, payoutEmail.hashCode);
     _$hash = $jc(_$hash, amount.hashCode);
     _$hash = $jc(_$hash, currency.hashCode);
+    _$hash = $jc(_$hash, executionMode.hashCode);
+    _$hash = $jc(_$hash, manualChannel.hashCode);
+    _$hash = $jc(_$hash, paidAt.hashCode);
+    _$hash = $jc(_$hash, paymentMethodId.hashCode);
+    _$hash = $jc(_$hash, paymentMethodName.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -12265,7 +12344,12 @@ class _$GconfirmReservationData_confirmReservation_results_hostTransaction
           ..add('payoutId', payoutId)
           ..add('payoutEmail', payoutEmail)
           ..add('amount', amount)
-          ..add('currency', currency))
+          ..add('currency', currency)
+          ..add('executionMode', executionMode)
+          ..add('manualChannel', manualChannel)
+          ..add('paidAt', paidAt)
+          ..add('paymentMethodId', paymentMethodId)
+          ..add('paymentMethodName', paymentMethodName))
         .toString();
   }
 }
@@ -12305,6 +12389,30 @@ class GconfirmReservationData_confirmReservation_results_hostTransactionBuilder
   String? get currency => _$this._currency;
   set currency(String? currency) => _$this._currency = currency;
 
+  String? _executionMode;
+  String? get executionMode => _$this._executionMode;
+  set executionMode(String? executionMode) =>
+      _$this._executionMode = executionMode;
+
+  String? _manualChannel;
+  String? get manualChannel => _$this._manualChannel;
+  set manualChannel(String? manualChannel) =>
+      _$this._manualChannel = manualChannel;
+
+  String? _paidAt;
+  String? get paidAt => _$this._paidAt;
+  set paidAt(String? paidAt) => _$this._paidAt = paidAt;
+
+  int? _paymentMethodId;
+  int? get paymentMethodId => _$this._paymentMethodId;
+  set paymentMethodId(int? paymentMethodId) =>
+      _$this._paymentMethodId = paymentMethodId;
+
+  String? _paymentMethodName;
+  String? get paymentMethodName => _$this._paymentMethodName;
+  set paymentMethodName(String? paymentMethodName) =>
+      _$this._paymentMethodName = paymentMethodName;
+
   GconfirmReservationData_confirmReservation_results_hostTransactionBuilder() {
     GconfirmReservationData_confirmReservation_results_hostTransaction
         ._initializeBuilder(this);
@@ -12321,6 +12429,11 @@ class GconfirmReservationData_confirmReservation_results_hostTransactionBuilder
       _payoutEmail = $v.payoutEmail;
       _amount = $v.amount;
       _currency = $v.currency;
+      _executionMode = $v.executionMode;
+      _manualChannel = $v.manualChannel;
+      _paidAt = $v.paidAt;
+      _paymentMethodId = $v.paymentMethodId;
+      _paymentMethodName = $v.paymentMethodName;
       _$v = null;
     }
     return this;
@@ -12361,7 +12474,12 @@ class GconfirmReservationData_confirmReservation_results_hostTransactionBuilder
             payoutId: payoutId,
             payoutEmail: payoutEmail,
             amount: amount,
-            currency: currency);
+            currency: currency,
+            executionMode: executionMode,
+            manualChannel: manualChannel,
+            paidAt: paidAt,
+            paymentMethodId: paymentMethodId,
+            paymentMethodName: paymentMethodName);
     replace(_$result);
     return _$result;
   }

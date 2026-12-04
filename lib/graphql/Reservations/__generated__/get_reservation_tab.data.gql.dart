@@ -1611,6 +1611,16 @@ abstract class GgetReservationTabData_getAllReservation_result_hostTransaction
   double? get amount;
   @override
   String? get currency;
+  @override
+  String? get executionMode;
+  @override
+  String? get manualChannel;
+  @override
+  String? get paidAt;
+  @override
+  int? get paymentMethodId;
+  @override
+  String? get paymentMethodName;
   static Serializer<
           GgetReservationTabData_getAllReservation_result_hostTransaction>
       get serializer =>

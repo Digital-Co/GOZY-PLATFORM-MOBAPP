@@ -50,6 +50,7 @@ type Query {
   getPayouts: PayoutWholeType
   ManageListings(requestType: String, currentPage: Int): WholeManageListingsType
   getPaymentMethods(operation: String = "checkout", supportedPaymentTypes: [Int!], supportsEbilling: Boolean): GetPaymentType
+  getPayoutBankCountries: [PayoutBankCountry]
   getListBlockedDates(listId: Int!): AllListing
   getListingSpecialPrice(listId: Int!): ListBlockedDatesResponseType
   getActiveSocialLogins: socialLoginsType
@@ -1108,6 +1109,33 @@ type Payout {
   accountNumber: String
   ssn4Digits: String
   isVerified: Boolean
+  bankDetails: PayoutBankDetails
+}
+
+type PayoutBankDetails {
+  accountHolderName: String
+  bankName: String
+  bankCode: String
+  branchCode: String
+  accountLast4: String
+  countryCode: String
+  bicSwift: String
+}
+
+type PayoutBankCountry {
+  countryCode: String
+  countryName: String
+  currency: String
+  rules: PayoutBankRules
+}
+
+type PayoutBankRules {
+  bankCodeLength: Int
+  branchCodeLength: Int
+  accountNumberLength: Int
+  ribKeyLength: Int
+  ibanRequired: Boolean
+  bicRequired: Boolean
 }
 
 type PaymentMethods {
@@ -1141,6 +1169,12 @@ type TransactionHistory {
   createdAt: String
   updatedAt: String
   status: String
+  executionMode: String
+  manualChannel: String
+  paidAt: String
+  transactionId: String
+  paymentMethodId: Int
+  paymentMethodName: String
 }
 
 type TransactionType {
@@ -2388,7 +2422,7 @@ type Mutation {
   managePublishStatus(listId: Int!, action: String!): AllList
   RemoveListPhotos(listId: Int!, name: String): ListPhotosCommon
   setDefaultPayout(id: Int!, type: String!): Payout
-  addPayout(methodId: Int, payEmail: String, address1: String, address2: String, city: String, state: String, country: String, zipcode: String, currency: String, firstname: String, lastname: String, accountNumber: String, routingNumber: String, businessType: String, accountToken: String, personToken: String): GetPayoutType
+  addPayout(methodId: Int, payEmail: String, address1: String, address2: String, city: String, state: String, country: String, zipcode: String, currency: String, firstname: String, lastname: String, accountNumber: String, routingNumber: String, businessType: String, accountToken: String, personToken: String, countryCode: String, accountHolderName: String, bankName: String, bankCode: String, branchCode: String, ribKey: String, iban: String, bicSwift: String, bankAddress: String): GetPayoutType
   RemoveListing(listId: Int!): ListPhotosCommon
   RemoveMultiPhotos(photos: String): ListPhotosCommon
   UpdateListBlockedDates(listId: Int!, blockedDates: [String]): ListBlockedDatesResponseType

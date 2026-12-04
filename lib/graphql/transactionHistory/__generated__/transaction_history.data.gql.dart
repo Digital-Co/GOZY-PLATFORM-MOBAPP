@@ -1625,6 +1625,16 @@ abstract class GgetTransactionHistoryData_getTransactionHistory_reservationData_
   double? get amount;
   @override
   String? get currency;
+  @override
+  String? get executionMode;
+  @override
+  String? get manualChannel;
+  @override
+  String? get paidAt;
+  @override
+  int? get paymentMethodId;
+  @override
+  String? get paymentMethodName;
   static Serializer<
           GgetTransactionHistoryData_getTransactionHistory_reservationData_hostTransaction>
       get serializer =>

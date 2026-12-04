@@ -1645,6 +1645,16 @@ abstract class GconfirmReservationData_confirmReservation_results_hostTransactio
   double? get amount;
   @override
   String? get currency;
+  @override
+  String? get executionMode;
+  @override
+  String? get manualChannel;
+  @override
+  String? get paidAt;
+  @override
+  int? get paymentMethodId;
+  @override
+  String? get paymentMethodName;
   static Serializer<
           GconfirmReservationData_confirmReservation_results_hostTransaction>
       get serializer =>

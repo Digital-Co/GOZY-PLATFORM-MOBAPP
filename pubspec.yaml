@@ -2,7 +2,7 @@ name: gozy
 description: A Gozy Flutter project
 publish_to: 'none'
 
-version: 2.0.44+18
+version: 2.1.0+19
 flutter_sdk: 3.41.2
 
 environment:

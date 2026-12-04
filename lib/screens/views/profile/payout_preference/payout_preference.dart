@@ -19,6 +19,8 @@ import '../../../../resources/app_dimen.dart';
 import '../../../../resources/app_lang.dart';
 import '../../../../resources/app_layout.dart';
 
+import '../../../../utils/payout_bank.dart';
+import '../../../../utils/payout_bank_texts.dart';
 import '../../../../widgets/custom_stateful_widget.dart';
 import '../../../../widgets/custom_tool_tip.dart';
 import '../../../../widgets/paypal_payment_selection_card.dart';
@@ -173,8 +175,12 @@ class PayoutPreferenceState extends CustomStatefulWidgetState<PayoutPreference>
                             ? Assets.drawablePaypal
                             : paymentId == 3
                                 ? 'res/drawable/pawapay.svg'
-                                : Assets.drawableStripe,
-                        paymentName: payoutResult?.paymentMethod?.paymentName ?? payoutResult?.paymentMethod?.name ?? '',
+                                : paymentId == bankTransferMethodId
+                                    ? bankTransferIcon
+                                    : Assets.drawableStripe,
+                        paymentName: paymentId == bankTransferMethodId
+                            ? payoutBankText(payout_bank_transfer)
+                            : payoutResult?.paymentMethod?.paymentName ?? payoutResult?.paymentMethod?.name ?? '',
                         paymentSubtitle: payoutResult?.paymentMethod?.paymentSubtitle,
                         borderRadius: containerBorderRadius,
                         isPayYouPage: true,
@@ -184,7 +190,11 @@ class PayoutPreferenceState extends CustomStatefulWidgetState<PayoutPreference>
                             "title": label_payout_details.tr,
                             "subTitle": paymentId == 1
                                 ? payoutResult?.payEmail ?? ''
-                                : '${"*" * 4}${payoutResult?.last4Digits ?? ''}',
+                                : paymentId == bankTransferMethodId
+                                    ? payoutBankAccountLabel(
+                                        payoutBankText(payout_bank_word),
+                                        payoutLast4(payoutResult?.bankDetails?.accountLast4, payoutResult?.last4Digits))
+                                    : '${"*" * 4}${payoutResult?.last4Digits ?? ''}',
                             "toolTip": paymentId == 2 && payoutResult?.isVerified == false
                                 ? _getToolTipWidget(label_stripe_info.trParams({"field": label_stripe.tr}),
                                     RectGetter.createGlobalKey())
