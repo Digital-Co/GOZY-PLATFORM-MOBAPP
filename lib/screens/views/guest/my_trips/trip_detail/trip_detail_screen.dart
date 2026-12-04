@@ -21,6 +21,7 @@ import 'package:gozy/screens/views/inspection/inspection_hub_screen.dart';
 import 'package:gozy/screens/views/inspection/inspection_widgets.dart';
 import 'package:gozy/screens/views/profile/reviews/write_review/write_review.dart';
 import 'package:gozy/utils/inspection/inspection_i18n.dart';
+import 'package:gozy/utils/inspection/inspection_live.dart';
 import 'package:gozy/utils/inspection/inspection_models.dart';
 import 'package:gozy/utils/inspection/inspection_rules.dart';
 import 'package:gozy/widgets/bottom_sheet/customer_receipt/customer_receipt_bottom_sheet.dart';
@@ -54,19 +55,31 @@ class TripDetailController extends BaseController {
   /// Review still to write for the viewer (getPendingUserReview): null hides the review card.
   GgetPendingUserReviewData? pendingReview;
 
+  StreamSubscription<int?>? _liveSub;
+
   @override
   void onInit() {
     super.onInit();
     reservation = initialItem;
     load();
+    // Live statuses of the inspections (client feedback of December 2026).
+    _liveSub = InspectionLive.listen(reservationId: reservationId, reload: () => load(silent: true), paused: () => isLoading.value);
   }
 
-  Future<void> load() async {
-    isLoading.value = true;
+  @override
+  void onClose() {
+    _liveSub?.cancel();
+    super.onClose();
+  }
+
+  /// [silent] (live refresh): no loader, and a failed request keeps what is shown.
+  Future<void> load({bool silent = false}) async {
+    if (!silent) isLoading.value = true;
     final res = await _run<GgetReservationData>(GgetReservationReq((b) => b
       ..vars.reservationId = reservationId
       ..vars.convertCurrency = appPreference.preferredCurrency));
     final page = res?.getReservation;
+    if (silent && loaded && !(page?.status == 200 && page?.results != null)) return;
     if (page?.status == 200 && page?.results != null) {
       reservation = page!.results;
       loadError = null;
@@ -198,13 +211,12 @@ class _TripDetailScreenState extends CustomStatefulWidgetState<TripDetailScreen>
   }
 
   Future<void> _openStep(String type) async {
+    // Closing the step notifies InspectionLive: the detail and the hub reload.
     await openInspectionStep(widget.reservationId, type, ctx: _ctx);
-    await _reload();
   }
 
   Future<void> _openDispute() async {
     await openReservationDispute(widget.reservationId, ctx: _ctx);
-    await _reload();
   }
 
   String _date(dynamic millis) => getDateFormat(dateFormat: reservationDateformat, milliSec: millis).$1;

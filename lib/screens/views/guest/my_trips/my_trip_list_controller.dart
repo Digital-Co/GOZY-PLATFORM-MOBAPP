@@ -175,6 +175,34 @@ class MyTripListController extends BaseController {
     });
   }
 
+  /// Live inspection statuses (client feedback of December 2026): reloads the
+  /// rows already shown in the current tab without loader nor scroll reset,
+  /// the other tabs reload when opened. A failed request keeps the rows.
+  Future<void> refreshTripsSilently() async {
+    if (tabBaritems.isEmpty || isLoading.value) return;
+    final index = tabController.index;
+    final item = tabBaritems[index];
+    if (item.isTabLoading || item.tabBarListData.isEmpty) return;
+    final shown = item.tabBarListData.length;
+    final size = shown < tripListPageSize ? tripListPageSize : (shown > 100 ? 100 : shown);
+    final params = GgetReservationTabReq((b) => b
+      ..vars.tab = tripTabKeyAt(index)
+      ..vars.pageSize = size
+      ..vars.userType = appPreference.isOwner! ? 'owner' : 'renter'
+      ..vars.currentPage = 1);
+    final res = await FerryLoggerClient.makeRequest(params, this, () {},
+        isViewLoader: false, isStartLoader: false, isViewErrorMessage: false);
+    final page = (res?.data as GgetReservationTabData?)?.getAllReservation;
+    if (page?.result == null || index != tabController.index || tabBaritems[index].isTabLoading) return;
+    if (page!.tabCounts != null) tripTabCounts.assignAll(tripTabCountsFrom(page.tabCounts));
+    for (var i = 0; i < tabBaritems.length; i++) {
+      if (i != index) tabBaritems[i] = tabBaritems[i].copyWith(tabBarListData: [], isTabLoading: true);
+    }
+    tabBaritems[index] = tabBaritems[index].copyWith(totalCount: page.count ?? 0, tabBarListData: page.result!.toList());
+    isLoading.refresh();
+    update();
+  }
+
   bool validateCredentials() {
     Map<String, bool> results = {
       label_error_msg_please_enter_the_message.tr:

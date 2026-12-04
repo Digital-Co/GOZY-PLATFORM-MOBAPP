@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gozy/constant.dart';
@@ -12,6 +14,7 @@ import 'package:gozy/screens/views/inspection/inspection_step_screen.dart';
 import 'package:gozy/screens/views/inspection/inspection_views.dart';
 import 'package:gozy/screens/views/inspection/inspection_widgets.dart';
 import 'package:gozy/utils/inspection/inspection_i18n.dart';
+import 'package:gozy/utils/inspection/inspection_live.dart';
 import 'package:gozy/utils/inspection/inspection_models.dart';
 import 'package:gozy/utils/inspection/inspection_rules.dart';
 import 'package:gozy/widgets/custom_stateful_widget.dart';
@@ -34,15 +37,27 @@ class ReservationInspectionsController extends BaseController {
   String? get viewerRole =>
       checkin?.viewerRole ?? checkout?.viewerRole ?? checkin?.inspection?.viewerRole ?? checkout?.inspection?.viewerRole;
 
+  StreamSubscription<int?>? _liveSub;
+
   @override
   void onInit() {
     super.onInit();
     load();
+    // Live refresh when the other party acts (client feedback of December 2026).
+    _liveSub = InspectionLive.listen(reservationId: reservationId, reload: () => load(silent: true), paused: () => isLoading.value);
   }
 
-  Future<void> load() async {
-    isLoading.value = true;
+  @override
+  void onClose() {
+    _liveSub?.cancel();
+    super.onClose();
+  }
+
+  /// [silent] (live refresh): no loader, and a failed request keeps what is shown.
+  Future<void> load({bool silent = false}) async {
+    if (!silent) isLoading.value = true;
     final a = await api.getInspection(reservationId, inspectionTypeCheckin);
+    if (silent && loaded && (a.networkFailure || !a.isOk)) return;
     if (a.networkFailure || !a.isOk) {
       loadError = a.networkFailure ? inspText('edl_err_network') : (a.errorMessage ?? inspText('edl_err_generic'));
     } else {

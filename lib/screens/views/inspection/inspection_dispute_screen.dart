@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gozy/constant.dart';
@@ -11,6 +13,7 @@ import 'package:gozy/screens/views/inspection/inspection_dispute_view.dart';
 import 'package:gozy/screens/views/inspection/inspection_services.dart';
 import 'package:gozy/screens/views/inspection/inspection_widgets.dart';
 import 'package:gozy/utils/inspection/inspection_i18n.dart';
+import 'package:gozy/utils/inspection/inspection_live.dart';
 import 'package:gozy/utils/inspection/inspection_models.dart';
 import 'package:gozy/utils/inspection/inspection_photo_processor.dart';
 import 'package:gozy/utils/inspection/inspection_photo_service.dart';
@@ -51,17 +54,29 @@ class InspectionDisputeController extends BaseController {
       services.queue.addListener(update);
       load();
     });
+    // Live refresh when the other party or GOZY acts, except during an action
+    // or an attachment upload (client feedback of December 2026).
+    _liveSub = InspectionLive.listen(
+      reservationId: reservationId,
+      reload: () => load(silent: true),
+      paused: () => isLoading.value || sending.value || processing.value || attachments.any((a) => a.status == UploadStatus.pending || a.status == UploadStatus.uploading),
+    );
   }
+
+  StreamSubscription<int?>? _liveSub;
 
   @override
   void onClose() {
+    _liveSub?.cancel();
     if (services.isReady) services.queue.removeListener(update);
     super.onClose();
   }
 
-  Future<void> load() async {
-    isLoading.value = true;
+  /// [silent] (live refresh): no loader, and a failed request keeps what is shown.
+  Future<void> load({bool silent = false}) async {
+    if (!silent) isLoading.value = true;
     final result = await api.getDispute(reservationId);
+    if (silent && loaded && (result.networkFailure || !result.isOk)) return;
     if (result.networkFailure) {
       loadError = inspText('edl_err_network');
     } else if (!result.isOk) {

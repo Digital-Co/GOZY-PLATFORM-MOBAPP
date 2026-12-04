@@ -11,6 +11,7 @@ import 'package:gozy/screens/views/inspection/inspection_hub_screen.dart';
 import 'package:gozy/screens/views/inspection/inspection_step_screen.dart';
 import 'package:gozy/screens/views/inspection/inspection_widgets.dart';
 import 'package:gozy/utils/inspection/inspection_i18n.dart';
+import 'package:gozy/utils/inspection/inspection_live.dart';
 import 'package:gozy/utils/inspection/inspection_models.dart';
 import 'package:gozy/utils/inspection/inspection_rules.dart';
 
@@ -25,6 +26,7 @@ export 'package:gozy/screens/views/inspection/inspection_views.dart' show Inspec
 /// history.
 Future<void> openReservationInspections(int reservationId, {InspectionContext? ctx}) async {
   await Get.to(() => ReservationInspectionsScreen(reservationId: reservationId, ctx: ctx));
+  InspectionLive.notify(reservationId);
 }
 
 /// "État des lieux aller" ([inspectionTypeCheckin]) or "retour"
@@ -33,12 +35,15 @@ Future<void> openReservationInspections(int reservationId, {InspectionContext? c
 Future<String?> openInspectionStep(int reservationId, String type, {InspectionContext? ctx}) async {
   final key = await Get.to<String>(() => InspectionStepScreen(reservationId: reservationId, type: type, ctx: ctx));
   if (key != null) Get.rawSnackbar(message: inspText(key), duration: const Duration(seconds: 3));
+  // The lists and details behind show the new status (client feedback of December 2026).
+  InspectionLive.notify(reservationId);
   return key;
 }
 
 /// "Litige" of a reservation.
 Future<void> openReservationDispute(int reservationId, {InspectionContext? ctx}) async {
   await Get.to(() => InspectionDisputeScreen(reservationId: reservationId, ctx: ctx));
+  InspectionLive.notify(reservationId);
 }
 
 GreservationInspectionFragmentData? _cached(int? id) {

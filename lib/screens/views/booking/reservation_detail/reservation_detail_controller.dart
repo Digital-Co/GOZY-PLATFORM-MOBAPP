@@ -37,4 +37,19 @@ class ReservationDetailController extends BaseController {
       update();
     });
   }
+
+  /// Live refresh of the inspection statuses (client feedback of December
+  /// 2026): no loader; the cache keeps what is shown when the request fails.
+  void refreshSilently() {
+    if (reservationId <= 0) return;
+    final params = GgetReservationReq((b) => b
+      ..vars.reservationId = reservationId
+      ..vars.convertCurrency = appPreference.preferredCurrency);
+    FerryLoggerClient.makeRequest(params, this, () {},
+            isViewLoader: false, isStartLoader: false, isViewErrorMessage: false)
+        ?.then((_) {
+      reservationResult = getReservationInfo(reservationId: reservationId).$1 ?? reservationResult;
+      update();
+    });
+  }
 }

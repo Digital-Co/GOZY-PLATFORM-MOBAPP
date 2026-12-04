@@ -1,4 +1,5 @@
 import 'package:gozy/screens/views/inspection/inspection_entry.dart';
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
@@ -8,6 +9,7 @@ import 'package:gozy/generated/assets.dart';
 import 'package:gozy/resources/app_font.dart';
 import 'package:gozy/screens/views/booking/booking_navigator.dart';
 import 'package:gozy/utils/booking_options.dart';
+import 'package:gozy/utils/inspection/inspection_live.dart';
 import 'package:gozy/utils/booking_options_i18n.dart';
 import 'package:gozy/screens/views/booking/reservation_detail/reservation_detail_controller.dart';
 import 'package:gozy/screens/views/home/home_controller.dart';
@@ -73,7 +75,18 @@ class ReservationDetailState extends CustomStatefulWidgetState<ReservationDetail
       page = arguments['page'];
     }
     symbol = controller.getCurrencySymbol();
+    // Live inspection buttons (client feedback of December 2026): reload when
+    // an inspection of this reservation changes or the app comes back.
+    _liveSub = InspectionLive.listen(reservationId: controller.reservationId, reload: controller.refreshSilently);
     super.initState();
+  }
+
+  StreamSubscription<int?>? _liveSub;
+
+  @override
+  void dispose() {
+    _liveSub?.cancel();
+    super.dispose();
   }
 
 
