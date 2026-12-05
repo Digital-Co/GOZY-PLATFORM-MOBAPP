@@ -244,6 +244,9 @@ void main() {
       expect(run(registry['CM']).errors, {PayoutBankField.iban: PayoutBankError.ibanCountry});
       expect(run('GA21400210100320018900201').errors, {PayoutBankField.iban: PayoutBankError.ibanLength});
       expect(run('GA2240021010032001890020126').errors, {PayoutBankField.iban: PayoutBankError.ibanFormat});
+      // Valid check digits, wrong RIB key (12 instead of 71).
+      expect(run('GA6240001010011234567123412').errors, {PayoutBankField.iban: PayoutBankError.ribKeyMismatch});
+      expect(run('GA2140001010011234567123471').errors, isEmpty);
     });
 
     test('RIB mode: IBAN built, key checked, typed IBAN ignored', () {

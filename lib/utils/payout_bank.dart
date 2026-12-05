@@ -253,6 +253,8 @@ PayoutBankEntry preparePayoutBankEntry(
       errors[PayoutBankField.iban] = ibanError;
     } else if (ribInvalid) {
       errors[PayoutBankField.iban] = PayoutBankError.ibanFormat;
+    } else if (rib != null && computeRibKey(rib.bankCode, rib.branchCode, rib.accountNumber) != rib.ribKey) {
+      errors[PayoutBankField.iban] = PayoutBankError.ribKeyMismatch;
     }
     return PayoutBankEntry(errors, values);
   }
