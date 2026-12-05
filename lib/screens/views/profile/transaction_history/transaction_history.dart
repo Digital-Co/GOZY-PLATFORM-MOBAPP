@@ -301,25 +301,6 @@ class TransactionHistoryState
         : propertyList.length > 0
             ? propertyList.length
             : 0;
-    String date = "";
-    String reservationDate = "";
-    String? transactionType;
-    String reservationTransactionType = "";
-    String amount = "";
-    String reservationAmount = "";
-    String paidOut = "";
-    String reservationPaidOut = "";
-    String details = "";
-    String reservationDetails = "";
-    String guestName = "";
-    String reservationGuestName = "";
-    String reservationConfirmationCode = "";
-    String reservationListTitle = "";
-    String listTitle = "";
-    int reservationId = 0;
-    int listId = 0;
-    int reservationListId = 0;
-    int payoutId = 0;
     if ((controller.initialCount == -1 ||
             controller.initialCount < itemCount) &&
         !isShimmerLoading &&
@@ -361,6 +342,26 @@ class TransactionHistoryState
             physics: const AlwaysScrollableScrollPhysics(),
             itemBuilder: (context, value) {
               dynamic item;
+              // Values of this card only (shared variables leaked between cards).
+              String date = "";
+              String reservationDate = "";
+              String? transactionType;
+              String reservationTransactionType = "";
+              String amount = "";
+              String reservationAmount = "";
+              String paidOut = "";
+              String reservationPaidOut = "";
+              String details = "";
+              String reservationDetails = "";
+              String guestName = "";
+              String reservationGuestName = "";
+              String reservationConfirmationCode = "";
+              String reservationListTitle = "";
+              String listTitle = "";
+              int reservationId = 0;
+              int listId = 0;
+              int reservationListId = 0;
+              int payoutId = 0;
               if (!isShimmerLoading) {
                 item = propertyList[value];
               }
