@@ -32,6 +32,8 @@ enum PayoutButtonType {
 
 class PaypalPaymentSelectionCard extends StatelessWidget {
   final String paymentIcon;
+  /// Tint of a single-colour icon (e.g. the bank icon) so it stays visible in dark mode.
+  final Color? paymentIconColor;
   final String paymentName;
   final String? paymentSubtitle;
   final double? borderRadius;
@@ -46,6 +48,7 @@ class PaypalPaymentSelectionCard extends StatelessWidget {
   const PaypalPaymentSelectionCard(
       {super.key,
       required this.paymentIcon,
+      this.paymentIconColor,
       required this.paymentName,
       this.paymentSubtitle,
       required this.paymentSubHeader,
@@ -75,6 +78,7 @@ class PaypalPaymentSelectionCard extends StatelessWidget {
                     paymentIcon,
                     width: 25,
                     height: 25,
+                    colorFilter: paymentIconColor == null ? null : ColorFilter.mode(paymentIconColor!, BlendMode.srcIn),
                   ).toResizeWidget(all: 27),
                 ),
                 12.toWidth(),
@@ -147,6 +151,7 @@ class PaypalPaymentSelectionCard extends StatelessWidget {
                       paymentIcon,
                       width: 25,
                       height: 25,
+                      colorFilter: paymentIconColor == null ? null : ColorFilter.mode(paymentIconColor!, BlendMode.srcIn),
                     ).toResizeWidget(all: 27),
                   ),
                   10.toWidth(),

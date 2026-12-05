@@ -372,9 +372,13 @@ class TransactionHistoryState
                       executionMode: item?.hostTransaction?.executionMode,
                       paymentMethodName: item?.hostTransaction?.paymentMethodName,
                       manualLabel: payoutBankText(payout_manual_transfer));
+                  // Payout: the real payment date when the API gives it.
                   date = getDateFormat(
                           dateFormat: dobformat,
-                          milliSec: item?.hostTransaction?.createdAt ?? "")
+                          milliSec: payoutHistoryDate(
+                                  paidAt: item?.hostTransaction?.paidAt,
+                                  createdAt: item?.hostTransaction?.createdAt) ??
+                              "")
                       .$1
                       .replaceAll(' ', '');
                   if (tabBarIndex == 0) {

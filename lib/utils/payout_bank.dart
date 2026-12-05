@@ -40,7 +40,24 @@ enum PayoutBankError {
   ribKeyFormat,
   ibanFormat,
   bicFormat,
+  /// IBAN of another country than the selected one.
+  ibanCountry,
+  /// CEMAC IBAN that has not exactly [cemacIbanLength] characters.
+  ibanLength,
+  /// RIB key that does not match the bank code, branch code and account number.
+  ribKeyMismatch,
 }
+
+/// CEMAC countries: RIB of 23 characters (bank code 5, branch code 5, account number 11,
+/// RIB key 2), IBAN = country + 2 check digits + RIB. Same list as the API.
+const Set<String> cemacCountryCodes = {'GA', 'CM', 'CG', 'TD', 'CF', 'GQ'};
+const int cemacRibLength = 23;
+const int cemacIbanLength = 27;
+
+bool isCemacCountry(String? countryCode) => cemacCountryCodes.contains(_compact(countryCode));
+
+/// How a CEMAC owner gives the account: the IBAN alone, or the 4 fields of the RIB.
+enum PayoutBankEntryMode { iban, rib }
 
 /// `PayoutBankRules` of the selected country.
 class PayoutBankRulesInput {
@@ -86,19 +103,200 @@ Map<PayoutBankField, String> normalizePayoutBankValues(Map<PayoutBankField, Stri
   };
 }
 
-/// ISO 13616: country + check digits + BBAN, mod 97 = 1.
-bool isValidIban(String? value) {
-  final iban = _compact(value);
-  if (!RegExp(r'^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$').hasMatch(iban)) return false;
-  final rearranged = iban.substring(4) + iban.substring(0, 4);
+/// Remainder modulo 97 of [value] with the letters converted ISO 13616 style (A = 10 … Z = 35).
+int _ibanMod97(String value) {
   var remainder = 0;
-  for (final unit in rearranged.codeUnits) {
+  for (final unit in value.codeUnits) {
     final digits = unit >= 65 && unit <= 90 ? '${unit - 55}' : String.fromCharCode(unit);
     for (final digit in digits.codeUnits) {
       remainder = (remainder * 10 + (digit - 48)) % 97;
     }
   }
-  return remainder == 1;
+  return remainder;
+}
+
+/// ISO 13616: country + check digits + BBAN, mod 97 = 1.
+bool isValidIban(String? value) {
+  final iban = _compact(value);
+  if (!RegExp(r'^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$').hasMatch(iban)) return false;
+  return _ibanMod97(iban.substring(4) + iban.substring(0, 4)) == 1;
+}
+
+/// IBAN built from [countryCode] and [bban] (ISO 13616 check digits = 98 - mod97(BBAN + country + "00")).
+String buildIban(String countryCode, String bban) {
+  final country = _compact(countryCode);
+  final account = _compact(bban);
+  final check = 98 - _ibanMod97('$account${country}00');
+  return '$country${check.toString().padLeft(2, '0')}$account';
+}
+
+/// RIB key (CEMAC / France): letters → digits (A,J = 1 … I,R,Z = 9), then
+/// key = 97 - ((89 × bank + 15 × branch + 3 × account) mod 97). Null when a part is not alphanumeric.
+String? computeRibKey(String bankCode, String branchCode, String accountNumber) {
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  int? mod97(String value) {
+    var remainder = 0;
+    for (final char in _compact(value).split('')) {
+      final digit = int.tryParse(char) ?? _ribLetterDigit(letters.indexOf(char));
+      if (digit == null) return null;
+      remainder = (remainder * 10 + digit) % 97;
+    }
+    return remainder;
+  }
+
+  final bank = mod97(bankCode);
+  final branch = mod97(branchCode);
+  final account = mod97(accountNumber);
+  if (bank == null || branch == null || account == null) return null;
+  final key = 97 - ((89 * bank + 15 * branch + 3 * account) % 97);
+  return key.toString().padLeft(2, '0');
+}
+
+int? _ribLetterDigit(int index) {
+  if (index < 0) return null;
+  if (index < 9) return index + 1; // A..I
+  if (index < 18) return index - 8; // J..R
+  return index - 16; // S..Z
+}
+
+/// Parts of a CEMAC RIB (23 characters).
+class CemacRib {
+  const CemacRib({required this.bankCode, required this.branchCode, required this.accountNumber, required this.ribKey});
+
+  factory CemacRib.fromRib(String rib) => CemacRib(
+        bankCode: rib.substring(0, 5),
+        branchCode: rib.substring(5, 10),
+        accountNumber: rib.substring(10, 21),
+        ribKey: rib.substring(21, 23),
+      );
+
+  final String bankCode;
+  final String branchCode;
+  final String accountNumber;
+  final String ribKey;
+
+  String get rib => '$bankCode$branchCode$accountNumber$ribKey';
+}
+
+/// Checks a CEMAC IBAN of [countryCode]: same country prefix, [cemacIbanLength] characters,
+/// RIB key of 2 digits and ISO 13616 check digits. Null when valid.
+PayoutBankError? cemacIbanError(String? value, String? countryCode) {
+  final iban = _compact(value);
+  final country = _compact(countryCode);
+  if (iban.isEmpty) return PayoutBankError.required;
+  if (iban.length < 2 || iban.substring(0, 2) != country) return PayoutBankError.ibanCountry;
+  if (iban.length != cemacIbanLength) return PayoutBankError.ibanLength;
+  if (!RegExp(r'^[A-Z]{2}[0-9]{2}[A-Z0-9]{21}[0-9]{2}$').hasMatch(iban) || !isValidIban(iban)) {
+    return PayoutBankError.ibanFormat;
+  }
+  return null;
+}
+
+/// RIB parts of a valid CEMAC IBAN (see [cemacIbanError]), else null.
+CemacRib? parseCemacIban(String? value, String? countryCode) {
+  if (cemacIbanError(value, countryCode) != null) return null;
+  return CemacRib.fromRib(_compact(value).substring(4));
+}
+
+/// Result of [preparePayoutBankEntry]: the errors of the form, and the values to send to `addPayout`.
+class PayoutBankEntry {
+  const PayoutBankEntry(this.errors, this.values);
+
+  final Map<PayoutBankField, PayoutBankError> errors;
+  final Map<PayoutBankField, String> values;
+
+  bool get isValid => errors.isEmpty;
+}
+
+const List<PayoutBankField> _ribFields = [
+  PayoutBankField.bankCode,
+  PayoutBankField.branchCode,
+  PayoutBankField.accountNumber,
+  PayoutBankField.ribKey,
+];
+
+/// Validates the bank form and completes the values sent to the API.
+/// - CEMAC country, [PayoutBankEntryMode.iban]: only the IBAN is typed; the 4 RIB fields
+///   are taken from it.
+/// - CEMAC country, [PayoutBankEntryMode.rib]: the 4 RIB fields are typed, the RIB key is
+///   checked and the IBAN is built from them.
+/// - Other countries: [validatePayoutBankForm] as is (IBAN + BIC).
+PayoutBankEntry preparePayoutBankEntry(
+  Map<PayoutBankField, String?> input,
+  PayoutBankRulesInput rules,
+  PayoutBankEntryMode mode,
+) {
+  final values = normalizePayoutBankValues(input);
+  final country = values[PayoutBankField.countryCode]!;
+  if (!isCemacCountry(country)) return PayoutBankEntry(validatePayoutBankForm(values, rules), values);
+
+  if (mode == PayoutBankEntryMode.iban) {
+    final ibanError = cemacIbanError(values[PayoutBankField.iban], country);
+    final rib = ibanError == null ? parseCemacIban(values[PayoutBankField.iban], country) : null;
+    for (final field in _ribFields) {
+      values[field] = '';
+    }
+    if (rib != null) {
+      values[PayoutBankField.bankCode] = rib.bankCode;
+      values[PayoutBankField.branchCode] = rib.branchCode;
+      values[PayoutBankField.accountNumber] = rib.accountNumber;
+      values[PayoutBankField.ribKey] = rib.ribKey;
+    }
+    final errors = validatePayoutBankForm(values, rules);
+    // The RIB fields are not shown in this mode: their errors are the IBAN's.
+    var ribInvalid = false;
+    for (final field in _ribFields) {
+      if (errors.remove(field) != null) ribInvalid = true;
+    }
+    errors.remove(PayoutBankField.iban);
+    if (ibanError != null) {
+      errors[PayoutBankField.iban] = ibanError;
+    } else if (ribInvalid) {
+      errors[PayoutBankField.iban] = PayoutBankError.ibanFormat;
+    }
+    return PayoutBankEntry(errors, values);
+  }
+
+  values[PayoutBankField.iban] = '';
+  final errors = validatePayoutBankForm(values, rules);
+  if (!_ribFields.any(errors.containsKey)) {
+    final rib = CemacRib(
+      bankCode: values[PayoutBankField.bankCode]!,
+      branchCode: values[PayoutBankField.branchCode]!,
+      accountNumber: values[PayoutBankField.accountNumber]!,
+      ribKey: values[PayoutBankField.ribKey]!,
+    );
+    if (computeRibKey(rib.bankCode, rib.branchCode, rib.accountNumber) != rib.ribKey) {
+      errors[PayoutBankField.ribKey] = PayoutBankError.ribKeyMismatch;
+    } else if (rib.rib.length == cemacRibLength) {
+      values[PayoutBankField.iban] = buildIban(country, rib.rib);
+    }
+  }
+  return PayoutBankEntry(errors, values);
+}
+
+/// Country preselected in the bank form: the one of the payout address when the API lists
+/// it, else the current choice when still listed, else the first of the list.
+String? pickPayoutBankCountry(List<String> listed, {String? addressCountry, String? current}) {
+  final address = _compact(addressCountry);
+  if (address.isNotEmpty && listed.contains(address)) return address;
+  if (current != null && listed.contains(current)) return current;
+  return listed.isEmpty ? null : listed.first;
+}
+
+/// Currency code shown on the payout cards ("XAF"), from "XAF" or "Franc CFA XAF" values.
+String payoutCurrencyLabel(String? currency) {
+  final text = _text(currency);
+  if (text.isEmpty) return '';
+  return text.split(RegExp(r'\s+')).last;
+}
+
+/// Date shown for a payout in the transaction history: the payment date when given, else
+/// the creation date (both are milliseconds strings).
+String? payoutHistoryDate({String? paidAt, String? createdAt}) {
+  final paid = _text(paidAt);
+  if (paid.isNotEmpty && int.tryParse(paid) != null) return paid;
+  return createdAt;
 }
 
 bool isValidBic(String? value) => RegExp(r'^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$').hasMatch(_compact(value));
@@ -169,10 +367,12 @@ Map<PayoutBankField, PayoutBankError> validatePayoutBankForm(
   return errors;
 }
 
-/// "Banque – •••• 1234" (the word "Banque" is translated by the caller).
-String payoutBankAccountLabel(String bankWord, String? last4) {
+/// "BGFIBank – •••• 1234": the bank name of the account, else [bankWord] ("Banque",
+/// translated by the caller).
+String payoutBankAccountLabel(String bankWord, String? last4, {String? bankName}) {
+  final name = _text(bankName).isEmpty ? bankWord : _text(bankName);
   final digits = _text(last4);
-  return digits.isEmpty ? bankWord : '$bankWord – •••• $digits';
+  return digits.isEmpty ? name : '$name – •••• $digits';
 }
 
 /// Last 4 digits of a payout account: the bank details when present, else `last4Digits`

@@ -150,11 +150,156 @@ void main() {
   test('labels', () {
     expect(payoutBankAccountLabel('Banque', '1234'), 'Banque – •••• 1234');
     expect(payoutBankAccountLabel('Bank', null), 'Bank');
+    expect(payoutBankAccountLabel('Banque', '1234', bankName: ' BGFIBank '), 'BGFIBank – •••• 1234');
+    expect(payoutBankAccountLabel('Banque', '1234', bankName: ''), 'Banque – •••• 1234');
+    expect(payoutCurrencyLabel('XAF'), 'XAF');
+    expect(payoutCurrencyLabel('Franc CFA XAF'), 'XAF');
+    expect(payoutCurrencyLabel(null), '');
+    expect(payoutHistoryDate(paidAt: '1733400000000', createdAt: '1733300000000'), '1733400000000');
+    expect(payoutHistoryDate(paidAt: null, createdAt: '1733300000000'), '1733300000000');
+    expect(payoutHistoryDate(paidAt: '2024-12-05', createdAt: '1733300000000'), '1733300000000');
     expect(payoutLast4(null, 42), '0042');
     expect(payoutLast4('9876', 42), '9876');
     expect(transactionPayoutMethodLabel(executionMode: 'manual', paymentMethodName: 'PawaPay', manualLabel: 'Virement manuel'),
         'Virement manuel');
     expect(transactionPayoutMethodLabel(executionMode: 'auto', paymentMethodName: 'PawaPay', manualLabel: 'x'), 'PawaPay');
     expect(transactionPayoutMethodLabel(executionMode: null, paymentMethodName: '', manualLabel: 'x'), isNull);
+  });
+
+  // Example IBANs of the SWIFT IBAN registry (valid check digits and RIB keys).
+  const registry = {
+    'GA': 'GA2140021010032001890020126',
+    'CM': 'CM2110002000300277976315008',
+    'CG': 'CG3930013020003710721836132',
+    'TD': 'TD8960002000010271091600153',
+    'CF': 'CF4220001000010120069700160',
+    'GQ': 'GQ7050002001003715228190196',
+  };
+
+  group('CEMAC IBAN / RIB', () {
+    test('countries', () {
+      expect(cemacCountryCodes.every(isCemacCountry), isTrue);
+      expect(isCemacCountry('ga'), isTrue);
+      expect(isCemacCountry('FR'), isFalse);
+      expect(isCemacCountry(null), isFalse);
+    });
+
+    test('RIB key: known vectors, letters mapped to digits', () {
+      registry.forEach((_, iban) {
+        final rib = CemacRib.fromRib(iban.substring(4));
+        expect(computeRibKey(rib.bankCode, rib.branchCode, rib.accountNumber), rib.ribKey, reason: iban);
+      });
+      expect(computeRibKey('30006', '00001', '12345678901'), '89');
+      // A = 1, J = 1, S = 2: same key as the digits.
+      expect(computeRibKey('30006', '00001', 'A2345678901'), computeRibKey('30006', '00001', '12345678901'));
+      expect(computeRibKey('30006', '00001', 'S2345678901'), computeRibKey('30006', '00001', '22345678901'));
+      expect(computeRibKey('30006', '00001', '1234567890#'), isNull);
+    });
+
+    test('IBAN built from the RIB', () {
+      registry.forEach((country, iban) => expect(buildIban(country, iban.substring(4)), iban));
+      expect(buildIban('FR', '30006000011234567890189'), 'FR7630006000011234567890189');
+      expect(buildIban('GB', 'WEST12345698765432'), 'GB82WEST12345698765432');
+    });
+
+    test('IBAN checks', () {
+      expect(cemacIbanError('GA21 4002 1010 0320 0189 0020 126', 'GA'), isNull);
+      expect(cemacIbanError('', 'GA'), PayoutBankError.required);
+      expect(cemacIbanError(registry['CM'], 'GA'), PayoutBankError.ibanCountry);
+      expect(cemacIbanError('GA214002101003200189002012', 'GA'), PayoutBankError.ibanLength);
+      expect(cemacIbanError('GA2240021010032001890020126', 'GA'), PayoutBankError.ibanFormat);
+      final rib = parseCemacIban(registry['GA'], 'GA')!;
+      expect([rib.bankCode, rib.branchCode, rib.accountNumber, rib.ribKey], ['40021', '01003', '20018900201', '26']);
+      expect(parseCemacIban('GA2240021010032001890020126', 'GA'), isNull);
+    });
+
+    const cemacRules =
+        PayoutBankRulesInput(bankCodeLength: 5, branchCodeLength: 5, accountNumberLength: 11, ribKeyLength: 2);
+    Map<PayoutBankField, String?> base(Map<PayoutBankField, String?> changes) => {
+          PayoutBankField.countryCode: 'GA',
+          PayoutBankField.currency: 'XAF',
+          PayoutBankField.accountHolderName: 'Jean Test',
+          PayoutBankField.bankName: 'BGFIBank',
+          ...changes,
+        };
+
+    test('IBAN mode: RIB fields taken from the IBAN, typed RIB fields ignored', () {
+      final entry = preparePayoutBankEntry(
+        base({PayoutBankField.iban: 'ga21 4002 1010 0320 0189 0020 126', PayoutBankField.bankCode: '99999'}),
+        cemacRules,
+        PayoutBankEntryMode.iban,
+      );
+      expect(entry.errors, isEmpty);
+      expect(entry.values[PayoutBankField.iban], registry['GA']);
+      expect(entry.values[PayoutBankField.bankCode], '40021');
+      expect(entry.values[PayoutBankField.branchCode], '01003');
+      expect(entry.values[PayoutBankField.accountNumber], '20018900201');
+      expect(entry.values[PayoutBankField.ribKey], '26');
+    });
+
+    test('IBAN mode: errors on the IBAN only', () {
+      PayoutBankEntry run(String? iban) =>
+          preparePayoutBankEntry(base({PayoutBankField.iban: iban}), cemacRules, PayoutBankEntryMode.iban);
+      expect(run('').errors, {PayoutBankField.iban: PayoutBankError.required});
+      expect(run(registry['CM']).errors, {PayoutBankField.iban: PayoutBankError.ibanCountry});
+      expect(run('GA21400210100320018900201').errors, {PayoutBankField.iban: PayoutBankError.ibanLength});
+      expect(run('GA2240021010032001890020126').errors, {PayoutBankField.iban: PayoutBankError.ibanFormat});
+    });
+
+    test('RIB mode: IBAN built, key checked, typed IBAN ignored', () {
+      PayoutBankEntry run(String key) => preparePayoutBankEntry(
+            base({
+              PayoutBankField.bankCode: '40021',
+              PayoutBankField.branchCode: '01003',
+              PayoutBankField.accountNumber: '20018900201',
+              PayoutBankField.ribKey: key,
+              PayoutBankField.iban: 'FR7630006000011234567890189',
+            }),
+            cemacRules,
+            PayoutBankEntryMode.rib,
+          );
+      final valid = run('26');
+      expect(valid.errors, isEmpty);
+      expect(valid.values[PayoutBankField.iban], registry['GA']);
+      final wrongKey = run('27');
+      expect(wrongKey.errors, {PayoutBankField.ribKey: PayoutBankError.ribKeyMismatch});
+      expect(wrongKey.values[PayoutBankField.iban], isEmpty);
+    });
+
+    test('RIB mode: lengths still checked', () {
+      final entry = preparePayoutBankEntry(
+        base({PayoutBankField.bankCode: '4002', PayoutBankField.branchCode: '01003'}),
+        cemacRules,
+        PayoutBankEntryMode.rib,
+      );
+      expect(entry.errors, {
+        PayoutBankField.bankCode: PayoutBankError.bankCodeFormat,
+        PayoutBankField.accountNumber: PayoutBankError.required,
+        PayoutBankField.ribKey: PayoutBankError.required,
+      });
+    });
+
+    test('other countries keep IBAN + BIC', () {
+      final entry = preparePayoutBankEntry(
+        {
+          PayoutBankField.countryCode: 'FR',
+          PayoutBankField.currency: 'EUR',
+          PayoutBankField.accountHolderName: 'Jean Test',
+          PayoutBankField.bankName: 'Banque Test',
+          PayoutBankField.iban: 'FR7630006000011234567890189',
+        },
+        PayoutBankRulesInput.unknown,
+        PayoutBankEntryMode.rib,
+      );
+      expect(entry.errors, {PayoutBankField.bicSwift: PayoutBankError.required});
+      expect(entry.values[PayoutBankField.iban], 'FR7630006000011234567890189');
+    });
+  });
+
+  test('default country of the bank form', () {
+    expect(pickPayoutBankCountry(['CM', 'GA'], addressCountry: 'ga'), 'GA');
+    expect(pickPayoutBankCountry(['CM', 'GA'], addressCountry: 'FR', current: 'GA'), 'GA');
+    expect(pickPayoutBankCountry(['CM', 'GA'], addressCountry: 'FR'), 'CM');
+    expect(pickPayoutBankCountry([], addressCountry: 'GA'), isNull);
   });
 }

@@ -113,6 +113,9 @@ class PayoutPaymentChooseState
                       : controller.paymentlist[index]?.paymentType == bankTransferPaymentType
                           ? bankTransferIcon
                           : 'res/drawable/pawapay.svg',
+              paymentIconColor: controller.paymentlist[index]?.paymentType == bankTransferPaymentType
+                  ? appColors.customTextColor
+                  : null,
               paymentName: controller.paymentlist[index]?.paymentType == bankTransferPaymentType
                   ? payoutBankText(payout_bank_transfer)
                   : controller.paymentlist[index]?.paymentName ?? controller.paymentlist[index]?.name ?? '',
@@ -124,7 +127,10 @@ class PayoutPaymentChooseState
               paymentSubHeader: [
                 {
                   "title": label_payout_payment_fees.tr,
-                  "subTitle": controller.paymentlist[index]?.fees ?? '',
+                  // Bank transfer: the fees are the bank's (the API value is "None").
+                  "subTitle": controller.paymentlist[index]?.paymentType == bankTransferPaymentType
+                      ? payoutBankText(payout_bank_fees_by_bank)
+                      : controller.paymentlist[index]?.fees ?? '',
                 },
                 {
                   "title": label_payout_payment_process.tr,
@@ -132,7 +138,7 @@ class PayoutPaymentChooseState
                 },
                 {
                   "title": label_currency.tr,
-                  "subTitle": "[${controller.paymentlist[index]?.currency ?? ''}]"
+                  "subTitle": payoutCurrencyLabel(controller.paymentlist[index]?.currency)
                 },
               ],
               paymentButton: {

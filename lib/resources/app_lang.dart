@@ -3152,7 +3152,17 @@ const String payout_bank_err_iban = 'payout_bank_err_iban';
 // ignore: constant_identifier_names
 const String payout_bank_err_bic = 'payout_bank_err_bic';
 // ignore: constant_identifier_names
-const String payout_bank_manual_info = 'payout_bank_manual_info';
+const String payout_bank_err_iban_country = 'payout_bank_err_iban_country';
+// ignore: constant_identifier_names
+const String payout_bank_err_iban_length = 'payout_bank_err_iban_length';
+// ignore: constant_identifier_names
+const String payout_bank_err_rib_key_mismatch = 'payout_bank_err_rib_key_mismatch';
+// ignore: constant_identifier_names
+const String payout_bank_mode_iban = 'payout_bank_mode_iban';
+// ignore: constant_identifier_names
+const String payout_bank_mode_rib = 'payout_bank_mode_rib';
+// ignore: constant_identifier_names
+const String payout_bank_fees_by_bank = 'payout_bank_fees_by_bank';
 // ignore: constant_identifier_names
 const String label_payout_method = 'label_payout_method';
 // ignore: constant_identifier_names

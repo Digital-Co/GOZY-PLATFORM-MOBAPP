@@ -11,6 +11,9 @@ mixin PayoutBankDetailsMixin on ProfileController {
   RxBool isPayoutBankCountriesLoading = false.obs;
   RxBool isPayoutBankSubmitting = false.obs;
 
+  /// CEMAC countries: the owner gives either the IBAN or the 4 RIB fields.
+  PayoutBankEntryMode payoutBankEntryMode = PayoutBankEntryMode.iban;
+
   /// Text fields of the form (country and currency are picked from the API list).
   final Map<PayoutBankField, TextEditingController> payoutBankControllers = {
     for (final field in const [
@@ -28,6 +31,9 @@ mixin PayoutBankDetailsMixin on ProfileController {
   };
 
   void getPayouts();
+
+  /// Country of the payout address (previous step), PayoutCountrySearchMixin.
+  String get selectedCountryCode;
 
   PayoutPreferenceNavigator? get payoutBankNavigator;
 
@@ -63,9 +69,11 @@ mixin PayoutBankDetailsMixin on ProfileController {
               .where((item) => (item.countryCode ?? '').isNotEmpty)
               .toList() ??
           [];
-      if (selectedPayoutBankCountry == null) {
-        selectPayoutBankCountry(payoutBankCountries.firstOrNull?.countryCode);
-      }
+      selectPayoutBankCountry(pickPayoutBankCountry(
+        payoutBankCountries.map((item) => item.countryCode!).toList(),
+        addressCountry: selectedCountryCode,
+        current: payoutBankCountryCode,
+      ));
     } catch (error) {
       debugPrint('loadPayoutBankCountries: $error');
       payoutBankCountries = [];
@@ -73,6 +81,31 @@ mixin PayoutBankDetailsMixin on ProfileController {
       isPayoutBankCountriesLoading.value = false;
       update();
     }
+  }
+
+  bool get isPayoutBankCemac => isCemacCountry(payoutBankCountryCode);
+
+  /// Fields shown in the form: for a CEMAC country, the IBAN or the RIB fields only.
+  List<PayoutBankField> get payoutBankVisibleFields {
+    final fields = payoutBankControllers.keys.toList();
+    if (!isPayoutBankCemac) return fields;
+    const ribFields = [
+      PayoutBankField.bankCode,
+      PayoutBankField.branchCode,
+      PayoutBankField.accountNumber,
+      PayoutBankField.ribKey,
+    ];
+    return payoutBankEntryMode == PayoutBankEntryMode.iban
+        ? fields.where((field) => !ribFields.contains(field)).toList()
+        : fields.where((field) => field != PayoutBankField.iban).toList();
+  }
+
+  void selectPayoutBankEntryMode(PayoutBankEntryMode mode) {
+    if (payoutBankEntryMode == mode) return;
+    payoutBankEntryMode = mode;
+    payoutBankErrors = {};
+    payoutBankServerError = null;
+    update();
   }
 
   void selectPayoutBankCountry(String? countryCode) {
@@ -116,6 +149,12 @@ mixin PayoutBankDetailsMixin on ProfileController {
             : payoutBankText(payout_bank_err_format);
       case PayoutBankError.ibanFormat:
         return payoutBankText(payout_bank_err_iban);
+      case PayoutBankError.ibanCountry:
+        return payoutBankText(payout_bank_err_iban_country, {'country': payoutBankCountryCode ?? ''});
+      case PayoutBankError.ibanLength:
+        return payoutBankText(payout_bank_err_iban_length, {'count': '$cemacIbanLength'});
+      case PayoutBankError.ribKeyMismatch:
+        return payoutBankText(payout_bank_err_rib_key_mismatch);
       case PayoutBankError.bicFormat:
         return payoutBankText(payout_bank_err_bic);
     }
@@ -127,17 +166,20 @@ mixin PayoutBankDetailsMixin on ProfileController {
     }
     payoutBankErrors = {};
     payoutBankServerError = null;
+    payoutBankEntryMode = PayoutBankEntryMode.iban;
   }
 
   Future<void> submitPayoutBank() async {
     if (isPayoutBankSubmitting.value) return;
     FocusManager.instance.primaryFocus?.unfocus();
     payoutBankServerError = null;
-    payoutBankErrors = validatePayoutBankForm(payoutBankValues, payoutBankRules);
+    // CEMAC: the RIB fields are taken from the IBAN, or the IBAN is built from the RIB.
+    final entry = preparePayoutBankEntry(payoutBankValues, payoutBankRules, payoutBankEntryMode);
+    payoutBankErrors = entry.errors;
     update();
-    if (payoutBankErrors.isNotEmpty) return;
+    if (!entry.isValid) return;
 
-    final values = normalizePayoutBankValues(payoutBankValues);
+    final values = entry.values;
     String? optional(PayoutBankField field) => values[field]!.isEmpty ? null : values[field];
     isPayoutBankSubmitting.value = true;
     update();

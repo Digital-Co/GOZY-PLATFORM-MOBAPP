@@ -178,6 +178,7 @@ class PayoutPreferenceState extends CustomStatefulWidgetState<PayoutPreference>
                                 : paymentId == bankTransferMethodId
                                     ? bankTransferIcon
                                     : Assets.drawableStripe,
+                        paymentIconColor: paymentId == bankTransferMethodId ? appColors.customTextColor : null,
                         paymentName: paymentId == bankTransferMethodId
                             ? payoutBankText(payout_bank_transfer)
                             : payoutResult?.paymentMethod?.paymentName ?? payoutResult?.paymentMethod?.name ?? '',
@@ -193,7 +194,10 @@ class PayoutPreferenceState extends CustomStatefulWidgetState<PayoutPreference>
                                 : paymentId == bankTransferMethodId
                                     ? payoutBankAccountLabel(
                                         payoutBankText(payout_bank_word),
-                                        payoutLast4(payoutResult?.bankDetails?.accountLast4, payoutResult?.last4Digits))
+                                        payoutLast4(payoutResult?.bankDetails?.accountLast4, payoutResult?.last4Digits),
+                                        bankName: (payoutResult?.bankDetails?.bankName ?? '').trim().isNotEmpty
+                                            ? payoutResult?.bankDetails?.bankName
+                                            : payoutResult?.address1)
                                     : '${"*" * 4}${payoutResult?.last4Digits ?? ''}',
                             "toolTip": paymentId == 2 && payoutResult?.isVerified == false
                                 ? _getToolTipWidget(label_stripe_info.trParams({"field": label_stripe.tr}),
@@ -208,8 +212,7 @@ class PayoutPreferenceState extends CustomStatefulWidgetState<PayoutPreference>
                           },
                           {
                             "title": label_currency.tr,
-                            "subTitle":
-                                "[${(payoutResult?.currency?.contains(" ") ?? false) ? payoutResult?.currency?.split(" ")[1] : payoutResult?.currency}]"
+                            "subTitle": payoutCurrencyLabel(payoutResult?.currency)
                           },
                         ],
                         paymentButton: {

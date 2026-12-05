@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:gozy/resources/app_colors.dart';
 import 'package:gozy/resources/app_dimen.dart';
 import 'package:gozy/resources/app_font.dart';
 import 'package:gozy/widgets/common/custom_bottomsheet/custom_getx_bottomsheet.dart';
@@ -91,6 +92,7 @@ class PayoutBankDetailsState extends CustomStatefulWidgetState<PayoutBankDetails
   }
 
   bool _isRequired(PayoutBankField field, PayoutBankRulesInput rules) {
+    if (field == PayoutBankField.iban && controller.isPayoutBankCemac) return true;
     switch (field) {
       case PayoutBankField.accountHolderName:
       case PayoutBankField.bankName:
@@ -129,8 +131,6 @@ class PayoutBankDetailsState extends CustomStatefulWidgetState<PayoutBankDetails
     final rules = controller.payoutBankRules;
     final country = controller.selectedPayoutBankCountry;
     final children = <Widget>[
-      CustomText(text: payoutBankText(payout_bank_manual_info), size: AppDimen.textSize_14, fontWeight: AppFont.regular)
-          .toPad(bottom: AppDimen.startMargin),
       _pickerField(
         title: payoutBankText(payout_bank_country),
         value: country?.countryName ?? country?.countryCode ?? '',
@@ -143,16 +143,16 @@ class PayoutBankDetailsState extends CustomStatefulWidgetState<PayoutBankDetails
         value: controller.payoutBankCurrency ?? '',
         error: controller.payoutBankErrorText(PayoutBankField.currency),
       ),
+      if (controller.isPayoutBankCemac) _entryModeToggle(),
     ];
-    for (final entry in controller.payoutBankControllers.entries) {
-      final field = entry.key;
+    for (final field in controller.payoutBankVisibleFields) {
       final required = _isRequired(field, rules);
       final label = payoutBankText(_labels[field]!);
       final isText = field == PayoutBankField.accountHolderName ||
           field == PayoutBankField.bankName ||
           field == PayoutBankField.bankAddress;
       children.add(_textField(
-        controller: entry.value,
+        controller: controller.payoutBankControllers[field]!,
         title: required ? label : '$label (${payoutBankText(payout_bank_optional)})',
         maxLength: _maxLength(field, rules),
         keyboardType: field == PayoutBankField.ribKey ? TextInputType.number : TextInputType.text,
@@ -165,6 +165,48 @@ class PayoutBankDetailsState extends CustomStatefulWidgetState<PayoutBankDetails
       children.add(CustomText(text: serverError, size: AppDimen.textSize_14, color: appColors.errorRed).toPad(bottom: 16));
     }
     return children;
+  }
+
+  /// CEMAC: "I have my IBAN" / "I have my bank details (RIB)".
+  Widget _entryModeToggle() {
+    Widget option(PayoutBankEntryMode mode, String label) {
+      final selected = controller.payoutBankEntryMode == mode;
+      return Expanded(child: toOnTap(
+        onTap: () {
+          FocusManager.instance.primaryFocus?.unfocus();
+          controller.selectPayoutBankEntryMode(mode);
+        },
+        child: Container(
+          alignment: Alignment.center,
+          padding: pad(w: 8, h: 12),
+          decoration: BoxDecoration(
+            color: selected ? appColors.secondaryColor : Colors.transparent,
+            borderRadius: BorderRadius.circular(nextButtonBorderRadius ?? AppDimen.appBorderRadius),
+          ),
+          child: CustomText(
+            text: label,
+            size: AppDimen.textSize_14,
+            fontWeight: selected ? AppFont.semiBold : AppFont.regular,
+            color: selected ? AppColors.staticwhite : appColors.customTextColor,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+          ),
+        ),
+      ));
+    }
+
+    return Container(
+      padding: pad(a: 4),
+      decoration: BoxDecoration(
+        border: Border.all(color: appColors.customBorderColor, width: 0.6),
+        borderRadius: BorderRadius.circular(nextButtonBorderRadius ?? AppDimen.appBorderRadius),
+      ),
+      child: [
+        option(PayoutBankEntryMode.iban, payoutBankText(payout_bank_mode_iban)),
+        4.toWidth(),
+        option(PayoutBankEntryMode.rib, payoutBankText(payout_bank_mode_rib)),
+      ].toRow(),
+    ).toPad(bottom: 16);
   }
 
   Widget _errorText(String? error) => error == null
